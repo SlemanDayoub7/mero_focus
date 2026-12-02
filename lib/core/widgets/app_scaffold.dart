@@ -10,10 +10,6 @@ class AppScaffold extends StatelessWidget {
   final Widget? drawer;
   final bool applySafeArea;
 
-  /// Main tabs sit above the shell's background image; pushed routes keep the
-  /// opaque canvas so they do not inherit it.
-  final bool transparentBackground;
-
   const AppScaffold({
     super.key,
     required this.body,
@@ -22,15 +18,12 @@ class AppScaffold extends StatelessWidget {
     this.floatingActionButton,
     this.drawer,
     this.applySafeArea = true,
-    this.transparentBackground = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: transparentBackground
-          ? Colors.transparent
-          : AppColors.appCanvas,
+      backgroundColor: AppColors.canvas,
       appBar: appBar,
       bottomNavigationBar: bottomNavigationBar,
       floatingActionButton: floatingActionButton,

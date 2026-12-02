@@ -49,6 +49,7 @@ class CompactTimerControls extends StatelessWidget {
                 child: AppText(
                   primaryLabel,
                   variant: AppTextVariant.bodyStrong,
+                  color: Theme.of(context).colorScheme.onPrimary,
                 ),
               ),
               if (hasSecondary) ...[

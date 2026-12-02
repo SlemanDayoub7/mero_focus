@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'app_colors.dart';
 import 'app_typography.dart';
 
 /// The single text theme used by every Material widget in the app.
@@ -30,8 +29,4 @@ abstract final class AppTextStyles {
       labelSmall: styled(AppTypography.caption, scheme.onSurfaceVariant),
     );
   }
-
-  static TextTheme get light => themeFor(AppColors.light);
-
-  static TextTheme get dark => themeFor(AppColors.dark);
 }

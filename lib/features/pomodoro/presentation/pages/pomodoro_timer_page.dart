@@ -133,7 +133,6 @@ class PomodoroTimerPage extends ConsumerWidget {
           );
 
     return AppScaffold(
-      transparentBackground: true,
       appBar: null,
       body: LayoutBuilder(
         builder: (context, box) {

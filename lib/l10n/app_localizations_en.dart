@@ -393,21 +393,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get soundEndTimer => 'Sound at the end of the timer';
 
   @override
-  String get settingsBackgroundSection => 'Background image';
-
-  @override
-  String get backgroundPick => 'Choose from gallery';
-
-  @override
-  String get backgroundRemove => 'Remove image';
-
-  @override
-  String get backgroundTimerOnly => 'Timer only';
-
-  @override
-  String get backgroundTimerAndTasks => 'Timer and tasks';
-
-  @override
   String get reportDailyGoalEdit => 'Daily goal';
 
   @override
@@ -723,39 +708,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accentCopper => 'Copper';
-
-  @override
-  String get settingsBackgroundReady => 'Ready backgrounds';
-
-  @override
-  String get backgroundDawn => 'Dawn mist';
-
-  @override
-  String get backgroundOcean => 'Ocean calm';
-
-  @override
-  String get backgroundForest => 'Forest shade';
-
-  @override
-  String get backgroundRose => 'Rose quartz';
-
-  @override
-  String get backgroundSlate => 'Slate sky';
-
-  @override
-  String get backgroundSand => 'Sand dune';
-
-  @override
-  String get backgroundAurora => 'Aurora';
-
-  @override
-  String get backgroundNebula => 'Nebula';
-
-  @override
-  String get backgroundReset => 'Reset to default';
-
-  @override
-  String get backgroundCustom => 'From gallery';
 
   @override
   String get fontSection => 'Font';

@@ -15,8 +15,6 @@ class AppSafeArea extends StatelessWidget {
   final bool includeBottom;
 
   @override
-  Widget build(BuildContext context) => SafeArea(
-        bottom: includeBottom,
-        child: child,
-      );
+  Widget build(BuildContext context) =>
+      SafeArea(bottom: includeBottom, child: child);
 }

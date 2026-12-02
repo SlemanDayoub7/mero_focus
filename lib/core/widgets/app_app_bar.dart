@@ -7,24 +7,15 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final List<Widget>? actions;
   final PreferredSizeWidget? bottom;
-  final double transparentDegree;
 
-  const AppAppBar({
-    super.key,
-    required this.title,
-    this.actions,
-    this.bottom,
-    this.transparentDegree = 0,
-  });
+  const AppAppBar({super.key, required this.title, this.actions, this.bottom});
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
       title: Text(title, style: Theme.of(context).textTheme.titleLarge),
-      backgroundColor: Colors.black.withAlpha(
-        (255 * transparentDegree).round(),
-      ),
-      foregroundColor: AppColors.glassInk,
+      backgroundColor: AppColors.canvas,
+      foregroundColor: AppColors.ink,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0,

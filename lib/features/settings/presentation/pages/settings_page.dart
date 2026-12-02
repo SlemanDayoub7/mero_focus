@@ -16,7 +16,6 @@ import '../../../../core/widgets/app_text.dart';
 import '../../../pomodoro/data/services/audio_white_noise.dart';
 import '../../../pomodoro/presentation/controllers/planner_actions.dart';
 import '../../../pomodoro/presentation/controllers/planner_providers.dart';
-import '../../../pomodoro/presentation/controllers/timer_extras_settings.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key, this.applySafeArea = true});
@@ -32,9 +31,7 @@ class SettingsPage extends ConsumerWidget {
     final currentAccent = ref.watch(primaryAccentProvider);
     final currentLocale = ref.watch(localeProvider);
     final currentFont = ref.watch(appFontProvider);
-    final extras = ref.watch(timerExtrasProvider);
     final prefs = ref.watch(plannerPreferencesProvider).value;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     Future<void> runAction(Future<void> Function() action) async {
       try {
@@ -56,7 +53,6 @@ class SettingsPage extends ConsumerWidget {
     }
 
     return AppScaffold(
-      transparentBackground: true,
       applySafeArea: applySafeArea,
       appBar: AppAppBar(title: l10n.settings),
       body: ListView(
@@ -70,9 +66,7 @@ class SettingsPage extends ConsumerWidget {
             icon: Icons.palette_outlined,
             label: l10n.accentSection,
             value: _accentLabel(context, currentAccent.labelKey),
-            swatch: isDark
-                ? currentAccent.darkPrimary
-                : currentAccent.lightPrimary,
+            swatch: currentAccent.color,
             onTap: () => _openChooser(
               context: context,
               title: l10n.accentSection,
@@ -81,7 +75,7 @@ class SettingsPage extends ConsumerWidget {
                   _Choice(
                     label: _accentLabel(context, accent.labelKey),
                     selected: accent == currentAccent,
-                    swatch: isDark ? accent.darkPrimary : accent.lightPrimary,
+                    swatch: accent.color,
                     onSelected: () => ref
                         .read(primaryAccentProvider.notifier)
                         .setAccent(accent),
@@ -110,54 +104,6 @@ class SettingsPage extends ConsumerWidget {
                     onSelected: () =>
                         ref.read(appFontProvider.notifier).setFont(font),
                   ),
-              ],
-            ),
-          ),
-          Divider(height: AppSpacing.lg, color: colors.outlineVariant),
-
-          const _SectionTitle('settingsBackgroundSection'),
-          const SizedBox(height: AppSpacing.sm),
-          _ChooserTile(
-            icon: Icons.image_outlined,
-            label: l10n.settingsBackgroundSection,
-            value: _backgroundLabel(
-              context,
-              extras.backgroundAssetId ?? l10n.backgroundCustom,
-            ),
-            onTap: () => _openChooser(
-              context: context,
-              title: l10n.settingsBackgroundSection,
-              choices: [
-                for (final background in BuiltInBackground.all)
-                  _Choice(
-                    label: _backgroundLabel(context, background.labelKey),
-                    selected: extras.backgroundAssetId == background.id,
-                    onSelected: () => unawaited(
-                      runAction(
-                        () => ref
-                            .read(timerExtrasProvider.notifier)
-                            .selectBuiltIn(background),
-                      ),
-                    ),
-                  ),
-                _Choice(
-                  label: l10n.backgroundCustom,
-                  selected: extras.backgroundAssetId == null,
-                  onSelected: () => unawaited(
-                    runAction(
-                      ref.read(timerExtrasProvider.notifier).pickBackground,
-                    ),
-                  ),
-                ),
-                _Choice(
-                  label: l10n.backgroundReset,
-                  selected: false,
-                  onSelected: () => unawaited(
-                    runAction(
-                      ref.read(timerExtrasProvider.notifier).clearBackground,
-                    ),
-                  ),
-                ),
               ],
             ),
           ),
@@ -265,7 +211,6 @@ class _SectionTitle extends StatelessWidget {
   String _label(BuildContext context) => switch (labelKey) {
     'themeSection' => context.l10n.themeSection,
     'accentSection' => context.l10n.accentSection,
-    'settingsBackgroundSection' => context.l10n.settingsBackgroundSection,
     'settingsSoundSection' => context.l10n.settingsSoundSection,
     'fontSection' => context.l10n.fontSection,
     'languageSection' => context.l10n.languageSection,
@@ -301,25 +246,19 @@ class _ChooserTile extends StatelessWidget {
         margin: EdgeInsets.zero,
         child: ListTile(
           leading: swatch == null
-              ? Icon(icon, color: AppColors.glassInk)
+              ? Icon(icon, color: AppColors.ink)
               : Container(
                   width: 24,
                   height: 24,
                   decoration: BoxDecoration(
                     color: swatch,
                     shape: BoxShape.circle,
-                    border: Border.all(
-                      color: AppColors.glassInkMuted,
-                      width: 2,
-                    ),
+                    border: Border.all(color: AppColors.inkMuted, width: 2),
                   ),
                 ),
           title: AppText(label, variant: AppTextVariant.body),
           subtitle: AppText(value, variant: AppTextVariant.caption),
-          trailing: const Icon(
-            Icons.chevron_right,
-            color: AppColors.glassInkMuted,
-          ),
+          trailing: const Icon(Icons.chevron_right, color: AppColors.inkMuted),
           onTap: onTap,
         ),
       ),
@@ -354,13 +293,11 @@ class _Choice extends StatelessWidget {
               decoration: BoxDecoration(
                 color: swatch,
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.glassInkMuted, width: 2),
+                border: Border.all(color: AppColors.inkMuted, width: 2),
               ),
             ),
       title: AppText(label, variant: AppTextVariant.body),
-      trailing: selected
-          ? const Icon(Icons.check, color: AppColors.glassInk)
-          : null,
+      trailing: selected ? const Icon(Icons.check, color: AppColors.ink) : null,
       onTap: () {
         Navigator.of(context).pop();
         onSelected();
@@ -397,7 +334,7 @@ class _ChoiceRow<T> extends StatelessWidget {
           maintainSize: true,
           maintainAnimation: true,
           maintainState: true,
-          child: const Icon(Icons.check, size: 20, color: AppColors.glassInk),
+          child: const Icon(Icons.check, size: 20, color: AppColors.ink),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
         shape: RoundedRectangleBorder(
@@ -438,21 +375,6 @@ String _accentLabel(BuildContext context, String key) {
     'accentPlum' => l10n.accentPlum,
     'accentSlate' => l10n.accentSlate,
     'accentCopper' => l10n.accentCopper,
-    _ => key,
-  };
-}
-
-String _backgroundLabel(BuildContext context, String key) {
-  final l10n = context.l10n;
-  return switch (key) {
-    'dawn' => l10n.backgroundDawn,
-    'ocean' => l10n.backgroundOcean,
-    'forest' => l10n.backgroundForest,
-    'rose' => l10n.backgroundRose,
-    'slate' => l10n.backgroundSlate,
-    'sand' => l10n.backgroundSand,
-    'aurora' => l10n.backgroundAurora,
-    'nebula' => l10n.backgroundNebula,
     _ => key,
   };
 }

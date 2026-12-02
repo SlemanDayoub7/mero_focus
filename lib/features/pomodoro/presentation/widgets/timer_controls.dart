@@ -32,7 +32,11 @@ class TimerControls extends StatelessWidget {
       children: [
         FilledButton.icon(
           icon: Icon(primaryIcon),
-          label: AppText(primaryLabel, variant: AppTextVariant.body),
+          label: AppText(
+            primaryLabel,
+            variant: AppTextVariant.body,
+            color: Theme.of(context).colorScheme.onPrimary,
+          ),
           onPressed: onPrimary,
         ),
         if (secondary != null && onSecondary != null) ...[

@@ -41,7 +41,7 @@ class TimerStyleView extends StatelessWidget {
     final value = progress.clamp(0.0, 1.0);
 
     final digits = ExcludeSemantics(
-      child: _FlipTime(time: time, size: size, ink: ink, scale: 0.225),
+      child: _FlipTime(time: time, size: size, color: accent, scale: 0.225),
     );
 
     return RepaintBoundary(
@@ -74,7 +74,6 @@ class TimerStyleView extends StatelessWidget {
             time: time,
             value: value,
             accent: accent,
-            ink: ink,
             track: track,
             size: size,
           ),
@@ -90,7 +89,6 @@ class _BarStyle extends StatelessWidget {
     required this.time,
     required this.value,
     required this.accent,
-    required this.ink,
     required this.track,
     required this.size,
   });
@@ -98,7 +96,6 @@ class _BarStyle extends StatelessWidget {
   final String time;
   final double value;
   final Color accent;
-  final Color ink;
   final Color track;
   final double size;
 
@@ -107,7 +104,7 @@ class _BarStyle extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _FlipTime(time: time, size: size, ink: ink, scale: 0.25),
+        _FlipTime(time: time, size: size, color: accent, scale: 0.25),
         SizedBox(height: size * 0.10),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: size * 0.06),
@@ -143,13 +140,13 @@ class _FlipTime extends StatelessWidget {
   const _FlipTime({
     required this.time,
     required this.size,
-    required this.ink,
+    required this.color,
     required this.scale,
   });
 
   final String time;
   final double size;
-  final Color ink;
+  final Color color;
   final double scale;
 
   @override
@@ -163,7 +160,7 @@ class _FlipTime extends StatelessWidget {
       fontWeight: FontWeight.w700,
       height: 1,
       letterSpacing: -1,
-      color: ink,
+      color: color,
     );
 
     return FittedBox(

@@ -40,10 +40,8 @@ class TasksPage extends ConsumerWidget {
     return DefaultTabController(
       length: 3,
       child: AppScaffold(
-        transparentBackground: true,
         appBar: AppAppBar(
           title: l10n.tasks,
-          transparentDegree: 0.7,
           bottom: TabBar(
             tabs: [
               Tab(text: l10n.tasksToday),

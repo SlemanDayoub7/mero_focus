@@ -47,7 +47,6 @@ class ReportPdfData {
     required this.rowsTitle,
     required this.rows,
     required this.footer,
-    this.background,
   });
 
   final bool isRtl;
@@ -66,10 +65,6 @@ class ReportPdfData {
   final String rowsTitle;
   final List<ReportPdfRow> rows;
   final String footer;
-
-  /// Optional picture drawn behind the whole page (cover-fit, with a plain
-  /// paper veil so the figures stay readable). The caller owns and disposes it.
-  final ui.Image? background;
 }
 
 /// Draws a one-page A4 report with the Flutter text engine (so Arabic is
@@ -87,7 +82,7 @@ abstract final class ReportImageRenderer {
       const ui.Rect.fromLTWH(0, 0, pageWidth * _scale, pageHeight * _scale),
     );
     canvas.scale(_scale, _scale);
-    _ReportPainter(canvas, data.isRtl, data.background != null).paint(data);
+    _ReportPainter(canvas, data.isRtl).paint(data);
 
     final picture = recorder.endRecording();
     final image = await picture.toImage(
@@ -101,11 +96,10 @@ abstract final class ReportImageRenderer {
 }
 
 class _ReportPainter {
-  _ReportPainter(this.canvas, this.rtl, this.hasBackground);
+  _ReportPainter(this.canvas, this.rtl);
 
   final ui.Canvas canvas;
   final bool rtl;
-  final bool hasBackground;
 
   static const double _w = ReportImageRenderer.pageWidth;
   static const double _margin = 32;
@@ -120,7 +114,6 @@ class _ReportPainter {
   static const ui.Color _ice = ui.Color(0xFF85C5E3);
   static const ui.Color _yellow = ui.Color(0xFFC8B446);
   static const ui.Color _iceTrack = ui.Color(0x3385C5E3);
-  static const ui.Color _paperVeil = ui.Color(0xE6FFFFFF);
 
   /// Rect given in left-to-right coordinates, mirrored when the page is RTL.
   ui.Rect _rect(double x, double y, double w, double h) {
@@ -183,11 +176,6 @@ class _ReportPainter {
   void paint(ReportPdfData d) {
     const page = ui.Rect.fromLTWH(0, 0, _w, ReportImageRenderer.pageHeight);
     canvas.drawRect(page, ui.Paint()..color = _paper);
-    final background = d.background;
-    if (background != null) {
-      _drawCover(background, page);
-      canvas.drawRect(page, ui.Paint()..color = _paperVeil);
-    }
 
     _header(d);
     _todayCard(d);
@@ -203,22 +191,6 @@ class _ReportPainter {
       size: 12,
       color: _sky,
       align: ui.TextAlign.center,
-    );
-  }
-
-  /// Draws [image] scaled to fill [target], cropping the overflow (cover).
-  void _drawCover(ui.Image image, ui.Rect target) {
-    final iw = image.width.toDouble();
-    final ih = image.height.toDouble();
-    final scale = math.max(target.width / iw, target.height / ih);
-    final srcW = target.width / scale;
-    final srcH = target.height / scale;
-    final src = ui.Rect.fromLTWH((iw - srcW) / 2, (ih - srcH) / 2, srcW, srcH);
-    canvas.drawImageRect(
-      image,
-      src,
-      target,
-      ui.Paint()..filterQuality = ui.FilterQuality.medium,
     );
   }
 
@@ -444,13 +416,7 @@ class _ReportPainter {
     for (var i = 0; i < rows.length; i++) {
       final rowY = y + 46 + i * 30.0;
       final row = rows[i];
-      _text(
-        row.label,
-        x: _margin + 16,
-        y: rowY,
-        width: inner - 110,
-        size: 14,
-      );
+      _text(row.label, x: _margin + 16, y: rowY, width: inner - 110, size: 14);
       _text(
         row.value,
         x: _margin + 16 + inner - 106,

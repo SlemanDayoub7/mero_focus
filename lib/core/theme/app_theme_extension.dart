@@ -6,35 +6,20 @@ import 'package:flutter/material.dart';
 class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   const AppThemeExtension({
     required this.focusPrimary,
-    required this.focusBackground,
     required this.spacingUnit,
-    this.backgroundAssetId = 'default',
   });
 
   /// Primary color of the focus/timer experience.
   final Color focusPrimary;
 
-  /// Background color of the focus/timer experience.
-  final Color focusBackground;
-
   /// Base spacing unit; all spacing is a multiple of this value.
   final double spacingUnit;
 
-  /// Identifier of the user-selected background asset.
-  final String backgroundAssetId;
-
   @override
-  AppThemeExtension copyWith({
-    Color? focusPrimary,
-    Color? focusBackground,
-    double? spacingUnit,
-    String? backgroundAssetId,
-  }) {
+  AppThemeExtension copyWith({Color? focusPrimary, double? spacingUnit}) {
     return AppThemeExtension(
       focusPrimary: focusPrimary ?? this.focusPrimary,
-      focusBackground: focusBackground ?? this.focusBackground,
       spacingUnit: spacingUnit ?? this.spacingUnit,
-      backgroundAssetId: backgroundAssetId ?? this.backgroundAssetId,
     );
   }
 
@@ -43,9 +28,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     if (other is! AppThemeExtension) return this;
     return AppThemeExtension(
       focusPrimary: Color.lerp(focusPrimary, other.focusPrimary, t)!,
-      focusBackground: Color.lerp(focusBackground, other.focusBackground, t)!,
       spacingUnit: spacingUnit + (other.spacingUnit - spacingUnit) * t,
-      backgroundAssetId: t < 0.5 ? backgroundAssetId : other.backgroundAssetId,
     );
   }
 }

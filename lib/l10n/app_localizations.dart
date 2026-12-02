@@ -824,36 +824,6 @@ abstract class AppLocalizations {
   /// **'Sound at the end of the timer'**
   String get soundEndTimer;
 
-  /// No description provided for @settingsBackgroundSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Background image'**
-  String get settingsBackgroundSection;
-
-  /// No description provided for @backgroundPick.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose from gallery'**
-  String get backgroundPick;
-
-  /// No description provided for @backgroundRemove.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove image'**
-  String get backgroundRemove;
-
-  /// No description provided for @backgroundTimerOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Timer only'**
-  String get backgroundTimerOnly;
-
-  /// No description provided for @backgroundTimerAndTasks.
-  ///
-  /// In en, this message translates to:
-  /// **'Timer and tasks'**
-  String get backgroundTimerAndTasks;
-
   /// No description provided for @reportDailyGoalEdit.
   ///
   /// In en, this message translates to:
@@ -1441,72 +1411,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copper'**
   String get accentCopper;
-
-  /// No description provided for @settingsBackgroundReady.
-  ///
-  /// In en, this message translates to:
-  /// **'Ready backgrounds'**
-  String get settingsBackgroundReady;
-
-  /// No description provided for @backgroundDawn.
-  ///
-  /// In en, this message translates to:
-  /// **'Dawn mist'**
-  String get backgroundDawn;
-
-  /// No description provided for @backgroundOcean.
-  ///
-  /// In en, this message translates to:
-  /// **'Ocean calm'**
-  String get backgroundOcean;
-
-  /// No description provided for @backgroundForest.
-  ///
-  /// In en, this message translates to:
-  /// **'Forest shade'**
-  String get backgroundForest;
-
-  /// No description provided for @backgroundRose.
-  ///
-  /// In en, this message translates to:
-  /// **'Rose quartz'**
-  String get backgroundRose;
-
-  /// No description provided for @backgroundSlate.
-  ///
-  /// In en, this message translates to:
-  /// **'Slate sky'**
-  String get backgroundSlate;
-
-  /// No description provided for @backgroundSand.
-  ///
-  /// In en, this message translates to:
-  /// **'Sand dune'**
-  String get backgroundSand;
-
-  /// No description provided for @backgroundAurora.
-  ///
-  /// In en, this message translates to:
-  /// **'Aurora'**
-  String get backgroundAurora;
-
-  /// No description provided for @backgroundNebula.
-  ///
-  /// In en, this message translates to:
-  /// **'Nebula'**
-  String get backgroundNebula;
-
-  /// No description provided for @backgroundReset.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset to default'**
-  String get backgroundReset;
-
-  /// No description provided for @backgroundCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'From gallery'**
-  String get backgroundCustom;
 
   /// No description provided for @fontSection.
   ///

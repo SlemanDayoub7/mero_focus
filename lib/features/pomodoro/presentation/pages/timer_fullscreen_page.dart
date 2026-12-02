@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mero_focus/core/widgets/app_scaffold.dart';
 import 'package:mero_focus/core/widgets/app_text.dart';
-import 'package:mero_focus/features/pomodoro/presentation/widgets/app_background.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -67,109 +66,99 @@ class _TimerFullscreenPageState extends ConsumerState<TimerFullscreenPage> {
     };
 
     return AppScaffold(
-      transparentBackground: true,
       // Immersive mode: SafeArea's top inset was leaving a black strip.
       applySafeArea: false,
       appBar: null,
-      body: AppBackground(
-        target: BackgroundTarget.timer,
-        child: LayoutBuilder(
-          builder: (context, box) {
-            final timerSize = math.min(
-              math.min(box.maxWidth - AppSpacing.md * 2, 400.0),
-              box.maxHeight * 0.46,
-            );
-            final headerWidth = math.min(
-              box.maxWidth - AppSpacing.md * 2,
-              420.0,
-            );
+      body: LayoutBuilder(
+        builder: (context, box) {
+          final timerSize = math.min(
+            math.min(box.maxWidth - AppSpacing.md * 2, 400.0),
+            box.maxHeight * 0.46,
+          );
+          final headerWidth = math.min(box.maxWidth - AppSpacing.md * 2, 420.0);
 
-            return Stack(
-              children: [
-                Positioned.fill(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.md,
-                      //  vertical: AppSpacing.lg,
-                    ),
-                    child: Column(
-                      children: [
-                        // Above the timer: phase + task, centred in the zone.
-                        Expanded(
-                          child: Center(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: ConstrainedBox(
-                                constraints: BoxConstraints(
-                                  maxWidth: headerWidth,
-                                ),
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    AppText(
-                                      phaseLabel,
-                                      variant: AppTextVariant.heading,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    if (activeTask != null)
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                          top: AppSpacing.xs,
-                                        ),
-                                        child: AppText(
-                                          activeTask.title,
-                                          variant: AppTextVariant.heading,
-                                          textAlign: TextAlign.center,
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
+          return Stack(
+            children: [
+              Positioned.fill(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    //  vertical: AppSpacing.lg,
+                  ),
+                  child: Column(
+                    children: [
+                      // Above the timer: phase + task, centred in the zone.
+                      Expanded(
+                        child: Center(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxWidth: headerWidth,
+                              ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  AppText(
+                                    phaseLabel,
+                                    variant: AppTextVariant.heading,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  if (activeTask != null)
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                        top: AppSpacing.xs,
                                       ),
-                                  ],
-                                ),
+                                      child: AppText(
+                                        activeTask.title,
+                                        variant: AppTextVariant.heading,
+                                        textAlign: TextAlign.center,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                ],
                               ),
                             ),
                           ),
                         ),
+                      ),
 
-                        // The timer, always in the exact centre.
-                        PomodoroTimerDisplay(
-                          snapshot: snapshot,
-                          size: timerSize,
-                        ),
+                      // The timer, always in the exact centre.
+                      PomodoroTimerDisplay(snapshot: snapshot, size: timerSize),
 
-                        // Below the timer: compact buttons side by side, in a
-                        // fixed-height row so nothing shifts.
-                        Expanded(
-                          child: Center(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: CompactTimerControls(
-                                primaryLabel: actions.primaryLabel,
-                                primaryIcon: actions.primaryIcon,
-                                onPrimary: actions.onPrimary,
-                                secondaryLabel: actions.secondaryLabel,
-                                onSecondary: actions.onSecondary,
-                              ),
+                      // Below the timer: compact buttons side by side, in a
+                      // fixed-height row so nothing shifts.
+                      Expanded(
+                        child: Center(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: CompactTimerControls(
+                              primaryLabel: actions.primaryLabel,
+                              primaryIcon: actions.primaryIcon,
+                              onPrimary: actions.onPrimary,
+                              secondaryLabel: actions.secondaryLabel,
+                              onSecondary: actions.onSecondary,
                             ),
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
-                Align(
-                  alignment: AlignmentDirectional.topEnd,
-                  child: IconButton(
-                    tooltip: l10n.timerExitFullscreen,
-                    icon: const Icon(Icons.fullscreen_exit),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
+              ),
+              Align(
+                alignment: AlignmentDirectional.topEnd,
+                child: IconButton(
+                  tooltip: l10n.timerExitFullscreen,
+                  icon: const Icon(Icons.fullscreen_exit),
+                  onPressed: () => Navigator.of(context).pop(),
                 ),
-              ],
-            );
-          },
-        ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

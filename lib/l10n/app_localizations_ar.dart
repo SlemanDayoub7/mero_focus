@@ -393,21 +393,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get soundEndTimer => 'صوت عند نهاية المؤقت';
 
   @override
-  String get settingsBackgroundSection => 'صورة الخلفية';
-
-  @override
-  String get backgroundPick => 'اختيار من المعرض';
-
-  @override
-  String get backgroundRemove => 'حذف الصورة';
-
-  @override
-  String get backgroundTimerOnly => 'المؤقت فقط';
-
-  @override
-  String get backgroundTimerAndTasks => 'المؤقت والمهام';
-
-  @override
   String get reportDailyGoalEdit => 'الهدف اليومي';
 
   @override
@@ -720,39 +705,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get accentCopper => 'نحاسي';
-
-  @override
-  String get settingsBackgroundReady => 'خلفيات جاهزة';
-
-  @override
-  String get backgroundDawn => 'ضباب الفجر';
-
-  @override
-  String get backgroundOcean => 'هدوء المحيط';
-
-  @override
-  String get backgroundForest => 'ظل الغابة';
-
-  @override
-  String get backgroundRose => 'الكوارتز الوردي';
-
-  @override
-  String get backgroundSlate => 'سماء رمادية';
-
-  @override
-  String get backgroundSand => 'كثبان رملية';
-
-  @override
-  String get backgroundAurora => 'الشفق القطبي';
-
-  @override
-  String get backgroundNebula => 'السديم';
-
-  @override
-  String get backgroundReset => 'إعادة إلى الافتراضي';
-
-  @override
-  String get backgroundCustom => 'من المعرض';
 
   @override
   String get fontSection => 'الخط';

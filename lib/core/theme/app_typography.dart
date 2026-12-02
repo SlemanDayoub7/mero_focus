@@ -67,15 +67,10 @@ abstract final class AppTypography {
 
 /// Inherited widget that exposes the active font family to [AppTypography].
 class AppFontScope extends InheritedWidget {
-  const AppFontScope({
-    super.key,
-    required this.family,
-    required super.child,
-  });
+  const AppFontScope({super.key, required this.family, required super.child});
 
   final String family;
 
   @override
-  bool updateShouldNotify(AppFontScope oldWidget) =>
-      oldWidget.family != family;
+  bool updateShouldNotify(AppFontScope oldWidget) => oldWidget.family != family;
 }

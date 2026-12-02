@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:mero_focus/features/pomodoro/presentation/reports/reports_page.dart';
-import 'package:mero_focus/features/te/pickup_debug_screen.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/l10n/l10n_context.dart';
@@ -8,7 +7,6 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../capture/presentation/pages/placeholder_capture_page.dart';
 import '../../../pomodoro/presentation/pages/pomodoro_timer_page.dart';
 import '../../../pomodoro/presentation/pages/tasks_page.dart';
-import '../../../pomodoro/presentation/widgets/app_background.dart';
 import '../../../settings/presentation/pages/settings_page.dart';
 
 class HomeShellPage extends StatefulWidget {
