@@ -31,6 +31,17 @@
                 "--flavor",
                 "prod"
             ]
+        },
+        {
+            "name": "Mero Focus (Dev - Profile)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_dev.dart",
+            "flutterMode": "profile",
+            "args": [
+                "--flavor",
+                "dev"
+            ]
         }
     ]
 }

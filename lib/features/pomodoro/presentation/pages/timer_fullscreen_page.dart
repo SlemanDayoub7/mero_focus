@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mero_focus/core/widgets/app_scaffold.dart';
+import 'package:mero_focus/core/widgets/app_text.dart';
 import 'package:mero_focus/features/pomodoro/presentation/widgets/app_background.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
@@ -12,10 +14,16 @@ import '../../domain/entities/session_type.dart';
 import '../controllers/planner_providers.dart';
 import '../controllers/pomodoro_timer_controller.dart';
 import '../controllers/timer_actions.dart';
+import '../widgets/compact_timer_controls.dart';
 import '../widgets/pomodoro_timer_display.dart';
 
 /// Immersive full-screen timer: system bars hidden, large countdown, only the
 /// essential buttons. Tap the exit button to return.
+///
+/// Layout: the timer is in the exact centre; the header (phase + task) is
+/// centred in the space above it and the buttons in the space below it. Both
+/// zones are `Expanded` with equal flex, so the elements are spread evenly
+/// over the screen and nothing moves when the secondary button appears.
 class TimerFullscreenPage extends ConsumerStatefulWidget {
   const TimerFullscreenPage({super.key});
 
@@ -58,9 +66,6 @@ class _TimerFullscreenPageState extends ConsumerState<TimerFullscreenPage> {
       SessionType.longBreak => l10n.pomodoroLongBreak,
     };
 
-    final secondaryLabel = actions.secondaryLabel;
-    final onSecondary = actions.onSecondary;
-
     return AppScaffold(
       transparentBackground: true,
       // Immersive mode: SafeArea's top inset was leaving a black strip.
@@ -68,66 +73,102 @@ class _TimerFullscreenPageState extends ConsumerState<TimerFullscreenPage> {
       appBar: null,
       body: AppBackground(
         target: BackgroundTarget.timer,
-        child: Stack(
-          children: [
-            Align(
-              alignment: AlignmentDirectional.topEnd,
-              child: IconButton(
-                tooltip: l10n.timerExitFullscreen,
-                icon: const Icon(Icons.fullscreen_exit),
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-            ),
-            Center(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.md,
-                  vertical: AppSpacing.xl,
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      phaseLabel,
-                      style: Theme.of(context).textTheme.titleMedium,
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final timerSize = math.min(
+              math.min(box.maxWidth - AppSpacing.md * 2, 400.0),
+              box.maxHeight * 0.46,
+            );
+            final headerWidth = math.min(
+              box.maxWidth - AppSpacing.md * 2,
+              420.0,
+            );
+
+            return Stack(
+              children: [
+                Positioned.fill(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                      //  vertical: AppSpacing.lg,
                     ),
-                    if (activeTask != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: AppSpacing.xs),
-                        child: Text(
-                          activeTask.title,
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
-                      ),
-                    const SizedBox(height: AppSpacing.md),
-                    PomodoroTimerDisplay(snapshot: snapshot, size: 280),
-                    const SizedBox(height: AppSpacing.lg),
-                    Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                    child: Column(
                       children: [
-                        // Theme supplies the accessible 48 dp minimum and
-                        // the filled style, so this stays the only primary
-                        // action on screen.
-                        FilledButton.icon(
-                          icon: Icon(actions.primaryIcon),
-                          label: Text(actions.primaryLabel),
-                          onPressed: actions.onPrimary,
-                        ),
-                        if (secondaryLabel != null && onSecondary != null) ...[
-                          const SizedBox(height: AppSpacing.touchTargetGap),
-                          OutlinedButton(
-                            onPressed: onSecondary,
-                            child: Text(secondaryLabel),
+                        // Above the timer: phase + task, centred in the zone.
+                        Expanded(
+                          child: Center(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxWidth: headerWidth,
+                                ),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    AppText(
+                                      phaseLabel,
+                                      variant: AppTextVariant.heading,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    if (activeTask != null)
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          top: AppSpacing.xs,
+                                        ),
+                                        child: AppText(
+                                          activeTask.title,
+                                          variant: AppTextVariant.heading,
+                                          textAlign: TextAlign.center,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            ),
                           ),
-                        ],
+                        ),
+
+                        // The timer, always in the exact centre.
+                        PomodoroTimerDisplay(
+                          snapshot: snapshot,
+                          size: timerSize,
+                        ),
+
+                        // Below the timer: compact buttons side by side, in a
+                        // fixed-height row so nothing shifts.
+                        Expanded(
+                          child: Center(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: CompactTimerControls(
+                                primaryLabel: actions.primaryLabel,
+                                primaryIcon: actions.primaryIcon,
+                                onPrimary: actions.onPrimary,
+                                secondaryLabel: actions.secondaryLabel,
+                                onSecondary: actions.onSecondary,
+                              ),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
-                  ],
+                  ),
                 ),
-              ),
-            ),
-          ],
+                Align(
+                  alignment: AlignmentDirectional.topEnd,
+                  child: IconButton(
+                    tooltip: l10n.timerExitFullscreen,
+                    icon: const Icon(Icons.fullscreen_exit),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );

@@ -580,5 +580,745 @@
   "backgroundReset": "إعادة إلى الافتراضي",
   "@backgroundReset": {},
   "backgroundCustom": "من المعرض",
-  "@backgroundCustom": {}
+  "@backgroundCustom": {},
+  "fontSection": "الخط",
+  "@fontSection": {},
+  "fontHint": "اختر الخط المستخدم في التطبيق.",
+  "@fontHint": {},
+  "fontCairo": "القاهرة",
+  "@fontCairo": {},
+  "fontCaveat": "كافيت",
+  "@fontCaveat": {},
+  "fontArefRuqaa": "عارف رقعة",
+  "@fontArefRuqaa": {},
+  "fontPatrickHand": "باتريك هاند",
+  "@fontPatrickHand": {},
+  "timerStyle": "نمط المؤقت",
+  "@timerStyle": {},
+  "timerStyleArc": "قوس",
+  "@timerStyleArc": {},
+  "timerStyleBar": "شريط",
+  "@timerStyleBar": {},
+  "reportsTabOverview": "نظرة عامة",
+  "reportsTabActivity": "النشاط",
+  "reportsTabAnalysis": "التحليل",
+  "reportsTabAchievements": "الإنجازات",
+  "reportsShareTooltip": "مشاركة وتصدير",
+  "reportsInfoTooltip": "ما معنى هذا؟",
+  "reportsProFeature": "ميزة Pro",
+  "reportsNoData": "لا توجد بيانات",
+  "reportsNotEnoughData": "لا توجد بيانات كافية بعد",
+  "reportsAll": "الكل",
+  "reportsLess": "أقل",
+  "reportsMore": "أكثر",
+  "reportsToday": "اليوم",
+  "reportsLast30Days": "آخر 30 يومًا",
+  "reportsPeriodDay": "يوميًا",
+  "reportsPeriodWeek": "أسبوعيًا",
+  "reportsPeriodMonth": "شهريًا",
+  "reportsPeriodAll": "الإجمالي",
+  "reportsTrendNoData": "لا توجد بيانات كافية لعرض الاتجاه",
+  "reportsDailyGoalLine": "خط الهدف اليومي",
+  "reportsListSeparator": "، ",
+  "reportsTimeAm": "{time} ص",
+  "@reportsTimeAm": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsTimePm": "{time} م",
+  "@reportsTimePm": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsDays": "{count, plural, =0{0 يوم} =1{يوم} =2{يومان} few{{count} أيام} many{{count} يومًا} other{{count} يوم}}",
+  "@reportsDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsHoursCount": "{hours} ساعة",
+  "@reportsHoursCount": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsTotalFocusHours": "مجموع وقت التركيز (س)",
+  "reportsWeekFocusHours": "وقت التركيز هذا الأسبوع (س)",
+  "reportsTodayFocusHours": "وقت التركيز اليوم (س)",
+  "reportsTotalCompleted": "مجموع التركيزات المكتملة",
+  "reportsWeekCompleted": "التركيزات المكتملة هذا الأسبوع",
+  "reportsAchievementsInfoTitle": "كيف تعمل الإنجازات؟",
+  "reportsTodayCompleted": "التركيزات المكتملة اليوم",
+  "reportsFocusTime": "وقت التركيز",
+  "reportsVsPrevious": "مقارنة بالفترة السابقة",
+  "reportsGoalAchievement": "تحقيق الهدف",
+  "reportsGoalPerDay": "هدف {goal}/يوم",
+  "@reportsGoalPerDay": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsDaysAndGoal": "{days} • هدف {goal}/يوم",
+  "@reportsDaysAndGoal": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsTodayGoalTitle": "هدف اليوم",
+  "reportsGoalProgress": "{current} من {goal}",
+  "@reportsGoalProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsGoalReached": "أحسنت، حققت هدف اليوم",
+  "reportsGoalRemaining": "باقي {duration}",
+  "@reportsGoalRemaining": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsEditGoal": "تعديل الهدف",
+  "reportsFocusScore": "درجة التركيز",
+  "reportsScoreInfoTitle": "كيف تُحسب درجة التركيز؟",
+  "reportsScoreIntro": "الدرجة من 100، وتُحسب من أربعة أشياء بأوزان مختلفة. هذه تفاصيلها بأرقامك أنت:",
+  "reportsScoreConsistency": "الانتظام",
+  "reportsScoreCompletion": "إكمال الجلسات",
+  "reportsScoreDepth": "عمق الجلسات",
+  "reportsScoreGoalExplain": "نقارن وقت تركيزك كل يوم بهدفك اليومي ونأخذ المعدل. وصلت إلى {percent}% من هدفك في هذه الفترة.",
+  "@reportsScoreGoalExplain": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsScoreConsistencyExplain": "عدد الأيام التي ركّزت فيها ولو قليلًا. ركّزت في {focus} من أصل {total}.",
+  "@reportsScoreConsistencyExplain": {
+    "placeholders": {
+      "focus": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsScoreCompletionExplain": "نسبة الجلسات التي أنهيتها للنهاية بدل إيقافها في المنتصف. أنهيت {done} من {total} جلسة.",
+  "@reportsScoreCompletionExplain": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsScoreDepthExplain": "متوسط طول جلساتك مقارنةً بـ {target} دقيقة. متوسطك {avg} دقيقة.",
+  "@reportsScoreDepthExplain": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      },
+      "avg": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsTipGoal": "أسرع طريقة لرفع درجتك: قرّب وقتك اليومي من هدفك، أو عدّل الهدف ليناسب يومك.",
+  "reportsTipConsistency": "أسرع طريقة لرفع درجتك: ركّز ولو جلسة قصيرة كل يوم، حتى في الأيام المزدحمة.",
+  "reportsTipCompletion": "أسرع طريقة لرفع درجتك: اختر مدة جلسة أقصر لتُكملها للنهاية.",
+  "reportsTipDepth": "أسرع طريقة لرفع درجتك: جرّب جلسات بطول {target} دقيقة أو أكثر.",
+  "@reportsTipDepth": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsGradeExceptional": "استثنائي",
+  "reportsGradeExcellent": "ممتاز",
+  "reportsGradeGood": "جيد",
+  "reportsGradeOnTrack": "في الطريق",
+  "reportsGradeStart": "ابدأ بخطوة صغيرة",
+  "reportsStreak": "السلسلة",
+  "reportsStreakInfoTitle": "ما هي السلسلة؟",
+  "reportsStreakInfoBody": "السلسلة هي عدد الأيام المتتالية التي ركّزت فيها ولو جلسة واحدة. اليوم الحالي لا يكسر السلسلة قبل أن ينتهي. \"أيام الهدف\" هي الأيام المتتالية التي وصلت فيها إلى هدفك اليومي.",
+  "reportsCurrentStreak": "السلسلة الحالية",
+  "reportsLongestStreak": "أطول سلسلة",
+  "reportsGoalStreak": "سلسلة الهدف",
+  "reportsLongestStreakDays": "أطول سلسلة (يوم)",
+  "reportsCalendar": "التقويم",
+  "reportsMonth": "شهر",
+  "reportsYear": "سنة",
+  "reportsFocusDays": "أيام التركيز",
+  "reportsGoalDays": "أيام تحقيق الهدف",
+  "reportsAchievementRate": "معدل الإنجاز",
+  "reportsYearFocusDays": "{count, plural, =0{لم تركّز في أي يوم خلال {year}} =1{ركّزت يومًا واحدًا خلال {year}} =2{ركّزت يومين خلال {year}} few{ركّزت {count} أيام خلال {year}} many{ركّزت {count} يومًا خلال {year}} other{ركّزت {count} يوم خلال {year}}}",
+  "@reportsYearFocusDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsYearGoalDays": "{count, plural, =0{لم تحقق هدفك في أي يوم خلال {year}} =1{حققت هدفك يومًا واحدًا خلال {year}} =2{حققت هدفك يومين خلال {year}} few{حققت هدفك {count} أيام خلال {year}} many{حققت هدفك {count} يومًا خلال {year}} other{حققت هدفك {count} يوم خلال {year}}}",
+  "@reportsYearGoalDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsPeakHours": "ساعات الذروة",
+  "reportsPeakInfo": "نجمع كل وقت تركيزك ونوزّعه على ساعات اليوم وأيام الأسبوع، لتعرف متى تكون أكثر إنتاجية. كلما كان اللون أغمق كان تركيزك في ذلك الوقت أكثر.",
+  "reportsChip30Days": "30 يومًا",
+  "reportsChip90Days": "90 يومًا",
+  "reportsAllTasks": "كل المهام",
+  "reportsModeHours": "الساعات",
+  "reportsModeDays": "الأيام",
+  "reportsModeGrid": "الشبكة",
+  "reportsPeakSummary": "ذروتك: {day} • {from} - {to}",
+  "@reportsPeakSummary": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsTimeDistribution": "توزيع الوقت",
+  "reportsTotalOf": "إجمالي {duration}",
+  "@reportsTotalOf": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsCompletedSessions": "جلسات مكتملة",
+  "reportsNoDataThisDay": "لا توجد بيانات لهذا اليوم",
+  "reportsInsightsTitle": "رؤى مخصّصة لك",
+  "reportsInsightsEmpty": "ركّز عدة أيام لتظهر لك رؤى مخصّصة",
+  "reportsInsightBestHours": "أفضل وقت لتركيزك بين {from} و{to}",
+  "@reportsInsightBestHours": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsInsightBestWeekday": "أكثر أيامك إنتاجية هو {day} بمتوسط {duration}",
+  "@reportsInsightBestWeekday": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsInsightWeekUp": "تركيزك هذا الأسبوع أعلى بنسبة {percent}% من نفس الفترة الأسبوع الماضي",
+  "@reportsInsightWeekUp": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsInsightWeekDown": "تركيزك هذا الأسبوع أقل بنسبة {percent}% من نفس الفترة الأسبوع الماضي",
+  "@reportsInsightWeekDown": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsInsightLonger": "جلساتك صارت أطول: متوسطها {current} بعد أن كان {previous}",
+  "@reportsInsightLonger": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsInsightShorter": "جلساتك صارت أقصر: متوسطها {current} بعد أن كان {previous}",
+  "@reportsInsightShorter": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsInsightStreak": "{count, plural, =1{أنت على سلسلة يوم واحد، حافظ عليها} =2{أنت على سلسلة يومين، حافظ عليها} few{أنت على سلسلة {count} أيام، حافظ عليها} many{أنت على سلسلة {count} يومًا، حافظ عليها} other{أنت على سلسلة {count} يوم، حافظ عليها}}",
+  "@reportsInsightStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsInsightStreakAtRisk": "{count, plural, =1{لم تركّز اليوم بعد. ابدأ جلسة لتحافظ على سلسلة يوم واحد} =2{لم تركّز اليوم بعد. ابدأ جلسة لتحافظ على سلسلة يومين} few{لم تركّز اليوم بعد. ابدأ جلسة لتحافظ على سلسلة {count} أيام} many{لم تركّز اليوم بعد. ابدأ جلسة لتحافظ على سلسلة {count} يومًا} other{لم تركّز اليوم بعد. ابدأ جلسة لتحافظ على سلسلة {count} يوم}}",
+  "@reportsInsightStreakAtRisk": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsInsightGoalRate": "حققت هدفك اليومي في {percent}% من أيام آخر 30 يومًا",
+  "@reportsInsightGoalRate": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsInsightLowCompletion": "تُكمل {percent}% فقط من جلساتك، جرّب جلسات أقصر قليلًا",
+  "@reportsInsightLowCompletion": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsTrackHours": "ساعات التركيز",
+  "reportsTrackSessions": "الجلسات المكتملة",
+  "reportsTrackGoalStreak": "سلسلة تحقيق الهدف",
+  "reportsTrackDeep": "أطول جلسة",
+  "reportsValueHours": "{value} ساعة",
+  "@reportsValueHours": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsValueSessions": "{value} جلسة",
+  "@reportsValueSessions": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsValueDays": "{value} يوم",
+  "@reportsValueDays": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsValueMinutes": "{value} دقيقة",
+  "@reportsValueMinutes": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsNextTier": "التالي: {value}",
+  "@reportsNextTier": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsCompleted": "مكتمل",
+  "reportsMaxMedal": "وصلت إلى أعلى ميدالية",
+  "reportsStartJourney": "ابدأ رحلتك",
+  "reportsHoursFocusLabel": "{hours} ساعة تركيز",
+  "@reportsHoursFocusLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsNextHoursRemaining": "التالي: {next} ساعة • باقي {remaining} س",
+  "@reportsNextHoursRemaining": {
+    "placeholders": {
+      "next": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsBadgeHours": "{tier} س",
+  "@reportsBadgeHours": {
+    "placeholders": {
+      "tier": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsTier1": "مبتدئ",
+  "reportsTier2": "ملتزم",
+  "reportsTier3": "محترف",
+  "reportsTier4": "خبير",
+  "reportsTier5": "محنّك",
+  "reportsTier6": "أسطورة",
+  "reportsTier7": "الألف",
+  "reportsSessionHistory": "سجل الجلسات",
+  "reportsSessionHistorySub": "ابحث في كل جلساتك وصفِّها حسب الوسم والنوع",
+  "reportsYearReview": "ملخص السنة",
+  "reportsYearReviewSub": "أبرز أرقامك وأفضل أيامك خلال السنة",
+  "reportsSearchHint": "ابحث باسم المهمة أو الوسم",
+  "reportsFilterFocus": "تركيز",
+  "reportsFilterBreak": "استراحة",
+  "reportsFilterUnfinished": "غير مكتملة",
+  "reportsSessionCount": "{count, plural, =0{لا جلسات} =1{جلسة واحدة} =2{جلستان} few{{count} جلسات} many{{count} جلسة} other{{count} جلسة}}",
+  "@reportsSessionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsNoMatchingSessions": "لا توجد جلسات مطابقة",
+  "reportsSessionUnfinished": "{time} • غير مكتملة ({percent}%)",
+  "@reportsSessionUnfinished": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsYearReviewNoSessions": "لا توجد جلسات في {year}",
+  "@reportsYearReviewNoSessions": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsYouFocusedDuring": "ركّزت خلال {year}",
+  "@reportsYouFocusedDuring": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsBestDay": "أفضل يوم",
+  "reportsBusiestMonth": "أنشط شهر",
+  "reportsFavoriteHour": "ساعتك المفضلة",
+  "reportsTopTask": "أكثر مهمة تركيزًا",
+  "reportsShareTitle": "ملخص تركيزي",
+  "reportsChooseFormat": "اختر الصيغة",
+  "reportsFormatText": "نص",
+  "reportsFormatCsv": "جدول CSV",
+  "reportsFormatImage": "صورة للستوري",
+  "reportsWhatToInclude": "ماذا تريد أن تضمّن؟",
+  "reportsItemSummary": "الملخص العام",
+  "reportsItemTopTasks": "أكثر المهام",
+  "reportsCsvHint": "جدول بالأيام: التاريخ، دقائق التركيز، عدد الجلسات، المكتمل منها.",
+  "reportsStoryHint": "بطاقة بمقاس القصص (9:16) جاهزة للمشاركة.",
+  "reportsHideNames": "إخفاء أسماء المهام",
+  "reportsHideNamesHint": "أسماء المهام قد تكون شخصية",
+  "reportsShareTextButton": "مشاركة النص",
+  "reportsShareCsvButton": "مشاركة الجدول",
+  "reportsPreviewStory": "معاينة القصة",
+  "reportsShareImage": "مشاركة الصورة",
+  "reportsImageFailed": "تعذّر إنشاء الصورة",
+  "reportsShareTotalFocus": "إجمالي وقت التركيز: {duration}",
+  "@reportsShareTotalFocus": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsShareCompleted": "الجلسات المكتملة: {count}",
+  "@reportsShareCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsShareFocusDays": "أيام التركيز: {count}",
+  "@reportsShareFocusDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsShareScore": "درجة التركيز (آخر 30 يومًا): {score}/100",
+  "@reportsShareScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsShareCurrentStreak": "السلسلة الحالية: {days}",
+  "@reportsShareCurrentStreak": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsShareLongestStreak": "أطول سلسلة: {days}",
+  "@reportsShareLongestStreak": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsShareHours": "ساعات التركيز: {hours} ساعة",
+  "@reportsShareHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsShareTopTasks": "أكثر المهام تركيزًا: {tasks}",
+  "@reportsShareTopTasks": {
+    "placeholders": {
+      "tasks": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsStoryHoursLabel": "ساعة تركيز",
+  "reportsStoryTopTask": "أكثر ما ركّزت عليه",
+  "reportsStorySessions": "جلسة",
+  "reportsTotalLabel": "الإجمالي",
+  "reportsHourOfDay": "الساعة من اليوم",
+  "reportsTrendByHour": "وقت التركيز حسب ساعات اليوم",
+  "reportsTrendByWeekday": "وقت التركيز حسب أيام الأسبوع",
+  "reportsTrendByDate": "وقت التركيز حسب أيام الشهر",
+  "reportsTapForDetails": "اضغط على عمود لرؤية التفاصيل",
+  "reportsRangeWeek": "آخر 7 أيام",
+  "reportsRangeYear": "آخر سنة",
+  "reportsRangeAll": "كل الوقت",
+  "reportsTaskFilter": "المهمة",
+  "reportsPeriodFilter": "الفترة",
+  "reportsAnalysisHighlights": "أرقام الفترة",
+  "reportsHlSessions": "الجلسات",
+  "reportsHlAvgSession": "متوسط الجلسة",
+  "reportsHlAvgActiveDay": "متوسط اليوم النشط",
+  "reportsHlCompletion": "نسبة الإكمال",
+  "reportsDayParts": "أوقات يومك",
+  "reportsPartNight": "ليلًا (12 ص - 6 ص)",
+  "reportsPartMorning": "صباحًا (6 ص - 12 م)",
+  "reportsPartAfternoon": "بعد الظهر (12 م - 6 م)",
+  "reportsPartEvening": "مساءً (6 م - 12 ص)",
+  "reportsModeHoursHint": "كل عمود يمثّل ساعة من اليوم، ويعرض مجموع تركيزك فيها.",
+  "reportsModeDaysHint": "كل شريط يمثّل يومًا من أيام الأسبوع، ويعرض مجموع تركيزك فيه.",
+  "reportsModeGridHint": "الصفوف أيام الأسبوع والأعمدة ساعات اليوم. كلما كان اللون أغمق زاد تركيزك.",
+  "reportsTapCellHint": "اضغط على خلية لرؤية التفاصيل",
+  "reportsReadoutHour": "{from} - {to}: {duration}",
+  "@reportsReadoutHour": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsReadoutCell": "{day} • {from} - {to}: {duration}",
+  "@reportsReadoutCell": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsReadoutDay": "{day}: {duration}",
+  "@reportsReadoutDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsPeakBadge": "الذروة",
+  "reportsShareOfFocus": "{percent}% من تركيزك",
+  "@reportsShareOfFocus": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsFormatFile": "ملف",
+  "reportsImageSize": "حجم الصورة",
+  "reportsSizeStory": "قصة 9:16",
+  "reportsSizePost": "منشور 4:5",
+  "reportsFileHint": "ملف CSV بصف لكل يوم: التاريخ، ثم أعمدة حسب ما تختاره.",
+  "reportsImageHint": "صورة جاهزة للمشاركة تُبنى من اختيارك.",
+  "reportsShareFileButton": "مشاركة الملف",
+  "reportsPreviewImage": "معاينة الصورة",
+  "reportsImageTopTasks": "أكثر المهام تركيزًا",
+  "reportsAchievementsInfoBody": "لكل إنجاز عدّة مستويات تُفتح تدريجيًا بحسب نشاطك الكلي منذ بدايتك، وليس لفترة محددة. يُحسب تقدّمك تلقائيًا، وكل مستوى جديد يفتح الذي بعده. أعلى ما يمكنك الوصول إليه: {hours} ساعة تركيز، و{sessions} جلسة مكتملة، وسلسلة {streak} يومًا، وسلسلة هدف {goalStreak} يومًا، وجلسة واحدة بطول {minutes} دقيقة.",
+  "@reportsAchievementsInfoBody": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "sessions": {
+        "type": "int"
+      },
+      "streak": {
+        "type": "int"
+      },
+      "goalStreak": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsTopLevel": "أعلى مستوى: {value}",
+  "@reportsTopLevel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsMedals": "الميداليات",
+  "reportsShareGoalDays": "{days, plural, =0{لم تحقق هدفك اليومي في أي يوم ({percent}%)} =1{حققت هدفك اليومي في يوم واحد ({percent}%)} =2{حققت هدفك اليومي في يومين ({percent}%)} few{حققت هدفك اليومي في {days} أيام ({percent}%)} many{حققت هدفك اليومي في {days} يومًا ({percent}%)} other{حققت هدفك اليومي في {days} يوم ({percent}%)}}",
+  "@reportsShareGoalDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsGoalDaysRatio": "{days} من {total}",
+  "@reportsGoalDaysRatio": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsWeeklyGoalTitle": "الهدف الأسبوعي",
+  "reportsSetWeeklyGoalCta": "حدّد هدفًا أسبوعيًا لتتابع تقدّمك",
+  "reportsSetGoalButton": "تحديد الهدف",
+  "reportsWeeklyDaysLeft": "{count, plural, =0{آخر يوم في الأسبوع} =1{باقي يوم واحد} =2{باقي يومان} few{باقي {count} أيام} many{باقي {count} يومًا} other{باقي {count} يوم}}",
+  "@reportsWeeklyDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsWeeklyOnTrack": "أنت على المسار الصحيح",
+  "reportsWeeklyBehind": "متأخر قليلًا عن الوتيرة، لكن لا يزال بإمكانك اللحاق",
+  "reportsWeeklyDone": "حققت هدف هذا الأسبوع",
+  "reportsWeeklyGoalDialogTitle": "الهدف الأسبوعي",
+  "reportsHoursPerWeek": "{hours} ساعة في الأسبوع",
+  "@reportsHoursPerWeek": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsSave": "حفظ",
+  "reportsCancel": "إلغاء",
+  "reportsWeeklyReminderToggle": "تذكير بتقرير الأسبوع",
+  "reportsWeeklyReminderHint": "إشعار كل أسبوع لتراجع تقريرك",
+  "reportsWeeklyNotifTitle": "تقريرك الأسبوعي جاهز",
+  "reportsWeeklyNotifBody": "شاهد كيف كان أسبوعك",
+  "reportsLastWeek": "الأسبوع الماضي",
+  "reportsVsWeekBefore": "مقارنة بالأسبوع الذي قبله",
+  "reportsReviewBestDay": "أفضل يوم: {day} ({duration})",
+  "@reportsReviewBestDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsReviewNoActivity": "لا يوجد نشاط في الأسبوع الماضي",
+  "reportsShareWeek": "مشاركة ملخص الأسبوع"
 }

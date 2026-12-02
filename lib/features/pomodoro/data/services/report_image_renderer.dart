@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart' show TextPainter, TextSpan, TextStyle;
 
-import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/app_font.dart';
 
 /// One small figure on the report (e.g. "Focus days" / "12").
 class ReportPdfStat {
@@ -159,7 +159,7 @@ class _ReportPainter {
         style: TextStyle(
           fontSize: size,
           height: 1.35,
-          fontFamily: AppTypography.family,
+          fontFamily: AppFont.defaultFont.family,
           color: color,
           fontWeight: bold ? ui.FontWeight.w700 : ui.FontWeight.w400,
         ),

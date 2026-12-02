@@ -56,50 +56,9 @@ class PhaseIndicator extends StatelessWidget {
             color: pillColor,
             borderRadius: BorderRadius.circular(AppSpacing.xl),
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                isWork ? Icons.school_outlined : Icons.free_breakfast_outlined,
-                size: 18,
-                color: onPill,
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              Text(
-                phaseLabel,
-                style: AppTypography.label.copyWith(color: onPill),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Text(
-                roundLabel,
-                style: AppTypography.caption.copyWith(color: onPill),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        Semantics(
-          // The dots are decorative; this label carries the round progress
-          // ("Round 3, Round 4") for screen readers.
-          label: '$roundLabel, ${l10n.timerRound(total)}',
-          child: ExcludeSemantics(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (var index = 0; index < total; index++)
-                  Container(
-                    width: AppSpacing.lg,
-                    height: 6,
-                    margin: const EdgeInsets.symmetric(horizontal: 3),
-                    decoration: BoxDecoration(
-                      color: index < filled
-                          ? colors.primary
-                          : colors.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(AppSpacing.xs),
-                    ),
-                  ),
-              ],
-            ),
+          child: Text(
+            roundLabel,
+            style: AppTypography.caption.copyWith(color: onPill),
           ),
         ),
       ],

@@ -8,6 +8,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_accent.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_font.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_app_bar.dart';
 import '../../../../core/widgets/app_scaffold.dart';
@@ -30,6 +31,7 @@ class SettingsPage extends ConsumerWidget {
     final colors = context.colors;
     final currentAccent = ref.watch(primaryAccentProvider);
     final currentLocale = ref.watch(localeProvider);
+    final currentFont = ref.watch(appFontProvider);
     final extras = ref.watch(timerExtrasProvider);
     final prefs = ref.watch(plannerPreferencesProvider).value;
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -83,6 +85,30 @@ class SettingsPage extends ConsumerWidget {
                     onSelected: () => ref
                         .read(primaryAccentProvider.notifier)
                         .setAccent(accent),
+                  ),
+              ],
+            ),
+          ),
+          Divider(height: AppSpacing.lg, color: colors.outlineVariant),
+
+          const _SectionTitle('fontSection'),
+          const SizedBox(height: AppSpacing.xs),
+          AppText(l10n.fontHint, variant: AppTextVariant.caption),
+          const SizedBox(height: AppSpacing.sm),
+          _ChooserTile(
+            icon: Icons.font_download_outlined,
+            label: l10n.fontSection,
+            value: _fontLabel(context, currentFont.labelKey),
+            onTap: () => _openChooser(
+              context: context,
+              title: l10n.fontSection,
+              choices: [
+                for (final font in AppFont.values)
+                  _Choice(
+                    label: _fontLabel(context, font.labelKey),
+                    selected: font == currentFont,
+                    onSelected: () =>
+                        ref.read(appFontProvider.notifier).setFont(font),
                   ),
               ],
             ),
@@ -241,6 +267,7 @@ class _SectionTitle extends StatelessWidget {
     'accentSection' => context.l10n.accentSection,
     'settingsBackgroundSection' => context.l10n.settingsBackgroundSection,
     'settingsSoundSection' => context.l10n.settingsSoundSection,
+    'fontSection' => context.l10n.fontSection,
     'languageSection' => context.l10n.languageSection,
     _ => labelKey,
   };
@@ -379,6 +406,17 @@ class _ChoiceRow<T> extends StatelessWidget {
       ),
     );
   }
+}
+
+String _fontLabel(BuildContext context, String key) {
+  final l10n = context.l10n;
+  return switch (key) {
+    'fontCairo' => l10n.fontCairo,
+    'fontCaveat' => l10n.fontCaveat,
+    'fontArefRuqaa' => l10n.fontArefRuqaa,
+    'fontPatrickHand' => l10n.fontPatrickHand,
+    _ => key,
+  };
 }
 
 String _accentLabel(BuildContext context, String key) {

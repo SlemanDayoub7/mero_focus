@@ -756,4 +756,927 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backgroundCustom => 'From gallery';
+
+  @override
+  String get fontSection => 'Font';
+
+  @override
+  String get fontHint => 'Choose the typeface used across the app.';
+
+  @override
+  String get fontCairo => 'Cairo';
+
+  @override
+  String get fontCaveat => 'Caveat';
+
+  @override
+  String get fontArefRuqaa => 'Aref Ruqaa';
+
+  @override
+  String get fontPatrickHand => 'Patrick Hand';
+
+  @override
+  String get timerStyle => 'Timer style';
+
+  @override
+  String get timerStyleArc => 'Arc';
+
+  @override
+  String get timerStyleBar => 'Bar';
+
+  @override
+  String get reportsTabOverview => 'Overview';
+
+  @override
+  String get reportsTabActivity => 'Activity';
+
+  @override
+  String get reportsTabAnalysis => 'Analysis';
+
+  @override
+  String get reportsTabAchievements => 'Achievements';
+
+  @override
+  String get reportsShareTooltip => 'Share & export';
+
+  @override
+  String get reportsInfoTooltip => 'What does this mean?';
+
+  @override
+  String get reportsProFeature => 'Pro feature';
+
+  @override
+  String get reportsNoData => 'No data';
+
+  @override
+  String get reportsNotEnoughData => 'Not enough data yet';
+
+  @override
+  String get reportsAll => 'All';
+
+  @override
+  String get reportsLess => 'Less';
+
+  @override
+  String get reportsMore => 'More';
+
+  @override
+  String get reportsToday => 'Today';
+
+  @override
+  String get reportsLast30Days => 'Last 30 days';
+
+  @override
+  String get reportsPeriodDay => 'Daily';
+
+  @override
+  String get reportsPeriodWeek => 'Weekly';
+
+  @override
+  String get reportsPeriodMonth => 'Monthly';
+
+  @override
+  String get reportsPeriodAll => 'All time';
+
+  @override
+  String get reportsTrendNoData => 'Not enough data to show the trend';
+
+  @override
+  String get reportsDailyGoalLine => 'Daily goal line';
+
+  @override
+  String get reportsListSeparator => ', ';
+
+  @override
+  String reportsTimeAm(String time) {
+    return '$time AM';
+  }
+
+  @override
+  String reportsTimePm(String time) {
+    return '$time PM';
+  }
+
+  @override
+  String reportsDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportsHoursCount(String hours) {
+    return '$hours hours';
+  }
+
+  @override
+  String get reportsTotalFocusHours => 'Total focus time (h)';
+
+  @override
+  String get reportsWeekFocusHours => 'Focus time this week (h)';
+
+  @override
+  String get reportsTodayFocusHours => 'Focus time today (h)';
+
+  @override
+  String get reportsTotalCompleted => 'Total completed focus sessions';
+
+  @override
+  String get reportsWeekCompleted => 'Completed focus sessions this week';
+
+  @override
+  String get reportsTodayCompleted => 'Completed focus sessions today';
+
+  @override
+  String get reportsFocusTime => 'Focus time';
+
+  @override
+  String get reportsVsPrevious => 'vs previous period';
+
+  @override
+  String get reportsGoalAchievement => 'Goal achievement';
+
+  @override
+  String reportsGoalPerDay(String goal) {
+    return 'Goal $goal/day';
+  }
+
+  @override
+  String reportsDaysAndGoal(String days, String goal) {
+    return '$days • goal $goal/day';
+  }
+
+  @override
+  String get reportsTodayGoalTitle => 'Today’s goal';
+
+  @override
+  String reportsGoalProgress(String current, String goal) {
+    return '$current of $goal';
+  }
+
+  @override
+  String get reportsGoalReached => 'Well done, you hit today’s goal';
+
+  @override
+  String reportsGoalRemaining(String duration) {
+    return '$duration to go';
+  }
+
+  @override
+  String get reportsEditGoal => 'Edit goal';
+
+  @override
+  String get reportsFocusScore => 'Focus score';
+
+  @override
+  String get reportsScoreInfoTitle => 'How is the focus score calculated?';
+
+  @override
+  String get reportsScoreIntro =>
+      'The score is out of 100 and is made of four parts with different weights. Here they are, with your own numbers:';
+
+  @override
+  String get reportsScoreConsistency => 'Consistency';
+
+  @override
+  String get reportsScoreCompletion => 'Session completion';
+
+  @override
+  String get reportsScoreDepth => 'Session depth';
+
+  @override
+  String reportsScoreGoalExplain(int percent) {
+    return 'We compare your focus time each day with your daily goal and take the average. You reached $percent% of your goal in this period.';
+  }
+
+  @override
+  String reportsScoreConsistencyExplain(int focus, String total) {
+    return 'How many days you focused, even a little. You focused on $focus out of $total.';
+  }
+
+  @override
+  String reportsScoreCompletionExplain(int done, int total) {
+    return 'The share of sessions you finished instead of stopping halfway. You finished $done of $total sessions.';
+  }
+
+  @override
+  String reportsScoreDepthExplain(int target, int avg) {
+    return 'Your average session length compared with $target minutes. Your average is $avg minutes.';
+  }
+
+  @override
+  String get reportsTipGoal =>
+      'Fastest way to raise your score: get your daily time closer to your goal, or adjust the goal to fit your day.';
+
+  @override
+  String get reportsTipConsistency =>
+      'Fastest way to raise your score: focus for at least one short session every day, even on busy days.';
+
+  @override
+  String get reportsTipCompletion =>
+      'Fastest way to raise your score: pick a shorter session length so you finish it.';
+
+  @override
+  String reportsTipDepth(int target) {
+    return 'Fastest way to raise your score: try sessions of $target minutes or more.';
+  }
+
+  @override
+  String get reportsGradeExceptional => 'Exceptional';
+
+  @override
+  String get reportsGradeExcellent => 'Excellent';
+
+  @override
+  String get reportsGradeGood => 'Good';
+
+  @override
+  String get reportsGradeOnTrack => 'On track';
+
+  @override
+  String get reportsGradeStart => 'Start with one small step';
+
+  @override
+  String get reportsStreak => 'Streak';
+
+  @override
+  String get reportsStreakInfoTitle => 'What is a streak?';
+
+  @override
+  String get reportsStreakInfoBody =>
+      'A streak is the number of consecutive days you focused, even for a single session. Today doesn’t break your streak until it ends. “Goal streak” counts consecutive days you reached your daily goal.';
+
+  @override
+  String get reportsCurrentStreak => 'Current streak';
+
+  @override
+  String get reportsLongestStreak => 'Longest streak';
+
+  @override
+  String get reportsGoalStreak => 'Goal streak';
+
+  @override
+  String get reportsLongestStreakDays => 'Longest streak (days)';
+
+  @override
+  String get reportsCalendar => 'Calendar';
+
+  @override
+  String get reportsMonth => 'Month';
+
+  @override
+  String get reportsYear => 'Year';
+
+  @override
+  String get reportsFocusDays => 'Focus days';
+
+  @override
+  String get reportsGoalDays => 'Goal days';
+
+  @override
+  String get reportsAchievementRate => 'Success rate';
+
+  @override
+  String reportsYearFocusDays(int count, int year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You focused on $count days in $year',
+      one: 'You focused on 1 day in $year',
+      zero: 'You didn’t focus on any day in $year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportsYearGoalDays(int count, int year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You hit your goal on $count days in $year',
+      one: 'You hit your goal on 1 day in $year',
+      zero: 'You didn’t hit your goal on any day in $year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsPeakHours => 'Peak hours';
+
+  @override
+  String get reportsPeakInfo =>
+      'We add up all your focus time and spread it across the hours of the day and the days of the week, so you can see when you are most productive. The darker the color, the more you focused at that time.';
+
+  @override
+  String get reportsChip30Days => '30 days';
+
+  @override
+  String get reportsChip90Days => '90 days';
+
+  @override
+  String get reportsAllTasks => 'All tasks';
+
+  @override
+  String get reportsModeHours => 'Hours';
+
+  @override
+  String get reportsModeDays => 'Days';
+
+  @override
+  String get reportsModeGrid => 'Grid';
+
+  @override
+  String reportsPeakSummary(String day, String from, String to) {
+    return 'Your peak: $day • $from – $to';
+  }
+
+  @override
+  String get reportsTimeDistribution => 'Time distribution';
+
+  @override
+  String reportsTotalOf(String duration) {
+    return 'Total $duration';
+  }
+
+  @override
+  String get reportsCompletedSessions => 'Completed sessions';
+
+  @override
+  String get reportsNoDataThisDay => 'No data for this day';
+
+  @override
+  String get reportsInsightsTitle => 'Insights for you';
+
+  @override
+  String get reportsInsightsEmpty =>
+      'Focus for a few days to see personalised insights';
+
+  @override
+  String reportsInsightBestHours(String from, String to) {
+    return 'You focus best between $from and $to';
+  }
+
+  @override
+  String reportsInsightBestWeekday(String day, String duration) {
+    return 'Your most productive day is $day, averaging $duration';
+  }
+
+  @override
+  String reportsInsightWeekUp(int percent) {
+    return 'Your focus this week is $percent% higher than the same stretch last week';
+  }
+
+  @override
+  String reportsInsightWeekDown(int percent) {
+    return 'Your focus this week is $percent% lower than the same stretch last week';
+  }
+
+  @override
+  String reportsInsightLonger(String current, String previous) {
+    return 'Your sessions got longer: now averaging $current, up from $previous';
+  }
+
+  @override
+  String reportsInsightShorter(String current, String previous) {
+    return 'Your sessions got shorter: now averaging $current, down from $previous';
+  }
+
+  @override
+  String reportsInsightStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You’re on a $count-day streak, keep it going',
+      one: 'You’re on a 1-day streak, keep it going',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportsInsightStreakAtRisk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'You haven’t focused today. Start a session to keep your $count-day streak',
+      one:
+          'You haven’t focused today. Start a session to keep your 1-day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportsInsightGoalRate(int percent) {
+    return 'You hit your daily goal on $percent% of the last 30 days';
+  }
+
+  @override
+  String reportsInsightLowCompletion(int percent) {
+    return 'You finish only $percent% of your sessions, try slightly shorter ones';
+  }
+
+  @override
+  String get reportsTrackHours => 'Focus hours';
+
+  @override
+  String get reportsTrackSessions => 'Completed sessions';
+
+  @override
+  String get reportsTrackGoalStreak => 'Goal streak';
+
+  @override
+  String get reportsTrackDeep => 'Longest session';
+
+  @override
+  String reportsValueHours(String value) {
+    return '$value hours';
+  }
+
+  @override
+  String reportsValueSessions(String value) {
+    return '$value sessions';
+  }
+
+  @override
+  String reportsValueDays(String value) {
+    return '$value days';
+  }
+
+  @override
+  String reportsValueMinutes(String value) {
+    return '$value minutes';
+  }
+
+  @override
+  String reportsNextTier(String value) {
+    return 'Next: $value';
+  }
+
+  @override
+  String get reportsCompleted => 'Completed';
+
+  @override
+  String get reportsMaxMedal => 'You’ve reached the top medal';
+
+  @override
+  String get reportsStartJourney => 'Start your journey';
+
+  @override
+  String reportsHoursFocusLabel(String hours) {
+    return '$hours focus hours';
+  }
+
+  @override
+  String reportsNextHoursRemaining(int next, String remaining) {
+    return 'Next: $next h • $remaining h to go';
+  }
+
+  @override
+  String reportsBadgeHours(int tier) {
+    return '$tier h';
+  }
+
+  @override
+  String get reportsTier1 => 'Beginner';
+
+  @override
+  String get reportsTier2 => 'Committed';
+
+  @override
+  String get reportsTier3 => 'Pro';
+
+  @override
+  String get reportsTier4 => 'Expert';
+
+  @override
+  String get reportsTier5 => 'Veteran';
+
+  @override
+  String get reportsTier6 => 'Legend';
+
+  @override
+  String get reportsTier7 => 'The Thousand';
+
+  @override
+  String get reportsSessionHistory => 'Session history';
+
+  @override
+  String get reportsSessionHistorySub =>
+      'Search all your sessions and filter by label and type';
+
+  @override
+  String get reportsYearReview => 'Year in review';
+
+  @override
+  String get reportsYearReviewSub =>
+      'Your key numbers and best days of the year';
+
+  @override
+  String get reportsSearchHint => 'Search by task name or label';
+
+  @override
+  String get reportsFilterFocus => 'Focus';
+
+  @override
+  String get reportsFilterBreak => 'Break';
+
+  @override
+  String get reportsFilterUnfinished => 'Unfinished';
+
+  @override
+  String reportsSessionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions',
+      one: '1 session',
+      zero: 'No sessions',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsNoMatchingSessions => 'No matching sessions';
+
+  @override
+  String reportsSessionUnfinished(String time, int percent) {
+    return '$time • unfinished ($percent%)';
+  }
+
+  @override
+  String reportsYearReviewNoSessions(int year) {
+    return 'No sessions in $year';
+  }
+
+  @override
+  String reportsYouFocusedDuring(int year) {
+    return 'You focused during $year';
+  }
+
+  @override
+  String get reportsBestDay => 'Best day';
+
+  @override
+  String get reportsBusiestMonth => 'Busiest month';
+
+  @override
+  String get reportsFavoriteHour => 'Favorite hour';
+
+  @override
+  String get reportsTopTask => 'Most focused task';
+
+  @override
+  String get reportsShareTitle => 'My focus summary';
+
+  @override
+  String get reportsChooseFormat => 'Choose a format';
+
+  @override
+  String get reportsFormatText => 'Text';
+
+  @override
+  String get reportsFormatCsv => 'CSV table';
+
+  @override
+  String get reportsFormatImage => 'Story image';
+
+  @override
+  String get reportsWhatToInclude => 'What would you like to include?';
+
+  @override
+  String get reportsItemSummary => 'Overall summary';
+
+  @override
+  String get reportsItemTopTasks => 'Top tasks';
+
+  @override
+  String get reportsCsvHint =>
+      'One row per day: date, focus minutes, sessions and how many were completed.';
+
+  @override
+  String get reportsStoryHint => 'A story-sized (9:16) card, ready to share.';
+
+  @override
+  String get reportsHideNames => 'Hide task names';
+
+  @override
+  String get reportsHideNamesHint => 'Task names can be personal';
+
+  @override
+  String get reportsShareTextButton => 'Share text';
+
+  @override
+  String get reportsShareCsvButton => 'Share table';
+
+  @override
+  String get reportsPreviewStory => 'Preview story';
+
+  @override
+  String get reportsShareImage => 'Share image';
+
+  @override
+  String get reportsImageFailed => 'Couldn’t create the image';
+
+  @override
+  String reportsShareTotalFocus(String duration) {
+    return 'Total focus time: $duration';
+  }
+
+  @override
+  String reportsShareCompleted(int count) {
+    return 'Completed sessions: $count';
+  }
+
+  @override
+  String reportsShareFocusDays(int count) {
+    return 'Focus days: $count';
+  }
+
+  @override
+  String reportsShareScore(int score) {
+    return 'Focus score (last 30 days): $score/100';
+  }
+
+  @override
+  String reportsShareCurrentStreak(String days) {
+    return 'Current streak: $days';
+  }
+
+  @override
+  String reportsShareLongestStreak(String days) {
+    return 'Longest streak: $days';
+  }
+
+  @override
+  String reportsShareHours(String hours) {
+    return 'Focus hours: $hours';
+  }
+
+  @override
+  String reportsShareTopTasks(String tasks) {
+    return 'Most focused tasks: $tasks';
+  }
+
+  @override
+  String get reportsStoryHoursLabel => 'focus hours';
+
+  @override
+  String get reportsStoryTopTask => 'What you focused on most';
+
+  @override
+  String get reportsStorySessions => 'sessions';
+
+  @override
+  String get reportsTotalLabel => 'Total';
+
+  @override
+  String get reportsHourOfDay => 'Hour of the day';
+
+  @override
+  String get reportsTrendByHour => 'Focus time by hour of the day';
+
+  @override
+  String get reportsTrendByWeekday => 'Focus time by day of the week';
+
+  @override
+  String get reportsTrendByDate => 'Focus time by day of the month';
+
+  @override
+  String get reportsTapForDetails => 'Tap a bar for details';
+
+  @override
+  String get reportsRangeWeek => 'Last 7 days';
+
+  @override
+  String get reportsRangeYear => 'Last year';
+
+  @override
+  String get reportsRangeAll => 'All time';
+
+  @override
+  String get reportsTaskFilter => 'Task';
+
+  @override
+  String get reportsPeriodFilter => 'Period';
+
+  @override
+  String get reportsAnalysisHighlights => 'Key numbers';
+
+  @override
+  String get reportsHlSessions => 'Sessions';
+
+  @override
+  String get reportsHlAvgSession => 'Average session';
+
+  @override
+  String get reportsHlAvgActiveDay => 'Average active day';
+
+  @override
+  String get reportsHlCompletion => 'Completion rate';
+
+  @override
+  String get reportsDayParts => 'Your day, part by part';
+
+  @override
+  String get reportsPartNight => 'Night (12 AM – 6 AM)';
+
+  @override
+  String get reportsPartMorning => 'Morning (6 AM – 12 PM)';
+
+  @override
+  String get reportsPartAfternoon => 'Afternoon (12 PM – 6 PM)';
+
+  @override
+  String get reportsPartEvening => 'Evening (6 PM – 12 AM)';
+
+  @override
+  String get reportsModeHoursHint =>
+      'Each bar is one hour of the day and shows your total focus in that hour.';
+
+  @override
+  String get reportsModeDaysHint =>
+      'Each bar is a day of the week and shows your total focus on that day.';
+
+  @override
+  String get reportsModeGridHint =>
+      'Rows are days of the week and columns are hours of the day. The darker, the more you focused.';
+
+  @override
+  String get reportsTapCellHint => 'Tap a cell for details';
+
+  @override
+  String reportsReadoutHour(String from, String to, String duration) {
+    return '$from – $to: $duration';
+  }
+
+  @override
+  String reportsReadoutCell(
+    String day,
+    String from,
+    String to,
+    String duration,
+  ) {
+    return '$day • $from – $to: $duration';
+  }
+
+  @override
+  String reportsReadoutDay(String day, String duration) {
+    return '$day: $duration';
+  }
+
+  @override
+  String get reportsPeakBadge => 'Peak';
+
+  @override
+  String reportsShareOfFocus(int percent) {
+    return '$percent% of your focus';
+  }
+
+  @override
+  String get reportsFormatFile => 'File';
+
+  @override
+  String get reportsImageSize => 'Image size';
+
+  @override
+  String get reportsSizeStory => 'Story 9:16';
+
+  @override
+  String get reportsSizePost => 'Post 4:5';
+
+  @override
+  String get reportsFileHint =>
+      'A CSV file with one row per day: the date, then columns for what you select.';
+
+  @override
+  String get reportsImageHint =>
+      'A ready-to-share image built from your selection.';
+
+  @override
+  String get reportsShareFileButton => 'Share file';
+
+  @override
+  String get reportsPreviewImage => 'Preview image';
+
+  @override
+  String get reportsImageTopTasks => 'Most focused tasks';
+
+  @override
+  String get reportsAchievementsInfoTitle => 'How do achievements work?';
+
+  @override
+  String reportsAchievementsInfoBody(
+    int hours,
+    int sessions,
+    int streak,
+    int goalStreak,
+    int minutes,
+  ) {
+    return 'Every achievement has several levels that unlock as your all-time activity grows, not just for one period. Progress is tracked automatically and each new level unlocks the next. The highest levels you can reach: $hours focus hours, $sessions completed sessions, a $streak-day streak, a $goalStreak-day goal streak, and one $minutes-minute session.';
+  }
+
+  @override
+  String reportsTopLevel(String value) {
+    return 'Top level: $value';
+  }
+
+  @override
+  String get reportsMedals => 'Medals';
+
+  @override
+  String reportsShareGoalDays(int days, int percent) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'You hit your daily goal on $days days ($percent%)',
+      one: 'You hit your daily goal on 1 day ($percent%)',
+      zero: 'You didn’t hit your daily goal on any day ($percent%)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportsGoalDaysRatio(int days, int total) {
+    return '$days of $total';
+  }
+
+  @override
+  String get reportsWeeklyGoalTitle => 'Weekly goal';
+
+  @override
+  String get reportsSetWeeklyGoalCta =>
+      'Set a weekly goal to track your progress';
+
+  @override
+  String get reportsSetGoalButton => 'Set goal';
+
+  @override
+  String reportsWeeklyDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+      zero: 'Last day of the week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsWeeklyOnTrack => 'You’re on track';
+
+  @override
+  String get reportsWeeklyBehind =>
+      'A little behind pace, but you can still catch up';
+
+  @override
+  String get reportsWeeklyDone => 'You hit this week’s goal';
+
+  @override
+  String get reportsWeeklyGoalDialogTitle => 'Weekly goal';
+
+  @override
+  String reportsHoursPerWeek(int hours) {
+    return '$hours hours per week';
+  }
+
+  @override
+  String get reportsSave => 'Save';
+
+  @override
+  String get reportsCancel => 'Cancel';
+
+  @override
+  String get reportsWeeklyReminderToggle => 'Weekly report reminder';
+
+  @override
+  String get reportsWeeklyReminderHint =>
+      'A notification each week to review your report';
+
+  @override
+  String get reportsWeeklyNotifTitle => 'Your weekly report is ready';
+
+  @override
+  String get reportsWeeklyNotifBody => 'See how your week went';
+
+  @override
+  String get reportsLastWeek => 'Last week';
+
+  @override
+  String get reportsVsWeekBefore => 'vs the week before';
+
+  @override
+  String reportsReviewBestDay(String day, String duration) {
+    return 'Best day: $day ($duration)';
+  }
+
+  @override
+  String get reportsReviewNoActivity => 'No activity last week';
+
+  @override
+  String get reportsShareWeek => 'Share the week’s summary';
 }

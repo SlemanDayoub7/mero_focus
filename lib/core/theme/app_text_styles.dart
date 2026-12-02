@@ -9,23 +9,27 @@ import 'app_typography.dart';
 /// widget defaults: explicit `Text(...)` styles inherit these sizes, and
 /// user-selected text scaling still applies on top of them.
 abstract final class AppTextStyles {
-  static TextTheme themeFor(ColorScheme scheme) => TextTheme(
-    displayLarge: AppTypography.display.copyWith(color: scheme.onSurface),
-    displayMedium: AppTypography.heading.copyWith(color: scheme.onSurface),
-    displaySmall: AppTypography.title.copyWith(color: scheme.onSurface),
-    headlineLarge: AppTypography.heading.copyWith(color: scheme.onSurface),
-    headlineMedium: AppTypography.title.copyWith(color: scheme.onSurface),
-    headlineSmall: AppTypography.title.copyWith(color: scheme.onSurface),
-    titleLarge: AppTypography.title.copyWith(color: scheme.onSurface),
-    titleMedium: AppTypography.bodyStrong.copyWith(color: scheme.onSurface),
-    titleSmall: AppTypography.label.copyWith(color: scheme.onSurface),
-    bodyLarge: AppTypography.body.copyWith(color: scheme.onSurface),
-    bodyMedium: AppTypography.body.copyWith(color: scheme.onSurface),
-    bodySmall: AppTypography.caption.copyWith(color: scheme.onSurfaceVariant),
-    labelLarge: AppTypography.bodyStrong.copyWith(color: scheme.onSurface),
-    labelMedium: AppTypography.label.copyWith(color: scheme.onSurface),
-    labelSmall: AppTypography.caption.copyWith(color: scheme.onSurfaceVariant),
-  );
+  static TextTheme themeFor(ColorScheme scheme, {String? fontFamily}) {
+    TextStyle styled(TextStyle base, Color color) =>
+        base.copyWith(color: color, fontFamily: fontFamily);
+    return TextTheme(
+      displayLarge: styled(AppTypography.display, scheme.onSurface),
+      displayMedium: styled(AppTypography.heading, scheme.onSurface),
+      displaySmall: styled(AppTypography.title, scheme.onSurface),
+      headlineLarge: styled(AppTypography.heading, scheme.onSurface),
+      headlineMedium: styled(AppTypography.title, scheme.onSurface),
+      headlineSmall: styled(AppTypography.title, scheme.onSurface),
+      titleLarge: styled(AppTypography.title, scheme.onSurface),
+      titleMedium: styled(AppTypography.bodyStrong, scheme.onSurface),
+      titleSmall: styled(AppTypography.label, scheme.onSurface),
+      bodyLarge: styled(AppTypography.body, scheme.onSurface),
+      bodyMedium: styled(AppTypography.body, scheme.onSurface),
+      bodySmall: styled(AppTypography.caption, scheme.onSurfaceVariant),
+      labelLarge: styled(AppTypography.bodyStrong, scheme.onSurface),
+      labelMedium: styled(AppTypography.label, scheme.onSurface),
+      labelSmall: styled(AppTypography.caption, scheme.onSurfaceVariant),
+    );
+  }
 
   static TextTheme get light => themeFor(AppColors.light);
 

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'app_accent.dart';
 import 'app_colors.dart';
+import 'app_font.dart';
 import 'app_spacing.dart';
 import 'app_text_styles.dart';
 import 'app_theme_extension.dart';
-import 'app_typography.dart';
 
 /// Builds the app [ThemeData] for light and dark mode.
 ///
@@ -18,14 +18,15 @@ abstract final class AppTheme {
 
   static ThemeData get dark => darkFor(AppAccent.defaultAccent);
 
-  static ThemeData lightFor(AppAccent accent) =>
-      _build(accent.schemeFor(Brightness.light));
+  static ThemeData lightFor(AppAccent accent, {String? fontFamily}) =>
+      _build(accent.schemeFor(Brightness.light), fontFamily: fontFamily);
 
-  static ThemeData darkFor(AppAccent accent) =>
-      _build(accent.schemeFor(Brightness.dark));
+  static ThemeData darkFor(AppAccent accent, {String? fontFamily}) =>
+      _build(accent.schemeFor(Brightness.dark), fontFamily: fontFamily);
 
-  static ThemeData _build(ColorScheme scheme) {
-    final textTheme = AppTextStyles.themeFor(scheme);
+  static ThemeData _build(ColorScheme scheme, {String? fontFamily}) {
+    final family = fontFamily ?? AppFont.defaultFont.family;
+    final textTheme = AppTextStyles.themeFor(scheme, fontFamily: family);
     final buttonShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
     );
@@ -42,7 +43,7 @@ abstract final class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: Colors.transparent,
       canvasColor: Colors.transparent,
-      fontFamily: AppTypography.family,
+      fontFamily: family,
       textTheme: textTheme,
       materialTapTargetSize: MaterialTapTargetSize.padded,
       visualDensity: VisualDensity.standard,

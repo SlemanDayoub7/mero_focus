@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:mero_focus/features/pomodoro/presentation/pages/reports_page.dart';
+import 'package:mero_focus/features/pomodoro/presentation/reports/reports_page.dart';
+import 'package:mero_focus/features/te/pickup_debug_screen.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/l10n/l10n_context.dart';
@@ -37,10 +38,16 @@ class _HomeShellPageState extends State<HomeShellPage> {
     ];
 
     return Scaffold(
+      // floatingActionButton: FloatingActionButton(
+      //   onPressed: () {
+      //     Navigator.of(
+      //       context,
+      //     ).push(MaterialPageRoute(builder: (_) => const PickupDebugScreen()));
+      //   },
+      //   child: const Icon(Icons.sensors),
+      // ),
       // Only the five main tabs get the image; pushed routes stay plain.
-      body: AppBackground(
-        child: IndexedStack(index: _currentIndex, children: pages),
-      ),
+      body: IndexedStack(index: _currentIndex, children: pages),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _currentIndex,
         onDestinationSelected: _select,

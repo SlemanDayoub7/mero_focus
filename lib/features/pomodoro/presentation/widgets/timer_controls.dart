@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mero_focus/core/widgets/app_text.dart';
 
 import '../../../../core/theme/app_spacing.dart';
 
@@ -31,12 +32,15 @@ class TimerControls extends StatelessWidget {
       children: [
         FilledButton.icon(
           icon: Icon(primaryIcon),
-          label: Text(primaryLabel),
+          label: AppText(primaryLabel, variant: AppTextVariant.body),
           onPressed: onPrimary,
         ),
         if (secondary != null && onSecondary != null) ...[
           const SizedBox(height: AppSpacing.touchTargetGap),
-          OutlinedButton(onPressed: onSecondary, child: Text(secondary)),
+          OutlinedButton(
+            onPressed: onSecondary,
+            child: AppText(secondary, variant: AppTextVariant.body),
+          ),
         ],
       ],
     );
