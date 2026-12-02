@@ -53,8 +53,8 @@ class _HomeShellPageState extends State<HomeShellPage> {
               label: context.l10n.tasks,
             ),
             NavigationDestination(
-              icon: const Icon(Icons.timeline_outlined),
-              selectedIcon: const Icon(Icons.timeline),
+              icon: const Icon(Icons.bar_chart_outlined),
+              selectedIcon: const Icon(Icons.bar_chart),
               label: context.l10n.reports,
             ),
             NavigationDestination(

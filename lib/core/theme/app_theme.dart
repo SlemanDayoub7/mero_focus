@@ -59,20 +59,23 @@ abstract final class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: AppColors.card,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: scheme.primaryContainer,
+        // Icon-only bar: the solid accent pill is the only "where am I"
+        // signal, so it carries the full accent rather than a faint tint.
+        indicatorColor: scheme.primary,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
         elevation: 0,
-        height: 76,
+        height: 68,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return textTheme.labelMedium!.copyWith(
-            color: selected ? scheme.onPrimaryContainer : AppColors.inkMuted,
+            color: selected ? scheme.onPrimary : AppColors.inkMuted,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
           );
         }),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return IconThemeData(
-            color: selected ? scheme.onPrimaryContainer : AppColors.inkMuted,
+            color: selected ? scheme.onPrimary : AppColors.inkMuted,
             size: 24,
           );
         }),
