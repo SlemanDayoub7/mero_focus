@@ -188,6 +188,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tasksEmpty => 'No tasks in this range';
 
   @override
+  String get tasksEmptyHint => 'Add your first task and start focusing.';
+
+  @override
+  String get tasksAddTitle => 'Add a task';
+
+  @override
+  String get tasksPlanTitleToday => 'Today\'s plan';
+
+  @override
+  String get tasksPlanTitleTomorrow => 'Tomorrow\'s plan';
+
+  @override
+  String get tasksPlanTitleWeek => 'This week\'s plan';
+
+  @override
+  String tasksDoneOfTotal(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
   String get subjects => 'Fixed tasks';
 
   @override
@@ -201,6 +221,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subjectsEmpty => 'Add the fixed tasks you work on all year';
+
+  @override
+  String get subjectsManage => 'Manage';
 
   @override
   String get actionCancel => 'Cancel';

@@ -15,10 +15,20 @@ import '../controllers/planner_actions.dart';
 /// This is the single primary action on the planner: the add control is filled
 /// while every other control on the screen is tonal, outlined or an icon.
 class AddTaskField extends ConsumerStatefulWidget {
-  const AddTaskField({super.key, required this.due, this.onAdded});
+  const AddTaskField({
+    super.key,
+    required this.due,
+    this.onAdded,
+    this.focusNode,
+    this.autofocus = false,
+  });
 
   final DateTime due;
   final void Function(int taskId)? onAdded;
+
+  /// Lets the planner focus the field from an empty-state action.
+  final FocusNode? focusNode;
+  final bool autofocus;
 
   @override
   ConsumerState<AddTaskField> createState() => _AddTaskFieldState();
@@ -67,6 +77,8 @@ class _AddTaskFieldState extends ConsumerState<AddTaskField> {
         Expanded(
           child: TextField(
             controller: _controller,
+            focusNode: widget.focusNode,
+            autofocus: widget.autofocus,
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => unawaited(_add()),
             decoration: InputDecoration(

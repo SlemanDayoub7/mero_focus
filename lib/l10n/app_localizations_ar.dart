@@ -188,6 +188,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tasksEmpty => 'لا توجد مهام في هذا النطاق';
 
   @override
+  String get tasksEmptyHint => 'أضف مهمتك الأولى وابدأ التركيز.';
+
+  @override
+  String get tasksAddTitle => 'إضافة مهمة';
+
+  @override
+  String get tasksPlanTitleToday => 'خطة اليوم';
+
+  @override
+  String get tasksPlanTitleTomorrow => 'خطة الغد';
+
+  @override
+  String get tasksPlanTitleWeek => 'خطة هذا الأسبوع';
+
+  @override
+  String tasksDoneOfTotal(int done, int total) {
+    return '$done من $total منجزة';
+  }
+
+  @override
   String get subjects => 'المهام الثابتة';
 
   @override
@@ -201,6 +221,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subjectsEmpty => 'أضف المهام الثابتة التي تعمل عليها طوال السنة';
+
+  @override
+  String get subjectsManage => 'إدارة';
 
   @override
   String get actionCancel => 'إلغاء';

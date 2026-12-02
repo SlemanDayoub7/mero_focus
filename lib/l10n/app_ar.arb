@@ -122,6 +122,27 @@
   "@tasksSelected": {},
   "tasksEmpty": "لا توجد مهام في هذا النطاق",
   "@tasksEmpty": {},
+  "tasksEmptyHint": "أضف مهمتك الأولى وابدأ التركيز.",
+  "@tasksEmptyHint": {},
+  "tasksAddTitle": "إضافة مهمة",
+  "@tasksAddTitle": {},
+  "tasksPlanTitleToday": "خطة اليوم",
+  "@tasksPlanTitleToday": {},
+  "tasksPlanTitleTomorrow": "خطة الغد",
+  "@tasksPlanTitleTomorrow": {},
+  "tasksPlanTitleWeek": "خطة هذا الأسبوع",
+  "@tasksPlanTitleWeek": {},
+  "tasksDoneOfTotal": "{done} من {total} منجزة",
+  "@tasksDoneOfTotal": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "subjects": "المهام الثابتة",
   "@subjects": {},
   "subjectsNew": "مهمة ثابتة جديدة",
@@ -132,6 +153,8 @@
   "@subjectsNameHint": {},
   "subjectsEmpty": "أضف المهام الثابتة التي تعمل عليها طوال السنة",
   "@subjectsEmpty": {},
+  "subjectsManage": "إدارة",
+  "@subjectsManage": {},
   "actionCancel": "إلغاء",
   "@actionCancel": {},
   "actionAdd": "إضافة",

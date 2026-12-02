@@ -1,4 +1,7 @@
-/// Spacing and sizing tokens. All values are multiples of 4 px (8 px grid).
+/// Spacing and sizing tokens.
+///
+/// Spacing follows an 8 px grid; a few radii are tuned to the card system
+/// (`radiusCard` / `radiusInner`) and are intentionally not multiples of 4.
 ///
 /// `minTouchTarget` follows Material/Accessibility guidance (48 dp Android,
 /// 44 pt iOS) and is the minimum height of every tappable control.
@@ -14,6 +17,12 @@ abstract final class AppSpacing {
   static const double radiusMd = 18;
   static const double radiusLg = 24;
   static const double radiusXl = 32;
+
+  /// Outer card radius shared by every card in the app.
+  static const double radiusCard = 14;
+
+  /// Inner block radius used for stat boxes and controls inside a card.
+  static const double radiusInner = 10;
 
   /// Minimum tap target and spacing between adjacent targets.
   static const double minTouchTarget = 48;

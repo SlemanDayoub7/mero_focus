@@ -200,7 +200,7 @@ abstract final class AppTheme {
         elevation: 0,
         margin: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
           side: softOutline,
         ),
       ),

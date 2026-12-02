@@ -122,6 +122,27 @@
   "@tasksSelected": {},
   "tasksEmpty": "No tasks in this range",
   "@tasksEmpty": {},
+  "tasksEmptyHint": "Add your first task and start focusing.",
+  "@tasksEmptyHint": {},
+  "tasksAddTitle": "Add a task",
+  "@tasksAddTitle": {},
+  "tasksPlanTitleToday": "Today's plan",
+  "@tasksPlanTitleToday": {},
+  "tasksPlanTitleTomorrow": "Tomorrow's plan",
+  "@tasksPlanTitleTomorrow": {},
+  "tasksPlanTitleWeek": "This week's plan",
+  "@tasksPlanTitleWeek": {},
+  "tasksDoneOfTotal": "{done} of {total} done",
+  "@tasksDoneOfTotal": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "subjects": "Fixed tasks",
   "@subjects": {},
   "subjectsNew": "New fixed task",
@@ -132,6 +153,8 @@
   "@subjectsNameHint": {},
   "subjectsEmpty": "Add the fixed tasks you work on all year",
   "@subjectsEmpty": {},
+  "subjectsManage": "Manage",
+  "@subjectsManage": {},
   "actionCancel": "Cancel",
   "@actionCancel": {},
   "actionAdd": "Add",

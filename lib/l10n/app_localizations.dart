@@ -446,6 +446,42 @@ abstract class AppLocalizations {
   /// **'No tasks in this range'**
   String get tasksEmpty;
 
+  /// No description provided for @tasksEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first task and start focusing.'**
+  String get tasksEmptyHint;
+
+  /// No description provided for @tasksAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task'**
+  String get tasksAddTitle;
+
+  /// No description provided for @tasksPlanTitleToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s plan'**
+  String get tasksPlanTitleToday;
+
+  /// No description provided for @tasksPlanTitleTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow\'s plan'**
+  String get tasksPlanTitleTomorrow;
+
+  /// No description provided for @tasksPlanTitleWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week\'s plan'**
+  String get tasksPlanTitleWeek;
+
+  /// No description provided for @tasksDoneOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String tasksDoneOfTotal(int done, int total);
+
   /// No description provided for @subjects.
   ///
   /// In en, this message translates to:
@@ -475,6 +511,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add the fixed tasks you work on all year'**
   String get subjectsEmpty;
+
+  /// No description provided for @subjectsManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get subjectsManage;
 
   /// No description provided for @actionCancel.
   ///

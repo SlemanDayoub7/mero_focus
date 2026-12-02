@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_text.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/subject.dart';
@@ -16,9 +19,12 @@ import 'confirm_delete_dialog.dart';
 
 enum _TaskMenu { edit, toggleDone, delete }
 
-/// A planner task card. All mutations are forwarded as callbacks so the tile
-/// stays independent of Riverpod. Actions live in a three-dot menu (edit,
-/// mark done / reopen, delete with confirmation); there is no swipe.
+/// A planner task card.
+///
+/// Two rows only: the completion control, the title with its subject and due
+/// date, and the actions; then the focus figures with the play button. All
+/// mutations are forwarded as callbacks so the tile stays independent of
+/// Riverpod. The three-dot menu mirrors the actions; there is no swipe.
 class TaskTile extends StatelessWidget {
   const TaskTile({
     super.key,
@@ -44,77 +50,101 @@ class TaskTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final subject = _subjectFor(task.subjectId);
     final accent = subject == null
-        ? theme.colorScheme.outlineVariant
+        ? AppColors.inkFaint
         : SubjectPalette.fromHex(subject.colorHex);
 
-    final details = <String>[
+    final meta = <String>[
       if (subject != null) subject.name,
-      // Estimated sessions are shown only when the user set them.
       if (task.estimatedPomodoros > 0)
-        l10n.taskEstimatedSessions(task.estimatedPomodoros),
+        l10n.taskPomodorosCount(task.estimatedPomodoros),
       if (task.dueDate != null)
         '${task.dueDate!.year}/${task.dueDate!.month}/${task.dueDate!.day}',
-    ].join(' • ');
-    final spent = l10n.taskSpentSummary(total.time.label(l10n), total.sessions);
+    ].join(' · ');
+    final focusStats =
+        '${total.time.label(l10n)} · ${l10n.subjectSessionsDone(total.sessions)}';
 
-    return Card(
-      elevation: 0,
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      color: context.colors.surfaceContainerLow,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onEdit,
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+    return AppCard(
+      onTap: onEdit,
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacing.sm,
+        AppSpacing.sm,
+        AppSpacing.xs,
+        AppSpacing.sm,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Color strip = the fixed task this belongs to.
-              Container(width: 5, color: accent),
-              Checkbox(
-                value: task.done,
-                onChanged: (_) => onToggleDone(),
-                shape: const CircleBorder(),
+              _DoneToggle(
+                done: task.done,
+                tooltip: task.done ? l10n.actionReopen : l10n.actionMarkDone,
+                onPressed: onToggleDone,
               ),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  padding: const EdgeInsetsDirectional.only(top: 10),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       AppText(
                         task.title,
-                        variant: AppTextVariant.body,
-                        color: task.done
-                            ? context.colors.onSurfaceVariant
-                            : null,
+                        variant: AppTextVariant.bodyStrong,
+                        color: task.done ? AppColors.inkMuted : null,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      if (details.isNotEmpty)
-                        AppText(details, variant: AppTextVariant.caption),
-                      AppText(spent, variant: AppTextVariant.caption),
+                      if (meta.isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Row(
+                          children: [
+                            if (subject != null) ...[
+                              Container(
+                                width: 6,
+                                height: 6,
+                                decoration: BoxDecoration(
+                                  color: accent,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                            ],
+                            Expanded(
+                              child: AppText(
+                                meta,
+                                variant: AppTextVariant.caption,
+                                color: AppColors.inkMuted,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
                 ),
               ),
-              Tooltip(
-                message: _priorityLabel(task.priority, l10n),
-                child: Icon(
-                  Icons.flag,
-                  size: 18,
-                  color: _priorityColor(task.priority, context),
-                ),
-              ),
-              if (onStartFocus != null)
-                IconButton(
-                  tooltip: l10n.taskStartFocus,
-                  icon: const Icon(Icons.play_arrow),
-                  onPressed: onStartFocus,
+              if (task.priority != TaskPriority.low)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(top: 12),
+                  child: Tooltip(
+                    message: _priorityLabel(task.priority, l10n),
+                    child: Icon(
+                      Icons.flag_rounded,
+                      size: 16,
+                      color: _priorityColor(task.priority, context),
+                    ),
+                  ),
                 ),
               PopupMenuButton<_TaskMenu>(
                 tooltip: l10n.actionMore,
+                icon: const Icon(Icons.more_vert, size: 20),
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
                 onSelected: (value) {
                   switch (value) {
                     case _TaskMenu.edit:
@@ -144,7 +174,54 @@ class TaskTile extends StatelessWidget {
               ),
             ],
           ),
-        ),
+          const SizedBox(height: AppSpacing.xs),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+              start: 40,
+              end: AppSpacing.sm,
+            ),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.timer_outlined,
+                  size: 15,
+                  color: AppColors.inkMuted,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: AppText(
+                    focusStats,
+                    variant: AppTextVariant.caption,
+                    color: AppColors.inkMuted,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                if (onStartFocus != null) ...[
+                  const SizedBox(width: AppSpacing.sm),
+                  IconButton(
+                    tooltip: l10n.taskStartFocus,
+                    onPressed: onStartFocus,
+                    icon: const Icon(Icons.play_arrow_rounded, size: 20),
+                    style: IconButton.styleFrom(
+                      backgroundColor: AppColors.elevated,
+                      foregroundColor: context.colors.primary,
+                      minimumSize: const Size(40, 40),
+                      maximumSize: const Size(40, 40),
+                      padding: EdgeInsets.zero,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.radiusInner,
+                        ),
+                        side: const BorderSide(color: AppColors.border),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -174,6 +251,62 @@ class TaskTile extends StatelessWidget {
       TaskPriority.medium => l10n.taskPriorityMedium,
       TaskPriority.low => l10n.taskPriorityLow,
     };
+  }
+}
+
+/// Circular completion control: hollow outline while pending, filled accent
+/// with a check once done. Kept at a 44 px tap target.
+class _DoneToggle extends StatelessWidget {
+  const _DoneToggle({
+    required this.done,
+    required this.tooltip,
+    required this.onPressed,
+  });
+
+  final bool done;
+  final String tooltip;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Tooltip(
+      message: tooltip,
+      child: Semantics(
+        button: true,
+        checked: done,
+        label: tooltip,
+        child: InkResponse(
+          radius: 22,
+          onTap: onPressed,
+          child: SizedBox(
+            width: 40,
+            height: 40,
+            child: Center(
+              child: Container(
+                width: 24,
+                height: 24,
+                decoration: BoxDecoration(
+                  color: done ? colors.primary : Colors.transparent,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: done ? colors.primary : AppColors.outline,
+                    width: 1.6,
+                  ),
+                ),
+                child: done
+                    ? Icon(
+                        Icons.check_rounded,
+                        size: 16,
+                        color: colors.onPrimary,
+                      )
+                    : null,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
