@@ -5,7 +5,8 @@ import 'app_font.dart';
 /// Typography scale of Mero Focus.
 ///
 /// Body text is 16 px so it stays readable on a phone held at arm's length.
-/// Short metadata labels use 14 px; nothing smaller is used for content.
+/// Secondary metadata uses 14 px and compact labels use 13 px; nothing smaller
+/// is used for content.
 /// Every style keeps `height >= 1.35` because Cairo's Arabic glyphs need
 /// more vertical room than Latin defaults.
 ///
@@ -29,37 +30,37 @@ abstract final class AppTypography {
   );
 
   static const TextStyle heading = TextStyle(
-    fontSize: 29,
+    fontSize: 26,
     fontWeight: FontWeight.w700,
     height: 1.3,
   );
 
   static const TextStyle title = TextStyle(
-    fontSize: 24,
+    fontSize: 21,
     fontWeight: FontWeight.w700,
     height: 1.35,
   );
 
   static const TextStyle body = TextStyle(
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: FontWeight.w400,
     height: 1.5,
   );
 
   static const TextStyle bodyStrong = TextStyle(
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: FontWeight.w700,
     height: 1.5,
   );
 
   static const TextStyle caption = TextStyle(
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: FontWeight.w500,
     height: 1.4,
   );
 
   static const TextStyle label = TextStyle(
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: FontWeight.w700,
     height: 1.4,
   );
