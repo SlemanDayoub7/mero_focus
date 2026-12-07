@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../../../../core/extensions/context_extensions.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_typography.dart';
 import '../../../../domain/stats/day_math.dart';
@@ -72,7 +71,8 @@ class ReportImageCard extends StatelessWidget {
     final heroIsSummary = hero == ExportItem.summary;
 
     final showWeek =
-        items.contains(ExportItem.achievements) || items.contains(ExportItem.summary);
+        items.contains(ExportItem.achievements) ||
+        items.contains(ExportItem.summary);
     final showLabels =
         items.contains(ExportItem.labels) &&
         !options.hideNames &&
@@ -250,7 +250,10 @@ class ReportImageCard extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color.alphaBlend(c.accent.withValues(alpha: 0.22), c.bg), c.bg],
+          colors: [
+            Color.alphaBlend(c.accent.withValues(alpha: 0.22), c.bg),
+            c.bg,
+          ],
         ),
       ),
       child: FittedBox(
@@ -362,10 +365,7 @@ class _WeekBars extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    weekdayShort(
-                      locale,
-                      weekdayIndex(addDays(today, i - 6)),
-                    ),
+                    weekdayShort(locale, weekdayIndex(addDays(today, i - 6))),
                     maxLines: 1,
                     softWrap: false,
                     style: AppTypography.caption.copyWith(

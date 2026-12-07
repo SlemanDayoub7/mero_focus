@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../../core/extensions/context_extensions.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
@@ -17,7 +16,11 @@ import '../../widgets/common/report_card.dart';
 
 /// Summary of the previous week with a share button.
 class WeeklyReviewCard extends StatelessWidget {
-  const WeeklyReviewCard({super.key, required this.review, required this.onShare});
+  const WeeklyReviewCard({
+    super.key,
+    required this.review,
+    required this.onShare,
+  });
 
   final WeeklyReview review;
   final VoidCallback onShare;

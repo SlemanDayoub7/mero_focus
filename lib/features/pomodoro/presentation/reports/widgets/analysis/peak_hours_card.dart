@@ -2,11 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../../../../core/extensions/context_extensions.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
-import '../../../../domain/stats/day_math.dart';
 import '../../../../domain/stats/focus_analytics.dart';
 import '../../formatting/date_labels.dart';
 import '../../formatting/report_locale.dart';
@@ -66,29 +64,32 @@ class _PeakHoursCardState extends State<PeakHoursCard> {
     );
     final hasData = grid.any((row) => row.any((m) => m > 0));
     final hourTotals = FocusAnalytics.hourTotals(grid);
-    final dayTotals = [for (final row in grid) row.fold<double>(0, (a, b) => a + b)];
+    final dayTotals = [
+      for (final row in grid) row.fold<double>(0, (a, b) => a + b),
+    ];
     final peak = FocusAnalytics.peakSummary(grid);
     final muted = AppTypography.caption.copyWith(color: context.rc.textMuted);
 
     final Widget view = switch (_mode) {
-                  _PeakMode.hours => _HourBars(
-                    totals: hourTotals,
-                    peakStart: peak.startHour,
-                    selected: _hour,
-                    onSelect: (h) => setState(() => _hour = _hour == h ? null : h),
-                  ),
-                  _PeakMode.weekdays => _WeekdayBars(
-                    totals: dayTotals,
-                    peakDay: peak.weekdayIndex,
-                    selected: _day,
-                    onSelect: (d) => setState(() => _day = _day == d ? null : d),
-                  ),
-                  _PeakMode.grid => PeakHoursHeatmap(
-                    grid: grid,
-                    selected: _cell,
-                    onSelect: (d, h) => setState(() => _cell = _cell == (d, h) ? null : (d, h)),
-                  ),
-                };
+      _PeakMode.hours => _HourBars(
+        totals: hourTotals,
+        peakStart: peak.startHour,
+        selected: _hour,
+        onSelect: (h) => setState(() => _hour = _hour == h ? null : h),
+      ),
+      _PeakMode.weekdays => _WeekdayBars(
+        totals: dayTotals,
+        peakDay: peak.weekdayIndex,
+        selected: _day,
+        onSelect: (d) => setState(() => _day = _day == d ? null : d),
+      ),
+      _PeakMode.grid => PeakHoursHeatmap(
+        grid: grid,
+        selected: _cell,
+        onSelect: (d, h) =>
+            setState(() => _cell = _cell == (d, h) ? null : (d, h)),
+      ),
+    };
 
     final hint = switch (_mode) {
       _PeakMode.hours => l10n.reportsModeHoursHint,
@@ -146,7 +147,9 @@ class _PeakHoursCardState extends State<PeakHoursCard> {
             Text(
               ReportTexts.peak(context, peak),
               textAlign: TextAlign.center,
-              style: AppTypography.caption.copyWith(color: context.rc.textMuted),
+              style: AppTypography.caption.copyWith(
+                color: context.rc.textMuted,
+              ),
             ),
           ],
         ],
@@ -168,7 +171,8 @@ class _PeakHoursCardState extends State<PeakHoursCard> {
   ) {
     final l10n = context.l10n;
     final locale = context.reportLocale;
-    String duration(double minutes) => ReportTexts.duration(context, minutes.round());
+    String duration(double minutes) =>
+        ReportTexts.duration(context, minutes.round());
     switch (_mode) {
       case _PeakMode.hours:
         final h = _hour;
@@ -181,7 +185,10 @@ class _PeakHoursCardState extends State<PeakHoursCard> {
       case _PeakMode.weekdays:
         final d = _day;
         if (d == null) return l10n.reportsTapForDetails;
-        return l10n.reportsReadoutDay(weekdayFull(locale, d), duration(dayTotals[d]));
+        return l10n.reportsReadoutDay(
+          weekdayFull(locale, d),
+          duration(dayTotals[d]),
+        );
       case _PeakMode.grid:
         final cell = _cell;
         if (cell == null) return l10n.reportsTapCellHint;
@@ -212,7 +219,8 @@ class _HourBars extends StatelessWidget {
 
   static const double _height = 120;
 
-  bool _inPeak(int h) => peakStart != null && (h == peakStart || h == peakStart! + 1);
+  bool _inPeak(int h) =>
+      peakStart != null && (h == peakStart || h == peakStart! + 1);
 
   @override
   Widget build(BuildContext context) {
@@ -328,7 +336,9 @@ class _WeekdayBars extends StatelessWidget {
                         color: d == peakDay
                             ? context.rc.accent
                             : context.rc.text,
-                        fontWeight: d == peakDay ? FontWeight.w700 : FontWeight.w400,
+                        fontWeight: d == peakDay
+                            ? FontWeight.w700
+                            : FontWeight.w400,
                       ),
                     ),
                   ),
@@ -362,7 +372,9 @@ class _WeekdayBars extends StatelessWidget {
                           d == peakDay
                               ? context.l10n.reportsPeakBadge
                               : context.l10n.reportsShareOfFocus(
-                                  sum <= 0 ? 0 : (totals[d] * 100 / sum).round(),
+                                  sum <= 0
+                                      ? 0
+                                      : (totals[d] * 100 / sum).round(),
                                 ),
                           style: AppTypography.caption.copyWith(
                             color: context.rc.textMuted,

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../core/extensions/context_extensions.dart';
 import '../../../../../core/l10n/l10n_context.dart';
 import '../../../domain/stats/day_math.dart';
 import '../../../domain/stats/pomodoro_stats.dart';

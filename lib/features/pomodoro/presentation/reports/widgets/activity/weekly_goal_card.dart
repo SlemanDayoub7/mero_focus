@@ -4,7 +4,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../../../core/extensions/context_extensions.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
@@ -29,14 +28,24 @@ class WeeklyGoalCard extends ConsumerWidget {
   final int dailyGoalMinutes;
   final DateTime now;
 
-  Future<void> _edit(BuildContext context, WidgetRef ref, int currentMinutes) async {
-    final suggestion = currentMinutes > 0 ? currentMinutes : dailyGoalMinutes * 5;
+  Future<void> _edit(
+    BuildContext context,
+    WidgetRef ref,
+    int currentMinutes,
+  ) async {
+    final suggestion = currentMinutes > 0
+        ? currentMinutes
+        : dailyGoalMinutes * 5;
     final minutes = await showWeeklyGoalDialog(context, suggestion);
     if (minutes == null) return;
     await ref.read(reportSettingsProvider.notifier).setWeeklyGoal(minutes);
   }
 
-  Future<void> _toggleReminder(BuildContext context, WidgetRef ref, bool on) async {
+  Future<void> _toggleReminder(
+    BuildContext context,
+    WidgetRef ref,
+    bool on,
+  ) async {
     // Read everything that needs `context` before the first await.
     final l10n = context.l10n;
     final scheduler = ref.read(weeklyReportSchedulerProvider);
@@ -57,7 +66,8 @@ class WeeklyGoalCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final settings = ref.watch(reportSettingsProvider).value ?? const ReportSettings();
+    final settings =
+        ref.watch(reportSettingsProvider).value ?? const ReportSettings();
     final goalMinutes = settings.weeklyGoalMinutes;
     final hasScheduler = ref.watch(weeklyReportSchedulerProvider) != null;
 
@@ -154,7 +164,9 @@ class WeeklyGoalCard extends ConsumerWidget {
               ),
               subtitle: Text(
                 l10n.reportsWeeklyReminderHint,
-                style: AppTypography.caption.copyWith(color: context.rc.textMuted),
+                style: AppTypography.caption.copyWith(
+                  color: context.rc.textMuted,
+                ),
               ),
             ),
           ],

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../core/extensions/context_extensions.dart';
 import '../../../../../core/l10n/l10n_context.dart';
-import '../../../domain/stats/day_math.dart';
 import '../../../domain/stats/focus_models.dart';
 import '../../formatting/duration_labels.dart';
 import '../export/export_data.dart';
@@ -48,8 +46,9 @@ abstract final class ReportTexts {
       StreakInsight(:final days) => l10n.reportsInsightStreak(days),
       StreakAtRiskInsight(:final days) => l10n.reportsInsightStreakAtRisk(days),
       GoalRateInsight(:final percent) => l10n.reportsInsightGoalRate(percent),
-      LowCompletionInsight(:final percent) =>
-        l10n.reportsInsightLowCompletion(percent),
+      LowCompletionInsight(:final percent) => l10n.reportsInsightLowCompletion(
+        percent,
+      ),
     };
   }
 

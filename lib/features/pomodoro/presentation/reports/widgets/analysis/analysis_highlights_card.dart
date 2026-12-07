@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../../core/extensions/context_extensions.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
@@ -20,7 +19,10 @@ class AnalysisHighlightsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final tiles = <(String, String)>[
-      (l10n.reportsFocusTime, ReportTexts.duration(context, summary.totalMinutes)),
+      (
+        l10n.reportsFocusTime,
+        ReportTexts.duration(context, summary.totalMinutes),
+      ),
       (l10n.reportsHlSessions, '${summary.sessions}'),
       (
         l10n.reportsHlAvgSession,

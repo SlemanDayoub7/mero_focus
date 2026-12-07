@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../../core/extensions/context_extensions.dart';
 import '../../../../../core/l10n/l10n_context.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../export/export_data.dart';
@@ -62,7 +61,10 @@ class OverviewSection extends ConsumerWidget {
           ],
           hourLabelOf: (h) => hourLabel(context.l10n, h),
         );
-        final goalLabel = ReportTexts.duration(context, preferences.dailyGoalMinutes);
+        final goalLabel = ReportTexts.duration(
+          context,
+          preferences.dailyGoalMinutes,
+        );
         final periodSubtitle = period == ReportPeriod.allTime
             ? context.l10n.reportsLast30Days
             : periodTitle(context, period, cursor, now);
@@ -89,21 +91,25 @@ class OverviewSection extends ConsumerWidget {
                     children: [
                       Expanded(
                         child: MetricTile(
-                          value: (data.allTime.inMinutes / 60).toStringAsFixed(1),
+                          value: (data.allTime.inMinutes / 60).toStringAsFixed(
+                            1,
+                          ),
                           label: context.l10n.reportsTotalFocusHours,
                           accentColor: context.rc.accent,
                         ),
                       ),
                       Expanded(
                         child: MetricTile(
-                          value: (data.weekTotal.inMinutes / 60).toStringAsFixed(1),
+                          value: (data.weekTotal.inMinutes / 60)
+                              .toStringAsFixed(1),
                           label: context.l10n.reportsWeekFocusHours,
                           accentColor: context.rc.accent,
                         ),
                       ),
                       Expanded(
                         child: MetricTile(
-                          value: (data.todayTotal.inMinutes / 60).toStringAsFixed(1),
+                          value: (data.todayTotal.inMinutes / 60)
+                              .toStringAsFixed(1),
                           label: context.l10n.reportsTodayFocusHours,
                           accentColor: context.rc.accent,
                         ),
@@ -144,7 +150,10 @@ class OverviewSection extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  PeriodSelectorBar(selected: period, onChanged: onPeriodChanged),
+                  PeriodSelectorBar(
+                    selected: period,
+                    onChanged: onPeriodChanged,
+                  ),
                   if (period != ReportPeriod.allTime) ...[
                     const SizedBox(height: AppSpacing.sm),
                     PeriodNavigatorRow(
@@ -161,7 +170,8 @@ class OverviewSection extends ConsumerWidget {
                       Expanded(
                         child: SubStatBox(
                           title: context.l10n.reportsFocusTime,
-                          value: ReportTexts.duration(context, 
+                          value: ReportTexts.duration(
+                            context,
                             data.periodDuration.inMinutes,
                           ),
                           subtitle: data.deltaPercent == null
@@ -174,7 +184,9 @@ class OverviewSection extends ConsumerWidget {
                       Expanded(
                         child: SubStatBox(
                           title: context.l10n.reportsGoalAchievement,
-                          value: data.goalPct == null ? '—' : '${data.goalPct}%',
+                          value: data.goalPct == null
+                              ? '—'
+                              : '${data.goalPct}%',
                           subtitle: data.goalPct == null
                               ? context.l10n.reportsGoalPerDay(goalLabel)
                               : context.l10n.reportsDaysAndGoal(

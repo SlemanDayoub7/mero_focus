@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../../core/extensions/context_extensions.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
@@ -98,9 +97,18 @@ class _ActivityCalendarCardState extends State<ActivityCalendarCard> {
           spacing: AppSpacing.sm,
           runSpacing: 4,
           children: [
-            InlineStatPill(label: context.l10n.reportsFocusDays, value: '$focusDays'),
-            InlineStatPill(label: context.l10n.reportsGoalDays, value: '$goalDays'),
-            InlineStatPill(label: context.l10n.reportsAchievementRate, value: '$rate%'),
+            InlineStatPill(
+              label: context.l10n.reportsFocusDays,
+              value: '$focusDays',
+            ),
+            InlineStatPill(
+              label: context.l10n.reportsGoalDays,
+              value: '$goalDays',
+            ),
+            InlineStatPill(
+              label: context.l10n.reportsAchievementRate,
+              value: '$rate%',
+            ),
           ],
         ),
         const SizedBox(height: AppSpacing.md),
@@ -108,12 +116,10 @@ class _ActivityCalendarCardState extends State<ActivityCalendarCard> {
           month: _month,
           dailyGoalSeconds: widget.dailyGoalSeconds,
           secondsByDay: byDay,
-          onPreviousMonth: () => setState(
-            () => _month = DateTime(_month.year, _month.month - 1),
-          ),
-          onNextMonth: () => setState(
-            () => _month = DateTime(_month.year, _month.month + 1),
-          ),
+          onPreviousMonth: () =>
+              setState(() => _month = DateTime(_month.year, _month.month - 1)),
+          onNextMonth: () =>
+              setState(() => _month = DateTime(_month.year, _month.month + 1)),
           onDayTap: widget.onDayTap,
         ),
       ],
@@ -133,7 +139,10 @@ class _ActivityCalendarCardState extends State<ActivityCalendarCard> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ChoicePills<bool>(
-          items: [(false, context.l10n.reportsFocusDays), (true, context.l10n.reportsGoalDays)],
+          items: [
+            (false, context.l10n.reportsFocusDays),
+            (true, context.l10n.reportsGoalDays),
+          ],
           selected: _goalOnly,
           onChanged: (v) => setState(() => _goalOnly = v),
         ),

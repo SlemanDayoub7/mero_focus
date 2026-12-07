@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../../core/extensions/context_extensions.dart';
 import '../../../../../core/l10n/l10n_context.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../export/capture_png.dart';
@@ -26,7 +25,8 @@ class ReportImagePreviewPage extends ConsumerStatefulWidget {
       _ReportImagePreviewPageState();
 }
 
-class _ReportImagePreviewPageState extends ConsumerState<ReportImagePreviewPage> {
+class _ReportImagePreviewPageState
+    extends ConsumerState<ReportImagePreviewPage> {
   final _boundaryKey = GlobalKey();
   bool _busy = false;
 

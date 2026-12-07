@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../../../../core/extensions/context_extensions.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
@@ -108,7 +107,10 @@ class _TrendChartState extends State<TrendChart> {
                             horizontal: points.length > 20 ? 1 : 2,
                           ),
                           child: FractionallySizedBox(
-                            heightFactor: (points[i].$2 / maxValue).clamp(0.015, 1.0),
+                            heightFactor: (points[i].$2 / maxValue).clamp(
+                              0.015,
+                              1.0,
+                            ),
                             alignment: Alignment.bottomCenter,
                             child: Container(
                               decoration: BoxDecoration(
@@ -116,7 +118,9 @@ class _TrendChartState extends State<TrendChart> {
                                     ? context.rc.cardElevated
                                     : (selected == null || selected == i
                                           ? widget.barColor
-                                          : widget.barColor.withValues(alpha: 0.45)),
+                                          : widget.barColor.withValues(
+                                              alpha: 0.45,
+                                            )),
                                 borderRadius: const BorderRadius.vertical(
                                   top: Radius.circular(4),
                                 ),
@@ -132,7 +136,8 @@ class _TrendChartState extends State<TrendChart> {
                 Positioned(
                   left: 0,
                   right: 0,
-                  bottom: TrendChart._height * (goal / maxValue).clamp(0.0, 1.0),
+                  bottom:
+                      TrendChart._height * (goal / maxValue).clamp(0.0, 1.0),
                   child: SizedBox(
                     height: 1,
                     child: DashedLine(color: context.rc.textMuted),

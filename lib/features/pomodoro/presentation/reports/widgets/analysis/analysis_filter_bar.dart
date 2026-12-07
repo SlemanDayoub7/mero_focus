@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../../core/extensions/context_extensions.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
@@ -73,7 +72,11 @@ class AnalysisFilterBar extends StatelessWidget {
                   for (final l in labels)
                     DropdownMenuItem<String?>(
                       value: l,
-                      child: Text(l, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      child: Text(
+                        l,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                 ],
                 onChanged: onLabelChanged,

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../../core/extensions/context_extensions.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_typography.dart';
 import '../../models/report_period.dart';
@@ -53,7 +52,9 @@ class PeriodSelectorBar extends StatelessWidget {
                     softWrap: false,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.caption.copyWith(
-                      color: selected == item.$1 ? context.rc.text : context.rc.textMuted,
+                      color: selected == item.$1
+                          ? context.rc.text
+                          : context.rc.textMuted,
                       fontWeight: selected == item.$1
                           ? FontWeight.w600
                           : FontWeight.w400,

@@ -3,8 +3,6 @@ import 'dart:math' as math;
 import '../../../domain/entities/focus_session.dart';
 import '../../../domain/entities/session_type.dart';
 
-import 'dart:math' as math;
-
 /// Realistic ~7 months of sessions for trying the reports without real data:
 /// light Fridays, random days off, a guaranteed recent streak, morning and
 /// evening peaks, several labels, a few unfinished sessions and short breaks.
@@ -39,7 +37,13 @@ List<FocusSession> generateDemoSessions({
       final completed = random.nextDouble() > 0.12;
       final actual = completed
           ? planned
-          : math.max(1, math.min(planned, (planned * (0.3 + random.nextDouble() * 0.5)).round()));
+          : math.max(
+              1,
+              math.min(
+                planned,
+                (planned * (0.3 + random.nextDouble() * 0.5)).round(),
+              ),
+            );
       final label = random.nextDouble() < 0.08
           ? ''
           : labels[(day.day + i + random.nextInt(2)) % labels.length];

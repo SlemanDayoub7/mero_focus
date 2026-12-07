@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../../core/extensions/context_extensions.dart';
 import '../../../../../core/l10n/l10n_context.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/theme/app_typography.dart';
@@ -83,7 +82,11 @@ class _YearReviewPageState extends ConsumerState<YearReviewPage> {
         ),
         const SizedBox(height: AppSpacing.sm),
         if (review.sessions == 0 && review.totalMinutes == 0)
-          ReportCard(child: EmptyDataBox(label: context.l10n.reportsYearReviewNoSessions(_year)))
+          ReportCard(
+            child: EmptyDataBox(
+              label: context.l10n.reportsYearReviewNoSessions(_year),
+            ),
+          )
         else ...[
           ReportCard(
             child: Column(
@@ -147,7 +150,10 @@ class _YearReviewPageState extends ConsumerState<YearReviewPage> {
                   _FactRow(
                     icon: Icons.calendar_month_outlined,
                     label: context.l10n.reportsBusiestMonth,
-                    value: monthName(context.reportLocale, review.busiestMonth!),
+                    value: monthName(
+                      context.reportLocale,
+                      review.busiestMonth!,
+                    ),
                   ),
                 if (review.favoriteHour != null)
                   _FactRow(
@@ -172,7 +178,11 @@ class _YearReviewPageState extends ConsumerState<YearReviewPage> {
 }
 
 class _FactRow extends StatelessWidget {
-  const _FactRow({required this.icon, required this.label, required this.value});
+  const _FactRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
 
   final IconData icon;
   final String label;

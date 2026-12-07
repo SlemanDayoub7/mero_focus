@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../../core/extensions/context_extensions.dart';
 import '../../../../../core/l10n/l10n_context.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/theme/app_typography.dart';
@@ -155,14 +154,26 @@ class _SessionHistoryPageState extends ConsumerState<SessionHistoryPage> {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
             children: [
-              _chip(context.l10n.reportsAll, _type == _TypeFilter.all,
-                  () => setState(() => _type = _TypeFilter.all)),
-              _chip(context.l10n.reportsFilterFocus, _type == _TypeFilter.focus,
-                  () => setState(() => _type = _TypeFilter.focus)),
-              _chip(context.l10n.reportsFilterBreak, _type == _TypeFilter.breaks,
-                  () => setState(() => _type = _TypeFilter.breaks)),
-              _chip(context.l10n.reportsFilterUnfinished, _onlyUnfinished,
-                  () => setState(() => _onlyUnfinished = !_onlyUnfinished)),
+              _chip(
+                context.l10n.reportsAll,
+                _type == _TypeFilter.all,
+                () => setState(() => _type = _TypeFilter.all),
+              ),
+              _chip(
+                context.l10n.reportsFilterFocus,
+                _type == _TypeFilter.focus,
+                () => setState(() => _type = _TypeFilter.focus),
+              ),
+              _chip(
+                context.l10n.reportsFilterBreak,
+                _type == _TypeFilter.breaks,
+                () => setState(() => _type = _TypeFilter.breaks),
+              ),
+              _chip(
+                context.l10n.reportsFilterUnfinished,
+                _onlyUnfinished,
+                () => setState(() => _onlyUnfinished = !_onlyUnfinished),
+              ),
               for (final label in labels.take(12))
                 _chip(
                   label.isEmpty ? l10n.reportUntitled : label,
@@ -191,7 +202,11 @@ class _SessionHistoryPageState extends ConsumerState<SessionHistoryPage> {
         ),
         Expanded(
           child: rows.isEmpty
-              ? Center(child: EmptyDataBox(label: context.l10n.reportsNoMatchingSessions))
+              ? Center(
+                  child: EmptyDataBox(
+                    label: context.l10n.reportsNoMatchingSessions,
+                  ),
+                )
               : ListView.builder(
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.md,

@@ -4,7 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../domain/entities/focus_session.dart';
 import '../../domain/entities/planner_preferences.dart';
@@ -87,7 +86,9 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
                 itemBuilder: (_) => [
                   PopupMenuItem(
                     value: 'demo',
-                    child: Text(demoOn ? 'Demo data: turn off' : 'Demo data: turn on'),
+                    child: Text(
+                      demoOn ? 'Demo data: turn off' : 'Demo data: turn on',
+                    ),
                   ),
                 ],
               ),
@@ -98,7 +99,10 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
             labelColor: context.rc.text,
             unselectedLabelColor: context.rc.textMuted,
             labelPadding: const EdgeInsets.symmetric(horizontal: 4),
-            labelStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+            labelStyle: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+            ),
             tabs: [
               Tab(text: context.l10n.reportsTabOverview),
               Tab(text: context.l10n.reportsTabActivity),

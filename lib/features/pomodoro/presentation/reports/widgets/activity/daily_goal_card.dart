@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../../../core/extensions/context_extensions.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
@@ -33,7 +32,10 @@ class DailyGoalCard extends StatelessWidget {
         ? 0.0
         : math.min(1.0, todaySeconds / goalSeconds);
     final reached = goalSeconds > 0 && todaySeconds >= goalSeconds;
-    final remainingMinutes = math.max(0, ((goalSeconds - todaySeconds) / 60).ceil());
+    final remainingMinutes = math.max(
+      0,
+      ((goalSeconds - todaySeconds) / 60).ceil(),
+    );
     final color = reached ? context.rc.success : context.rc.accent;
 
     return ReportCard(

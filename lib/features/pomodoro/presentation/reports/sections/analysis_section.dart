@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../core/extensions/context_extensions.dart';
 import '../../../../../core/l10n/l10n_context.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../domain/stats/day_math.dart';
@@ -38,14 +37,17 @@ class _AnalysisSectionState extends State<AnalysisSection> {
           now: DateTime.now(),
         );
         final today = analytics.today;
-        final from = _rangeDays == 0 ? allTimeFrom : addDays(today, -(_rangeDays - 1));
+        final from = _rangeDays == 0
+            ? allTimeFrom
+            : addDays(today, -(_rangeDays - 1));
         final to = addDays(today, 1);
         final labels = analytics.labelsByUsage();
         final selected = labels.contains(_label) ? _label : null;
         final labelSet = selected == null ? null : {selected};
 
-        final distribution = analytics.stats.secondsByLabel(from, to).entries.toList()
-          ..sort((a, b) => b.value.compareTo(a.value));
+        final distribution =
+            analytics.stats.secondsByLabel(from, to).entries.toList()
+              ..sort((a, b) => b.value.compareTo(a.value));
 
         return ListView(
           padding: const EdgeInsets.all(AppSpacing.md),

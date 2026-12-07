@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../../core/extensions/context_extensions.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
@@ -21,11 +20,7 @@ class InfoButton extends StatelessWidget {
     return IconButton(
       visualDensity: VisualDensity.compact,
       tooltip: context.l10n.reportsInfoTooltip,
-      icon: Icon(
-        Icons.info_outline,
-        size: 20,
-        color: context.rc.textMuted,
-      ),
+      icon: Icon(Icons.info_outline, size: 20, color: context.rc.textMuted),
       onPressed: () => showInfoSheet(
         context,
         title: title,

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../core/extensions/context_extensions.dart';
 import '../../../../../core/l10n/l10n_context.dart';
 import '../../../domain/entities/focus_session.dart';
 import '../../../domain/stats/focus_analytics.dart';
@@ -39,8 +38,12 @@ String buildShareText({
     );
   }
   if (items.contains(ExportItem.streak)) {
-    lines.add(l10n.reportsShareCurrentStreak(l10n.reportsDays(data.streak.current)));
-    lines.add(l10n.reportsShareLongestStreak(l10n.reportsDays(data.streak.longest)));
+    lines.add(
+      l10n.reportsShareCurrentStreak(l10n.reportsDays(data.streak.current)),
+    );
+    lines.add(
+      l10n.reportsShareLongestStreak(l10n.reportsDays(data.streak.longest)),
+    );
   }
   if (items.contains(ExportItem.achievements)) {
     lines.add(l10n.reportsShareHours(data.hours.toStringAsFixed(1)));
@@ -116,10 +119,12 @@ String buildDailyCsv({
       if (items.contains(ExportItem.achievements))
         (cumulative[day] ?? 0).toStringAsFixed(2),
       if (withLabels)
-        escape({
-          for (final s in sessions)
-            if (s.label.isNotEmpty) s.label,
-        }.join(' | ')),
+        escape(
+          {
+            for (final s in sessions)
+              if (s.label.isNotEmpty) s.label,
+          }.join(' | '),
+        ),
     ];
     rows.add(cells.join(','));
   }

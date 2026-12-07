@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../../core/extensions/context_extensions.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
@@ -92,19 +91,10 @@ class _InsightRow extends StatelessWidget {
         currentMinutes >= previousMinutes
             ? (Icons.timer_outlined, context.rc.success)
             : (Icons.timer_outlined, context.rc.warning),
-      StreakInsight() => (
-        Icons.local_fire_department,
-        context.rc.warning,
-      ),
-      StreakAtRiskInsight() => (
-        Icons.local_fire_department,
-        context.rc.accent,
-      ),
+      StreakInsight() => (Icons.local_fire_department, context.rc.warning),
+      StreakAtRiskInsight() => (Icons.local_fire_department, context.rc.accent),
       GoalRateInsight() => (Icons.flag_outlined, context.rc.success),
-      LowCompletionInsight() => (
-        Icons.info_outline,
-        context.rc.warning,
-      ),
+      LowCompletionInsight() => (Icons.info_outline, context.rc.warning),
     };
   }
 }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../../core/extensions/context_extensions.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
@@ -174,7 +173,11 @@ class _TrackRow extends StatelessWidget {
               ),
               Text(
                 context.l10n.reportsTopLevel(
-                  ReportTexts.trackValue(context, track.id, '${track.tiers.last}'),
+                  ReportTexts.trackValue(
+                    context,
+                    track.id,
+                    '${track.tiers.last}',
+                  ),
                 ),
                 style: muted,
               ),
