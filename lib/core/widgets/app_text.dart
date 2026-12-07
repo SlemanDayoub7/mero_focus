@@ -34,28 +34,35 @@ class AppText extends StatelessWidget {
     this.overflow,
   });
 
-  TextStyle _styleFor(AppTextVariant variant, ColorScheme colors) {
+  TextStyle _styleFor(
+    BuildContext context,
+    AppTextVariant variant,
+    ColorScheme colors,
+  ) {
+    final family = AppTypography.familyOf(context);
+    TextStyle styled(TextStyle base, Color color) =>
+        base.copyWith(color: color, fontFamily: family);
     switch (variant) {
       case AppTextVariant.display:
-        return AppTypography.display.copyWith(color: colors.onSurface);
+        return styled(AppTypography.display, colors.onSurface);
       case AppTextVariant.heading:
-        return AppTypography.heading.copyWith(color: colors.onSurface);
+        return styled(AppTypography.heading, colors.onSurface);
       case AppTextVariant.title:
-        return AppTypography.title.copyWith(color: colors.onSurface);
+        return styled(AppTypography.title, colors.onSurface);
       case AppTextVariant.body:
-        return AppTypography.body.copyWith(color: colors.onSurface);
+        return styled(AppTypography.body, colors.onSurface);
       case AppTextVariant.bodyStrong:
-        return AppTypography.bodyStrong.copyWith(color: colors.onSurface);
+        return styled(AppTypography.bodyStrong, colors.onSurface);
       case AppTextVariant.caption:
-        return AppTypography.caption.copyWith(color: colors.onSurfaceVariant);
+        return styled(AppTypography.caption, colors.onSurfaceVariant);
       case AppTextVariant.label:
-        return AppTypography.label.copyWith(color: colors.onSurfaceVariant);
+        return styled(AppTypography.label, colors.onSurfaceVariant);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final style = _styleFor(variant, context.colors);
+    final style = _styleFor(context, variant, context.colors);
     return Text(
       text,
       textAlign: textAlign,

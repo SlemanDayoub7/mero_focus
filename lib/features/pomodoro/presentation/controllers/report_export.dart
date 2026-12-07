@@ -1,7 +1,5 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:typed_data';
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,25 +15,6 @@ import '../../domain/entities/stat_range.dart';
 import '../../domain/stats/pomodoro_stats.dart';
 import '../formatting/duration_labels.dart';
 import 'planner_providers.dart';
-import 'timer_extras_settings.dart';
-
-/// Loads the user's chosen background picture (the same one used behind the
-/// timer) for the PDF, or null when none is set or it can't be read.
-Future<ui.Image?> _loadBackground(String? path) async {
-  if (path == null) return null;
-  try {
-    final file = File(path);
-    if (!await file.exists()) return null;
-    final codec = await ui.instantiateImageCodec(
-      await file.readAsBytes(),
-      targetWidth: 1200,
-    );
-    final frame = await codec.getNextFrame();
-    return frame.image;
-  } catch (_) {
-    return null;
-  }
-}
 
 String _date(DateTime d) => '${d.year}/${d.month}/${d.day}';
 
@@ -91,11 +70,7 @@ Future<void> exportReportPdf(
   );
   messenger.showSnackBar(loading);
 
-  ui.Image? background;
   try {
-    background = await _loadBackground(
-      ref.read(timerExtrasProvider).backgroundPath,
-    );
     final prefs = prefsAsync.value;
     final stats = PomodoroStats(
       sessionsAsync.value,
@@ -184,7 +159,6 @@ Future<void> exportReportPdf(
           ),
       ],
       footer: l10n.appName,
-      background: background,
     );
 
     final png = await ReportImageRenderer.renderPng(data);
@@ -204,7 +178,5 @@ Future<void> exportReportPdf(
     messenger.clearSnackBars();
   } catch (_) {
     showFailure();
-  } finally {
-    background?.dispose();
   }
 }

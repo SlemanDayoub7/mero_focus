@@ -188,6 +188,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tasksEmpty => 'لا توجد مهام في هذا النطاق';
 
   @override
+  String get tasksEmptyHint => 'أضف مهمتك الأولى وابدأ التركيز.';
+
+  @override
+  String get tasksAddTitle => 'إضافة مهمة';
+
+  @override
+  String get tasksPlanTitleToday => 'خطة اليوم';
+
+  @override
+  String get tasksPlanTitleTomorrow => 'خطة الغد';
+
+  @override
+  String get tasksPlanTitleWeek => 'خطة هذا الأسبوع';
+
+  @override
+  String tasksDoneOfTotal(int done, int total) {
+    return '$done من $total منجزة';
+  }
+
+  @override
   String get subjects => 'المهام الثابتة';
 
   @override
@@ -201,6 +221,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subjectsEmpty => 'أضف المهام الثابتة التي تعمل عليها طوال السنة';
+
+  @override
+  String get subjectsManage => 'إدارة';
 
   @override
   String get actionCancel => 'إلغاء';
@@ -248,6 +271,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get taskPick => 'حدد مهمة';
+
+  @override
+  String get taskChoose => 'اختر مهمة';
+
+  @override
+  String get taskChooseHint => 'اربط الجلسة بمهمة';
+
+  @override
+  String get taskNoSubject => 'بدون مادة';
 
   @override
   String get reports => 'التقارير';
@@ -391,21 +423,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get soundEndTimer => 'صوت عند نهاية المؤقت';
-
-  @override
-  String get settingsBackgroundSection => 'صورة الخلفية';
-
-  @override
-  String get backgroundPick => 'اختيار من المعرض';
-
-  @override
-  String get backgroundRemove => 'حذف الصورة';
-
-  @override
-  String get backgroundTimerOnly => 'المؤقت فقط';
-
-  @override
-  String get backgroundTimerAndTasks => 'المؤقت والمهام';
 
   @override
   String get reportDailyGoalEdit => 'الهدف اليومي';
@@ -722,35 +739,946 @@ class AppLocalizationsAr extends AppLocalizations {
   String get accentCopper => 'نحاسي';
 
   @override
-  String get settingsBackgroundReady => 'خلفيات جاهزة';
+  String get accentPeach => 'خوخي فاتح';
 
   @override
-  String get backgroundDawn => 'ضباب الفجر';
+  String get timerStyle => 'نمط المؤقت';
 
   @override
-  String get backgroundOcean => 'هدوء المحيط';
+  String get timerStyleArc => 'قوس';
 
   @override
-  String get backgroundForest => 'ظل الغابة';
+  String get timerStyleBar => 'شريط';
 
   @override
-  String get backgroundRose => 'الكوارتز الوردي';
+  String get characterPlayground => '????? ???????';
 
   @override
-  String get backgroundSlate => 'سماء رمادية';
+  String get characterMoodCalm => '????';
 
   @override
-  String get backgroundSand => 'كثبان رملية';
+  String get characterMoodAlert => '?????';
 
   @override
-  String get backgroundAurora => 'الشفق القطبي';
+  String get characterMoodHappy => '????';
 
   @override
-  String get backgroundNebula => 'السديم';
+  String get characterBlink => '????';
 
   @override
-  String get backgroundReset => 'إعادة إلى الافتراضي';
+  String get characterReact => '?????';
 
   @override
-  String get backgroundCustom => 'من المعرض';
+  String get reportsTabOverview => 'نظرة عامة';
+
+  @override
+  String get reportsTabActivity => 'النشاط';
+
+  @override
+  String get reportsTabAnalysis => 'التحليل';
+
+  @override
+  String get reportsTabAchievements => 'الإنجازات';
+
+  @override
+  String get reportsShareTooltip => 'مشاركة وتصدير';
+
+  @override
+  String get reportsInfoTooltip => 'ما معنى هذا؟';
+
+  @override
+  String get reportsProFeature => 'ميزة Pro';
+
+  @override
+  String get reportsNoData => 'لا توجد بيانات';
+
+  @override
+  String get reportsNotEnoughData => 'لا توجد بيانات كافية بعد';
+
+  @override
+  String get reportsAll => 'الكل';
+
+  @override
+  String get reportsLess => 'أقل';
+
+  @override
+  String get reportsMore => 'أكثر';
+
+  @override
+  String get reportsToday => 'اليوم';
+
+  @override
+  String get reportsLast30Days => 'آخر 30 يومًا';
+
+  @override
+  String get reportsPeriodDay => 'يوميًا';
+
+  @override
+  String get reportsPeriodWeek => 'أسبوعيًا';
+
+  @override
+  String get reportsPeriodMonth => 'شهريًا';
+
+  @override
+  String get reportsPeriodAll => 'الإجمالي';
+
+  @override
+  String get reportsTrendNoData => 'لا توجد بيانات كافية لعرض الاتجاه';
+
+  @override
+  String get reportsDailyGoalLine => 'خط الهدف اليومي';
+
+  @override
+  String get reportsListSeparator => '، ';
+
+  @override
+  String reportsTimeAm(String time) {
+    return '$time ص';
+  }
+
+  @override
+  String reportsTimePm(String time) {
+    return '$time م';
+  }
+
+  @override
+  String reportsDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم',
+      zero: '0 يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportsHoursCount(String hours) {
+    return '$hours ساعة';
+  }
+
+  @override
+  String get reportsTotalFocusHours => 'مجموع وقت التركيز (س)';
+
+  @override
+  String get reportsWeekFocusHours => 'وقت التركيز هذا الأسبوع (س)';
+
+  @override
+  String get reportsTodayFocusHours => 'وقت التركيز اليوم (س)';
+
+  @override
+  String get reportsTotalCompleted => 'مجموع التركيزات المكتملة';
+
+  @override
+  String get reportsWeekCompleted => 'التركيزات المكتملة هذا الأسبوع';
+
+  @override
+  String get reportsTodayCompleted => 'التركيزات المكتملة اليوم';
+
+  @override
+  String get reportsFocusTime => 'وقت التركيز';
+
+  @override
+  String get reportsVsPrevious => 'مقارنة بالفترة السابقة';
+
+  @override
+  String get reportsGoalAchievement => 'تحقيق الهدف';
+
+  @override
+  String reportsGoalPerDay(String goal) {
+    return 'هدف $goal/يوم';
+  }
+
+  @override
+  String reportsDaysAndGoal(String days, String goal) {
+    return '$days • هدف $goal/يوم';
+  }
+
+  @override
+  String get reportsTodayGoalTitle => 'هدف اليوم';
+
+  @override
+  String reportsGoalProgress(String current, String goal) {
+    return '$current من $goal';
+  }
+
+  @override
+  String get reportsGoalReached => 'أحسنت، حققت هدف اليوم';
+
+  @override
+  String reportsGoalRemaining(String duration) {
+    return 'باقي $duration';
+  }
+
+  @override
+  String get reportsEditGoal => 'تعديل الهدف';
+
+  @override
+  String get reportsFocusScore => 'درجة التركيز';
+
+  @override
+  String get reportsScoreInfoTitle => 'كيف تُحسب درجة التركيز؟';
+
+  @override
+  String get reportsScoreIntro =>
+      'الدرجة من 100، وتُحسب من أربعة أشياء بأوزان مختلفة. هذه تفاصيلها بأرقامك أنت:';
+
+  @override
+  String get reportsScoreConsistency => 'الانتظام';
+
+  @override
+  String get reportsScoreCompletion => 'إكمال الجلسات';
+
+  @override
+  String get reportsScoreDepth => 'عمق الجلسات';
+
+  @override
+  String reportsScoreGoalExplain(int percent) {
+    return 'نقارن وقت تركيزك كل يوم بهدفك اليومي ونأخذ المعدل. وصلت إلى $percent% من هدفك في هذه الفترة.';
+  }
+
+  @override
+  String reportsScoreConsistencyExplain(int focus, String total) {
+    return 'عدد الأيام التي ركّزت فيها ولو قليلًا. ركّزت في $focus من أصل $total.';
+  }
+
+  @override
+  String reportsScoreCompletionExplain(int done, int total) {
+    return 'نسبة الجلسات التي أنهيتها للنهاية بدل إيقافها في المنتصف. أنهيت $done من $total جلسة.';
+  }
+
+  @override
+  String reportsScoreDepthExplain(int target, int avg) {
+    return 'متوسط طول جلساتك مقارنةً بـ $target دقيقة. متوسطك $avg دقيقة.';
+  }
+
+  @override
+  String get reportsTipGoal =>
+      'أسرع طريقة لرفع درجتك: قرّب وقتك اليومي من هدفك، أو عدّل الهدف ليناسب يومك.';
+
+  @override
+  String get reportsTipConsistency =>
+      'أسرع طريقة لرفع درجتك: ركّز ولو جلسة قصيرة كل يوم، حتى في الأيام المزدحمة.';
+
+  @override
+  String get reportsTipCompletion =>
+      'أسرع طريقة لرفع درجتك: اختر مدة جلسة أقصر لتُكملها للنهاية.';
+
+  @override
+  String reportsTipDepth(int target) {
+    return 'أسرع طريقة لرفع درجتك: جرّب جلسات بطول $target دقيقة أو أكثر.';
+  }
+
+  @override
+  String get reportsGradeExceptional => 'استثنائي';
+
+  @override
+  String get reportsGradeExcellent => 'ممتاز';
+
+  @override
+  String get reportsGradeGood => 'جيد';
+
+  @override
+  String get reportsGradeOnTrack => 'في الطريق';
+
+  @override
+  String get reportsGradeStart => 'ابدأ بخطوة صغيرة';
+
+  @override
+  String get reportsStreak => 'السلسلة';
+
+  @override
+  String get reportsStreakInfoTitle => 'ما هي السلسلة؟';
+
+  @override
+  String get reportsStreakInfoBody =>
+      'السلسلة هي عدد الأيام المتتالية التي ركّزت فيها ولو جلسة واحدة. اليوم الحالي لا يكسر السلسلة قبل أن ينتهي. \"أيام الهدف\" هي الأيام المتتالية التي وصلت فيها إلى هدفك اليومي.';
+
+  @override
+  String get reportsCurrentStreak => 'السلسلة الحالية';
+
+  @override
+  String get reportsLongestStreak => 'أطول سلسلة';
+
+  @override
+  String get reportsGoalStreak => 'سلسلة الهدف';
+
+  @override
+  String get reportsLongestStreakDays => 'أطول سلسلة (يوم)';
+
+  @override
+  String get reportsCalendar => 'التقويم';
+
+  @override
+  String get reportsMonth => 'شهر';
+
+  @override
+  String get reportsYear => 'سنة';
+
+  @override
+  String get reportsFocusDays => 'أيام التركيز';
+
+  @override
+  String get reportsGoalDays => 'أيام تحقيق الهدف';
+
+  @override
+  String get reportsAchievementRate => 'معدل الإنجاز';
+
+  @override
+  String reportsYearFocusDays(int count, int year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ركّزت $count يوم خلال $year',
+      many: 'ركّزت $count يومًا خلال $year',
+      few: 'ركّزت $count أيام خلال $year',
+      two: 'ركّزت يومين خلال $year',
+      one: 'ركّزت يومًا واحدًا خلال $year',
+      zero: 'لم تركّز في أي يوم خلال $year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportsYearGoalDays(int count, int year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حققت هدفك $count يوم خلال $year',
+      many: 'حققت هدفك $count يومًا خلال $year',
+      few: 'حققت هدفك $count أيام خلال $year',
+      two: 'حققت هدفك يومين خلال $year',
+      one: 'حققت هدفك يومًا واحدًا خلال $year',
+      zero: 'لم تحقق هدفك في أي يوم خلال $year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsPeakHours => 'ساعات الذروة';
+
+  @override
+  String get reportsPeakInfo =>
+      'نجمع كل وقت تركيزك ونوزّعه على ساعات اليوم وأيام الأسبوع، لتعرف متى تكون أكثر إنتاجية. كلما كان اللون أغمق كان تركيزك في ذلك الوقت أكثر.';
+
+  @override
+  String get reportsChip30Days => '30 يومًا';
+
+  @override
+  String get reportsChip90Days => '90 يومًا';
+
+  @override
+  String get reportsAllTasks => 'كل المهام';
+
+  @override
+  String get reportsModeHours => 'الساعات';
+
+  @override
+  String get reportsModeDays => 'الأيام';
+
+  @override
+  String get reportsModeGrid => 'الشبكة';
+
+  @override
+  String reportsPeakSummary(String day, String from, String to) {
+    return 'ذروتك: $day • $from - $to';
+  }
+
+  @override
+  String get reportsTimeDistribution => 'توزيع الوقت';
+
+  @override
+  String reportsTotalOf(String duration) {
+    return 'إجمالي $duration';
+  }
+
+  @override
+  String get reportsCompletedSessions => 'جلسات مكتملة';
+
+  @override
+  String get reportsNoDataThisDay => 'لا توجد بيانات لهذا اليوم';
+
+  @override
+  String get reportsInsightsTitle => 'رؤى مخصّصة لك';
+
+  @override
+  String get reportsInsightsEmpty => 'ركّز عدة أيام لتظهر لك رؤى مخصّصة';
+
+  @override
+  String reportsInsightBestHours(String from, String to) {
+    return 'أفضل وقت لتركيزك بين $from و$to';
+  }
+
+  @override
+  String reportsInsightBestWeekday(String day, String duration) {
+    return 'أكثر أيامك إنتاجية هو $day بمتوسط $duration';
+  }
+
+  @override
+  String reportsInsightWeekUp(int percent) {
+    return 'تركيزك هذا الأسبوع أعلى بنسبة $percent% من نفس الفترة الأسبوع الماضي';
+  }
+
+  @override
+  String reportsInsightWeekDown(int percent) {
+    return 'تركيزك هذا الأسبوع أقل بنسبة $percent% من نفس الفترة الأسبوع الماضي';
+  }
+
+  @override
+  String reportsInsightLonger(String current, String previous) {
+    return 'جلساتك صارت أطول: متوسطها $current بعد أن كان $previous';
+  }
+
+  @override
+  String reportsInsightShorter(String current, String previous) {
+    return 'جلساتك صارت أقصر: متوسطها $current بعد أن كان $previous';
+  }
+
+  @override
+  String reportsInsightStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أنت على سلسلة $count يوم، حافظ عليها',
+      many: 'أنت على سلسلة $count يومًا، حافظ عليها',
+      few: 'أنت على سلسلة $count أيام، حافظ عليها',
+      two: 'أنت على سلسلة يومين، حافظ عليها',
+      one: 'أنت على سلسلة يوم واحد، حافظ عليها',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportsInsightStreakAtRisk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'لم تركّز اليوم بعد. ابدأ جلسة لتحافظ على سلسلة $count يوم',
+      many: 'لم تركّز اليوم بعد. ابدأ جلسة لتحافظ على سلسلة $count يومًا',
+      few: 'لم تركّز اليوم بعد. ابدأ جلسة لتحافظ على سلسلة $count أيام',
+      two: 'لم تركّز اليوم بعد. ابدأ جلسة لتحافظ على سلسلة يومين',
+      one: 'لم تركّز اليوم بعد. ابدأ جلسة لتحافظ على سلسلة يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportsInsightGoalRate(int percent) {
+    return 'حققت هدفك اليومي في $percent% من أيام آخر 30 يومًا';
+  }
+
+  @override
+  String reportsInsightLowCompletion(int percent) {
+    return 'تُكمل $percent% فقط من جلساتك، جرّب جلسات أقصر قليلًا';
+  }
+
+  @override
+  String get reportsTrackHours => 'ساعات التركيز';
+
+  @override
+  String get reportsTrackSessions => 'الجلسات المكتملة';
+
+  @override
+  String get reportsTrackGoalStreak => 'سلسلة تحقيق الهدف';
+
+  @override
+  String get reportsTrackDeep => 'أطول جلسة';
+
+  @override
+  String reportsValueHours(String value) {
+    return '$value ساعة';
+  }
+
+  @override
+  String reportsValueSessions(String value) {
+    return '$value جلسة';
+  }
+
+  @override
+  String reportsValueDays(String value) {
+    return '$value يوم';
+  }
+
+  @override
+  String reportsValueMinutes(String value) {
+    return '$value دقيقة';
+  }
+
+  @override
+  String reportsNextTier(String value) {
+    return 'التالي: $value';
+  }
+
+  @override
+  String get reportsCompleted => 'مكتمل';
+
+  @override
+  String get reportsMaxMedal => 'وصلت إلى أعلى ميدالية';
+
+  @override
+  String get reportsStartJourney => 'ابدأ رحلتك';
+
+  @override
+  String reportsHoursFocusLabel(String hours) {
+    return '$hours ساعة تركيز';
+  }
+
+  @override
+  String reportsNextHoursRemaining(int next, String remaining) {
+    return 'التالي: $next ساعة • باقي $remaining س';
+  }
+
+  @override
+  String reportsBadgeHours(int tier) {
+    return '$tier س';
+  }
+
+  @override
+  String get reportsTier1 => 'مبتدئ';
+
+  @override
+  String get reportsTier2 => 'ملتزم';
+
+  @override
+  String get reportsTier3 => 'محترف';
+
+  @override
+  String get reportsTier4 => 'خبير';
+
+  @override
+  String get reportsTier5 => 'محنّك';
+
+  @override
+  String get reportsTier6 => 'أسطورة';
+
+  @override
+  String get reportsTier7 => 'الألف';
+
+  @override
+  String get reportsSessionHistory => 'سجل الجلسات';
+
+  @override
+  String get reportsSessionHistorySub =>
+      'ابحث في كل جلساتك وصفِّها حسب الوسم والنوع';
+
+  @override
+  String get reportsYearReview => 'ملخص السنة';
+
+  @override
+  String get reportsYearReviewSub => 'أبرز أرقامك وأفضل أيامك خلال السنة';
+
+  @override
+  String get reportsSearchHint => 'ابحث باسم المهمة أو الوسم';
+
+  @override
+  String get reportsFilterFocus => 'تركيز';
+
+  @override
+  String get reportsFilterBreak => 'استراحة';
+
+  @override
+  String get reportsFilterUnfinished => 'غير مكتملة';
+
+  @override
+  String reportsSessionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count جلسة',
+      many: '$count جلسة',
+      few: '$count جلسات',
+      two: 'جلستان',
+      one: 'جلسة واحدة',
+      zero: 'لا جلسات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsNoMatchingSessions => 'لا توجد جلسات مطابقة';
+
+  @override
+  String reportsSessionUnfinished(String time, int percent) {
+    return '$time • غير مكتملة ($percent%)';
+  }
+
+  @override
+  String reportsYearReviewNoSessions(int year) {
+    return 'لا توجد جلسات في $year';
+  }
+
+  @override
+  String reportsYouFocusedDuring(int year) {
+    return 'ركّزت خلال $year';
+  }
+
+  @override
+  String get reportsBestDay => 'أفضل يوم';
+
+  @override
+  String get reportsBusiestMonth => 'أنشط شهر';
+
+  @override
+  String get reportsFavoriteHour => 'ساعتك المفضلة';
+
+  @override
+  String get reportsTopTask => 'أكثر مهمة تركيزًا';
+
+  @override
+  String get reportsShareTitle => 'ملخص تركيزي';
+
+  @override
+  String get reportsChooseFormat => 'اختر الصيغة';
+
+  @override
+  String get reportsFormatText => 'نص';
+
+  @override
+  String get reportsFormatCsv => 'جدول CSV';
+
+  @override
+  String get reportsFormatImage => 'صورة للستوري';
+
+  @override
+  String get reportsWhatToInclude => 'ماذا تريد أن تضمّن؟';
+
+  @override
+  String get reportsItemSummary => 'الملخص العام';
+
+  @override
+  String get reportsItemTopTasks => 'أكثر المهام';
+
+  @override
+  String get reportsCsvHint =>
+      'جدول بالأيام: التاريخ، دقائق التركيز، عدد الجلسات، المكتمل منها.';
+
+  @override
+  String get reportsStoryHint => 'بطاقة بمقاس القصص (9:16) جاهزة للمشاركة.';
+
+  @override
+  String get reportsHideNames => 'إخفاء أسماء المهام';
+
+  @override
+  String get reportsHideNamesHint => 'أسماء المهام قد تكون شخصية';
+
+  @override
+  String get reportsShareTextButton => 'مشاركة النص';
+
+  @override
+  String get reportsShareCsvButton => 'مشاركة الجدول';
+
+  @override
+  String get reportsPreviewStory => 'معاينة القصة';
+
+  @override
+  String get reportsShareImage => 'مشاركة الصورة';
+
+  @override
+  String get reportsImageFailed => 'تعذّر إنشاء الصورة';
+
+  @override
+  String reportsShareTotalFocus(String duration) {
+    return 'إجمالي وقت التركيز: $duration';
+  }
+
+  @override
+  String reportsShareCompleted(int count) {
+    return 'الجلسات المكتملة: $count';
+  }
+
+  @override
+  String reportsShareFocusDays(int count) {
+    return 'أيام التركيز: $count';
+  }
+
+  @override
+  String reportsShareScore(int score) {
+    return 'درجة التركيز (آخر 30 يومًا): $score/100';
+  }
+
+  @override
+  String reportsShareCurrentStreak(String days) {
+    return 'السلسلة الحالية: $days';
+  }
+
+  @override
+  String reportsShareLongestStreak(String days) {
+    return 'أطول سلسلة: $days';
+  }
+
+  @override
+  String reportsShareHours(String hours) {
+    return 'ساعات التركيز: $hours ساعة';
+  }
+
+  @override
+  String reportsShareTopTasks(String tasks) {
+    return 'أكثر المهام تركيزًا: $tasks';
+  }
+
+  @override
+  String get reportsStoryHoursLabel => 'ساعة تركيز';
+
+  @override
+  String get reportsStoryTopTask => 'أكثر ما ركّزت عليه';
+
+  @override
+  String get reportsStorySessions => 'جلسة';
+
+  @override
+  String get reportsTotalLabel => 'الإجمالي';
+
+  @override
+  String get reportsHourOfDay => 'الساعة من اليوم';
+
+  @override
+  String get reportsTrendByHour => 'وقت التركيز حسب ساعات اليوم';
+
+  @override
+  String get reportsTrendByWeekday => 'وقت التركيز حسب أيام الأسبوع';
+
+  @override
+  String get reportsTrendByDate => 'وقت التركيز حسب أيام الشهر';
+
+  @override
+  String get reportsTapForDetails => 'اضغط على عمود لرؤية التفاصيل';
+
+  @override
+  String get reportsRangeWeek => 'آخر 7 أيام';
+
+  @override
+  String get reportsRangeYear => 'آخر سنة';
+
+  @override
+  String get reportsRangeAll => 'كل الوقت';
+
+  @override
+  String get reportsTaskFilter => 'المهمة';
+
+  @override
+  String get reportsPeriodFilter => 'الفترة';
+
+  @override
+  String get reportsAnalysisHighlights => 'أرقام الفترة';
+
+  @override
+  String get reportsHlSessions => 'الجلسات';
+
+  @override
+  String get reportsHlAvgSession => 'متوسط الجلسة';
+
+  @override
+  String get reportsHlAvgActiveDay => 'متوسط اليوم النشط';
+
+  @override
+  String get reportsHlCompletion => 'نسبة الإكمال';
+
+  @override
+  String get reportsDayParts => 'أوقات يومك';
+
+  @override
+  String get reportsPartNight => 'ليلًا (12 ص - 6 ص)';
+
+  @override
+  String get reportsPartMorning => 'صباحًا (6 ص - 12 م)';
+
+  @override
+  String get reportsPartAfternoon => 'بعد الظهر (12 م - 6 م)';
+
+  @override
+  String get reportsPartEvening => 'مساءً (6 م - 12 ص)';
+
+  @override
+  String get reportsModeHoursHint =>
+      'كل عمود يمثّل ساعة من اليوم، ويعرض مجموع تركيزك فيها.';
+
+  @override
+  String get reportsModeDaysHint =>
+      'كل شريط يمثّل يومًا من أيام الأسبوع، ويعرض مجموع تركيزك فيه.';
+
+  @override
+  String get reportsModeGridHint =>
+      'الصفوف أيام الأسبوع والأعمدة ساعات اليوم. كلما كان اللون أغمق زاد تركيزك.';
+
+  @override
+  String get reportsTapCellHint => 'اضغط على خلية لرؤية التفاصيل';
+
+  @override
+  String reportsReadoutHour(String from, String to, String duration) {
+    return '$from - $to: $duration';
+  }
+
+  @override
+  String reportsReadoutCell(
+    String day,
+    String from,
+    String to,
+    String duration,
+  ) {
+    return '$day • $from - $to: $duration';
+  }
+
+  @override
+  String reportsReadoutDay(String day, String duration) {
+    return '$day: $duration';
+  }
+
+  @override
+  String get reportsPeakBadge => 'الذروة';
+
+  @override
+  String reportsShareOfFocus(int percent) {
+    return '$percent% من تركيزك';
+  }
+
+  @override
+  String get reportsFormatFile => 'ملف';
+
+  @override
+  String get reportsImageSize => 'حجم الصورة';
+
+  @override
+  String get reportsSizeStory => 'قصة 9:16';
+
+  @override
+  String get reportsSizePost => 'منشور 4:5';
+
+  @override
+  String get reportsFileHint =>
+      'ملف CSV بصف لكل يوم: التاريخ، ثم أعمدة حسب ما تختاره.';
+
+  @override
+  String get reportsImageHint => 'صورة جاهزة للمشاركة تُبنى من اختيارك.';
+
+  @override
+  String get reportsShareFileButton => 'مشاركة الملف';
+
+  @override
+  String get reportsPreviewImage => 'معاينة الصورة';
+
+  @override
+  String get reportsImageTopTasks => 'أكثر المهام تركيزًا';
+
+  @override
+  String get reportsAchievementsInfoTitle => 'كيف تعمل الإنجازات؟';
+
+  @override
+  String reportsAchievementsInfoBody(
+    int hours,
+    int sessions,
+    int streak,
+    int goalStreak,
+    int minutes,
+  ) {
+    return 'لكل إنجاز عدّة مستويات تُفتح تدريجيًا بحسب نشاطك الكلي منذ بدايتك، وليس لفترة محددة. يُحسب تقدّمك تلقائيًا، وكل مستوى جديد يفتح الذي بعده. أعلى ما يمكنك الوصول إليه: $hours ساعة تركيز، و$sessions جلسة مكتملة، وسلسلة $streak يومًا، وسلسلة هدف $goalStreak يومًا، وجلسة واحدة بطول $minutes دقيقة.';
+  }
+
+  @override
+  String reportsTopLevel(String value) {
+    return 'أعلى مستوى: $value';
+  }
+
+  @override
+  String get reportsMedals => 'الميداليات';
+
+  @override
+  String reportsShareGoalDays(int days, int percent) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'حققت هدفك اليومي في $days يوم ($percent%)',
+      many: 'حققت هدفك اليومي في $days يومًا ($percent%)',
+      few: 'حققت هدفك اليومي في $days أيام ($percent%)',
+      two: 'حققت هدفك اليومي في يومين ($percent%)',
+      one: 'حققت هدفك اليومي في يوم واحد ($percent%)',
+      zero: 'لم تحقق هدفك اليومي في أي يوم ($percent%)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportsGoalDaysRatio(int days, int total) {
+    return '$days من $total';
+  }
+
+  @override
+  String get reportsWeeklyGoalTitle => 'الهدف الأسبوعي';
+
+  @override
+  String get reportsSetWeeklyGoalCta => 'حدّد هدفًا أسبوعيًا لتتابع تقدّمك';
+
+  @override
+  String get reportsSetGoalButton => 'تحديد الهدف';
+
+  @override
+  String reportsWeeklyDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'باقي $count يوم',
+      many: 'باقي $count يومًا',
+      few: 'باقي $count أيام',
+      two: 'باقي يومان',
+      one: 'باقي يوم واحد',
+      zero: 'آخر يوم في الأسبوع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsWeeklyOnTrack => 'أنت على المسار الصحيح';
+
+  @override
+  String get reportsWeeklyBehind =>
+      'متأخر قليلًا عن الوتيرة، لكن لا يزال بإمكانك اللحاق';
+
+  @override
+  String get reportsWeeklyDone => 'حققت هدف هذا الأسبوع';
+
+  @override
+  String get reportsWeeklyGoalDialogTitle => 'الهدف الأسبوعي';
+
+  @override
+  String reportsHoursPerWeek(int hours) {
+    return '$hours ساعة في الأسبوع';
+  }
+
+  @override
+  String get reportsSave => 'حفظ';
+
+  @override
+  String get reportsCancel => 'إلغاء';
+
+  @override
+  String get reportsWeeklyReminderToggle => 'تذكير بتقرير الأسبوع';
+
+  @override
+  String get reportsWeeklyReminderHint => 'إشعار كل أسبوع لتراجع تقريرك';
+
+  @override
+  String get reportsWeeklyNotifTitle => 'تقريرك الأسبوعي جاهز';
+
+  @override
+  String get reportsWeeklyNotifBody => 'شاهد كيف كان أسبوعك';
+
+  @override
+  String get reportsLastWeek => 'الأسبوع الماضي';
+
+  @override
+  String get reportsVsWeekBefore => 'مقارنة بالأسبوع الذي قبله';
+
+  @override
+  String reportsReviewBestDay(String day, String duration) {
+    return 'أفضل يوم: $day ($duration)';
+  }
+
+  @override
+  String get reportsReviewNoActivity => 'لا يوجد نشاط في الأسبوع الماضي';
+
+  @override
+  String get reportsShareWeek => 'مشاركة ملخص الأسبوع';
 }

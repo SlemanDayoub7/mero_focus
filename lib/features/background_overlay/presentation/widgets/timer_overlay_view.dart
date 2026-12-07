@@ -59,7 +59,7 @@ class _TimerOverlayViewState extends State<TimerOverlayView> {
     final data = _data;
 
     return Material(
-      color: AppColors.charcoal,
+      color: AppColors.canvas,
       child: Center(
         child: Container(
           padding: const EdgeInsets.symmetric(
@@ -67,9 +67,9 @@ class _TimerOverlayViewState extends State<TimerOverlayView> {
             vertical: AppSpacing.sm,
           ),
           decoration: BoxDecoration(
-            color: AppColors.charcoal,
+            color: AppColors.card,
             borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-            border: Border.all(color: AppColors.iceBlue, width: 1),
+            border: Border.all(color: AppColors.border, width: 1),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -81,7 +81,7 @@ class _TimerOverlayViewState extends State<TimerOverlayView> {
                   tooltip: l10n.timerExitFullscreen,
                   icon: const Icon(Icons.close),
                   iconSize: 24,
-                  color: AppColors.iceBlue,
+                  color: AppColors.accent,
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints.tightFor(
                     width: AppSpacing.minTouchTarget,
@@ -98,13 +98,13 @@ class _TimerOverlayViewState extends State<TimerOverlayView> {
                   Text(
                     data?.phaseLabel ?? l10n.statusLoading,
                     style: AppTypography.caption.copyWith(
-                      color: AppColors.iceBlue,
+                      color: AppColors.accent,
                     ),
                   ),
                   Text(
                     data?.formattedTime ?? '--:--',
                     style: AppTypography.display.copyWith(
-                      color: AppColors.light.onSurface,
+                      color: AppColors.ink,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),

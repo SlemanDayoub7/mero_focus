@@ -43,16 +43,24 @@ dependencies:
   flutter_foreground_task: 10.0.0
   flutter_overlay_window: 1.0.2
 
+  # Ready-made smooth circular progress ring (gradient sweep) for the timer.
+  animated_progress: ^1.0.2
+  # Circular slider/progress used for the ring timer styles.
+  sleek_circular_slider: ^2.1.0
+  # Flip-animated digits for the countdown time.
+  animated_flip_counter: ^0.3.4
+
   # Legacy (migrated feature-by-feature; removed as each feature is rebuilt).
   flutter_bloc: ^9.1.1
   hive: ^2.2.3
   hive_flutter: ^1.1.0
   equatable: ^3.0.0
   audioplayers: ^6.1.0
-  image_picker: ^1.1.2
   home_widget: ^0.9.0
   timezone: ^0.10.0
-
+  share_plus: ^13.3.1
+  sensors_plus: ^7.1.1
+  rive: ^0.14.11
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -71,17 +79,33 @@ flutter:
   uses-material-design: true
   generate: true
   fonts:
-    - family: Cairo
+    - family: IBMPlexSansArabic
       fonts:
-        - asset: assets/fonts/Cairo-Regular.ttf
+        - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
           weight: 400
-        - asset: assets/fonts/Cairo-Medium.ttf
+        - asset: assets/fonts/IBMPlexSansArabic-Medium.ttf
           weight: 500
-        - asset: assets/fonts/Cairo-Bold.ttf
+        - asset: assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSansArabic-Bold.ttf
           weight: 700
+
+    - family: IBMPlexSans
+      fonts:
+        - asset: assets/fonts/IBMPlexSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSans-Bold.ttf
+          weight: 700
+
   assets:
     - assets/images/
-    - assets/images/backgrounds/
-    - assets/fonts/
+    - assets/images/timer/
     - assets/translations/
     - assets/sounds/
+    - assets/audio/teacher/
+    - assets/characters/placeholder/
+

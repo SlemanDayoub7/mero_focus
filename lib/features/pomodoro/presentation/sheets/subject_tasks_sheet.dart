@@ -46,13 +46,12 @@ class _SubjectTasksSheetState extends ConsumerState<SubjectTasksSheet> {
     await ref.read(subtasksProvider.notifier).add(id, name);
   }
 
-  /// Starts focus and shows the timer; the sheet is closed on the way.
+  /// Starts focus and switches to the Timer tab; the sheet is closed on the
+  /// way.
   Future<void> _start({String? subtaskId}) async {
     await prepareFocusForSubject(ref, widget.subject, subtaskId: subtaskId);
     if (!mounted) return;
-    final navigator = Navigator.of(context);
-    navigator.pop();
-    await pushTimerPage(navigator);
+    showTimer(ref, Navigator.of(context));
   }
 
   Future<void> _rename(Subtask subtask) async {

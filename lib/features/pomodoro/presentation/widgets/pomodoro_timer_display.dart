@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mero_focus/core/di/core_providers.dart';
 
-import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/timer_snapshot.dart';
+import '../controllers/timer_style_provider.dart';
+import 'timer_style_view.dart';
 
-/// Transparent circular countdown. The ring fills as the phase progresses;
-/// when [onTap] is set the time is tappable (used to edit the duration). There
-/// is no filled disc or shadow, so the selected app background shows through.
-/// The digits use on-surface ink so they stay readable on both themes.
-class PomodoroTimerDisplay extends StatelessWidget {
+/// Countdown display. The look (gradient ring, arc, spinner or bar, including
+/// the digits) comes from [timerStyleProvider]; this widget only formats the
+/// snapshot, handles the tap and cross-fades between styles. The smooth motion
+/// is provided by the `animated_progress` shapes inside [TimerStyleView].
+class PomodoroTimerDisplay extends ConsumerWidget {
   const PomodoroTimerDisplay({
     super.key,
     required this.snapshot,
@@ -20,11 +22,14 @@ class PomodoroTimerDisplay extends StatelessWidget {
   final TimerSnapshot snapshot;
   final VoidCallback? onTap;
 
-  /// Diameter of the ring; the digits scale with it.
+  /// Diameter of the timer; everything inside scales with it.
   final double size;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final style = ref.watch(timerStyleProvider);
+    final accent = ref.watch(primaryAccentProvider).color;
+
     final totalSeconds = snapshot.remaining.inSeconds;
     final minutes = totalSeconds ~/ 60;
     final seconds = totalSeconds % 60;
@@ -36,51 +41,46 @@ class PomodoroTimerDisplay extends StatelessWidget {
         ? 0.0
         : (snapshot.elapsed.inSeconds / planned).clamp(0.0, 1.0);
 
+    final running = snapshot.status == TimerStatus.running;
+
     final accessibleLabel = onTap == null
         ? time
         : '$time, ${context.l10n.focusPrimaryHint}';
 
-    return Container(
-      width: size,
-      height: size,
-      decoration: const BoxDecoration(shape: BoxShape.circle),
-      padding: EdgeInsets.all(size * 10 / 260),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          SizedBox.expand(
-            child: CircularProgressIndicator(
-              value: progress,
-              strokeWidth: size * 8 / 260,
-              strokeCap: StrokeCap.round,
-              backgroundColor: context.colors.surfaceContainerHighest,
-              color: context.colors.primary,
-            ),
-          ),
-          Semantics(
-            label: accessibleLabel,
-            button: onTap != null,
-            onTap: onTap,
-            child: ExcludeSemantics(
-              child: InkWell(
-                onTap: onTap,
-                customBorder: const CircleBorder(),
-                child: Padding(
-                  padding: EdgeInsets.all(size * 36 / 260),
-                  child: Text(
-                    time,
-                    textAlign: TextAlign.center,
-                    style: AppTypography.display.copyWith(
-                      fontSize: size * 56 / 260,
-                      fontWeight: FontWeight.w600,
-                      color: context.colors.onSurface,
-                    ),
+    return Semantics(
+      label: accessibleLabel,
+      button: onTap != null,
+      onTap: onTap,
+      child: ExcludeSemantics(
+        child: SizedBox.square(
+          dimension: size,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 350),
+                child: TimerStyleView(
+                  key: ValueKey(style),
+                  style: style,
+                  time: time,
+                  progress: progress,
+                  running: running,
+                  accent: accent,
+                  size: size,
+                ),
+              ),
+              Center(
+                child: SizedBox.square(
+                  dimension: size * 0.6,
+                  child: InkWell(
+                    onTap: onTap,
+                    customBorder: const CircleBorder(),
                   ),
                 ),
               ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

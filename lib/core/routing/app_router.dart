@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../features/background_overlay/presentation/pages/background_permissions_page.dart';
 import '../../features/capture/presentation/pages/placeholder_capture_page.dart';
+import '../../features/characters/presentation/character_playground_page.dart';
 import '../../features/pomodoro/presentation/pages/done_tasks_page.dart';
 import '../../features/pomodoro/presentation/pages/pomodoro_timer_page.dart';
-import '../../features/pomodoro/presentation/pages/reports_page.dart';
 import '../../features/pomodoro/presentation/pages/subjects_page.dart';
 import '../../features/pomodoro/presentation/pages/tasks_page.dart';
+import '../../features/pomodoro/presentation/reports/reports_page.dart';
 import '../../features/review/presentation/pages/placeholder_review_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
 
@@ -25,6 +26,7 @@ abstract final class AppRouter {
   static const String review = '/review';
   static const String capture = '/capture';
   static const String settings = '/settings';
+  static const String characterPlayground = '/character-playground';
 
   /// Routes below the root; `/` is owned by `MaterialApp.home`.
   static Map<String, WidgetBuilder> get routes => <String, WidgetBuilder>{
@@ -37,6 +39,7 @@ abstract final class AppRouter {
     review: (_) => const PlaceholderReviewPage(),
     capture: (_) => const PlaceholderCapturePage(),
     settings: (_) => const SettingsPage(),
+    characterPlayground: (_) => const CharacterPlaygroundPage(),
   };
 
   static Future<T?> toBackgroundPermissions<T extends Object?>(
@@ -66,4 +69,8 @@ abstract final class AppRouter {
 
   static Future<T?> toSettings<T extends Object?>(BuildContext context) =>
       Navigator.of(context).pushNamed<T>(settings);
+
+  static Future<T?> toCharacterPlayground<T extends Object?>(
+    BuildContext context,
+  ) => Navigator.of(context).pushNamed<T>(characterPlayground);
 }

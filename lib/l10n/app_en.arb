@@ -122,6 +122,27 @@
   "@tasksSelected": {},
   "tasksEmpty": "No tasks in this range",
   "@tasksEmpty": {},
+  "tasksEmptyHint": "Add your first task and start focusing.",
+  "@tasksEmptyHint": {},
+  "tasksAddTitle": "Add a task",
+  "@tasksAddTitle": {},
+  "tasksPlanTitleToday": "Today's plan",
+  "@tasksPlanTitleToday": {},
+  "tasksPlanTitleTomorrow": "Tomorrow's plan",
+  "@tasksPlanTitleTomorrow": {},
+  "tasksPlanTitleWeek": "This week's plan",
+  "@tasksPlanTitleWeek": {},
+  "tasksDoneOfTotal": "{done} of {total} done",
+  "@tasksDoneOfTotal": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "subjects": "Fixed tasks",
   "@subjects": {},
   "subjectsNew": "New fixed task",
@@ -132,6 +153,8 @@
   "@subjectsNameHint": {},
   "subjectsEmpty": "Add the fixed tasks you work on all year",
   "@subjectsEmpty": {},
+  "subjectsManage": "Manage",
+  "@subjectsManage": {},
   "actionCancel": "Cancel",
   "@actionCancel": {},
   "actionAdd": "Add",
@@ -168,6 +191,12 @@
   "@taskStartFocus": {},
   "taskPick": "Select a task",
   "@taskPick": {},
+  "taskChoose": "Choose a task",
+  "@taskChoose": {},
+  "taskChooseHint": "Link this session to a task",
+  "@taskChooseHint": {},
+  "taskNoSubject": "No subject",
+  "@taskNoSubject": {},
   "reports": "Reports",
   "@reports": {},
   "reportsPomodoro": "Pomodoro report",
@@ -311,16 +340,6 @@
   "@soundCafe": {},
   "soundEndTimer": "Sound at the end of the timer",
   "@soundEndTimer": {},
-  "settingsBackgroundSection": "Background image",
-  "@settingsBackgroundSection": {},
-  "backgroundPick": "Choose from gallery",
-  "@backgroundPick": {},
-  "backgroundRemove": "Remove image",
-  "@backgroundRemove": {},
-  "backgroundTimerOnly": "Timer only",
-  "@backgroundTimerOnly": {},
-  "backgroundTimerAndTasks": "Timer and tasks",
-  "@backgroundTimerAndTasks": {},
   "reportDailyGoalEdit": "Daily goal",
   "@reportDailyGoalEdit": {},
   "reportStreak": "Day streak",
@@ -559,26 +578,746 @@
   "@accentSlate": {},
   "accentCopper": "Copper",
   "@accentCopper": {},
-  "settingsBackgroundReady": "Ready backgrounds",
-  "@settingsBackgroundReady": {},
-  "backgroundDawn": "Dawn mist",
-  "@backgroundDawn": {},
-  "backgroundOcean": "Ocean calm",
-  "@backgroundOcean": {},
-  "backgroundForest": "Forest shade",
-  "@backgroundForest": {},
-  "backgroundRose": "Rose quartz",
-  "@backgroundRose": {},
-  "backgroundSlate": "Slate sky",
-  "@backgroundSlate": {},
-  "backgroundSand": "Sand dune",
-  "@backgroundSand": {},
-  "backgroundAurora": "Aurora",
-  "@backgroundAurora": {},
-  "backgroundNebula": "Nebula",
-  "@backgroundNebula": {},
-  "backgroundReset": "Reset to default",
-  "@backgroundReset": {},
-  "backgroundCustom": "From gallery",
-  "@backgroundCustom": {}
+  "accentPeach": "Peach",
+  "@accentPeach": {},
+  "timerStyle": "Timer style",
+  "@timerStyle": {},
+  "timerStyleArc": "Arc",
+  "@timerStyleArc": {},
+  "timerStyleBar": "Bar",
+  "@timerStyleBar": {},
+  "characterPlayground": "Character playground",
+  "@characterPlayground": {},
+  "characterMoodCalm": "Calm",
+  "@characterMoodCalm": {},
+  "characterMoodAlert": "Alert",
+  "@characterMoodAlert": {},
+  "characterMoodHappy": "Happy",
+  "@characterMoodHappy": {},
+  "characterBlink": "Blink",
+  "@characterBlink": {},
+  "characterReact": "React",
+  "@characterReact": {},
+  "reportsTabOverview": "Overview",
+  "reportsTabActivity": "Activity",
+  "reportsTabAnalysis": "Analysis",
+  "reportsTabAchievements": "Achievements",
+  "reportsShareTooltip": "Share & export",
+  "reportsInfoTooltip": "What does this mean?",
+  "reportsProFeature": "Pro feature",
+  "reportsNoData": "No data",
+  "reportsNotEnoughData": "Not enough data yet",
+  "reportsAll": "All",
+  "reportsLess": "Less",
+  "reportsMore": "More",
+  "reportsToday": "Today",
+  "reportsLast30Days": "Last 30 days",
+  "reportsPeriodDay": "Daily",
+  "reportsPeriodWeek": "Weekly",
+  "reportsPeriodMonth": "Monthly",
+  "reportsPeriodAll": "All time",
+  "reportsTrendNoData": "Not enough data to show the trend",
+  "reportsDailyGoalLine": "Daily goal line",
+  "reportsListSeparator": ", ",
+  "reportsTimeAm": "{time} AM",
+  "@reportsTimeAm": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsTimePm": "{time} PM",
+  "@reportsTimePm": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@reportsDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsHoursCount": "{hours} hours",
+  "@reportsHoursCount": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsTotalFocusHours": "Total focus time (h)",
+  "reportsWeekFocusHours": "Focus time this week (h)",
+  "reportsTodayFocusHours": "Focus time today (h)",
+  "reportsTotalCompleted": "Total completed focus sessions",
+  "reportsWeekCompleted": "Completed focus sessions this week",
+  "reportsTodayCompleted": "Completed focus sessions today",
+  "reportsFocusTime": "Focus time",
+  "reportsVsPrevious": "vs previous period",
+  "reportsGoalAchievement": "Goal achievement",
+  "reportsGoalPerDay": "Goal {goal}/day",
+  "@reportsGoalPerDay": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsDaysAndGoal": "{days} • goal {goal}/day",
+  "@reportsDaysAndGoal": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsTodayGoalTitle": "Today’s goal",
+  "reportsGoalProgress": "{current} of {goal}",
+  "@reportsGoalProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsGoalReached": "Well done, you hit today’s goal",
+  "reportsGoalRemaining": "{duration} to go",
+  "@reportsGoalRemaining": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsEditGoal": "Edit goal",
+  "reportsFocusScore": "Focus score",
+  "reportsScoreInfoTitle": "How is the focus score calculated?",
+  "reportsScoreIntro": "The score is out of 100 and is made of four parts with different weights. Here they are, with your own numbers:",
+  "reportsScoreConsistency": "Consistency",
+  "reportsScoreCompletion": "Session completion",
+  "reportsScoreDepth": "Session depth",
+  "reportsScoreGoalExplain": "We compare your focus time each day with your daily goal and take the average. You reached {percent}% of your goal in this period.",
+  "@reportsScoreGoalExplain": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsScoreConsistencyExplain": "How many days you focused, even a little. You focused on {focus} out of {total}.",
+  "@reportsScoreConsistencyExplain": {
+    "placeholders": {
+      "focus": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsScoreCompletionExplain": "The share of sessions you finished instead of stopping halfway. You finished {done} of {total} sessions.",
+  "@reportsScoreCompletionExplain": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsScoreDepthExplain": "Your average session length compared with {target} minutes. Your average is {avg} minutes.",
+  "@reportsScoreDepthExplain": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      },
+      "avg": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsTipGoal": "Fastest way to raise your score: get your daily time closer to your goal, or adjust the goal to fit your day.",
+  "reportsTipConsistency": "Fastest way to raise your score: focus for at least one short session every day, even on busy days.",
+  "reportsTipCompletion": "Fastest way to raise your score: pick a shorter session length so you finish it.",
+  "reportsTipDepth": "Fastest way to raise your score: try sessions of {target} minutes or more.",
+  "@reportsTipDepth": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsGradeExceptional": "Exceptional",
+  "reportsGradeExcellent": "Excellent",
+  "reportsGradeGood": "Good",
+  "reportsGradeOnTrack": "On track",
+  "reportsGradeStart": "Start with one small step",
+  "reportsStreak": "Streak",
+  "reportsStreakInfoTitle": "What is a streak?",
+  "reportsStreakInfoBody": "A streak is the number of consecutive days you focused, even for a single session. Today doesn’t break your streak until it ends. “Goal streak” counts consecutive days you reached your daily goal.",
+  "reportsCurrentStreak": "Current streak",
+  "reportsLongestStreak": "Longest streak",
+  "reportsGoalStreak": "Goal streak",
+  "reportsLongestStreakDays": "Longest streak (days)",
+  "reportsCalendar": "Calendar",
+  "reportsMonth": "Month",
+  "reportsYear": "Year",
+  "reportsFocusDays": "Focus days",
+  "reportsGoalDays": "Goal days",
+  "reportsAchievementRate": "Success rate",
+  "reportsYearFocusDays": "{count, plural, =0{You didn’t focus on any day in {year}} =1{You focused on 1 day in {year}} other{You focused on {count} days in {year}}}",
+  "@reportsYearFocusDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsYearGoalDays": "{count, plural, =0{You didn’t hit your goal on any day in {year}} =1{You hit your goal on 1 day in {year}} other{You hit your goal on {count} days in {year}}}",
+  "@reportsYearGoalDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsPeakHours": "Peak hours",
+  "reportsPeakInfo": "We add up all your focus time and spread it across the hours of the day and the days of the week, so you can see when you are most productive. The darker the color, the more you focused at that time.",
+  "reportsChip30Days": "30 days",
+  "reportsChip90Days": "90 days",
+  "reportsAllTasks": "All tasks",
+  "reportsModeHours": "Hours",
+  "reportsModeDays": "Days",
+  "reportsModeGrid": "Grid",
+  "reportsPeakSummary": "Your peak: {day} • {from} – {to}",
+  "@reportsPeakSummary": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsTimeDistribution": "Time distribution",
+  "reportsTotalOf": "Total {duration}",
+  "@reportsTotalOf": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsCompletedSessions": "Completed sessions",
+  "reportsNoDataThisDay": "No data for this day",
+  "reportsInsightsTitle": "Insights for you",
+  "reportsInsightsEmpty": "Focus for a few days to see personalised insights",
+  "reportsInsightBestHours": "You focus best between {from} and {to}",
+  "@reportsInsightBestHours": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsInsightBestWeekday": "Your most productive day is {day}, averaging {duration}",
+  "@reportsInsightBestWeekday": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsInsightWeekUp": "Your focus this week is {percent}% higher than the same stretch last week",
+  "@reportsInsightWeekUp": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsInsightWeekDown": "Your focus this week is {percent}% lower than the same stretch last week",
+  "@reportsInsightWeekDown": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsInsightLonger": "Your sessions got longer: now averaging {current}, up from {previous}",
+  "@reportsInsightLonger": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsInsightShorter": "Your sessions got shorter: now averaging {current}, down from {previous}",
+  "@reportsInsightShorter": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsInsightStreak": "{count, plural, =1{You’re on a 1-day streak, keep it going} other{You’re on a {count}-day streak, keep it going}}",
+  "@reportsInsightStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsInsightStreakAtRisk": "{count, plural, =1{You haven’t focused today. Start a session to keep your 1-day streak} other{You haven’t focused today. Start a session to keep your {count}-day streak}}",
+  "@reportsInsightStreakAtRisk": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsInsightGoalRate": "You hit your daily goal on {percent}% of the last 30 days",
+  "@reportsInsightGoalRate": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsInsightLowCompletion": "You finish only {percent}% of your sessions, try slightly shorter ones",
+  "@reportsInsightLowCompletion": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsTrackHours": "Focus hours",
+  "reportsTrackSessions": "Completed sessions",
+  "reportsTrackGoalStreak": "Goal streak",
+  "reportsTrackDeep": "Longest session",
+  "reportsValueHours": "{value} hours",
+  "@reportsValueHours": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsValueSessions": "{value} sessions",
+  "@reportsValueSessions": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsValueDays": "{value} days",
+  "@reportsValueDays": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsValueMinutes": "{value} minutes",
+  "@reportsValueMinutes": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsNextTier": "Next: {value}",
+  "@reportsNextTier": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsCompleted": "Completed",
+  "reportsMaxMedal": "You’ve reached the top medal",
+  "reportsStartJourney": "Start your journey",
+  "reportsHoursFocusLabel": "{hours} focus hours",
+  "@reportsHoursFocusLabel": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsNextHoursRemaining": "Next: {next} h • {remaining} h to go",
+  "@reportsNextHoursRemaining": {
+    "placeholders": {
+      "next": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsBadgeHours": "{tier} h",
+  "@reportsBadgeHours": {
+    "placeholders": {
+      "tier": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsTier1": "Beginner",
+  "reportsTier2": "Committed",
+  "reportsTier3": "Pro",
+  "reportsTier4": "Expert",
+  "reportsTier5": "Veteran",
+  "reportsTier6": "Legend",
+  "reportsTier7": "The Thousand",
+  "reportsSessionHistory": "Session history",
+  "reportsSessionHistorySub": "Search all your sessions and filter by label and type",
+  "reportsYearReview": "Year in review",
+  "reportsYearReviewSub": "Your key numbers and best days of the year",
+  "reportsSearchHint": "Search by task name or label",
+  "reportsFilterFocus": "Focus",
+  "reportsFilterBreak": "Break",
+  "reportsFilterUnfinished": "Unfinished",
+  "reportsSessionCount": "{count, plural, =0{No sessions} =1{1 session} other{{count} sessions}}",
+  "@reportsSessionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsNoMatchingSessions": "No matching sessions",
+  "reportsSessionUnfinished": "{time} • unfinished ({percent}%)",
+  "@reportsSessionUnfinished": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsYearReviewNoSessions": "No sessions in {year}",
+  "@reportsYearReviewNoSessions": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsYouFocusedDuring": "You focused during {year}",
+  "@reportsYouFocusedDuring": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsBestDay": "Best day",
+  "reportsBusiestMonth": "Busiest month",
+  "reportsFavoriteHour": "Favorite hour",
+  "reportsTopTask": "Most focused task",
+  "reportsShareTitle": "My focus summary",
+  "reportsChooseFormat": "Choose a format",
+  "reportsFormatText": "Text",
+  "reportsFormatCsv": "CSV table",
+  "reportsFormatImage": "Story image",
+  "reportsWhatToInclude": "What would you like to include?",
+  "reportsItemSummary": "Overall summary",
+  "reportsItemTopTasks": "Top tasks",
+  "reportsCsvHint": "One row per day: date, focus minutes, sessions and how many were completed.",
+  "reportsStoryHint": "A story-sized (9:16) card, ready to share.",
+  "reportsHideNames": "Hide task names",
+  "reportsHideNamesHint": "Task names can be personal",
+  "reportsShareTextButton": "Share text",
+  "reportsShareCsvButton": "Share table",
+  "reportsPreviewStory": "Preview story",
+  "reportsShareImage": "Share image",
+  "reportsImageFailed": "Couldn’t create the image",
+  "reportsShareTotalFocus": "Total focus time: {duration}",
+  "@reportsShareTotalFocus": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsShareCompleted": "Completed sessions: {count}",
+  "@reportsShareCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsShareFocusDays": "Focus days: {count}",
+  "@reportsShareFocusDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsShareScore": "Focus score (last 30 days): {score}/100",
+  "@reportsShareScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsShareCurrentStreak": "Current streak: {days}",
+  "@reportsShareCurrentStreak": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsShareLongestStreak": "Longest streak: {days}",
+  "@reportsShareLongestStreak": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsShareHours": "Focus hours: {hours}",
+  "@reportsShareHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsShareTopTasks": "Most focused tasks: {tasks}",
+  "@reportsShareTopTasks": {
+    "placeholders": {
+      "tasks": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsStoryHoursLabel": "focus hours",
+  "reportsStoryTopTask": "What you focused on most",
+  "reportsStorySessions": "sessions",
+  "reportsTotalLabel": "Total",
+  "reportsHourOfDay": "Hour of the day",
+  "reportsTrendByHour": "Focus time by hour of the day",
+  "reportsTrendByWeekday": "Focus time by day of the week",
+  "reportsTrendByDate": "Focus time by day of the month",
+  "reportsTapForDetails": "Tap a bar for details",
+  "reportsRangeWeek": "Last 7 days",
+  "reportsRangeYear": "Last year",
+  "reportsRangeAll": "All time",
+  "reportsTaskFilter": "Task",
+  "reportsPeriodFilter": "Period",
+  "reportsAnalysisHighlights": "Key numbers",
+  "reportsHlSessions": "Sessions",
+  "reportsHlAvgSession": "Average session",
+  "reportsHlAvgActiveDay": "Average active day",
+  "reportsHlCompletion": "Completion rate",
+  "reportsDayParts": "Your day, part by part",
+  "reportsPartNight": "Night (12 AM – 6 AM)",
+  "reportsPartMorning": "Morning (6 AM – 12 PM)",
+  "reportsPartAfternoon": "Afternoon (12 PM – 6 PM)",
+  "reportsPartEvening": "Evening (6 PM – 12 AM)",
+  "reportsModeHoursHint": "Each bar is one hour of the day and shows your total focus in that hour.",
+  "reportsModeDaysHint": "Each bar is a day of the week and shows your total focus on that day.",
+  "reportsModeGridHint": "Rows are days of the week and columns are hours of the day. The darker, the more you focused.",
+  "reportsTapCellHint": "Tap a cell for details",
+  "reportsReadoutHour": "{from} – {to}: {duration}",
+  "@reportsReadoutHour": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsReadoutCell": "{day} • {from} – {to}: {duration}",
+  "@reportsReadoutCell": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsReadoutDay": "{day}: {duration}",
+  "@reportsReadoutDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsPeakBadge": "Peak",
+  "reportsShareOfFocus": "{percent}% of your focus",
+  "@reportsShareOfFocus": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsFormatFile": "File",
+  "reportsImageSize": "Image size",
+  "reportsSizeStory": "Story 9:16",
+  "reportsSizePost": "Post 4:5",
+  "reportsFileHint": "A CSV file with one row per day: the date, then columns for what you select.",
+  "reportsImageHint": "A ready-to-share image built from your selection.",
+  "reportsShareFileButton": "Share file",
+  "reportsPreviewImage": "Preview image",
+  "reportsImageTopTasks": "Most focused tasks",
+  "reportsAchievementsInfoTitle": "How do achievements work?",
+  "reportsAchievementsInfoBody": "Every achievement has several levels that unlock as your all-time activity grows, not just for one period. Progress is tracked automatically and each new level unlocks the next. The highest levels you can reach: {hours} focus hours, {sessions} completed sessions, a {streak}-day streak, a {goalStreak}-day goal streak, and one {minutes}-minute session.",
+  "@reportsAchievementsInfoBody": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "sessions": {
+        "type": "int"
+      },
+      "streak": {
+        "type": "int"
+      },
+      "goalStreak": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsTopLevel": "Top level: {value}",
+  "@reportsTopLevel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsMedals": "Medals",
+  "reportsShareGoalDays": "{days, plural, =0{You didn’t hit your daily goal on any day ({percent}%)} =1{You hit your daily goal on 1 day ({percent}%)} other{You hit your daily goal on {days} days ({percent}%)}}",
+  "@reportsShareGoalDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsGoalDaysRatio": "{days} of {total}",
+  "@reportsGoalDaysRatio": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsWeeklyGoalTitle": "Weekly goal",
+  "reportsSetWeeklyGoalCta": "Set a weekly goal to track your progress",
+  "reportsSetGoalButton": "Set goal",
+  "reportsWeeklyDaysLeft": "{count, plural, =0{Last day of the week} =1{1 day left} other{{count} days left}}",
+  "@reportsWeeklyDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsWeeklyOnTrack": "You’re on track",
+  "reportsWeeklyBehind": "A little behind pace, but you can still catch up",
+  "reportsWeeklyDone": "You hit this week’s goal",
+  "reportsWeeklyGoalDialogTitle": "Weekly goal",
+  "reportsHoursPerWeek": "{hours} hours per week",
+  "@reportsHoursPerWeek": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsSave": "Save",
+  "reportsCancel": "Cancel",
+  "reportsWeeklyReminderToggle": "Weekly report reminder",
+  "reportsWeeklyReminderHint": "A notification each week to review your report",
+  "reportsWeeklyNotifTitle": "Your weekly report is ready",
+  "reportsWeeklyNotifBody": "See how your week went",
+  "reportsLastWeek": "Last week",
+  "reportsVsWeekBefore": "vs the week before",
+  "reportsReviewBestDay": "Best day: {day} ({duration})",
+  "@reportsReviewBestDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsReviewNoActivity": "No activity last week",
+  "reportsShareWeek": "Share the week’s summary"
 }

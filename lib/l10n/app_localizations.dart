@@ -446,6 +446,42 @@ abstract class AppLocalizations {
   /// **'No tasks in this range'**
   String get tasksEmpty;
 
+  /// No description provided for @tasksEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first task and start focusing.'**
+  String get tasksEmptyHint;
+
+  /// No description provided for @tasksAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task'**
+  String get tasksAddTitle;
+
+  /// No description provided for @tasksPlanTitleToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s plan'**
+  String get tasksPlanTitleToday;
+
+  /// No description provided for @tasksPlanTitleTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow\'s plan'**
+  String get tasksPlanTitleTomorrow;
+
+  /// No description provided for @tasksPlanTitleWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week\'s plan'**
+  String get tasksPlanTitleWeek;
+
+  /// No description provided for @tasksDoneOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String tasksDoneOfTotal(int done, int total);
+
   /// No description provided for @subjects.
   ///
   /// In en, this message translates to:
@@ -475,6 +511,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add the fixed tasks you work on all year'**
   String get subjectsEmpty;
+
+  /// No description provided for @subjectsManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get subjectsManage;
 
   /// No description provided for @actionCancel.
   ///
@@ -565,6 +607,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select a task'**
   String get taskPick;
+
+  /// No description provided for @taskChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a task'**
+  String get taskChoose;
+
+  /// No description provided for @taskChooseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Link this session to a task'**
+  String get taskChooseHint;
+
+  /// No description provided for @taskNoSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'No subject'**
+  String get taskNoSubject;
 
   /// No description provided for @reports.
   ///
@@ -823,36 +883,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sound at the end of the timer'**
   String get soundEndTimer;
-
-  /// No description provided for @settingsBackgroundSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Background image'**
-  String get settingsBackgroundSection;
-
-  /// No description provided for @backgroundPick.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose from gallery'**
-  String get backgroundPick;
-
-  /// No description provided for @backgroundRemove.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove image'**
-  String get backgroundRemove;
-
-  /// No description provided for @backgroundTimerOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Timer only'**
-  String get backgroundTimerOnly;
-
-  /// No description provided for @backgroundTimerAndTasks.
-  ///
-  /// In en, this message translates to:
-  /// **'Timer and tasks'**
-  String get backgroundTimerAndTasks;
 
   /// No description provided for @reportDailyGoalEdit.
   ///
@@ -1442,71 +1472,1468 @@ abstract class AppLocalizations {
   /// **'Copper'**
   String get accentCopper;
 
-  /// No description provided for @settingsBackgroundReady.
+  /// No description provided for @accentPeach.
   ///
   /// In en, this message translates to:
-  /// **'Ready backgrounds'**
-  String get settingsBackgroundReady;
+  /// **'Peach'**
+  String get accentPeach;
 
-  /// No description provided for @backgroundDawn.
+  /// No description provided for @timerStyle.
   ///
   /// In en, this message translates to:
-  /// **'Dawn mist'**
-  String get backgroundDawn;
+  /// **'Timer style'**
+  String get timerStyle;
 
-  /// No description provided for @backgroundOcean.
+  /// No description provided for @timerStyleArc.
   ///
   /// In en, this message translates to:
-  /// **'Ocean calm'**
-  String get backgroundOcean;
+  /// **'Arc'**
+  String get timerStyleArc;
 
-  /// No description provided for @backgroundForest.
+  /// No description provided for @timerStyleBar.
   ///
   /// In en, this message translates to:
-  /// **'Forest shade'**
-  String get backgroundForest;
+  /// **'Bar'**
+  String get timerStyleBar;
 
-  /// No description provided for @backgroundRose.
+  /// No description provided for @characterPlayground.
   ///
   /// In en, this message translates to:
-  /// **'Rose quartz'**
-  String get backgroundRose;
+  /// **'Character playground'**
+  String get characterPlayground;
 
-  /// No description provided for @backgroundSlate.
+  /// No description provided for @characterMoodCalm.
   ///
   /// In en, this message translates to:
-  /// **'Slate sky'**
-  String get backgroundSlate;
+  /// **'Calm'**
+  String get characterMoodCalm;
 
-  /// No description provided for @backgroundSand.
+  /// No description provided for @characterMoodAlert.
   ///
   /// In en, this message translates to:
-  /// **'Sand dune'**
-  String get backgroundSand;
+  /// **'Alert'**
+  String get characterMoodAlert;
 
-  /// No description provided for @backgroundAurora.
+  /// No description provided for @characterMoodHappy.
   ///
   /// In en, this message translates to:
-  /// **'Aurora'**
-  String get backgroundAurora;
+  /// **'Happy'**
+  String get characterMoodHappy;
 
-  /// No description provided for @backgroundNebula.
+  /// No description provided for @characterBlink.
   ///
   /// In en, this message translates to:
-  /// **'Nebula'**
-  String get backgroundNebula;
+  /// **'Blink'**
+  String get characterBlink;
 
-  /// No description provided for @backgroundReset.
+  /// No description provided for @characterReact.
   ///
   /// In en, this message translates to:
-  /// **'Reset to default'**
-  String get backgroundReset;
+  /// **'React'**
+  String get characterReact;
 
-  /// No description provided for @backgroundCustom.
+  /// No description provided for @reportsTabOverview.
   ///
   /// In en, this message translates to:
-  /// **'From gallery'**
-  String get backgroundCustom;
+  /// **'Overview'**
+  String get reportsTabOverview;
+
+  /// No description provided for @reportsTabActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get reportsTabActivity;
+
+  /// No description provided for @reportsTabAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get reportsTabAnalysis;
+
+  /// No description provided for @reportsTabAchievements.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get reportsTabAchievements;
+
+  /// No description provided for @reportsShareTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Share & export'**
+  String get reportsShareTooltip;
+
+  /// No description provided for @reportsInfoTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'What does this mean?'**
+  String get reportsInfoTooltip;
+
+  /// No description provided for @reportsProFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro feature'**
+  String get reportsProFeature;
+
+  /// No description provided for @reportsNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get reportsNoData;
+
+  /// No description provided for @reportsNotEnoughData.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data yet'**
+  String get reportsNotEnoughData;
+
+  /// No description provided for @reportsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get reportsAll;
+
+  /// No description provided for @reportsLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get reportsLess;
+
+  /// No description provided for @reportsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get reportsMore;
+
+  /// No description provided for @reportsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get reportsToday;
+
+  /// No description provided for @reportsLast30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get reportsLast30Days;
+
+  /// No description provided for @reportsPeriodDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get reportsPeriodDay;
+
+  /// No description provided for @reportsPeriodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get reportsPeriodWeek;
+
+  /// No description provided for @reportsPeriodMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get reportsPeriodMonth;
+
+  /// No description provided for @reportsPeriodAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get reportsPeriodAll;
+
+  /// No description provided for @reportsTrendNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data to show the trend'**
+  String get reportsTrendNoData;
+
+  /// No description provided for @reportsDailyGoalLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal line'**
+  String get reportsDailyGoalLine;
+
+  /// No description provided for @reportsListSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get reportsListSeparator;
+
+  /// No description provided for @reportsTimeAm.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} AM'**
+  String reportsTimeAm(String time);
+
+  /// No description provided for @reportsTimePm.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} PM'**
+  String reportsTimePm(String time);
+
+  /// No description provided for @reportsDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String reportsDays(int count);
+
+  /// No description provided for @reportsHoursCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} hours'**
+  String reportsHoursCount(String hours);
+
+  /// No description provided for @reportsTotalFocusHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Total focus time (h)'**
+  String get reportsTotalFocusHours;
+
+  /// No description provided for @reportsWeekFocusHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time this week (h)'**
+  String get reportsWeekFocusHours;
+
+  /// No description provided for @reportsTodayFocusHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time today (h)'**
+  String get reportsTodayFocusHours;
+
+  /// No description provided for @reportsTotalCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Total completed focus sessions'**
+  String get reportsTotalCompleted;
+
+  /// No description provided for @reportsWeekCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed focus sessions this week'**
+  String get reportsWeekCompleted;
+
+  /// No description provided for @reportsTodayCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed focus sessions today'**
+  String get reportsTodayCompleted;
+
+  /// No description provided for @reportsFocusTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time'**
+  String get reportsFocusTime;
+
+  /// No description provided for @reportsVsPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'vs previous period'**
+  String get reportsVsPrevious;
+
+  /// No description provided for @reportsGoalAchievement.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal achievement'**
+  String get reportsGoalAchievement;
+
+  /// No description provided for @reportsGoalPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal {goal}/day'**
+  String reportsGoalPerDay(String goal);
+
+  /// No description provided for @reportsDaysAndGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} • goal {goal}/day'**
+  String reportsDaysAndGoal(String days, String goal);
+
+  /// No description provided for @reportsTodayGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s goal'**
+  String get reportsTodayGoalTitle;
+
+  /// No description provided for @reportsGoalProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {goal}'**
+  String reportsGoalProgress(String current, String goal);
+
+  /// No description provided for @reportsGoalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done, you hit today’s goal'**
+  String get reportsGoalReached;
+
+  /// No description provided for @reportsGoalRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} to go'**
+  String reportsGoalRemaining(String duration);
+
+  /// No description provided for @reportsEditGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get reportsEditGoal;
+
+  /// No description provided for @reportsFocusScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus score'**
+  String get reportsFocusScore;
+
+  /// No description provided for @reportsScoreInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How is the focus score calculated?'**
+  String get reportsScoreInfoTitle;
+
+  /// No description provided for @reportsScoreIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The score is out of 100 and is made of four parts with different weights. Here they are, with your own numbers:'**
+  String get reportsScoreIntro;
+
+  /// No description provided for @reportsScoreConsistency.
+  ///
+  /// In en, this message translates to:
+  /// **'Consistency'**
+  String get reportsScoreConsistency;
+
+  /// No description provided for @reportsScoreCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Session completion'**
+  String get reportsScoreCompletion;
+
+  /// No description provided for @reportsScoreDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Session depth'**
+  String get reportsScoreDepth;
+
+  /// No description provided for @reportsScoreGoalExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'We compare your focus time each day with your daily goal and take the average. You reached {percent}% of your goal in this period.'**
+  String reportsScoreGoalExplain(int percent);
+
+  /// No description provided for @reportsScoreConsistencyExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'How many days you focused, even a little. You focused on {focus} out of {total}.'**
+  String reportsScoreConsistencyExplain(int focus, String total);
+
+  /// No description provided for @reportsScoreCompletionExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'The share of sessions you finished instead of stopping halfway. You finished {done} of {total} sessions.'**
+  String reportsScoreCompletionExplain(int done, int total);
+
+  /// No description provided for @reportsScoreDepthExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Your average session length compared with {target} minutes. Your average is {avg} minutes.'**
+  String reportsScoreDepthExplain(int target, int avg);
+
+  /// No description provided for @reportsTipGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest way to raise your score: get your daily time closer to your goal, or adjust the goal to fit your day.'**
+  String get reportsTipGoal;
+
+  /// No description provided for @reportsTipConsistency.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest way to raise your score: focus for at least one short session every day, even on busy days.'**
+  String get reportsTipConsistency;
+
+  /// No description provided for @reportsTipCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest way to raise your score: pick a shorter session length so you finish it.'**
+  String get reportsTipCompletion;
+
+  /// No description provided for @reportsTipDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest way to raise your score: try sessions of {target} minutes or more.'**
+  String reportsTipDepth(int target);
+
+  /// No description provided for @reportsGradeExceptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Exceptional'**
+  String get reportsGradeExceptional;
+
+  /// No description provided for @reportsGradeExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get reportsGradeExcellent;
+
+  /// No description provided for @reportsGradeGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get reportsGradeGood;
+
+  /// No description provided for @reportsGradeOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'On track'**
+  String get reportsGradeOnTrack;
+
+  /// No description provided for @reportsGradeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with one small step'**
+  String get reportsGradeStart;
+
+  /// No description provided for @reportsStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get reportsStreak;
+
+  /// No description provided for @reportsStreakInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is a streak?'**
+  String get reportsStreakInfoTitle;
+
+  /// No description provided for @reportsStreakInfoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A streak is the number of consecutive days you focused, even for a single session. Today doesn’t break your streak until it ends. “Goal streak” counts consecutive days you reached your daily goal.'**
+  String get reportsStreakInfoBody;
+
+  /// No description provided for @reportsCurrentStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak'**
+  String get reportsCurrentStreak;
+
+  /// No description provided for @reportsLongestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest streak'**
+  String get reportsLongestStreak;
+
+  /// No description provided for @reportsGoalStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal streak'**
+  String get reportsGoalStreak;
+
+  /// No description provided for @reportsLongestStreakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest streak (days)'**
+  String get reportsLongestStreakDays;
+
+  /// No description provided for @reportsCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get reportsCalendar;
+
+  /// No description provided for @reportsMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get reportsMonth;
+
+  /// No description provided for @reportsYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get reportsYear;
+
+  /// No description provided for @reportsFocusDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus days'**
+  String get reportsFocusDays;
+
+  /// No description provided for @reportsGoalDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal days'**
+  String get reportsGoalDays;
+
+  /// No description provided for @reportsAchievementRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Success rate'**
+  String get reportsAchievementRate;
+
+  /// No description provided for @reportsYearFocusDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{You didn’t focus on any day in {year}} =1{You focused on 1 day in {year}} other{You focused on {count} days in {year}}}'**
+  String reportsYearFocusDays(int count, int year);
+
+  /// No description provided for @reportsYearGoalDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{You didn’t hit your goal on any day in {year}} =1{You hit your goal on 1 day in {year}} other{You hit your goal on {count} days in {year}}}'**
+  String reportsYearGoalDays(int count, int year);
+
+  /// No description provided for @reportsPeakHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak hours'**
+  String get reportsPeakHours;
+
+  /// No description provided for @reportsPeakInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'We add up all your focus time and spread it across the hours of the day and the days of the week, so you can see when you are most productive. The darker the color, the more you focused at that time.'**
+  String get reportsPeakInfo;
+
+  /// No description provided for @reportsChip30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get reportsChip30Days;
+
+  /// No description provided for @reportsChip90Days.
+  ///
+  /// In en, this message translates to:
+  /// **'90 days'**
+  String get reportsChip90Days;
+
+  /// No description provided for @reportsAllTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'All tasks'**
+  String get reportsAllTasks;
+
+  /// No description provided for @reportsModeHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get reportsModeHours;
+
+  /// No description provided for @reportsModeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get reportsModeDays;
+
+  /// No description provided for @reportsModeGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get reportsModeGrid;
+
+  /// No description provided for @reportsPeakSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Your peak: {day} • {from} – {to}'**
+  String reportsPeakSummary(String day, String from, String to);
+
+  /// No description provided for @reportsTimeDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Time distribution'**
+  String get reportsTimeDistribution;
+
+  /// No description provided for @reportsTotalOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Total {duration}'**
+  String reportsTotalOf(String duration);
+
+  /// No description provided for @reportsCompletedSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed sessions'**
+  String get reportsCompletedSessions;
+
+  /// No description provided for @reportsNoDataThisDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No data for this day'**
+  String get reportsNoDataThisDay;
+
+  /// No description provided for @reportsInsightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights for you'**
+  String get reportsInsightsTitle;
+
+  /// No description provided for @reportsInsightsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus for a few days to see personalised insights'**
+  String get reportsInsightsEmpty;
+
+  /// No description provided for @reportsInsightBestHours.
+  ///
+  /// In en, this message translates to:
+  /// **'You focus best between {from} and {to}'**
+  String reportsInsightBestHours(String from, String to);
+
+  /// No description provided for @reportsInsightBestWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Your most productive day is {day}, averaging {duration}'**
+  String reportsInsightBestWeekday(String day, String duration);
+
+  /// No description provided for @reportsInsightWeekUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your focus this week is {percent}% higher than the same stretch last week'**
+  String reportsInsightWeekUp(int percent);
+
+  /// No description provided for @reportsInsightWeekDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your focus this week is {percent}% lower than the same stretch last week'**
+  String reportsInsightWeekDown(int percent);
+
+  /// No description provided for @reportsInsightLonger.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sessions got longer: now averaging {current}, up from {previous}'**
+  String reportsInsightLonger(String current, String previous);
+
+  /// No description provided for @reportsInsightShorter.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sessions got shorter: now averaging {current}, down from {previous}'**
+  String reportsInsightShorter(String current, String previous);
+
+  /// No description provided for @reportsInsightStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You’re on a 1-day streak, keep it going} other{You’re on a {count}-day streak, keep it going}}'**
+  String reportsInsightStreak(int count);
+
+  /// No description provided for @reportsInsightStreakAtRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You haven’t focused today. Start a session to keep your 1-day streak} other{You haven’t focused today. Start a session to keep your {count}-day streak}}'**
+  String reportsInsightStreakAtRisk(int count);
+
+  /// No description provided for @reportsInsightGoalRate.
+  ///
+  /// In en, this message translates to:
+  /// **'You hit your daily goal on {percent}% of the last 30 days'**
+  String reportsInsightGoalRate(int percent);
+
+  /// No description provided for @reportsInsightLowCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'You finish only {percent}% of your sessions, try slightly shorter ones'**
+  String reportsInsightLowCompletion(int percent);
+
+  /// No description provided for @reportsTrackHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus hours'**
+  String get reportsTrackHours;
+
+  /// No description provided for @reportsTrackSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed sessions'**
+  String get reportsTrackSessions;
+
+  /// No description provided for @reportsTrackGoalStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal streak'**
+  String get reportsTrackGoalStreak;
+
+  /// No description provided for @reportsTrackDeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest session'**
+  String get reportsTrackDeep;
+
+  /// No description provided for @reportsValueHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} hours'**
+  String reportsValueHours(String value);
+
+  /// No description provided for @reportsValueSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} sessions'**
+  String reportsValueSessions(String value);
+
+  /// No description provided for @reportsValueDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} days'**
+  String reportsValueDays(String value);
+
+  /// No description provided for @reportsValueMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} minutes'**
+  String reportsValueMinutes(String value);
+
+  /// No description provided for @reportsNextTier.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {value}'**
+  String reportsNextTier(String value);
+
+  /// No description provided for @reportsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get reportsCompleted;
+
+  /// No description provided for @reportsMaxMedal.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve reached the top medal'**
+  String get reportsMaxMedal;
+
+  /// No description provided for @reportsStartJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your journey'**
+  String get reportsStartJourney;
+
+  /// No description provided for @reportsHoursFocusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} focus hours'**
+  String reportsHoursFocusLabel(String hours);
+
+  /// No description provided for @reportsNextHoursRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {next} h • {remaining} h to go'**
+  String reportsNextHoursRemaining(int next, String remaining);
+
+  /// No description provided for @reportsBadgeHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{tier} h'**
+  String reportsBadgeHours(int tier);
+
+  /// No description provided for @reportsTier1.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get reportsTier1;
+
+  /// No description provided for @reportsTier2.
+  ///
+  /// In en, this message translates to:
+  /// **'Committed'**
+  String get reportsTier2;
+
+  /// No description provided for @reportsTier3.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro'**
+  String get reportsTier3;
+
+  /// No description provided for @reportsTier4.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert'**
+  String get reportsTier4;
+
+  /// No description provided for @reportsTier5.
+  ///
+  /// In en, this message translates to:
+  /// **'Veteran'**
+  String get reportsTier5;
+
+  /// No description provided for @reportsTier6.
+  ///
+  /// In en, this message translates to:
+  /// **'Legend'**
+  String get reportsTier6;
+
+  /// No description provided for @reportsTier7.
+  ///
+  /// In en, this message translates to:
+  /// **'The Thousand'**
+  String get reportsTier7;
+
+  /// No description provided for @reportsSessionHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Session history'**
+  String get reportsSessionHistory;
+
+  /// No description provided for @reportsSessionHistorySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Search all your sessions and filter by label and type'**
+  String get reportsSessionHistorySub;
+
+  /// No description provided for @reportsYearReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Year in review'**
+  String get reportsYearReview;
+
+  /// No description provided for @reportsYearReviewSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your key numbers and best days of the year'**
+  String get reportsYearReviewSub;
+
+  /// No description provided for @reportsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by task name or label'**
+  String get reportsSearchHint;
+
+  /// No description provided for @reportsFilterFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get reportsFilterFocus;
+
+  /// No description provided for @reportsFilterBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Break'**
+  String get reportsFilterBreak;
+
+  /// No description provided for @reportsFilterUnfinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished'**
+  String get reportsFilterUnfinished;
+
+  /// No description provided for @reportsSessionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No sessions} =1{1 session} other{{count} sessions}}'**
+  String reportsSessionCount(int count);
+
+  /// No description provided for @reportsNoMatchingSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching sessions'**
+  String get reportsNoMatchingSessions;
+
+  /// No description provided for @reportsSessionUnfinished.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} • unfinished ({percent}%)'**
+  String reportsSessionUnfinished(String time, int percent);
+
+  /// No description provided for @reportsYearReviewNoSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions in {year}'**
+  String reportsYearReviewNoSessions(int year);
+
+  /// No description provided for @reportsYouFocusedDuring.
+  ///
+  /// In en, this message translates to:
+  /// **'You focused during {year}'**
+  String reportsYouFocusedDuring(int year);
+
+  /// No description provided for @reportsBestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Best day'**
+  String get reportsBestDay;
+
+  /// No description provided for @reportsBusiestMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Busiest month'**
+  String get reportsBusiestMonth;
+
+  /// No description provided for @reportsFavoriteHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite hour'**
+  String get reportsFavoriteHour;
+
+  /// No description provided for @reportsTopTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Most focused task'**
+  String get reportsTopTask;
+
+  /// No description provided for @reportsShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My focus summary'**
+  String get reportsShareTitle;
+
+  /// No description provided for @reportsChooseFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a format'**
+  String get reportsChooseFormat;
+
+  /// No description provided for @reportsFormatText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get reportsFormatText;
+
+  /// No description provided for @reportsFormatCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV table'**
+  String get reportsFormatCsv;
+
+  /// No description provided for @reportsFormatImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Story image'**
+  String get reportsFormatImage;
+
+  /// No description provided for @reportsWhatToInclude.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to include?'**
+  String get reportsWhatToInclude;
+
+  /// No description provided for @reportsItemSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall summary'**
+  String get reportsItemSummary;
+
+  /// No description provided for @reportsItemTopTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Top tasks'**
+  String get reportsItemTopTasks;
+
+  /// No description provided for @reportsCsvHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One row per day: date, focus minutes, sessions and how many were completed.'**
+  String get reportsCsvHint;
+
+  /// No description provided for @reportsStoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A story-sized (9:16) card, ready to share.'**
+  String get reportsStoryHint;
+
+  /// No description provided for @reportsHideNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide task names'**
+  String get reportsHideNames;
+
+  /// No description provided for @reportsHideNamesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Task names can be personal'**
+  String get reportsHideNamesHint;
+
+  /// No description provided for @reportsShareTextButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Share text'**
+  String get reportsShareTextButton;
+
+  /// No description provided for @reportsShareCsvButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Share table'**
+  String get reportsShareCsvButton;
+
+  /// No description provided for @reportsPreviewStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview story'**
+  String get reportsPreviewStory;
+
+  /// No description provided for @reportsShareImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Share image'**
+  String get reportsShareImage;
+
+  /// No description provided for @reportsImageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t create the image'**
+  String get reportsImageFailed;
+
+  /// No description provided for @reportsShareTotalFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Total focus time: {duration}'**
+  String reportsShareTotalFocus(String duration);
+
+  /// No description provided for @reportsShareCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed sessions: {count}'**
+  String reportsShareCompleted(int count);
+
+  /// No description provided for @reportsShareFocusDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus days: {count}'**
+  String reportsShareFocusDays(int count);
+
+  /// No description provided for @reportsShareScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus score (last 30 days): {score}/100'**
+  String reportsShareScore(int score);
+
+  /// No description provided for @reportsShareCurrentStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak: {days}'**
+  String reportsShareCurrentStreak(String days);
+
+  /// No description provided for @reportsShareLongestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest streak: {days}'**
+  String reportsShareLongestStreak(String days);
+
+  /// No description provided for @reportsShareHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus hours: {hours}'**
+  String reportsShareHours(String hours);
+
+  /// No description provided for @reportsShareTopTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Most focused tasks: {tasks}'**
+  String reportsShareTopTasks(String tasks);
+
+  /// No description provided for @reportsStoryHoursLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'focus hours'**
+  String get reportsStoryHoursLabel;
+
+  /// No description provided for @reportsStoryTopTask.
+  ///
+  /// In en, this message translates to:
+  /// **'What you focused on most'**
+  String get reportsStoryTopTask;
+
+  /// No description provided for @reportsStorySessions.
+  ///
+  /// In en, this message translates to:
+  /// **'sessions'**
+  String get reportsStorySessions;
+
+  /// No description provided for @reportsTotalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get reportsTotalLabel;
+
+  /// No description provided for @reportsHourOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Hour of the day'**
+  String get reportsHourOfDay;
+
+  /// No description provided for @reportsTrendByHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time by hour of the day'**
+  String get reportsTrendByHour;
+
+  /// No description provided for @reportsTrendByWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time by day of the week'**
+  String get reportsTrendByWeekday;
+
+  /// No description provided for @reportsTrendByDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time by day of the month'**
+  String get reportsTrendByDate;
+
+  /// No description provided for @reportsTapForDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a bar for details'**
+  String get reportsTapForDetails;
+
+  /// No description provided for @reportsRangeWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get reportsRangeWeek;
+
+  /// No description provided for @reportsRangeYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year'**
+  String get reportsRangeYear;
+
+  /// No description provided for @reportsRangeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get reportsRangeAll;
+
+  /// No description provided for @reportsTaskFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get reportsTaskFilter;
+
+  /// No description provided for @reportsPeriodFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get reportsPeriodFilter;
+
+  /// No description provided for @reportsAnalysisHighlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Key numbers'**
+  String get reportsAnalysisHighlights;
+
+  /// No description provided for @reportsHlSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get reportsHlSessions;
+
+  /// No description provided for @reportsHlAvgSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Average session'**
+  String get reportsHlAvgSession;
+
+  /// No description provided for @reportsHlAvgActiveDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Average active day'**
+  String get reportsHlAvgActiveDay;
+
+  /// No description provided for @reportsHlCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion rate'**
+  String get reportsHlCompletion;
+
+  /// No description provided for @reportsDayParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Your day, part by part'**
+  String get reportsDayParts;
+
+  /// No description provided for @reportsPartNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night (12 AM – 6 AM)'**
+  String get reportsPartNight;
+
+  /// No description provided for @reportsPartMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning (6 AM – 12 PM)'**
+  String get reportsPartMorning;
+
+  /// No description provided for @reportsPartAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Afternoon (12 PM – 6 PM)'**
+  String get reportsPartAfternoon;
+
+  /// No description provided for @reportsPartEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening (6 PM – 12 AM)'**
+  String get reportsPartEvening;
+
+  /// No description provided for @reportsModeHoursHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each bar is one hour of the day and shows your total focus in that hour.'**
+  String get reportsModeHoursHint;
+
+  /// No description provided for @reportsModeDaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each bar is a day of the week and shows your total focus on that day.'**
+  String get reportsModeDaysHint;
+
+  /// No description provided for @reportsModeGridHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows are days of the week and columns are hours of the day. The darker, the more you focused.'**
+  String get reportsModeGridHint;
+
+  /// No description provided for @reportsTapCellHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a cell for details'**
+  String get reportsTapCellHint;
+
+  /// No description provided for @reportsReadoutHour.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}: {duration}'**
+  String reportsReadoutHour(String from, String to, String duration);
+
+  /// No description provided for @reportsReadoutCell.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} • {from} – {to}: {duration}'**
+  String reportsReadoutCell(
+    String day,
+    String from,
+    String to,
+    String duration,
+  );
+
+  /// No description provided for @reportsReadoutDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: {duration}'**
+  String reportsReadoutDay(String day, String duration);
+
+  /// No description provided for @reportsPeakBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak'**
+  String get reportsPeakBadge;
+
+  /// No description provided for @reportsShareOfFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of your focus'**
+  String reportsShareOfFocus(int percent);
+
+  /// No description provided for @reportsFormatFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get reportsFormatFile;
+
+  /// No description provided for @reportsImageSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Image size'**
+  String get reportsImageSize;
+
+  /// No description provided for @reportsSizeStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Story 9:16'**
+  String get reportsSizeStory;
+
+  /// No description provided for @reportsSizePost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post 4:5'**
+  String get reportsSizePost;
+
+  /// No description provided for @reportsFileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A CSV file with one row per day: the date, then columns for what you select.'**
+  String get reportsFileHint;
+
+  /// No description provided for @reportsImageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A ready-to-share image built from your selection.'**
+  String get reportsImageHint;
+
+  /// No description provided for @reportsShareFileButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Share file'**
+  String get reportsShareFileButton;
+
+  /// No description provided for @reportsPreviewImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview image'**
+  String get reportsPreviewImage;
+
+  /// No description provided for @reportsImageTopTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Most focused tasks'**
+  String get reportsImageTopTasks;
+
+  /// No description provided for @reportsAchievementsInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do achievements work?'**
+  String get reportsAchievementsInfoTitle;
+
+  /// No description provided for @reportsAchievementsInfoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every achievement has several levels that unlock as your all-time activity grows, not just for one period. Progress is tracked automatically and each new level unlocks the next. The highest levels you can reach: {hours} focus hours, {sessions} completed sessions, a {streak}-day streak, a {goalStreak}-day goal streak, and one {minutes}-minute session.'**
+  String reportsAchievementsInfoBody(
+    int hours,
+    int sessions,
+    int streak,
+    int goalStreak,
+    int minutes,
+  );
+
+  /// No description provided for @reportsTopLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Top level: {value}'**
+  String reportsTopLevel(String value);
+
+  /// No description provided for @reportsMedals.
+  ///
+  /// In en, this message translates to:
+  /// **'Medals'**
+  String get reportsMedals;
+
+  /// No description provided for @reportsShareGoalDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{You didn’t hit your daily goal on any day ({percent}%)} =1{You hit your daily goal on 1 day ({percent}%)} other{You hit your daily goal on {days} days ({percent}%)}}'**
+  String reportsShareGoalDays(int days, int percent);
+
+  /// No description provided for @reportsGoalDaysRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} of {total}'**
+  String reportsGoalDaysRatio(int days, int total);
+
+  /// No description provided for @reportsWeeklyGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly goal'**
+  String get reportsWeeklyGoalTitle;
+
+  /// No description provided for @reportsSetWeeklyGoalCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a weekly goal to track your progress'**
+  String get reportsSetWeeklyGoalCta;
+
+  /// No description provided for @reportsSetGoalButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Set goal'**
+  String get reportsSetGoalButton;
+
+  /// No description provided for @reportsWeeklyDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Last day of the week} =1{1 day left} other{{count} days left}}'**
+  String reportsWeeklyDaysLeft(int count);
+
+  /// No description provided for @reportsWeeklyOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re on track'**
+  String get reportsWeeklyOnTrack;
+
+  /// No description provided for @reportsWeeklyBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'A little behind pace, but you can still catch up'**
+  String get reportsWeeklyBehind;
+
+  /// No description provided for @reportsWeeklyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You hit this week’s goal'**
+  String get reportsWeeklyDone;
+
+  /// No description provided for @reportsWeeklyGoalDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly goal'**
+  String get reportsWeeklyGoalDialogTitle;
+
+  /// No description provided for @reportsHoursPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} hours per week'**
+  String reportsHoursPerWeek(int hours);
+
+  /// No description provided for @reportsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get reportsSave;
+
+  /// No description provided for @reportsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get reportsCancel;
+
+  /// No description provided for @reportsWeeklyReminderToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly report reminder'**
+  String get reportsWeeklyReminderToggle;
+
+  /// No description provided for @reportsWeeklyReminderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A notification each week to review your report'**
+  String get reportsWeeklyReminderHint;
+
+  /// No description provided for @reportsWeeklyNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weekly report is ready'**
+  String get reportsWeeklyNotifTitle;
+
+  /// No description provided for @reportsWeeklyNotifBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See how your week went'**
+  String get reportsWeeklyNotifBody;
+
+  /// No description provided for @reportsLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week'**
+  String get reportsLastWeek;
+
+  /// No description provided for @reportsVsWeekBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'vs the week before'**
+  String get reportsVsWeekBefore;
+
+  /// No description provided for @reportsReviewBestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Best day: {day} ({duration})'**
+  String reportsReviewBestDay(String day, String duration);
+
+  /// No description provided for @reportsReviewNoActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity last week'**
+  String get reportsReviewNoActivity;
+
+  /// No description provided for @reportsShareWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the week’s summary'**
+  String get reportsShareWeek;
 }
 
 class _AppLocalizationsDelegate
