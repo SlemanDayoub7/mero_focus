@@ -1,7 +1,3 @@
-/// Calendar-day helpers that stay correct across DST changes.
-///
-/// Never use `Duration(days: n)` or `difference().inDays` on local midnights:
-
 /// Returns local midnight of [day] shifted by [days] calendar days.
 DateTime addDays(DateTime day, int days) =>
     DateTime(day.year, day.month, day.day + days);
