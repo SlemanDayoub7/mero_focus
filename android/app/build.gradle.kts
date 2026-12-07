@@ -32,7 +32,7 @@ android {
         versionName = flutter.versionName
     }
 
-    // See docs/en/03-process/build-flavors.md.
+    // See the README for build flavors.
     // AGP forbids a product flavor sharing a name with a build type, so the
     // published flavor is `prod` (the `release` build type is standard and
     // cannot be renamed). Its application id is still com.sleman.miro_focus.

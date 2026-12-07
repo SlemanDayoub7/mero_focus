@@ -7,7 +7,6 @@ import '../database/app_database.dart';
 import '../observability/analytics_tracker.dart';
 import '../observability/crash_reporter.dart';
 import '../theme/app_accent.dart';
-import '../theme/app_font.dart';
 
 /// Selected by the entry point via `bootstrap()` and overridable in tests.
 final appEnvironmentProvider = Provider<AppEnvironment>((ref) {
@@ -101,26 +100,5 @@ class PrimaryAccentNotifier extends Notifier<AppAccent> {
   Future<void> setAccent(AppAccent accent) async {
     state = accent;
     await ref.read(sharedPreferencesProvider).setString(_storageKey, accent.id);
-  }
-}
-
-/// The user's selected UI font. Persisted through [sharedPreferencesProvider]
-/// and applied to the app theme by `AppTheme`.
-final appFontProvider = NotifierProvider<AppFontNotifier, AppFont>(
-  AppFontNotifier.new,
-);
-
-class AppFontNotifier extends Notifier<AppFont> {
-  static const _storageKey = 'app_font';
-
-  @override
-  AppFont build() {
-    final id = ref.watch(sharedPreferencesProvider).getString(_storageKey);
-    return AppFont.fromId(id);
-  }
-
-  Future<void> setFont(AppFont font) async {
-    state = font;
-    await ref.read(sharedPreferencesProvider).setString(_storageKey, font.id);
   }
 }

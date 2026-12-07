@@ -24,7 +24,8 @@ enum AppAccent {
   grass(id: 'grass', labelKey: 'accentGrass', color: Color(0xFF6EDB3C)),
   plum(id: 'plum', labelKey: 'accentPlum', color: Color(0xFFD44EE9)),
   slate(id: 'slate', labelKey: 'accentSlate', color: Color(0xFF86A3CB)),
-  copper(id: 'copper', labelKey: 'accentCopper', color: Color(0xFFE77840));
+  copper(id: 'copper', labelKey: 'accentCopper', color: Color(0xFFE77840)),
+  peach(id: 'peach', labelKey: 'accentPeach', color: Color(0xFFF0A088));
 
   const AppAccent({
     required this.id,

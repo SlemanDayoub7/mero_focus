@@ -273,6 +273,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get taskPick => 'حدد مهمة';
 
   @override
+  String get taskChoose => 'اختر مهمة';
+
+  @override
+  String get taskChooseHint => 'اربط الجلسة بمهمة';
+
+  @override
+  String get taskNoSubject => 'بدون مادة';
+
+  @override
   String get reports => 'التقارير';
 
   @override
@@ -730,22 +739,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get accentCopper => 'نحاسي';
 
   @override
-  String get fontSection => 'الخط';
-
-  @override
-  String get fontHint => 'اختر الخط المستخدم في التطبيق.';
-
-  @override
-  String get fontCairo => 'القاهرة';
-
-  @override
-  String get fontCaveat => 'كافيت';
-
-  @override
-  String get fontArefRuqaa => 'عارف رقعة';
-
-  @override
-  String get fontPatrickHand => 'باتريك هاند';
+  String get accentPeach => 'خوخي فاتح';
 
   @override
   String get timerStyle => 'نمط المؤقت';
@@ -755,6 +749,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get timerStyleBar => 'شريط';
+
+  @override
+  String get characterPlayground => '????? ???????';
+
+  @override
+  String get characterMoodCalm => '????';
+
+  @override
+  String get characterMoodAlert => '?????';
+
+  @override
+  String get characterMoodHappy => '????';
+
+  @override
+  String get characterBlink => '????';
+
+  @override
+  String get characterReact => '?????';
 
   @override
   String get reportsTabOverview => 'نظرة عامة';

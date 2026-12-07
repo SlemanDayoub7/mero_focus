@@ -20,7 +20,7 @@ abstract final class AppTheme {
       _build(accent.schemeFor(), fontFamily: fontFamily);
 
   static ThemeData _build(ColorScheme scheme, {String? fontFamily}) {
-    final family = fontFamily ?? AppFont.defaultFont.family;
+    final family = fontFamily ?? AppFonts.arabic;
     final textTheme = AppTextStyles.themeFor(scheme, fontFamily: family);
     final buttonShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppSpacing.radiusMd),

@@ -7,19 +7,18 @@ import 'app_font.dart';
 /// Body text is 16 px so it stays readable on a phone held at arm's length.
 /// Secondary metadata uses 14 px and compact labels use 13 px; nothing smaller
 /// is used for content.
-/// Every style keeps `height >= 1.35` because Cairo's Arabic glyphs need
-/// more vertical room than Latin defaults.
+/// Every style keeps `height >= 1.35` because Arabic glyphs need more vertical
+/// room than Latin defaults.
 ///
-/// Each style is a template without a `fontFamily`; callers resolve the active
-/// family via [familyOf] so a font change in Settings flows through the whole
-/// app. [AppTheme] applies the family to the [TextTheme], and [familyOf]
-/// supplies it to any `Text` that builds a style directly from here.
+/// Each style is a template without a `fontFamily`; callers resolve the family
+/// for the active locale via [familyOf]. [AppTheme] applies it to the
+/// [TextTheme], and [familyOf] supplies it to any `Text` that builds a style
+/// directly from here.
 abstract final class AppTypography {
-  /// The font family to use for [data]'s context, honouring the user's
-  /// Settings choice. Falls back to [AppFont.defaultFont] when unavailable.
+  /// The font family for the current locale: Arabic or English.
   static String familyOf(BuildContext context) {
-    final font = context.dependOnInheritedWidgetOfExactType<AppFontScope>();
-    return font?.family ?? AppFont.defaultFont.family;
+    final locale = Localizations.maybeLocaleOf(context);
+    return AppFonts.familyFor(locale ?? const Locale('ar'));
   }
 
   static const TextStyle display = TextStyle(
@@ -64,14 +63,4 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w700,
     height: 1.4,
   );
-}
-
-/// Inherited widget that exposes the active font family to [AppTypography].
-class AppFontScope extends InheritedWidget {
-  const AppFontScope({super.key, required this.family, required super.child});
-
-  final String family;
-
-  @override
-  bool updateShouldNotify(AppFontScope oldWidget) => oldWidget.family != family;
 }

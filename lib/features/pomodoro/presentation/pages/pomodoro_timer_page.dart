@@ -3,27 +3,24 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mero_focus/core/widgets/app_text.dart';
 
-import '../../../../core/constants/defaults.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_scaffold.dart';
-import '../../domain/entities/planner_preferences.dart';
 import '../../domain/entities/session_type.dart';
 import '../../domain/entities/timer_snapshot.dart';
-import '../controllers/planner_providers.dart';
 import '../controllers/pomodoro_timer_controller.dart';
-import '../controllers/subtasks_provider.dart';
 import '../controllers/timer_actions.dart';
 import '../sheets/task_picker_sheet.dart';
 import '../sheets/timer_settings_sheet.dart';
 import '../sheets/timer_style_sheet.dart';
 import '../widgets/compact_timer_controls.dart';
-import '../widgets/phase_indicator.dart';
 import '../widgets/pomodoro_timer_display.dart';
+import '../widgets/timer_background.dart';
+import '../widgets/timer_header.dart';
+import '../widgets/timer_theme.dart';
 import 'timer_fullscreen_page.dart';
 
 /// The Pomodoro timer screen. All state lives in `pomodoroTimerProvider`;
@@ -57,7 +54,15 @@ class PomodoroTimerPage extends ConsumerWidget {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => const TimerStyleSheet(),
+      builder: (_) => const TimerTheme(child: TimerStyleSheet()),
+    );
+  }
+
+  /// Secondary, non-focus controls live here so the timer bar stays calm.
+  void _openMore(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (_) => const _TimerMoreSheet(),
     );
   }
 
@@ -71,12 +76,6 @@ class PomodoroTimerPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final snapshot = ref.watch(pomodoroTimerProvider);
     final controller = ref.read(pomodoroTimerProvider.notifier);
-    final activeTask = ref.watch(activeTaskProvider);
-    final activeSubtask = ref.watch(activeSubtaskProvider);
-    final prefsAsync = ref.watch(plannerPreferencesProvider);
-    final prefs = prefsAsync is AsyncData<PlannerPreferences>
-        ? prefsAsync.value
-        : null;
     final l10n = context.l10n;
 
     String labelOf(SessionType type) => switch (type) {
@@ -91,150 +90,100 @@ class PomodoroTimerPage extends ConsumerWidget {
 
     final actions = buildTimerActions(snapshot, controller, l10n);
 
-    final taskCard = activeTask == null
-        ? null
-        : Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.md),
-            child: Card(
-              elevation: 0,
-              margin: EdgeInsets.zero,
-              color: context.colors.surfaceContainerLow,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: ListTile(
-                dense: true,
-                visualDensity: VisualDensity.compact,
-                leading: const Icon(Icons.task_alt, size: 20),
-                title: AppText(
-                  activeTask.title,
-                  variant: AppTextVariant.heading,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                subtitle: activeSubtask == null
-                    ? null
-                    : AppText(
-                        activeSubtask.name,
-                        variant: AppTextVariant.body,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                onTap: () => _pickTask(context),
-                trailing: IconButton(
-                  tooltip: l10n.actionClear,
-                  icon: const Icon(Icons.close, size: 20),
-                  onPressed: () =>
-                      ref.read(activeTaskIdProvider.notifier).select(null),
-                ),
-              ),
-            ),
-          );
+    return TimerTheme(
+      child: AppScaffold(
+        appBar: null,
+        background: const TimerBackground(),
+        body: LayoutBuilder(
+          builder: (context, box) {
+            final width = math.min(box.maxWidth, 420.0);
+            final timerSize = math.min(
+              math.min(width - AppSpacing.md * 2, 320.0),
+              box.maxHeight * 0.4,
+            );
 
-    return AppScaffold(
-      appBar: null,
-      body: LayoutBuilder(
-        builder: (context, box) {
-          final width = math.min(box.maxWidth, 420.0);
-          final timerSize = math.min(
-            math.min(width - AppSpacing.md * 2, 320.0),
-            box.maxHeight * 0.4,
-          );
-
-          return Center(
-            child: SizedBox(
-              width: width,
-              height: box.maxHeight,
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // Top zone: phase indicator and task card, centred with
-                    // breathing room above the timer.
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          AnimatedSize(
-                            duration: const Duration(milliseconds: 200),
-                            alignment: Alignment.topCenter,
-                            child:
-                                taskCard ??
-                                const SizedBox(width: double.infinity),
-                          ),
-                          const SizedBox(height: AppSpacing.sm),
-                          Center(
-                            child: PhaseIndicator(
+            return Center(
+              child: SizedBox(
+                width: width,
+                height: box.maxHeight,
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // Top zone: phase and task slot anchored to the timer's
+                      // top edge, so "pick a task" always sits right above it.
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            TimerHeader(
                               phase: snapshot.phase,
-                              completedRounds: snapshot.completedRounds,
                               phaseLabel: phaseLabel,
                               roundLabel: l10n.timerRound(
                                 snapshot.completedRounds + 1,
                               ),
-                              roundsBeforeLongBreak:
-                                  prefs?.roundsBeforeLongBreak ??
-                                  AppDefaults.roundsBeforeLongBreak,
+                              onPickTask: () => _pickTask(context),
                             ),
-                          ),
-                        ],
+                            const SizedBox(height: AppSpacing.sm),
+                          ],
+                        ),
                       ),
-                    ),
 
-                    // Middle: the timer, always in the vertical centre.
-                    Center(
-                      child: PomodoroTimerDisplay(
-                        size: timerSize,
-                        snapshot: snapshot,
-                        onTap: canEdit
-                            ? () => unawaited(
-                                editPhaseDuration(
-                                  context,
-                                  ref,
-                                  snapshot.phase,
-                                  phaseLabel,
-                                ),
-                              )
-                            : null,
+                      // Middle: the timer, always in the vertical centre.
+                      Center(
+                        child: PomodoroTimerDisplay(
+                          size: timerSize,
+                          snapshot: snapshot,
+                          onTap: canEdit
+                              ? () => unawaited(
+                                  editPhaseDuration(
+                                    context,
+                                    ref,
+                                    snapshot.phase,
+                                    phaseLabel,
+                                  ),
+                                )
+                              : null,
+                        ),
                       ),
-                    ),
 
-                    // Bottom zone: primary controls then grouped secondary
-                    // actions, centred under the timer.
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          CompactTimerControls(
-                            primaryLabel: actions.primaryLabel,
-                            primaryIcon: actions.primaryIcon,
-                            onPrimary: actions.onPrimary,
-                            secondaryLabel: actions.secondaryLabel,
-                            onSecondary: actions.onSecondary,
-                          ),
-                          const SizedBox(height: AppSpacing.md),
-                          _SecondaryActions(
-                            onPickTask: () => _pickTask(context),
-                            onStyle: () => _openStyles(context),
-                            onFullscreen: () =>
-                                unawaited(_openFullscreen(context)),
-                            onSettings: () => _openSettings(context),
-                            onPermissions: () =>
-                                AppRouter.toBackgroundPermissions(context),
-                          ),
-                          const SizedBox(height: AppSpacing.sm),
-                        ],
+                      // Bottom zone: primary controls then grouped secondary
+                      // actions, centred under the timer.
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            CompactTimerControls(
+                              primaryLabel: actions.primaryLabel,
+                              primaryIcon: actions.primaryIcon,
+                              onPrimary: actions.onPrimary,
+                              secondaryLabel: actions.secondaryLabel,
+                              onSecondary: actions.onSecondary,
+                            ),
+                            const SizedBox(height: AppSpacing.md),
+                            _SecondaryActions(
+                              onStyle: () => _openStyles(context),
+                              onFullscreen: () =>
+                                  unawaited(_openFullscreen(context)),
+                              onSettings: () => _openSettings(context),
+                              onCharacterPlayground: () =>
+                                  AppRouter.toCharacterPlayground(context),
+                              onMore: () => _openMore(context),
+                            ),
+                            const SizedBox(height: AppSpacing.sm),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }
@@ -245,18 +194,18 @@ class PomodoroTimerPage extends ConsumerWidget {
 /// so the icons are labelled for both sighted and screen-reader users.
 class _SecondaryActions extends StatelessWidget {
   const _SecondaryActions({
-    required this.onPickTask,
     required this.onStyle,
     required this.onFullscreen,
     required this.onSettings,
-    required this.onPermissions,
+    required this.onCharacterPlayground,
+    required this.onMore,
   });
 
-  final VoidCallback onPickTask;
   final VoidCallback onStyle;
   final VoidCallback onFullscreen;
   final VoidCallback onSettings;
-  final VoidCallback onPermissions;
+  final VoidCallback onCharacterPlayground;
+  final VoidCallback onMore;
 
   @override
   Widget build(BuildContext context) {
@@ -276,11 +225,6 @@ class _SecondaryActions extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
-                  tooltip: l10n.taskPick,
-                  icon: const Icon(Icons.add_task),
-                  onPressed: onPickTask,
-                ),
-                IconButton(
                   tooltip: l10n.timerStyle,
                   icon: const Icon(Icons.palette_outlined),
                   onPressed: onStyle,
@@ -296,13 +240,60 @@ class _SecondaryActions extends StatelessWidget {
                   onPressed: onSettings,
                 ),
                 IconButton(
-                  tooltip: l10n.backgroundPermissions,
-                  icon: const Icon(Icons.settings_overscan_outlined),
-                  onPressed: onPermissions,
+                  tooltip: l10n.characterPlayground,
+                  icon: const Icon(Icons.face_retouching_natural_outlined),
+                  onPressed: onCharacterPlayground,
+                ),
+                IconButton(
+                  tooltip: l10n.actionMore,
+                  icon: const Icon(Icons.more_horiz),
+                  onPressed: onMore,
                 ),
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// App-level controls that do not belong in the focus row.
+class _TimerMoreSheet extends StatelessWidget {
+  const _TimerMoreSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                AppSpacing.xs,
+                AppSpacing.md,
+                AppSpacing.xs,
+              ),
+              child: Text(
+                l10n.actionMore,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.settings_overscan_outlined),
+              title: Text(l10n.backgroundPermissions),
+              onTap: () {
+                final navigator = Navigator.of(context);
+                navigator.pop();
+                navigator.pushNamed(AppRouter.backgroundPermissions);
+              },
+            ),
+          ],
         ),
       ),
     );

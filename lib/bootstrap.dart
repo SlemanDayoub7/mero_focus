@@ -11,7 +11,7 @@ import 'core/observability/crash_reporter.dart';
 ///
 /// Only [environment] and [app] differ between entry points; initialization,
 /// error wiring and provider overrides live here so the flavors contain no
-/// duplicated logic (see `docs/en/03-process/build-flavors.md`).
+/// duplicated logic (see the README for build instructions).
 Future<void> bootstrap({
   required AppEnvironment environment,
   required Widget app,

@@ -152,7 +152,7 @@ class _ReportPainter {
         style: TextStyle(
           fontSize: size,
           height: 1.35,
-          fontFamily: AppFont.defaultFont.family,
+          fontFamily: rtl ? AppFonts.arabic : AppFonts.latin,
           color: color,
           fontWeight: bold ? ui.FontWeight.w700 : ui.FontWeight.w400,
         ),

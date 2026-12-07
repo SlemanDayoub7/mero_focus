@@ -1,6 +1,5 @@
 /// Build-time environment selected by the entry point (`main_dev.dart` /
-/// `main_release.dart`). Mirrors the two Android product flavors documented in
-/// `docs/en/03-process/build-flavors.md`.
+/// `main_release.dart`). Mirrors the two Android product flavors (`dev` / `prod`).
 ///
 /// This is configuration only — never a place for feature logic.
 enum AppEnvironment {

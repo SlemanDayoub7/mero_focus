@@ -273,6 +273,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskPick => 'Select a task';
 
   @override
+  String get taskChoose => 'Choose a task';
+
+  @override
+  String get taskChooseHint => 'Link this session to a task';
+
+  @override
+  String get taskNoSubject => 'No subject';
+
+  @override
   String get reports => 'Reports';
 
   @override
@@ -733,22 +742,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accentCopper => 'Copper';
 
   @override
-  String get fontSection => 'Font';
-
-  @override
-  String get fontHint => 'Choose the typeface used across the app.';
-
-  @override
-  String get fontCairo => 'Cairo';
-
-  @override
-  String get fontCaveat => 'Caveat';
-
-  @override
-  String get fontArefRuqaa => 'Aref Ruqaa';
-
-  @override
-  String get fontPatrickHand => 'Patrick Hand';
+  String get accentPeach => 'Peach';
 
   @override
   String get timerStyle => 'Timer style';
@@ -758,6 +752,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timerStyleBar => 'Bar';
+
+  @override
+  String get characterPlayground => 'Character playground';
+
+  @override
+  String get characterMoodCalm => 'Calm';
+
+  @override
+  String get characterMoodAlert => 'Alert';
+
+  @override
+  String get characterMoodHappy => 'Happy';
+
+  @override
+  String get characterBlink => 'Blink';
+
+  @override
+  String get characterReact => 'React';
 
   @override
   String get reportsTabOverview => 'Overview';

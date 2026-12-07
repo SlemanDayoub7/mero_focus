@@ -608,6 +608,24 @@ abstract class AppLocalizations {
   /// **'Select a task'**
   String get taskPick;
 
+  /// No description provided for @taskChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a task'**
+  String get taskChoose;
+
+  /// No description provided for @taskChooseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Link this session to a task'**
+  String get taskChooseHint;
+
+  /// No description provided for @taskNoSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'No subject'**
+  String get taskNoSubject;
+
   /// No description provided for @reports.
   ///
   /// In en, this message translates to:
@@ -1454,41 +1472,11 @@ abstract class AppLocalizations {
   /// **'Copper'**
   String get accentCopper;
 
-  /// No description provided for @fontSection.
+  /// No description provided for @accentPeach.
   ///
   /// In en, this message translates to:
-  /// **'Font'**
-  String get fontSection;
-
-  /// No description provided for @fontHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose the typeface used across the app.'**
-  String get fontHint;
-
-  /// No description provided for @fontCairo.
-  ///
-  /// In en, this message translates to:
-  /// **'Cairo'**
-  String get fontCairo;
-
-  /// No description provided for @fontCaveat.
-  ///
-  /// In en, this message translates to:
-  /// **'Caveat'**
-  String get fontCaveat;
-
-  /// No description provided for @fontArefRuqaa.
-  ///
-  /// In en, this message translates to:
-  /// **'Aref Ruqaa'**
-  String get fontArefRuqaa;
-
-  /// No description provided for @fontPatrickHand.
-  ///
-  /// In en, this message translates to:
-  /// **'Patrick Hand'**
-  String get fontPatrickHand;
+  /// **'Peach'**
+  String get accentPeach;
 
   /// No description provided for @timerStyle.
   ///
@@ -1507,6 +1495,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bar'**
   String get timerStyleBar;
+
+  /// No description provided for @characterPlayground.
+  ///
+  /// In en, this message translates to:
+  /// **'Character playground'**
+  String get characterPlayground;
+
+  /// No description provided for @characterMoodCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get characterMoodCalm;
+
+  /// No description provided for @characterMoodAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert'**
+  String get characterMoodAlert;
+
+  /// No description provided for @characterMoodHappy.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy'**
+  String get characterMoodHappy;
+
+  /// No description provided for @characterBlink.
+  ///
+  /// In en, this message translates to:
+  /// **'Blink'**
+  String get characterBlink;
+
+  /// No description provided for @characterReact.
+  ///
+  /// In en, this message translates to:
+  /// **'React'**
+  String get characterReact;
 
   /// No description provided for @reportsTabOverview.
   ///

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../home/presentation/controllers/home_tab_provider.dart';
 import '../../domain/entities/session_type.dart';
 import '../../domain/entities/subject.dart';
 import '../../domain/entities/timer_snapshot.dart';
@@ -10,7 +11,6 @@ import '../controllers/planner_actions.dart';
 import '../controllers/planner_providers.dart';
 import '../controllers/pomodoro_timer_controller.dart';
 import '../controllers/subtasks_provider.dart';
-import 'pomodoro_timer_page.dart';
 
 /// Makes sure a focus phase is running: waits for the saved durations, leaves
 /// a break if one is showing, then starts when idle or paused.
@@ -62,15 +62,18 @@ Future<T> _withLoading<T>(
   }
 }
 
-/// Opens the Pomodoro screen on [navigator].
-Future<void> pushTimerPage(NavigatorState navigator) {
-  return navigator.push<void>(
-    MaterialPageRoute<void>(builder: (_) => const PomodoroTimerPage()),
-  );
+/// Shows the timer by switching the shell to its Timer tab instead of pushing
+/// a second Pomodoro screen on top of the app.
+///
+/// Any route opened above the shell (a subject page, a sheet) is closed on the
+/// way, so the tab is actually visible when it is selected.
+void showTimer(WidgetRef ref, NavigatorState navigator) {
+  ref.read(homeTabProvider.notifier).select(HomeTab.timer);
+  if (navigator.canPop()) navigator.popUntil((route) => route.isFirst);
 }
 
 /// Selects the task (and optional subtask) and starts the timer, without
-/// navigating. Use [pushTimerPage] afterwards.
+/// navigating. Call [showTimer] afterwards.
 Future<void> prepareFocusOnTask(
   WidgetRef ref,
   int taskId, {
@@ -93,7 +96,7 @@ Future<void> prepareFocusForSubject(
 }
 
 /// Selects [taskId] as the current task, starts the timer immediately and
-/// opens the Pomodoro screen.
+/// switches to the Timer tab.
 Future<void> startFocusOnTask(
   BuildContext context,
   WidgetRef ref,
@@ -106,7 +109,7 @@ Future<void> startFocusOnTask(
     () => prepareFocusOnTask(ref, taskId, subtaskId: subtaskId),
   );
   if (!context.mounted) return;
-  await pushTimerPage(Navigator.of(context));
+  showTimer(ref, Navigator.of(context));
 }
 
 /// Tapping a fixed task adds (or reuses) today's task for it and starts focus.
@@ -122,11 +125,11 @@ Future<void> startFocusForSubject(
     () => prepareFocusForSubject(ref, subject, subtaskId: subtaskId),
   );
   if (!context.mounted) return;
-  await pushTimerPage(Navigator.of(context));
+  showTimer(ref, Navigator.of(context));
 }
 
 /// Entry point for the Android home-screen Pomodoro widget: starts the timer
-/// right away and shows the Pomodoro screen on top of the home page.
+/// right away and switches the shell to the Timer tab.
 Future<void> startPomodoroFromWidget(
   BuildContext context,
   WidgetRef ref,
@@ -134,9 +137,7 @@ Future<void> startPomodoroFromWidget(
   if (!context.mounted) return;
   await _withLoading(context, () => _beginFocus(ref));
   if (!context.mounted) return;
-  final navigator = Navigator.of(context);
-  navigator.popUntil((route) => route.isFirst);
-  await pushTimerPage(navigator);
+  showTimer(ref, Navigator.of(context));
 }
 
 /// Entry point for a tapped reminder notification. With a linked fixed task
@@ -159,7 +160,5 @@ Future<void> startFocusFromReminder(
     }
   });
   if (!context.mounted) return;
-  final navigator = Navigator.of(context);
-  navigator.popUntil((route) => route.isFirst);
-  await pushTimerPage(navigator);
+  showTimer(ref, Navigator.of(context));
 }
