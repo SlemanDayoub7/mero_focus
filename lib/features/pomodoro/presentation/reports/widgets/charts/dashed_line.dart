@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class DashedLine extends StatelessWidget {
-  const DashedLine({required this.color});
+  const DashedLine({super.key, required this.color});
 
   final Color color;
 

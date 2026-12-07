@@ -83,8 +83,9 @@ class _PickupDebugScreenState extends State<PickupDebugScreen> {
             if (!mounted) return;
             setState(() {
               _events++;
-              if (_detector.lastDeviation > _peak)
+              if (_detector.lastDeviation > _peak) {
                 _peak = _detector.lastDeviation;
+              }
               if (picked) _pickups++;
             });
           },

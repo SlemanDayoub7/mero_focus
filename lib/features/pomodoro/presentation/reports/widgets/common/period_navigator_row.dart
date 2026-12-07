@@ -5,6 +5,7 @@ import '../../theme/report_palette.dart';
 
 class PeriodNavigatorRow extends StatelessWidget {
   const PeriodNavigatorRow({
+    super.key,
     required this.title,
     required this.onPrevious,
     required this.onNext,
@@ -23,7 +24,10 @@ class PeriodNavigatorRow extends StatelessWidget {
           onPressed: onPrevious,
           icon: Icon(Icons.arrow_back_ios_new, color: context.rc.text),
         ),
-        Text(title, style: AppTypography.title.copyWith(color: context.rc.text)),
+        Text(
+          title,
+          style: AppTypography.title.copyWith(color: context.rc.text),
+        ),
         IconButton(
           onPressed: onNext,
           icon: Icon(Icons.arrow_forward_ios, color: context.rc.text),

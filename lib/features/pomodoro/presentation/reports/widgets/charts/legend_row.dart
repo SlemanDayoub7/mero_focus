@@ -6,6 +6,7 @@ import '../../theme/report_palette.dart';
 
 class LegendRow extends StatelessWidget {
   const LegendRow({
+    super.key,
     required this.color,
     required this.name,
     required this.seconds,
@@ -54,7 +55,9 @@ class LegendRow extends StatelessWidget {
               durationLabel,
               maxLines: 1,
               softWrap: false,
-              style: AppTypography.caption.copyWith(color: context.rc.textMuted),
+              style: AppTypography.caption.copyWith(
+                color: context.rc.textMuted,
+              ),
             ),
           ],
         ),

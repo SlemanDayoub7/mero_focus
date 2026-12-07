@@ -10,6 +10,7 @@ import '../../theme/report_palette.dart';
 
 class ReportStatus extends StatelessWidget {
   const ReportStatus({
+    super.key,
     required this.title,
     this.body,
     this.onRetry,
@@ -58,7 +59,9 @@ class ReportStatus extends StatelessWidget {
             if (onRetry != null) ...[
               const SizedBox(height: AppSpacing.lg),
               FilledButton.icon(
-                style: FilledButton.styleFrom(backgroundColor: context.rc.accent),
+                style: FilledButton.styleFrom(
+                  backgroundColor: context.rc.accent,
+                ),
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh),
                 label: Text(context.l10n.actionRetry),

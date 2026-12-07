@@ -57,7 +57,7 @@ class SubStatBox extends StatelessWidget {
               runSpacing: 2,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                if (badge != null) badge!,
+                ?badge,
                 if (subtitle != null)
                   Text(
                     subtitle!,

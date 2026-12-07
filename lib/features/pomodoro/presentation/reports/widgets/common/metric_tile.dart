@@ -6,6 +6,7 @@ import '../../theme/report_palette.dart';
 
 class MetricTile extends StatelessWidget {
   const MetricTile({
+    super.key,
     required this.value,
     required this.label,
     required this.accentColor,

@@ -6,7 +6,11 @@ import '../../models/report_period.dart';
 import '../../theme/report_palette.dart';
 
 class PeriodSelectorBar extends StatelessWidget {
-  const PeriodSelectorBar({required this.selected, required this.onChanged});
+  const PeriodSelectorBar({
+    super.key,
+    required this.selected,
+    required this.onChanged,
+  });
 
   final ReportPeriod selected;
   final ValueChanged<ReportPeriod> onChanged;

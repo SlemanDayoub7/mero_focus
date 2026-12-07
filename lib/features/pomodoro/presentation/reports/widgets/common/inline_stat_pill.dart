@@ -4,7 +4,7 @@ import '../../../../../../core/theme/app_typography.dart';
 import '../../theme/report_palette.dart';
 
 class InlineStatPill extends StatelessWidget {
-  const InlineStatPill({required this.label, required this.value});
+  const InlineStatPill({super.key, required this.label, required this.value});
 
   final String label;
   final String value;
@@ -30,7 +30,9 @@ class InlineStatPill extends StatelessWidget {
             ),
             TextSpan(
               text: label,
-              style: AppTypography.caption.copyWith(color: context.rc.textMuted),
+              style: AppTypography.caption.copyWith(
+                color: context.rc.textMuted,
+              ),
             ),
           ],
         ),
