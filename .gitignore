@@ -43,6 +43,10 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Local tooling state and generated design review sheets
+.kilo/
+/assets/preview-collage.html
 .opencode/skills/mobile-uiux-reference/references/sources.md
 .opencode/skills/mobile-uiux-reference/SKILL.md
 .opencode/skills/mobile-uiux-reference/references/page-notes.md

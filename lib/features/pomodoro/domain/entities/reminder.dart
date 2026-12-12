@@ -1,6 +1,30 @@
 /// How often a reminder fires.
 enum ReminderRepeat { daily, days, once }
 
+/// How a scheduled notification repeats after the first time it fires.
+///
+/// Android re-arms `daily` and `weekly` notifications itself, so a reminder
+/// keeps firing even when the app is never opened again. `once` fires a single
+/// absolute alarm.
+enum ReminderMatch { once, daily, weekly }
+
+/// One notification a reminder produces: when it should first fire, how it
+/// repeats, and which notification-id slot it occupies.
+///
+/// A reminder that repeats on several weekdays needs one occurrence per day,
+/// which is why [slot] exists; daily and once reminders use a single slot.
+class ReminderOccurrence {
+  const ReminderOccurrence({
+    required this.when,
+    required this.match,
+    required this.slot,
+  });
+
+  final DateTime when;
+  final ReminderMatch match;
+  final int slot;
+}
+
 /// A study reminder the user created: what to do, when, and optionally the
 /// fixed task (subject) to start when the notification is tapped.
 class Reminder {
@@ -56,33 +80,75 @@ class Reminder {
     );
   }
 
-  /// Upcoming fire times within [horizonDays]. Android has no reliable
-  /// "repeat in the local time zone" without time-zone data, so the app
-  /// schedules each occurrence itself and refreshes the window whenever it
-  /// opens or something changes.
-  List<DateTime> dueTimes(DateTime now, {int horizonDays = 30}) {
-    if (!enabled) return const <DateTime>[];
-    final earliest = now.add(const Duration(seconds: 20));
-    DateTime at(DateTime day) =>
-        DateTime(day.year, day.month, day.day, hour, minute);
+  /// The notifications this reminder needs, one per repeating day.
+  ///
+  /// [now] is the moment the schedule is built; anything at or before it (plus
+  /// a small grace period) is skipped so a notification is never scheduled for
+  /// the past. Android matches the repeat against the wall-clock time of the
+  /// returned moment and the zone it was scheduled in.
+  List<ReminderOccurrence> occurrences(DateTime now) {
+    if (!enabled) return const <ReminderOccurrence>[];
+    final earliest = now.add(const Duration(seconds: 5));
 
-    if (repeat == ReminderRepeat.once) {
-      final day = date;
-      if (day == null) return const <DateTime>[];
-      final moment = at(day);
-      return moment.isAfter(earliest) ? <DateTime>[moment] : const <DateTime>[];
+    switch (repeat) {
+      case ReminderRepeat.once:
+        final day = date;
+        if (day == null) return const <ReminderOccurrence>[];
+        final moment = DateTime(day.year, day.month, day.day, hour, minute);
+        if (!moment.isAfter(earliest)) return const <ReminderOccurrence>[];
+        return <ReminderOccurrence>[
+          ReminderOccurrence(
+            when: moment,
+            match: ReminderMatch.once,
+            slot: _kOnceSlot,
+          ),
+        ];
+      case ReminderRepeat.daily:
+        return <ReminderOccurrence>[
+          ReminderOccurrence(
+            when: _nextMoment(now, earliest),
+            match: ReminderMatch.daily,
+            slot: 0,
+          ),
+        ];
+      case ReminderRepeat.days:
+        final days = <int>{
+          for (final day in weekdays)
+            if (day >= DateTime.monday && day <= DateTime.sunday) day,
+        }.toList()..sort();
+        return <ReminderOccurrence>[
+          for (final day in days)
+            ReminderOccurrence(
+              when: _nextOnWeekday(now, earliest, day),
+              match: ReminderMatch.weekly,
+              slot: day - 1,
+            ),
+        ];
     }
+  }
 
-    final result = <DateTime>[];
-    for (var i = 0; i <= horizonDays && result.length < 60; i++) {
-      final day = DateTime(now.year, now.month, now.day + i);
-      if (repeat == ReminderRepeat.days && !weekdays.contains(day.weekday)) {
-        continue;
-      }
-      final moment = at(day);
-      if (moment.isAfter(earliest)) result.add(moment);
+  /// Today at [hour]:[minute] when it is still ahead, otherwise tomorrow.
+  DateTime _nextMoment(DateTime now, DateTime earliest) {
+    final today = DateTime(now.year, now.month, now.day, hour, minute);
+    return today.isAfter(earliest)
+        ? today
+        : DateTime(now.year, now.month, now.day + 1, hour, minute);
+  }
+
+  /// The next time [isoDay] comes round at [hour]:[minute]. ISO weekdays make
+  /// this independent of the device's "first day of week" setting.
+  DateTime _nextOnWeekday(DateTime now, DateTime earliest, int isoDay) {
+    var moment = _nextMoment(now, earliest);
+    while (moment.weekday != isoDay) {
+      moment = DateTime(
+        moment.year,
+        moment.month,
+        moment.day + 1,
+        hour,
+        minute,
+      );
     }
-    return result;
+    return moment;
   }
 
   Map<String, Object?> toJson() => <String, Object?>{
@@ -132,14 +198,17 @@ class Reminder {
   }
 }
 
+/// The last id slot of a reminder, kept apart from the weekday slots.
+const int _kOnceSlot = 9;
+
 /// The app's own reminder: nudges the student only on days they have not
-/// studied yet. Today's occurrence is dropped once a session is done.
+/// studied yet.
+///
+/// It is a single daily repeating notification. When today already counts as
+/// studied, the repeat is re-armed from tomorrow, which skips today's nudge
+/// without giving up the following days.
 class SmartReminder {
-  const SmartReminder({
-    this.enabled = false,
-    this.hour = 21,
-    this.minute = 0,
-  });
+  const SmartReminder({this.enabled = false, this.hour = 21, this.minute = 0});
 
   final bool enabled;
   final int hour;
@@ -153,20 +222,14 @@ class SmartReminder {
     );
   }
 
-  List<DateTime> dueTimes(
-    DateTime now, {
-    required bool studiedToday,
-    int horizonDays = 30,
-  }) {
-    if (!enabled) return const <DateTime>[];
-    final earliest = now.add(const Duration(seconds: 20));
-    final result = <DateTime>[];
-    for (var i = 0; i <= horizonDays; i++) {
-      if (i == 0 && studiedToday) continue;
-      final moment = DateTime(now.year, now.month, now.day + i, hour, minute);
-      if (moment.isAfter(earliest)) result.add(moment);
+  /// The first time the repeat should fire, or null when it is switched off.
+  DateTime? nextTime(DateTime now, {required bool studiedToday}) {
+    if (!enabled) return null;
+    final today = DateTime(now.year, now.month, now.day, hour, minute);
+    if (studiedToday || !today.isAfter(now.add(const Duration(seconds: 5)))) {
+      return DateTime(now.year, now.month, now.day + 1, hour, minute);
     }
-    return result;
+    return today;
   }
 
   Map<String, Object?> toJson() => <String, Object?>{

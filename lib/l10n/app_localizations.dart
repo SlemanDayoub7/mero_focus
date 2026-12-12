@@ -266,6 +266,12 @@ abstract class AppLocalizations {
   /// **'Time remaining'**
   String get overlayTimeLabel;
 
+  /// No description provided for @overlayCloseTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide floating timer'**
+  String get overlayCloseTooltip;
+
   /// No description provided for @backgroundPermissions.
   ///
   /// In en, this message translates to:
@@ -281,13 +287,13 @@ abstract class AppLocalizations {
   /// No description provided for @overlayPermissionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Floating timer (optional)'**
+  /// **'Floating timer'**
   String get overlayPermissionTitle;
 
   /// No description provided for @overlayPermissionBody.
   ///
   /// In en, this message translates to:
-  /// **'Shows a small timer over other apps when you leave Mero Focus. Off by default: the notification already shows the live time. Turning it on asks for the \"draw over other apps\" permission.'**
+  /// **'Leave the app during a focus session and a small timer stays on screen. Tap it to come straight back to Mero Focus, or close it to keep it out of the way until the next time you leave. Turning it on asks for the \"draw over other apps\" permission.'**
   String get overlayPermissionBody;
 
   /// No description provided for @overlayPermissionAction.
@@ -1267,6 +1273,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminders to start studying'**
   String get reminderChannelDescription;
+
+  /// No description provided for @reminderActionSnooze.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me in 10 minutes'**
+  String get reminderActionSnooze;
+
+  /// No description provided for @reminderActionStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start now'**
+  String get reminderActionStart;
+
+  /// No description provided for @reminderTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test notification'**
+  String get reminderTest;
+
+  /// No description provided for @reminderTestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'A test notification was sent. If nothing appears, check the app\'s notification settings.'**
+  String get reminderTestSent;
+
+  /// No description provided for @reminderExactAlarmsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact alarms are off'**
+  String get reminderExactAlarmsOff;
+
+  /// No description provided for @reminderExactAlarmsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders can arrive late. Allow exact alarms so they fire on time.'**
+  String get reminderExactAlarmsBody;
 
   /// No description provided for @weekday1.
   ///
@@ -2934,6 +2976,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share the week’s summary'**
   String get reportsShareWeek;
+
+  /// No description provided for @exitConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave Mero Focus?'**
+  String get exitConfirmTitle;
+
+  /// No description provided for @exitConfirmBodyRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your focus session is still running. When you leave, the timer keeps counting and the floating timer stays on your screen.'**
+  String get exitConfirmBodyRunning;
+
+  /// No description provided for @exitConfirmBodyIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to close the app?'**
+  String get exitConfirmBodyIdle;
+
+  /// No description provided for @exitConfirmKeepRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep running'**
+  String get exitConfirmKeepRunning;
+
+  /// No description provided for @exitConfirmExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit'**
+  String get exitConfirmExit;
+
+  /// No description provided for @exitConfirmStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get exitConfirmStay;
+
+  /// No description provided for @timerNotificationPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get timerNotificationPaused;
+
+  /// No description provided for @timerNotificationEndsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends at {time}'**
+  String timerNotificationEndsAt(String time);
 }
 
 class _AppLocalizationsDelegate

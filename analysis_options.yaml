@@ -4,6 +4,9 @@ analyzer:
   exclude:
     - "**/*.g.dart"
     - "**/*.freezed.dart"
+    # Vendored plugins keep their upstream analyzers untouched; only the small
+    # native patches documented in third_party/README.md are ours.
+    - "third_party/**"
   errors:
     # Legacy feature scaffolding intentionally keeps injected-but-unused fields
     # until each feature is rebuilt (see the build order roadmap).

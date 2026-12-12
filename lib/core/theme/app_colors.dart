@@ -19,47 +19,73 @@ abstract final class AppColors {
   // Surface elevation ramp
   // ---------------------------------------------------------------------------
 
-  /// Deepest layer: the screen canvas.
-  static const Color canvas = Color(0xFF0F0F11);
+  /// Deepest layer: the screen canvas. Warm near-black, never pure black.
+  static const Color canvas = Color(0xFF121211);
 
   /// Content cards and sheets sitting directly on the canvas.
-  static const Color card = Color(0xFF1A1A1E);
+  static const Color card = Color(0xFF1C1B19);
 
   /// Controls inside a card: chips, tracks, inputs, inactive tabs.
-  static const Color elevated = Color(0xFF242429);
+  static const Color elevated = Color(0xFF262421);
 
   /// Hairline separation between a surface and the layer below it.
-  static const Color border = Color(0xFF2C2C32);
+  static const Color border = Color(0xFF312F2B);
 
   /// Slightly stronger outline for interactive boundaries (inputs, outlined
   /// buttons) that must stay visible on top of a filled surface.
-  static const Color outline = Color(0xFF727280);
+  static const Color outline = Color(0xFF7A756D);
 
   // ---------------------------------------------------------------------------
   // Ink
   // ---------------------------------------------------------------------------
 
   /// Primary text: near-white, never pure white.
-  static const Color ink = Color(0xFFF2F2F5);
+  static const Color ink = Color(0xFFF3F0EA);
 
   /// Secondary text, captions and metadata.
-  static const Color inkMuted = Color(0xFF9E9EA8);
+  static const Color inkMuted = Color(0xFFA29C93);
 
   /// Disabled text and de-emphasised icons.
-  static const Color inkFaint = Color(0xFF6E6E78);
+  static const Color inkFaint = Color(0xFF716C64);
+
+  // ---------------------------------------------------------------------------
+  // Collage identity
+  // ---------------------------------------------------------------------------
+
+  /// The brand paper. Sampled from the artwork and never swapped with the
+  /// user's accent: identity stays salmon even when the chrome does not.
+  static const Color paper = Color(0xFFFF9E8D);
+
+  /// Shadowed side of the paper: the tone used inside a torn edge.
+  static const Color paperShade = Color(0xFFD9836F);
+
+  /// The printed white of the collage: stripes, brush marks, dots.
+  static const Color paperInk = Color(0xFFF4EFE7);
+
+  /// Thin hand-drawn squiggle at the edges of the artwork.
+  static const Color squiggle = Color(0xFFC63A2E);
+
+  /// Charcoal field the collage is printed on, as a gradient so large flat
+  /// areas never look dead on OLED.
+  static const LinearGradient collageField = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: <Color>[Color(0xFF343330), Color(0xFF312F2D), Color(0xFF2A2927)],
+    stops: <double>[0, 0.55, 1],
+  );
 
   // ---------------------------------------------------------------------------
   // Accents
   // ---------------------------------------------------------------------------
 
-  /// Vibrant coral red — the default single accent.
-  static const Color accent = Color(0xFFFF4B4B);
+  /// The default single accent: the same paper salmon as the artwork.
+  static const Color accent = Color(0xFFFF9E8D);
 
   /// Electric blue — used only for charts and secondary data series.
   static const Color accentAlt = Color(0xFF3B7BFF);
 
   /// Text and icons placed on top of an accent fill.
-  static const Color onAccent = Color(0xFF0F0F11);
+  static const Color onAccent = Color(0xFF121211);
 
   // ---------------------------------------------------------------------------
   // Semantic states
@@ -80,6 +106,14 @@ abstract final class AppColors {
     );
   }
 
+  /// The dark under-print of a coloured letterform or shape.
+  ///
+  /// Paper cut-outs in the artwork always show a second, darker layer offset
+  /// by a couple of pixels. Using a solid [Color.lerp] (instead of a shadow
+  /// with blur) keeps that print feel and stays sharp at any density.
+  static Color underPrint(Color color, [double depth = 0.58]) =>
+      Color.lerp(color, canvas, depth.clamp(0.0, 1.0))!;
+
   // ---------------------------------------------------------------------------
   // Dark scheme
   // ---------------------------------------------------------------------------
@@ -90,7 +124,7 @@ abstract final class AppColors {
     brightness: Brightness.dark,
     primary: accent,
     onPrimary: onAccent,
-    primaryContainer: Color(0xFF3B1E21),
+    primaryContainer: Color(0xFF3A2622),
     onPrimaryContainer: accent,
     secondary: accentAlt,
     onSecondary: onAccent,

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../data/services/battery_optimization_service_impl.dart';
 import '../../data/services/floating_overlay_service_impl.dart';
@@ -30,40 +29,6 @@ final overlayPermissionGrantedProvider = FutureProvider<bool>((ref) {
 final batteryExemptionGrantedProvider = FutureProvider<bool>((ref) {
   return ref.watch(batteryOptimizationServiceProvider).isExempt();
 });
-
-/// Whether the user wants the floating timer over other apps. Off by
-/// default: the notification already shows the live time, and the overlay
-/// permission is only requested when the user switches this on.
-final overlayEnabledProvider = NotifierProvider<OverlayEnabledNotifier, bool>(
-  OverlayEnabledNotifier.new,
-);
-
-class OverlayEnabledNotifier extends Notifier<bool> {
-  static const String _key = 'overlay_enabled';
-  bool _disposed = false;
-
-  @override
-  bool build() {
-    _disposed = false;
-    ref.onDispose(() => _disposed = true);
-    unawaited(_load());
-    return false;
-  }
-
-  Future<void> _load() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      if (_disposed) return;
-      state = prefs.getBool(_key) ?? false;
-    } catch (_) {}
-  }
-
-  Future<void> setEnabled(bool value) async {
-    state = value;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_key, value);
-  }
-}
 
 class BackgroundSessionState {
   const BackgroundSessionState({
@@ -113,6 +78,8 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
     required bool appInBackground,
     required String notificationTitle,
     required String notificationText,
+    String? toggleActionLabel,
+    String? stopActionLabel,
     required OverlayTimerData overlayData,
   }) {
     final previous = _inFlight ?? Future<void>.value();
@@ -122,6 +89,8 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
         appInBackground: appInBackground,
         notificationTitle: notificationTitle,
         notificationText: notificationText,
+        toggleActionLabel: toggleActionLabel,
+        stopActionLabel: stopActionLabel,
         overlayData: overlayData,
       ),
     );
@@ -134,6 +103,8 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
     required bool appInBackground,
     required String notificationTitle,
     required String notificationText,
+    String? toggleActionLabel,
+    String? stopActionLabel,
     required OverlayTimerData overlayData,
   }) async {
     final foreground = ref.read(foregroundTimerServiceProvider);
@@ -147,6 +118,8 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
         if (!await foreground.start(
           notificationTitle: notificationTitle,
           notificationText: notificationText,
+          toggleActionLabel: toggleActionLabel,
+          stopActionLabel: stopActionLabel,
         )) {
           state = state.copyWith(lastError: 'foreground_start_failed');
           return;
@@ -157,6 +130,8 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
         await foreground.update(
           notificationTitle: notificationTitle,
           notificationText: notificationText,
+          toggleActionLabel: toggleActionLabel,
+          stopActionLabel: stopActionLabel,
         );
       } else if (state.serviceRunning) {
         await foreground.stop();
@@ -164,11 +139,10 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
       }
 
       final shouldShow =
-          ref.read(overlayEnabledProvider) &&
           BackgroundSessionPolicy.shouldShowOverlay(
-            timerRunning: timerRunning,
-            appInBackground: appInBackground,
-          );
+        timerRunning: timerRunning,
+        appInBackground: appInBackground,
+      );
       if (shouldShow && !state.overlayVisible) {
         final shown = await overlay.show(
           notificationTitle: notificationTitle,
@@ -179,9 +153,13 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
       } else if (shouldShow && state.overlayVisible) {
         final stillThere = await overlay.update(overlayData);
         if (!stillThere) state = state.copyWith(overlayVisible: false);
-      } else if (!shouldShow && state.overlayVisible) {
+      } else if (!shouldShow) {
+        // Nothing belongs on screen. Closing also clears a dismissal, so the
+        // chip is allowed back the next time the app leaves the foreground.
         await overlay.close();
-        state = state.copyWith(overlayVisible: false);
+        if (state.overlayVisible) {
+          state = state.copyWith(overlayVisible: false);
+        }
       }
     } catch (error) {
       state = state.copyWith(lastError: error.toString());

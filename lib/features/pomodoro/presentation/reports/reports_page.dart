@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/widgets/collage/collage_marks.dart';
 import '../../domain/entities/focus_session.dart';
 import '../../domain/entities/planner_preferences.dart';
 import '../../domain/stats/focus_analytics.dart';
@@ -71,7 +72,24 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
           backgroundColor: context.rc.bg,
           foregroundColor: context.rc.text,
           elevation: 0,
-          title: Text(l10n.reports),
+          // Same signature as every other screen: the title is printed on the
+          // canvas with the hand-drawn underline stretched to its own width.
+          title: IntrinsicWidth(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  l10n.reports,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(color: context.rc.text),
+                ),
+                const SizedBox(height: 1),
+                const SquiggleUnderline(height: 4, seed: 4),
+              ],
+            ),
+          ),
           actions: [
             IconButton(
               tooltip: context.l10n.reportsShareTooltip,

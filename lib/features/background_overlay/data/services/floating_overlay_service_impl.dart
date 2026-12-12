@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
 
 import '../../domain/entities/overlay_timer_data.dart';
@@ -9,19 +11,26 @@ import '../../domain/repositories/background_services.dart';
 /// `showOverlay`. Trusting it made every following tick open another overlay
 /// (duplicated windows), so this class remembers that it opened one and only
 /// re-checks `isActive()` after a short grace period.
+///
+/// The other half of that rule is dismissal: when the user closes the floating
+/// chip, the timer keeps ticking and every tick would otherwise re-open it. A
+/// closed window therefore suppresses itself until [close] is called for
+/// another reason (the app came back to the foreground, or the session ended).
 class FloatingOverlayServiceImpl implements FloatingOverlayService {
   FloatingOverlayServiceImpl();
 
-  // Small pill: the overlay only shows the current time.
-  static const int overlayHeight = 64;
-  static const int overlayWidth = 150;
+  // Compact chip: a close target, the phase and the remaining time.
+  static const int overlayHeight = 96;
+  static const int overlayWidth = 204;
   static const Duration _grace = Duration(seconds: 4);
 
   bool _shown = false;
+  bool _dismissed = false;
   DateTime? _shownAt;
 
   @override
-  Future<bool> isPermissionGranted() => FlutterOverlayWindow.isPermissionGranted();
+  Future<bool> isPermissionGranted() =>
+      FlutterOverlayWindow.isPermissionGranted();
 
   @override
   Future<bool> requestPermission() async =>
@@ -33,6 +42,9 @@ class FloatingOverlayServiceImpl implements FloatingOverlayService {
     required String notificationText,
     required OverlayTimerData data,
   }) async {
+    // The user closed this window on purpose; re-opening it on the next timer
+    // tick would fight them.
+    if (_dismissed) return false;
     if (!await isPermissionGranted()) return false;
 
     if (_shown || await isActive) {
@@ -52,6 +64,7 @@ class FloatingOverlayServiceImpl implements FloatingOverlayService {
       positionGravity: PositionGravity.auto,
       overlayTitle: notificationTitle,
       overlayContent: notificationText,
+      notificationIcon: 'ic_notification',
     );
     // The overlay isolate may not be listening yet; the next tick resends.
     await update(data);
@@ -60,15 +73,17 @@ class FloatingOverlayServiceImpl implements FloatingOverlayService {
 
   @override
   Future<bool> update(OverlayTimerData data) async {
-    if (!_shown) return false;
+    if (!_shown || _dismissed) return false;
 
     final shownAt = _shownAt;
     final pastGrace =
         shownAt != null && DateTime.now().difference(shownAt) > _grace;
     if (pastGrace && !await isActive) {
-      // The user dismissed it (or the system killed it).
+      // The user dismissed it (or the system killed it). Stay closed until the
+      // app decides the window should be visible again.
       _shown = false;
       _shownAt = null;
+      _dismissed = true;
       return false;
     }
 
@@ -84,6 +99,9 @@ class FloatingOverlayServiceImpl implements FloatingOverlayService {
   Future<bool> close() async {
     _shown = false;
     _shownAt = null;
+    // An explicit close is the app's decision, not the user's: the next
+    // background stint may show the chip again.
+    _dismissed = false;
     if (await isActive) {
       await FlutterOverlayWindow.closeOverlay();
     }

@@ -108,7 +108,7 @@ class _TimerFullscreenPageState extends ConsumerState<TimerFullscreenPage> {
                         // anchored to the timer's top edge.
                         Expanded(
                           child: Align(
-                            alignment: Alignment.bottomCenter,
+                            alignment: Alignment.center,
                             child: Padding(
                               padding: const EdgeInsets.only(
                                 bottom: AppSpacing.sm,

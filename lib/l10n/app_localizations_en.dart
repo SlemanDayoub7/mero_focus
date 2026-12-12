@@ -95,6 +95,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overlayTimeLabel => 'Time remaining';
 
   @override
+  String get overlayCloseTooltip => 'Hide floating timer';
+
+  @override
   String get backgroundPermissions => 'Background & overlay';
 
   @override
@@ -102,11 +105,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Keep your timer running and visible after you leave the app.';
 
   @override
-  String get overlayPermissionTitle => 'Floating timer (optional)';
+  String get overlayPermissionTitle => 'Floating timer';
 
   @override
   String get overlayPermissionBody =>
-      'Shows a small timer over other apps when you leave Mero Focus. Off by default: the notification already shows the live time. Turning it on asks for the \"draw over other apps\" permission.';
+      'Leave the app during a focus session and a small timer stays on screen. Tap it to come straight back to Mero Focus, or close it to keep it out of the way until the next time you leave. Turning it on asks for the \"draw over other apps\" permission.';
 
   @override
   String get overlayPermissionAction => 'Grant overlay permission';
@@ -635,6 +638,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderChannelDescription => 'Reminders to start studying';
+
+  @override
+  String get reminderActionSnooze => 'Remind me in 10 minutes';
+
+  @override
+  String get reminderActionStart => 'Start now';
+
+  @override
+  String get reminderTest => 'Test notification';
+
+  @override
+  String get reminderTestSent =>
+      'A test notification was sent. If nothing appears, check the app\'s notification settings.';
+
+  @override
+  String get reminderExactAlarmsOff => 'Exact alarms are off';
+
+  @override
+  String get reminderExactAlarmsBody =>
+      'Reminders can arrive late. Allow exact alarms so they fire on time.';
 
   @override
   String get weekday1 => 'Mon';
@@ -1666,4 +1689,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsShareWeek => 'Share the week’s summary';
+
+  @override
+  String get exitConfirmTitle => 'Leave Mero Focus?';
+
+  @override
+  String get exitConfirmBodyRunning =>
+      'Your focus session is still running. When you leave, the timer keeps counting and the floating timer stays on your screen.';
+
+  @override
+  String get exitConfirmBodyIdle => 'Do you want to close the app?';
+
+  @override
+  String get exitConfirmKeepRunning => 'Keep running';
+
+  @override
+  String get exitConfirmExit => 'Exit';
+
+  @override
+  String get exitConfirmStay => 'Stay';
+
+  @override
+  String get timerNotificationPaused => 'Paused';
+
+  @override
+  String timerNotificationEndsAt(String time) {
+    return 'Ends at $time';
+  }
 }

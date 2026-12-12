@@ -1,11 +1,20 @@
 import 'entities/reminder.dart';
+import 'entities/reminder_payload.dart';
 import 'entities/scheduled_item.dart';
 
-/// Notification ids: `reminderId * 100 + slot` (slot < 100). The app's own
-/// reminder uses reminder id 0, user reminders start at 1.
-const int kSlotsPerReminder = 100;
+/// Notification ids of one reminder: `reminderId * slotsPerReminder + slot`.
+/// Weekdays use slots 0-6 and a one-off uses slot 9. The app's own smart
+/// reminder reuses id 0, so user reminders start at 1.
+const int kSlotsPerReminder = 10;
+
+/// The smart reminder's notification id.
+const int kSmartReminderId = 0;
 
 /// Pure: turns the saved reminders into the exact notifications to schedule.
+///
+/// Daily and weekly reminders produce one repeating notification per day they
+/// fire on, so Android keeps them alive on its own instead of the app
+/// re-scheduling a rolling window that silently expires after a month.
 List<ScheduledItem> buildScheduledItems({
   required List<Reminder> reminders,
   required SmartReminder smart,
@@ -17,33 +26,52 @@ List<ScheduledItem> buildScheduledItems({
 
   for (final reminder in reminders) {
     if (reminder.id <= 0) continue;
-    final times = reminder.dueTimes(now);
-    for (var slot = 0; slot < times.length && slot < kSlotsPerReminder; slot++) {
+    final title = reminder.title.trim().isEmpty
+        ? texts.defaultTitle
+        : reminder.title.trim();
+    for (final occurrence in reminder.occurrences(now)) {
       items.add(
         ScheduledItem(
-          id: reminder.id * kSlotsPerReminder + slot,
-          title: reminder.title.trim().isEmpty
-              ? texts.defaultTitle
-              : reminder.title.trim(),
+          id: reminder.id * kSlotsPerReminder + occurrence.slot,
+          title: title,
           body: texts.body,
-          when: times[slot],
-          payload: 'r:${reminder.id}',
+          when: occurrence.when,
+          match: occurrence.match,
+          payload: ReminderPayload(
+            reminderId: reminder.id,
+            title: title,
+            body: texts.body,
+            channelName: texts.channelName,
+            channelDescription: texts.channelDescription,
+            snoozeAction: texts.snoozeAction,
+            startAction: texts.startAction,
+          ).encode(),
         ),
       );
     }
   }
 
-  final smartTimes = smart.dueTimes(now, studiedToday: studiedToday);
-  for (var slot = 0; slot < smartTimes.length && slot < kSlotsPerReminder; slot++) {
+  final smartTime = smart.nextTime(now, studiedToday: studiedToday);
+  if (smartTime != null) {
     items.add(
       ScheduledItem(
-        id: slot,
+        id: kSmartReminderId,
         title: texts.smartTitle,
         body: texts.smartBody,
-        when: smartTimes[slot],
-        payload: 'smart',
+        when: smartTime,
+        match: ReminderMatch.daily,
+        payload: ReminderPayload(
+          reminderId: 0,
+          title: texts.smartTitle,
+          body: texts.smartBody,
+          channelName: texts.channelName,
+          channelDescription: texts.channelDescription,
+          snoozeAction: texts.snoozeAction,
+          startAction: texts.startAction,
+        ).encode(),
       ),
     );
   }
+
   return items;
 }

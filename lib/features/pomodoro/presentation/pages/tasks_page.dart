@@ -33,7 +33,7 @@ import 'reminders_page.dart';
 
 enum _Scope { today, tomorrow, week }
 
-enum _TasksMenu { subjects, reminders, done, reports }
+enum _TasksMenu { subjects, done, reports }
 
 /// The planner: scope selector, day overview, quick add, fixed tasks and the
 /// list of tasks. The whole screen scrolls as one column; only the app bar
@@ -75,12 +75,6 @@ class _TasksPageState extends ConsumerState<TasksPage> {
     switch (value) {
       case _TasksMenu.subjects:
         unawaited(AppRouter.toSubjects(context));
-      case _TasksMenu.reminders:
-        unawaited(
-          Navigator.of(context).push<void>(
-            MaterialPageRoute<void>(builder: (_) => const RemindersPage()),
-          ),
-        );
       case _TasksMenu.done:
         unawaited(AppRouter.toDoneTasks(context));
       case _TasksMenu.reports:
@@ -107,6 +101,15 @@ class _TasksPageState extends ConsumerState<TasksPage> {
       appBar: AppAppBar(
         title: l10n.tasks,
         actions: [
+          IconButton(
+            tooltip: l10n.reminders,
+            icon: const Icon(Icons.notifications_active_outlined),
+            onPressed: () => unawaited(
+              Navigator.of(context).push<void>(
+                MaterialPageRoute<void>(builder: (_) => const RemindersPage()),
+              ),
+            ),
+          ),
           PopupMenuButton<TaskSort>(
             tooltip: l10n.tasksSort,
             icon: const Icon(Icons.sort),
@@ -137,13 +140,6 @@ class _TasksPageState extends ConsumerState<TasksPage> {
               PopupMenuItem(
                 value: _TasksMenu.subjects,
                 child: _menuItem(Icons.school_outlined, l10n.subjects),
-              ),
-              PopupMenuItem(
-                value: _TasksMenu.reminders,
-                child: _menuItem(
-                  Icons.notifications_active_outlined,
-                  l10n.reminders,
-                ),
               ),
               PopupMenuItem(
                 value: _TasksMenu.done,

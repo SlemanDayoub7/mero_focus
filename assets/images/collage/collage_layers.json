@@ -1,0 +1,209 @@
+{
+  "canvas": {
+    "width": 1440,
+    "height": 2160,
+    "aspect": 1.5
+  },
+  "layers": [
+    {
+      "id": "00_backdrop",
+      "label": "الورق الفحمي",
+      "file": "00_backdrop.svg",
+      "z": 0,
+      "explode": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "rotDeg": 0.0
+      },
+      "anchor": [
+        720,
+        1080
+      ],
+      "at": [
+        0.5,
+        0.5
+      ],
+      "fit": "cover"
+    },
+    {
+      "id": "01_torn_paper",
+      "label": "الورق الممزق",
+      "file": "01_torn_paper.svg",
+      "z": 1,
+      "explode": {
+        "dx": -0.03,
+        "dy": 0.042,
+        "rotDeg": -2.6
+      },
+      "anchor": [
+        0,
+        2160
+      ],
+      "at": [
+        0.0,
+        1.0
+      ],
+      "fit": "width"
+    },
+    {
+      "id": "02_stripes_tl",
+      "label": "خطوط أعلى اليسار",
+      "file": "02_stripes_tl.svg",
+      "z": 2,
+      "explode": {
+        "dx": -0.036,
+        "dy": -0.03,
+        "rotDeg": 2.1
+      },
+      "anchor": [
+        0,
+        0
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "fit": "width"
+    },
+    {
+      "id": "03_stripes_tr",
+      "label": "خطوط أعلى اليمين",
+      "file": "03_stripes_tr.svg",
+      "z": 3,
+      "explode": {
+        "dx": 0.04,
+        "dy": -0.026,
+        "rotDeg": -2.0
+      },
+      "anchor": [
+        1440,
+        0
+      ],
+      "at": [
+        1.0,
+        0.0
+      ],
+      "fit": "width"
+    },
+    {
+      "id": "04_polka_right",
+      "label": "نقاط الحافة اليمنى",
+      "file": "04_polka_right.svg",
+      "z": 4,
+      "explode": {
+        "dx": 0.046,
+        "dy": 0.014,
+        "rotDeg": 1.6
+      },
+      "anchor": [
+        1440,
+        454
+      ],
+      "at": [
+        1.0,
+        0.185
+      ],
+      "fit": "width"
+    },
+    {
+      "id": "05_brush_left",
+      "label": "ضربة فرشاة يسرى",
+      "file": "05_brush_left.svg",
+      "z": 5,
+      "explode": {
+        "dx": -0.026,
+        "dy": -0.008,
+        "rotDeg": -3.1
+      },
+      "anchor": [
+        0,
+        476
+      ],
+      "at": [
+        0.0,
+        0.105
+      ],
+      "fit": "width"
+    },
+    {
+      "id": "06_brush_br",
+      "label": "ضربة فرشاة سفلية",
+      "file": "06_brush_br.svg",
+      "z": 6,
+      "explode": {
+        "dx": 0.03,
+        "dy": 0.034,
+        "rotDeg": 2.4
+      },
+      "anchor": [
+        1440,
+        2070
+      ],
+      "at": [
+        1.0,
+        0.965
+      ],
+      "fit": "width"
+    },
+    {
+      "id": "07_squiggle_left",
+      "label": "الخربشة اليسرى",
+      "file": "07_squiggle_left.svg",
+      "z": 7,
+      "explode": {
+        "dx": -0.013,
+        "dy": 0.006,
+        "rotDeg": -1.1
+      },
+      "anchor": [
+        0,
+        0
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "fit": "height"
+    },
+    {
+      "id": "08_squiggle_right",
+      "label": "الخربشة اليمنى",
+      "file": "08_squiggle_right.svg",
+      "z": 8,
+      "explode": {
+        "dx": 0.013,
+        "dy": 0.006,
+        "rotDeg": 1.1
+      },
+      "anchor": [
+        1440,
+        0
+      ],
+      "at": [
+        1.0,
+        0.0
+      ],
+      "fit": "height"
+    },
+    {
+      "id": "09_speckles",
+      "label": "الغبار الأبيض",
+      "file": "09_speckles.svg",
+      "z": 9,
+      "explode": {
+        "dx": 0.0,
+        "dy": -0.017,
+        "rotDeg": 0.0
+      },
+      "anchor": [
+        720,
+        1080
+      ],
+      "at": [
+        0.5,
+        0.5
+      ],
+      "fit": "cover"
+    }
+  ]
+}

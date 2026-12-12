@@ -25,7 +25,7 @@ enum AppAccent {
   plum(id: 'plum', labelKey: 'accentPlum', color: Color(0xFFD44EE9)),
   slate(id: 'slate', labelKey: 'accentSlate', color: Color(0xFF86A3CB)),
   copper(id: 'copper', labelKey: 'accentCopper', color: Color(0xFFE77840)),
-  peach(id: 'peach', labelKey: 'accentPeach', color: Color(0xFFF0A088));
+  peach(id: 'peach', labelKey: 'accentPeach', color: Color(0xFFFF9E8D));
 
   const AppAccent({
     required this.id,
@@ -42,9 +42,10 @@ enum AppAccent {
   /// The single accent colour, used as `primary`.
   final Color color;
 
-  /// The original brand accent; coral red opens the app with the strongest
-  /// single-accent identity.
-  static const AppAccent defaultAccent = crimson;
+  /// The brand accent. It is the same salmon as the collage paper, so a fresh
+  /// install is already wearing the identity; the chooser only ever changes
+  /// the chrome, never the printed paper.
+  static const AppAccent defaultAccent = peach;
 
   static AppAccent fromId(String? id) {
     for (final accent in AppAccent.values) {

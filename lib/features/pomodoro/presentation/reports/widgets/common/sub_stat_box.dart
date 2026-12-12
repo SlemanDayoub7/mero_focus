@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../../core/theme/app_colors.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
+import '../../../../../../core/widgets/collage/paper_number.dart';
 import '../../theme/report_palette.dart';
 
 class SubStatBox extends StatelessWidget {
@@ -44,10 +46,13 @@ class SubStatBox extends StatelessWidget {
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: AlignmentDirectional.centerStart,
-            child: Text(
+            child: PaperText(
               value,
               maxLines: 1,
+              softWrap: false,
               style: AppTypography.title.copyWith(color: context.rc.accent),
+              shade: AppColors.underPrint(context.rc.accent, 0.52),
+              shadowOffset: const Offset(0, 2),
             ),
           ),
           if (badge != null || subtitle != null) ...[

@@ -4,8 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../../core/l10n/l10n_context.dart';
+import '../../../../../../core/theme/app_colors.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
+import '../../../../../../core/widgets/collage/paper_number.dart';
+import '../../../../../../core/widgets/collage/paper_progress.dart';
 import '../../../../domain/entities/planner_preferences.dart';
 import '../../../controllers/planner_actions.dart';
 import '../../../widgets/minutes_picker_dialog.dart';
@@ -47,19 +50,23 @@ class DailyGoalCard extends StatelessWidget {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                SizedBox(
-                  width: 84,
-                  height: 84,
-                  child: CircularProgressIndicator(
-                    value: progress,
-                    strokeWidth: 8,
-                    color: color,
-                    backgroundColor: context.rc.border,
+                Positioned.fill(
+                  child: Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: SquiggleProgressRing(
+                      progress: progress,
+                      color: color,
+                      track: context.rc.border,
+                      strokeWidth: 6,
+                      seed: 13,
+                    ),
                   ),
                 ),
-                Text(
+                PaperText(
                   '${(progress * 100).round()}%',
                   style: AppTypography.title.copyWith(color: context.rc.text),
+                  shade: AppColors.underPrint(context.rc.accent, 0.55),
+                  shadowOffset: const Offset(0, 1.5),
                 ),
               ],
             ),

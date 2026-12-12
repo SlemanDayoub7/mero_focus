@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
+import 'collage/collage_marks.dart';
 
 /// Title row used above a group of cards: a strong title, an optional count
 /// pill, and either an action button or a trailing widget.
@@ -35,12 +36,22 @@ class SectionHeader extends StatelessWidget {
           child: Row(
             children: [
               Flexible(
-                child: Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.bodyStrong.copyWith(
-                    color: AppColors.ink,
+                child: IntrinsicWidth(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.bodyStrong.copyWith(
+                          color: AppColors.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      const SquiggleUnderline(height: 4),
+                    ],
                   ),
                 ),
               ),
@@ -93,7 +104,7 @@ class _CountPill extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: AppColors.elevated,
-        borderRadius: BorderRadius.circular(AppSpacing.sm),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
         border: Border.all(color: AppColors.border),
       ),
       child: Text(

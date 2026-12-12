@@ -62,13 +62,15 @@
   "@backgroundNotificationText": {},
   "overlayTimeLabel": "Time remaining",
   "@overlayTimeLabel": {},
+  "overlayCloseTooltip": "Hide floating timer",
+  "@overlayCloseTooltip": {},
   "backgroundPermissions": "Background & overlay",
   "@backgroundPermissions": {},
   "backgroundPermissionsIntro": "Keep your timer running and visible after you leave the app.",
   "@backgroundPermissionsIntro": {},
-  "overlayPermissionTitle": "Floating timer (optional)",
+  "overlayPermissionTitle": "Floating timer",
   "@overlayPermissionTitle": {},
-  "overlayPermissionBody": "Shows a small timer over other apps when you leave Mero Focus. Off by default: the notification already shows the live time. Turning it on asks for the \"draw over other apps\" permission.",
+  "overlayPermissionBody": "Leave the app during a focus session and a small timer stays on screen. Tap it to come straight back to Mero Focus, or close it to keep it out of the way until the next time you leave. Turning it on asks for the \"draw over other apps\" permission.",
   "@overlayPermissionBody": {},
   "overlayPermissionAction": "Grant overlay permission",
   "@overlayPermissionAction": {},
@@ -510,6 +512,18 @@
   "@reminderChannelName": {},
   "reminderChannelDescription": "Reminders to start studying",
   "@reminderChannelDescription": {},
+  "reminderActionSnooze": "Remind me in 10 minutes",
+  "@reminderActionSnooze": {},
+  "reminderActionStart": "Start now",
+  "@reminderActionStart": {},
+  "reminderTest": "Test notification",
+  "@reminderTest": {},
+  "reminderTestSent": "A test notification was sent. If nothing appears, check the app's notification settings.",
+  "@reminderTestSent": {},
+  "reminderExactAlarmsOff": "Exact alarms are off",
+  "@reminderExactAlarmsOff": {},
+  "reminderExactAlarmsBody": "Reminders can arrive late. Allow exact alarms so they fire on time.",
+  "@reminderExactAlarmsBody": {},
   "weekday1": "Mon",
   "@weekday1": {},
   "weekday2": "Tue",
@@ -1319,5 +1333,20 @@
     }
   },
   "reportsReviewNoActivity": "No activity last week",
-  "reportsShareWeek": "Share the week’s summary"
+  "reportsShareWeek": "Share the week’s summary",
+  "exitConfirmTitle": "Leave Mero Focus?",
+  "exitConfirmBodyRunning": "Your focus session is still running. When you leave, the timer keeps counting and the floating timer stays on your screen.",
+  "exitConfirmBodyIdle": "Do you want to close the app?",
+  "exitConfirmKeepRunning": "Keep running",
+  "exitConfirmExit": "Exit",
+  "exitConfirmStay": "Stay",
+  "timerNotificationPaused": "Paused",
+  "timerNotificationEndsAt": "Ends at {time}",
+  "@timerNotificationEndsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

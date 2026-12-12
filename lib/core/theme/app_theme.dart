@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'app_accent.dart';
 import 'app_colors.dart';
 import 'app_font.dart';
+import 'app_motion.dart';
 import 'app_spacing.dart';
 import 'app_text_styles.dart';
 import 'app_theme_extension.dart';
@@ -23,9 +24,21 @@ abstract final class AppTheme {
     final family = fontFamily ?? AppFonts.arabic;
     final textTheme = AppTextStyles.themeFor(scheme, fontFamily: family);
     final buttonShape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+      borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
     );
     const softOutline = BorderSide(color: AppColors.border, width: 1);
+    const paperTransitions = PageTransitionsTheme(
+      builders: <TargetPlatform, PageTransitionsBuilder>{
+        TargetPlatform.android: PaperPageTransitionsBuilder(),
+        // Keep the platform transition on Apple platforms: it owns the
+        // interactive back-swipe gesture.
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.windows: PaperPageTransitionsBuilder(),
+        TargetPlatform.linux: PaperPageTransitionsBuilder(),
+        TargetPlatform.fuchsia: PaperPageTransitionsBuilder(),
+      },
+    );
 
     return ThemeData(
       useMaterial3: true,
@@ -37,6 +50,9 @@ abstract final class AppTheme {
       textTheme: textTheme,
       materialTapTargetSize: MaterialTapTargetSize.padded,
       visualDensity: VisualDensity.standard,
+      // One quiet move: a new page slides up by a hair and fades in, like a
+      // sheet being laid on the desk. Reduced-motion is handled per route.
+      pageTransitionsTheme: paperTransitions,
       dividerColor: AppColors.border,
       dividerTheme: const DividerThemeData(
         color: AppColors.border,
@@ -55,30 +71,6 @@ abstract final class AppTheme {
         iconTheme: const IconThemeData(color: AppColors.ink, size: 24),
         actionsIconTheme: const IconThemeData(color: AppColors.ink, size: 24),
         toolbarHeight: 64,
-      ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.card,
-        surfaceTintColor: Colors.transparent,
-        // Icon-only bar: the solid accent pill is the only "where am I"
-        // signal, so it carries the full accent rather than a faint tint.
-        indicatorColor: scheme.primary,
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
-        elevation: 0,
-        height: 68,
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          final selected = states.contains(WidgetState.selected);
-          return textTheme.labelMedium!.copyWith(
-            color: selected ? scheme.onPrimary : AppColors.inkMuted,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-          );
-        }),
-        iconTheme: WidgetStateProperty.resolveWith((states) {
-          final selected = states.contains(WidgetState.selected);
-          return IconThemeData(
-            color: selected ? scheme.onPrimary : AppColors.inkMuted,
-            size: 24,
-          );
-        }),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
@@ -161,7 +153,7 @@ abstract final class AppTheme {
           vertical: AppSpacing.sm,
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
           side: softOutline,
         ),
       ),
@@ -214,7 +206,7 @@ abstract final class AppTheme {
         titleTextStyle: textTheme.titleMedium,
         contentTextStyle: textTheme.bodyMedium,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
           side: softOutline,
         ),
       ),
@@ -282,7 +274,7 @@ abstract final class AppTheme {
         actionTextColor: scheme.primary,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
           side: softOutline,
         ),
       ),

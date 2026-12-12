@@ -12,6 +12,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_app_bar.dart';
 import '../../../../core/widgets/app_scaffold.dart';
 import '../../../../core/widgets/app_text.dart';
+import '../../../../core/widgets/collage/paper_surface.dart';
 import '../../../pomodoro/data/services/audio_white_noise.dart';
 import '../../../pomodoro/presentation/controllers/planner_actions.dart';
 import '../../../pomodoro/presentation/controllers/planner_providers.dart';
@@ -26,7 +27,6 @@ class SettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final colors = context.colors;
     final currentAccent = ref.watch(primaryAccentProvider);
     final currentLocale = ref.watch(localeProvider);
     final prefs = ref.watch(plannerPreferencesProvider).value;
@@ -81,7 +81,10 @@ class SettingsPage extends ConsumerWidget {
               ],
             ),
           ),
-          Divider(height: AppSpacing.lg, color: colors.outlineVariant),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+            child: PaperDivider(),
+          ),
 
           const _SectionTitle('settingsSoundSection'),
           const SizedBox(height: AppSpacing.sm),
@@ -109,7 +112,10 @@ class SettingsPage extends ConsumerWidget {
               ],
             ),
           ),
-          Divider(height: AppSpacing.lg, color: colors.outlineVariant),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+            child: PaperDivider(),
+          ),
 
           const _SectionTitle('languageSection'),
           const SizedBox(height: AppSpacing.sm),

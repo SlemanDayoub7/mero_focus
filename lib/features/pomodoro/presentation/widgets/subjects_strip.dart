@@ -158,7 +158,7 @@ class _SubjectCard extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
           onTap: onTap,
           onLongPress: onLongPress,
           child: Ink(
@@ -168,7 +168,7 @@ class _SubjectCard extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: AppColors.elevated,
-              borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+              borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
               border: Border.all(color: AppColors.border),
             ),
             child: Column(
@@ -231,12 +231,12 @@ class _AddSubjectCard extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
           onTap: onTap,
           child: Ink(
             decoration: BoxDecoration(
               color: AppColors.elevated,
-              borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+              borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
               border: Border.all(color: AppColors.border),
             ),
             child: Column(

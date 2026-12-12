@@ -7,12 +7,16 @@ abstract class ForegroundTimerService {
   Future<bool> start({
     required String notificationTitle,
     required String notificationText,
+    String? toggleActionLabel,
+    String? stopActionLabel,
   });
 
   /// Refreshes the ongoing notification (used to show the live time).
   Future<bool> update({
     required String notificationTitle,
     required String notificationText,
+    String? toggleActionLabel,
+    String? stopActionLabel,
   });
 
   Future<bool> stop();

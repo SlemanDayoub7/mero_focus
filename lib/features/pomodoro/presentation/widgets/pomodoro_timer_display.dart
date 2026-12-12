@@ -7,10 +7,9 @@ import '../../domain/entities/timer_snapshot.dart';
 import '../controllers/timer_style_provider.dart';
 import 'timer_style_view.dart';
 
-/// Countdown display. The look (gradient ring, arc, spinner or bar, including
-/// the digits) comes from [timerStyleProvider]; this widget only formats the
-/// snapshot, handles the tap and cross-fades between styles. The smooth motion
-/// is provided by the `animated_progress` shapes inside [TimerStyleView].
+/// Countdown display. The look (paper ring or torn bar, including the paper
+/// digits) comes from [timerStyleProvider]; this widget only formats the
+/// snapshot, handles the tap and cross-fades between styles.
 class PomodoroTimerDisplay extends ConsumerWidget {
   const PomodoroTimerDisplay({
     super.key,

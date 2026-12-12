@@ -288,11 +288,25 @@ class _DoneToggle extends StatelessWidget {
                 height: 24,
                 decoration: BoxDecoration(
                   color: done ? colors.primary : Colors.transparent,
-                  shape: BoxShape.circle,
+                  // A cut square, not a circle: the completion control is a
+                  // small piece of paper and prints its own shadow.
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
                   border: Border.all(
                     color: done ? colors.primary : AppColors.outline,
                     width: 1.6,
                   ),
+                  boxShadow: done
+                      ? [
+                          BoxShadow(
+                            color: Color.lerp(
+                              colors.primary,
+                              AppColors.canvas,
+                              0.45,
+                            )!,
+                            offset: const Offset(2, 2),
+                          ),
+                        ]
+                      : null,
                 ),
                 child: done
                     ? Icon(

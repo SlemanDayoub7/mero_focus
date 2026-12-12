@@ -1,15 +1,17 @@
-import 'package:animated_flip_counter/animated_flip_counter.dart';
-import 'package:animated_progress/animated_progress.dart';
 import 'package:flutter/material.dart';
-import 'package:sleek_circular_slider/sleek_circular_slider.dart';
 
-import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/collage/paper_number.dart';
+import '../../../../core/widgets/collage/paper_progress.dart';
 import '../../domain/entities/timer_style.dart';
 
-/// Renders one timer style. The arc look and its smooth motion come from
-/// `sleek_circular_slider` (progress-bar mode), and the countdown digits flip
-/// via `animated_flip_counter`. The same widget drives the real timer and the
-/// previews in the style picker.
+/// Renders one timer style.
+///
+/// Both styles are built from the collage language instead of a generic
+/// progress widget: the countdown is a row of cut paper digits with a hard
+/// salmon under-print, and the progress is either a hand-drawn ring or a torn
+/// strip of paper. The same widget drives the real timer and the previews in
+/// the style picker, so the picker is an honest sample of the timer.
 class TimerStyleView extends StatelessWidget {
   const TimerStyleView({
     super.key,
@@ -36,39 +38,36 @@ class TimerStyleView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final ink = scheme.onSurface;
-    final track = ink.withValues(alpha: 0.10);
+    final track = scheme.onSurface.withValues(alpha: 0.14);
     final value = progress.clamp(0.0, 1.0);
-
-    final digits = ExcludeSemantics(
-      child: _FlipTime(time: time, size: size, color: accent, scale: 0.225),
-    );
 
     return RepaintBoundary(
       child: SizedBox.square(
         dimension: size,
         child: switch (style) {
-          TimerStyle.arc => SleekCircularSlider(
-            appearance: CircularSliderAppearance(
-              size: size,
-              startAngle: 270,
-              angleRange: 360,
-              animationEnabled: true,
-              customWidths: CustomSliderWidths(
-                progressBarWidth: size * 0.018,
-                trackWidth: size * 0.018,
-                handlerSize: 0,
+          TimerStyle.arc => Stack(
+            alignment: Alignment.center,
+            children: [
+              Positioned.fill(
+                child: Padding(
+                  padding: EdgeInsets.all(size * 0.022),
+                  child: SquiggleProgressRing(
+                    progress: value,
+                    color: accent,
+                    track: track,
+                    strokeWidth: size * 0.021,
+                    seed: 7,
+                  ),
+                ),
               ),
-              customColors: CustomSliderColors(
-                trackColor: track,
-                progressBarColor: accent,
-                hideShadow: true,
+              _PaperTime(
+                time: time,
+                size: size,
+                scale: 0.215,
+                accent: accent,
+                resting: !running,
               ),
-            ),
-            min: 0,
-            max: 1,
-            initialValue: value,
-            innerWidget: (_) => digits,
+            ],
           ),
           TimerStyle.bar => _BarStyle(
             time: time,
@@ -76,6 +75,7 @@ class TimerStyleView extends StatelessWidget {
             accent: accent,
             track: track,
             size: size,
+            running: running,
           ),
         },
       ),
@@ -83,7 +83,7 @@ class TimerStyleView extends StatelessWidget {
   }
 }
 
-/// Big centred digits with a slim glowing linear bar underneath.
+/// Countdown digits followed by the torn strip that fills as time passes.
 class _BarStyle extends StatelessWidget {
   const _BarStyle({
     required this.time,
@@ -91,6 +91,7 @@ class _BarStyle extends StatelessWidget {
     required this.accent,
     required this.track,
     required this.size,
+    required this.running,
   });
 
   final String time;
@@ -98,35 +99,29 @@ class _BarStyle extends StatelessWidget {
   final Color accent;
   final Color track;
   final double size;
+  final bool running;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _FlipTime(time: time, size: size, color: accent, scale: 0.25),
-        SizedBox(height: size * 0.10),
+        _PaperTime(
+          time: time,
+          size: size,
+          scale: 0.235,
+          accent: accent,
+          resting: !running,
+        ),
+        SizedBox(height: size * 0.085),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: size * 0.06),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(50),
-              boxShadow: [
-                BoxShadow(
-                  color: accent.withValues(alpha: 0.35),
-                  blurRadius: size * 0.03,
-                ),
-              ],
-            ),
-            child: LinearProgress(
-              value: value,
-              height: size * 0.022,
-              valueColor: accent,
-              backgroundColor: track,
-              borderRadius: 50,
-              duration: const Duration(seconds: 1),
-              curve: Curves.linear,
-            ),
+          padding: EdgeInsets.symmetric(horizontal: size * 0.09),
+          child: TornProgressBar(
+            progress: value,
+            color: accent,
+            track: track,
+            height: (size * 0.036).clamp(7.0, 12.0),
+            seed: 17,
           ),
         ),
       ],
@@ -134,57 +129,41 @@ class _BarStyle extends StatelessWidget {
   }
 }
 
-/// Countdown digits (MM:SS) rendered as two flip counters split by a colon, so
-/// each second the seconds digit flips smoothly.
-class _FlipTime extends StatelessWidget {
-  const _FlipTime({
+/// The countdown as printed paper.
+///
+/// The digits keep the warm paper-white ink of the artwork with a salmon
+/// under-print, so the timer reads as a cut-out rather than a glowing display.
+/// A paused timer is not recoloured, just printed a little fainter.
+class _PaperTime extends StatelessWidget {
+  const _PaperTime({
     required this.time,
     required this.size,
-    required this.color,
     required this.scale,
+    required this.accent,
+    required this.resting,
   });
 
   final String time;
   final double size;
-  final Color color;
   final double scale;
+  final Color accent;
+  final bool resting;
 
   @override
   Widget build(BuildContext context) {
-    final parts = time.split(':');
-    final minutes = int.tryParse(parts.isNotEmpty ? parts[0] : '0') ?? 0;
-    final seconds = int.tryParse(parts.length > 1 ? parts[1] : '0') ?? 0;
-
-    final style = AppTypography.display.copyWith(
-      fontSize: size * scale,
-      fontWeight: FontWeight.w700,
-      height: 1,
-      letterSpacing: -1,
-      color: color,
-    );
-
+    final fontSize = size * scale;
     return FittedBox(
       fit: BoxFit.scaleDown,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        textDirection: TextDirection.ltr,
-        children: [
-          AnimatedFlipCounter(
-            value: minutes,
-            wholeDigits: 2,
-            duration: const Duration(milliseconds: 400),
-            curve: Curves.linear,
-            textStyle: style,
-          ),
-          Text(':', style: style),
-          AnimatedFlipCounter(
-            value: seconds,
-            wholeDigits: 2,
-            duration: const Duration(milliseconds: 400),
-            curve: Curves.linear,
-            textStyle: style,
-          ),
-        ],
+      child: PaperNumber(
+        time,
+        fontSize: fontSize,
+        ink: resting
+            ? AppColors.paperInk.withValues(alpha: 0.62)
+            : AppColors.paperInk,
+        shade: accent.withValues(alpha: resting ? 0.5 : 1),
+        shadowOffset: Offset(fontSize * 0.012, fontSize * 0.045),
+        seed: 11,
+        animate: true,
       ),
     );
   }

@@ -36,8 +36,23 @@ class DonutChartPainter extends CustomPainter {
     for (var i = 0; i < entries.length; i++) {
       final fraction = entries[i].value / total;
       final sweep = math.max(0.0, (fraction * 2 * math.pi) - gap);
+      final color = colors[i % colors.length];
+      // Under-print: every segment carries a darker copy a hair below it, the
+      // same mis-registration the collage pieces have. It reads as ink on
+      // paper instead of a flat vector ring.
+      canvas.drawArc(
+        rect.shift(const Offset(0.6, 1.2)),
+        startAngle + gap / 2,
+        sweep,
+        false,
+        Paint()
+          ..color = Color.lerp(color, Colors.black, 0.45)!
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = strokeWidth
+          ..strokeCap = StrokeCap.round,
+      );
       final paint = Paint()
-        ..color = colors[i % colors.length]
+        ..color = color
         ..style = PaintingStyle.stroke
         ..strokeWidth = strokeWidth
         ..strokeCap = StrokeCap.round;

@@ -37,18 +37,17 @@ dependencies:
   flutter_local_notifications: ^19.4.2
   shared_preferences: ^2.5.6
 
-  # Foreground service + floating timer overlay (ADR-0009). Versions are
-  # pinned to the last releases compatible with Flutter 3.41 / Dart 3.11:
-  # flutter_foreground_task 11 requires Dart 3.12 / Flutter 3.44.
-  flutter_foreground_task: 10.0.0
-  flutter_overlay_window: 1.0.2
-
-  # Ready-made smooth circular progress ring (gradient sweep) for the timer.
-  animated_progress: ^1.0.2
-  # Circular slider/progress used for the ring timer styles.
-  sleek_circular_slider: ^2.1.0
-  # Flip-animated digits for the countdown time.
-  animated_flip_counter: ^0.3.4
+  # Foreground service + floating timer overlay (ADR-0009). Vendored under
+  # third_party/ so the two native pieces can carry the app's identity:
+  # the overlay no longer posts its own notification (one timer notification
+  # is enough) and can bring the app back to the front when tapped, and the
+  # service notification uses a custom RemoteViews layout with a coloured
+  # time badge. Both are 10.0.0 / 1.0.2 upstream, pinned to the last releases
+  # compatible with Flutter 3.41 / Dart 3.11 (11.0.0 needs Dart 3.12).
+  flutter_foreground_task:
+    path: third_party/flutter_foreground_task
+  flutter_overlay_window:
+    path: third_party/flutter_overlay_window
 
   # Legacy (migrated feature-by-feature; removed as each feature is rebuilt).
   flutter_bloc: ^9.1.1
@@ -61,6 +60,7 @@ dependencies:
   share_plus: ^13.3.1
   sensors_plus: ^7.1.1
   rive: ^0.14.11
+  flutter_timezone: ^5.1.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -102,10 +102,11 @@ flutter:
           weight: 700
 
   assets:
-    - assets/images/
-    - assets/images/timer/
+    # The collage backdrop is drawn from generated Dart data
+    # (lib/core/widgets/collage/collage_art.dart), so the paper grain tile is
+    # the only image the app loads at runtime. The layer SVGs stay in the repo
+    # as the design source and are deliberately not bundled; regenerate them
+    # with `python tool/collage/build_collage.py`.
+    - assets/images/collage/grain.png
     - assets/translations/
     - assets/sounds/
-    - assets/audio/teacher/
-    - assets/characters/placeholder/
-
