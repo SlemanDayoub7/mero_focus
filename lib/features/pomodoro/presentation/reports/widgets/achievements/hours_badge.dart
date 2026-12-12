@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
+import '../../../../../../core/widgets/collage/ink_stamp.dart';
+import '../../../../../../core/widgets/collage/paper_progress.dart';
 import '../../../../domain/stats/focus_analytics.dart';
 import '../../../../domain/stats/focus_models.dart';
 import '../../formatting/report_texts.dart';
@@ -84,7 +86,12 @@ class HoursBadge extends StatelessWidget {
         children: [
           Row(
             children: [
-              _Medal(color: color, size: 72),
+              InkStamp(
+                color: color,
+                size: 72,
+                icon: Icons.workspace_premium,
+                seed: 12,
+              ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
@@ -103,14 +110,12 @@ class HoursBadge extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xs),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: track.progressToNext,
-                        minHeight: 6,
-                        color: color,
-                        backgroundColor: context.rc.cardElevated,
-                      ),
+                    TornProgressBar(
+                      progress: track.progressToNext,
+                      color: color,
+                      track: context.rc.cardElevated,
+                      height: 8,
+                      seed: 31,
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -165,33 +170,6 @@ class HoursBadge extends StatelessWidget {
             ],
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _Medal extends StatelessWidget {
-  const _Medal({required this.color, required this.size});
-
-  final Color color;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(
-          colors: [color.withValues(alpha: 0.9), color.withValues(alpha: 0.35)],
-        ),
-        border: Border.all(color: color, width: 2),
-      ),
-      child: Icon(
-        Icons.workspace_premium,
-        color: Colors.white,
-        size: size * 0.55,
       ),
     );
   }

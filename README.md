@@ -37,6 +37,8 @@ A showcase of production-grade Flutter development: Clean Architecture, Drift pe
 - Pick a task (and a subtask) before you start, so every session is attributed to real work.
 - Auto-advance between focus and breaks, pause/resume, skip, reset and end.
 - Optionally **keep the timer running in the background** with a live notification, a floating overlay over other apps, and a battery-optimization exemption.
+- The notification is designed to be read at a glance — the remaining time sits in a salmon pill, with the phase and round on one line and the finish time on the next, plus pause/resume and end actions (pause is hidden while strict mode forbids it).
+- Leaving the app is deliberate: with a session live the exit dialog offers to keep it running, and the floating timer appears however you leave — back, home or recents — so the countdown is never silently killed. Tap the chip to come straight back; close it to keep it out of the way until next time. Only one notification is shown.
 
 ### 🗓️ A planner built around real study days
 - **Today / Tomorrow / This week** scopes with a day overview of completed vs. remaining work.
@@ -61,7 +63,9 @@ Most competitors lock real analysis behind a subscription. Here it is part of th
 - Designed one-page **PDF** report via the system share sheet.
 
 ### 🔔 Reminders & ambience
-- One-off or daily reminders, optionally linked to a task, with smart morning/evening suggestions.
+- One-off, daily or weekday reminders, optionally linked to a task, with smart morning/evening suggestions.
+- Repeating alarms are handed to Android itself, so they survive reboots, app updates and long stretches without opening the app; exact alarms fire to the minute when the system permission is granted.
+- A "start now" button on every reminder notification that jumps straight into a focus session, and a "remind me in 10 minutes" action; the reminders screen is one tap away from the tasks app bar, and a test notification button checks the channel.
 - Optional weekly report notification.
 - Ambient soundscape while you focus: white, brown and pink noise, rain, forest, sea, café and birds.
 - A separate timer-end chime.
@@ -122,6 +126,16 @@ The project targets Flutter 3.41 / Dart 3.11, whose SDK pins `meta 1.17.0` and n
 
 These constraints will be revisited once the SDK moves to Dart 3.12+.
 
+### Vendored plugins
+
+`flutter_overlay_window` and `flutter_foreground_task` are vendored under
+`third_party/` so the app can own two pieces of native behaviour the published
+APIs do not expose: the floating timer no longer posts its own (second)
+notification, tapping it opens the app, and the single running-timer
+notification is drawn with the app's own paper-chip layout. Only those patches
+differ from upstream — see [`third_party/README.md`](third_party/README.md) for
+the exact files and how to re-apply them when updating.
+
 ---
 
 ## 🔧 Installation & Setup
@@ -151,13 +165,63 @@ flutter run
 flutter run --flavor dev -t lib/main_dev.dart
 ```
 
-### Build a release APK
+### Release build
+
+#### 1. Version
+
+`pubspec.yaml` holds `version: 1.0.0+1` (`versionName+versionCode`). Increase the build number (`+N`) for every store upload — Play rejects a repeated `versionCode`.
+
+#### 2. Signing (already set up, one-time)
+
+The upload key is deliberately outside git:
+
+- `android/upload-keystore.jks` — the private key (PKCS12, alias `upload`, valid until 2054).
+- `android/key.properties` — store/key passwords and alias; already ignored by git.
+
+**Back both files up now.** Losing the upload key means requesting a key reset from Play before shipping the next update. `android/app/build.gradle.kts` reads them automatically; it only falls back to the debug key when `key.properties` is missing (so `flutter run --release` keeps working).
+
+#### 3. Build the artifacts
+
+Play Store (recommended — Play splits per ABI and density automatically):
 
 ```bash
-flutter build apk --release --flavor prod -t lib/main_release.dart
+flutter build appbundle --release --flavor prod -t lib/main_release.dart
 ```
 
-> The release build currently signs with the debug key (see `android/app/build.gradle.kts`). Add a real signing config before publishing.
+→ `build/app/outputs/bundle/prodRelease/app-prod-release.aab`
+
+Split per ABI, for direct install/distribution:
+
+```bash
+flutter build apk --release --split-per-abi --flavor prod -t lib/main_release.dart
+```
+
+→ `build/app/outputs/flutter-apk/`
+
+| File | Device |
+| --- | --- |
+| `app-arm64-v8a-prod-release.apk` | Almost every phone from ~2016 on (share this one) |
+| `app-armeabi-v7a-prod-release.apk` | Older 32-bit phones only |
+| `app-x86_64-prod-release.apk` | Emulators / Chromebooks |
+
+Each APK contains a single ABI, so it is much smaller than a universal build. Android gives each split its own `versionCode` (base `+1000` for armeabi-v7a, `+2000` for arm64-v8a, `+4000` for x86_64) so devices never consider an ABI downgrade, so `1.0.0+1` ships as `1001` / `2001` / `4001`. Split APKs are for direct distribution; upload the AAB to Play instead, where the version code stays the plain `+1`. The prod build uses `com.sleman.miro_focus` while the dev build is `com.sleman.miro_focus.dev`, so both can sit on the same phone. Installing an update signed with a different key (for example an older debug-signed release) requires uninstalling that copy first.
+
+To deobfuscate crash reports later, add `--obfuscate --split-debug-info=build/symbols` and archive the generated `build/symbols` folder **outside** the repo.
+
+#### 4. Play Console checklist
+
+- Create the app with package id `com.sleman.miro_focus` (cannot be changed later).
+- Play App Signing is mandatory for new apps; the `.jks` above is the *upload* key.
+- Store listing: 512×512 icon, 1024×500 feature graphic, at least 2 phone screenshots, short/full description (Arabic + English).
+- Privacy policy URL and the Data safety form. The app stores everything on-device, so declare "no data collected".
+- Content rating questionnaire, target audience, ads declaration (no ads).
+- Sensitive permissions to justify in App content → Permissions:
+  - `SYSTEM_ALERT_WINDOW` — the floating focus timer.
+  - `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` — keeps focus/reminder timers alive (restricted; explain the core flow).
+  - `FOREGROUND_SERVICE_SPECIAL_USE` — subtypes `focus_timer_continuity` and `floating_focus_timer`.
+  - `SCHEDULE_EXACT_ALARM` — study reminders must fire to the minute.
+- Run `flutter analyze` and `flutter test` on the release commit, then upload the AAB to the internal testing track first.
+
 
 ### Checks
 

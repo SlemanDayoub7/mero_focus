@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 /// Spacing and sizing tokens.
 ///
 /// Spacing follows a 4 px grid; the larger steps sit one notch tighter than
@@ -25,6 +27,13 @@ abstract final class AppSpacing {
 
   /// Inner block radius used for stat boxes and controls inside a card.
   static const double radiusInner = 10;
+
+  /// Radius of a cut piece of paper: almost square, just enough that a corner
+  /// is not a needle.
+  static const double radiusPaper = 4;
+
+  /// Hard, blur-free offset that lifts paper off the page.
+  static const Offset paperShadow = Offset(3, 3);
 
   /// Minimum tap target and spacing between adjacent targets.
   static const double minTouchTarget = 48;

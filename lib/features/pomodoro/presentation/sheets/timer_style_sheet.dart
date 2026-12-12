@@ -93,7 +93,7 @@ class _StyleCard extends StatelessWidget {
           color: scheme.surfaceContainerLow,
           clipBehavior: Clip.antiAlias,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+            borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
             side: BorderSide(
               color: selected ? accent : Colors.transparent,
               width: 2,

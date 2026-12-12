@@ -21,18 +21,11 @@ typedef _Status = ({IconData icon, String label, bool isError});
 class BackgroundPermissionsPage extends ConsumerWidget {
   const BackgroundPermissionsPage({super.key});
 
-  /// Asks for the overlay permission only when the user turns the option on.
-  Future<void> _toggleOverlay(
+  Future<void> _requestOverlay(
     BackgroundSessionController controller,
     WidgetRef ref,
-    bool value, {
-    required bool alreadyGranted,
-  }) async {
-    if (value) {
-      final granted = alreadyGranted || await controller.requestOverlayPermission();
-      if (!granted) return;
-    }
-    await ref.read(overlayEnabledProvider.notifier).setEnabled(value);
+  ) async {
+    await controller.requestOverlayPermission();
   }
 
   @override
@@ -41,7 +34,6 @@ class BackgroundPermissionsPage extends ConsumerWidget {
     final overlay = ref.watch(overlayPermissionGrantedProvider);
     final battery = ref.watch(batteryExemptionGrantedProvider);
     final controller = ref.read(backgroundSessionProvider.notifier);
-    final overlayEnabled = ref.watch(overlayEnabledProvider);
     final overlayStatus = _statusOf(overlay, l10n);
     final batteryStatus = _statusOf(battery, l10n);
 
@@ -54,26 +46,10 @@ class BackgroundPermissionsPage extends ConsumerWidget {
           children: [
             AppText(l10n.backgroundPermissionsIntro),
             const SizedBox(height: AppSpacing.lg),
-            SwitchListTile(
-              title: Text(
-                l10n.overlayPermissionTitle,
-                style: AppTypography.bodyStrong.copyWith(
-                  color: context.colors.onSurface,
-                ),
-              ),
-              subtitle: AppText(l10n.overlayPermissionBody),
-              value: overlayEnabled,
-              onChanged: (value) => unawaited(
-                _toggleOverlay(
-                  controller,
-                  ref,
-                  value,
-                  alreadyGranted: overlay.value ?? false,
-                ),
-              ),
-              contentPadding: EdgeInsets.zero,
-            ),
+            _SectionTitle(l10n.overlayPermissionTitle),
             const SizedBox(height: AppSpacing.sm),
+            AppText(l10n.overlayPermissionBody),
+            const SizedBox(height: AppSpacing.md),
             _StatusRow(status: overlayStatus),
             if (overlay.hasError) ...[
               const SizedBox(height: AppSpacing.sm),
@@ -85,22 +61,9 @@ class BackgroundPermissionsPage extends ConsumerWidget {
               ),
             ] else if (overlay is AsyncData<bool> && !overlay.value) ...[
               const SizedBox(height: AppSpacing.sm),
-              AppText(
-                l10n.errorGeneric,
-                variant: AppTextVariant.caption,
-                color: context.colors.error,
-              ),
-              const SizedBox(height: AppSpacing.sm),
               AppButton(
                 label: l10n.overlayPermissionAction,
-                onPressed: () => unawaited(
-                  _toggleOverlay(
-                    controller,
-                    ref,
-                    true,
-                    alreadyGranted: false,
-                  ),
-                ),
+                onPressed: () => unawaited(_requestOverlay(controller, ref)),
               ),
             ],
             Divider(height: AppSpacing.lg, color: context.colors.outlineVariant),
@@ -118,12 +81,6 @@ class BackgroundPermissionsPage extends ConsumerWidget {
                 onPressed: () => unawaited(controller.requestBatteryExemption()),
               ),
             ] else if (battery is AsyncData<bool> && !battery.value) ...[
-              const SizedBox(height: AppSpacing.sm),
-              AppText(
-                l10n.errorGeneric,
-                variant: AppTextVariant.caption,
-                color: context.colors.error,
-              ),
               const SizedBox(height: AppSpacing.sm),
               AppButton(
                 label: l10n.batteryExemptionAction,

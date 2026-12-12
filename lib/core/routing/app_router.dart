@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../features/background_overlay/presentation/pages/background_permissions_page.dart';
 import '../../features/capture/presentation/pages/placeholder_capture_page.dart';
-import '../../features/characters/presentation/character_playground_page.dart';
 import '../../features/pomodoro/presentation/pages/done_tasks_page.dart';
 import '../../features/pomodoro/presentation/pages/pomodoro_timer_page.dart';
 import '../../features/pomodoro/presentation/pages/subjects_page.dart';
@@ -39,7 +38,6 @@ abstract final class AppRouter {
     review: (_) => const PlaceholderReviewPage(),
     capture: (_) => const PlaceholderCapturePage(),
     settings: (_) => const SettingsPage(),
-    characterPlayground: (_) => const CharacterPlaygroundPage(),
   };
 
   static Future<T?> toBackgroundPermissions<T extends Object?>(
@@ -69,8 +67,4 @@ abstract final class AppRouter {
 
   static Future<T?> toSettings<T extends Object?>(BuildContext context) =>
       Navigator.of(context).pushNamed<T>(settings);
-
-  static Future<T?> toCharacterPlayground<T extends Object?>(
-    BuildContext context,
-  ) => Navigator.of(context).pushNamed<T>(characterPlayground);
 }

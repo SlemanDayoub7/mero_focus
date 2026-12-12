@@ -95,6 +95,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get overlayTimeLabel => 'الوقت المتبقي';
 
   @override
+  String get overlayCloseTooltip => 'إخفاء المؤقت العائم';
+
+  @override
   String get backgroundPermissions => 'الخلفية والنافذة العائمة';
 
   @override
@@ -102,11 +105,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'حافظ على تشغيل المؤقت وظهوره بعد مغادرة التطبيق.';
 
   @override
-  String get overlayPermissionTitle => 'المؤقت العائم (اختياري)';
+  String get overlayPermissionTitle => 'المؤقت العائم';
 
   @override
   String get overlayPermissionBody =>
-      'يعرض مؤقتاً صغيراً فوق التطبيقات الأخرى عند خروجك من ميرو فوكس. مغلق افتراضياً لأن الإشعار يعرض الوقت الحي أصلاً. تفعيله يطلب إذن \"العرض فوق التطبيقات الأخرى\".';
+      'عند خروجك من التطبيق خلال جلسة تركيز يبقى مؤقت صغير على الشاشة. انقر عليه لتعود فورًا إلى ميرو فوكس، أو أغلقه ليبتعد عن طريقك حتى الخروج التالي. تفعيله يطلب إذن «العرض فوق التطبيقات الأخرى».';
 
   @override
   String get overlayPermissionAction => 'منح إذن النافذة العائمة';
@@ -633,6 +636,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reminderChannelDescription => 'تذكيرات لبدء الدراسة';
+
+  @override
+  String get reminderActionSnooze => 'ذكّرني بعد 10 دقائق';
+
+  @override
+  String get reminderActionStart => 'ابدأ الآن';
+
+  @override
+  String get reminderTest => 'إرسال إشعار تجريبي';
+
+  @override
+  String get reminderTestSent =>
+      'تم إرسال إشعار تجريبي. إن لم يظهر شيء، تحقق من إعدادات إشعارات التطبيق.';
+
+  @override
+  String get reminderExactAlarmsOff => 'المنبهات الدقيقة متوقفة';
+
+  @override
+  String get reminderExactAlarmsBody =>
+      'قد تتأخر التذكيرات. اسمح بالمنبهات الدقيقة ليصل التذكير في وقته.';
 
   @override
   String get weekday1 => 'الاثنين';
@@ -1681,4 +1704,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportsShareWeek => 'مشاركة ملخص الأسبوع';
+
+  @override
+  String get exitConfirmTitle => 'هل تريد مغادرة ميرو فوكس؟';
+
+  @override
+  String get exitConfirmBodyRunning =>
+      'جلسة التركيز ما زالت جارية. عند المغادرة سيستمر المؤقت في العد وتبقى النافذة العائمة على شاشتك.';
+
+  @override
+  String get exitConfirmBodyIdle => 'هل تريد إغلاق التطبيق؟';
+
+  @override
+  String get exitConfirmKeepRunning => 'متابعة التركيز';
+
+  @override
+  String get exitConfirmExit => 'خروج';
+
+  @override
+  String get exitConfirmStay => 'بقاء';
+
+  @override
+  String get timerNotificationPaused => 'متوقف مؤقتًا';
+
+  @override
+  String timerNotificationEndsAt(String time) {
+    return 'ينتهي عند $time';
+  }
 }

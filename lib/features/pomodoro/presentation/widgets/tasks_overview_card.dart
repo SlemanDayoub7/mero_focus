@@ -5,6 +5,9 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_card.dart';
+import '../../../../core/widgets/collage/paper_number.dart';
+import '../../../../core/widgets/collage/paper_progress.dart';
+import '../../../../core/widgets/collage/paper_surface.dart';
 
 /// Hero card at the top of the planner: one progress ring, the scope title and
 /// the three figures that matter (left to do, estimated time, focus spent).
@@ -63,14 +66,12 @@ class TasksOverviewCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(AppSpacing.xs),
-                      child: LinearProgressIndicator(
-                        value: progress,
-                        minHeight: 6,
-                        color: Theme.of(context).colorScheme.primary,
-                        backgroundColor: AppColors.elevated,
-                      ),
+                    TornProgressBar(
+                      progress: progress,
+                      color: Theme.of(context).colorScheme.primary,
+                      track: AppColors.elevated,
+                      height: 6,
+                      seed: 27,
                     ),
                   ],
                 ),
@@ -78,8 +79,8 @@ class TasksOverviewCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          const Divider(height: 1, color: AppColors.border),
-          const SizedBox(height: AppSpacing.md),
+          const PaperDivider(),
+          const SizedBox(height: AppSpacing.sm),
           Row(
             children: [
               _Stat(
@@ -128,24 +129,30 @@ class _ProgressRing extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          SizedBox(
-            width: 78,
-            height: 78,
-            child: CircularProgressIndicator(
-              value: progress,
-              strokeWidth: 7,
-              strokeCap: StrokeCap.round,
-              color: Theme.of(context).colorScheme.primary,
-              backgroundColor: AppColors.elevated,
+          Positioned.fill(
+            child: Padding(
+              padding: const EdgeInsets.all(3),
+              child: SquiggleProgressRing(
+                progress: progress,
+                color: Theme.of(context).colorScheme.primary,
+                track: AppColors.elevated,
+                strokeWidth: 6.5,
+                seed: 19,
+              ),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(14),
             child: FittedBox(
               fit: BoxFit.scaleDown,
-              child: Text(
+              child: PaperText(
                 '${(progress * 100).round()}%',
                 style: AppTypography.title.copyWith(color: AppColors.ink),
+                shade: AppColors.underPrint(
+                  Theme.of(context).colorScheme.primary,
+                  0.55,
+                ),
+                shadowOffset: const Offset(0, 1.5),
               ),
             ),
           ),
@@ -177,10 +184,16 @@ class _Stat extends StatelessWidget {
             children: [
               FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(
+                child: PaperText(
                   value,
                   maxLines: 1,
+                  softWrap: false,
                   style: AppTypography.title.copyWith(color: AppColors.ink),
+                  shade: AppColors.underPrint(
+                    Theme.of(context).colorScheme.primary,
+                    0.42,
+                  ),
+                  shadowOffset: const Offset(0, 2),
                 ),
               ),
               const SizedBox(height: 2),

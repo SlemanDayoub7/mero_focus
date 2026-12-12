@@ -17,22 +17,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "10.0.1"
-  animated_flip_counter:
-    dependency: "direct main"
-    description:
-      name: animated_flip_counter
-      sha256: "73f852d84c461c3e4c1ddf320bee334dde8dba89441922ab11a8013be0b2fad1"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.3.4"
-  animated_progress:
-    dependency: "direct main"
-    description:
-      name: animated_progress
-      sha256: "7cb87c88f15ca4e346cbf393d1b278eaa6c104802e952d73348a7eefac9ee7c2"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.0.2"
   archive:
     dependency: "direct overridden"
     description:
@@ -401,10 +385,9 @@ packages:
   flutter_foreground_task:
     dependency: "direct main"
     description:
-      name: flutter_foreground_task
-      sha256: "0dad7e6a4ac57aeb0e680e35ec7ae997f1a2b8579fdb85b16dd16e299b634f4f"
-      url: "https://pub.dev"
-    source: hosted
+      path: "third_party/flutter_foreground_task"
+      relative: true
+    source: path
     version: "10.0.0"
   flutter_lints:
     dependency: "direct dev"
@@ -454,10 +437,9 @@ packages:
   flutter_overlay_window:
     dependency: "direct main"
     description:
-      name: flutter_overlay_window
-      sha256: "1cf8c180747c04b28bab12159b68ff8525ea9bb5210af959838a255345b5d74b"
-      url: "https://pub.dev"
-    source: hosted
+      path: "third_party/flutter_overlay_window"
+      relative: true
+    source: path
     version: "1.0.2"
   flutter_riverpod:
     dependency: "direct main"
@@ -472,6 +454,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_timezone:
+    dependency: "direct main"
+    description:
+      name: flutter_timezone
+      sha256: "7830bc64bef0b003468fc1f58fc3f3faf54817f8cd6e68fa818b306560410d68"
+      url: "https://pub.dev"
+    source: hosted
+    version: "5.1.1"
   flutter_web_plugins:
     dependency: transitive
     description: flutter
@@ -1106,14 +1096,6 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
-  sleek_circular_slider:
-    dependency: "direct main"
-    description:
-      name: sleek_circular_slider
-      sha256: "89c7d0d37befc9818a2b53ef6ff126c43b70485dabb189b734d46106db190931"
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.1.0"
   source_gen:
     dependency: transitive
     description:

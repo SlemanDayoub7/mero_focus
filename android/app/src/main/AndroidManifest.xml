@@ -5,11 +5,22 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Study reminders: survive a reboot and fire to the minute. Exact alarms
+         are a user-grantable permission on Android 12+; the reminders screen
+         asks for it and scheduling falls back to inexact alarms without it. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <application
         android:label="@string/app_name"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!-- Status-bar silhouette for the focus service and the reminders. The
+             launcher icon is a coloured square, which Android would draw as a
+             white block in the notification shade (see tool/icon). -->
+        <meta-data
+            android:name="com.pravera.flutter_foreground_task.notification_icon"
+            android:resource="@drawable/ic_notification" />
         <!-- Keeps the process alive while a focus session is running. The
              notification is mandatory and cannot be hidden (ADR-0009). -->
         <service
@@ -60,6 +71,28 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+
+        <!-- Reminder notifications. Without ScheduledNotificationReceiver the
+             alarms have nowhere to land and nothing is ever shown; the boot
+             receiver re-arms the saved ones after a reboot or an app update.
+             ActionBroadcastReceiver handles the "remind me later" button while
+             the app is not running. -->
+        <receiver
+            android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <receiver
+            android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver" />
 
         <!-- Home-screen widgets. -->
         <receiver

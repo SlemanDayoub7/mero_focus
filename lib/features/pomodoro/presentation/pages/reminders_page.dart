@@ -50,12 +50,41 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
       _permissionDenied = false;
     });
     final granted = await ref.read(reminderServiceProvider).requestPermission();
-    ref.invalidate(notificationsEnabledProvider);
+    ref.invalidate(reminderPermissionsProvider);
     if (!mounted) return;
     setState(() {
       _requesting = false;
       if (!granted) _permissionDenied = true;
     });
+  }
+
+  /// Exact alarms live behind their own system permission on Android 12+; the
+  /// request opens the settings screen, so the result is re-read on return.
+  Future<void> _requestExactAlarms() async {
+    if (_requesting) return;
+    setState(() => _requesting = true);
+    await ref.read(reminderServiceProvider).requestExactAlarms();
+    ref.invalidate(reminderPermissionsProvider);
+    if (!mounted) return;
+    setState(() => _requesting = false);
+  }
+
+  Future<void> _sendTest() async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final sent = await ref
+        .read(reminderServiceProvider)
+        .showTest(
+          title: l10n.reminderDefaultTitle,
+          body: l10n.reminderBody,
+          channelName: l10n.reminderChannelName,
+          channelDescription: l10n.reminderChannelDescription,
+        );
+    ref.invalidate(reminderPermissionsProvider);
+    if (!mounted) return;
+    messenger.showSnackBar(
+      SnackBar(content: Text(sent ? l10n.reminderTestSent : l10n.errorGeneric)),
+    );
   }
 
   Future<void> _updateSmart(SmartReminder value) async {
@@ -91,7 +120,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     };
   }
 
-  Widget _permissionNotice(AsyncValue<bool> permission) {
+  Widget _permissionNotice(AsyncValue<ReminderPermissions> permission) {
     final l10n = context.l10n;
     return permission.when(
       loading: () => const Padding(
@@ -102,21 +131,34 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
         title: l10n.errorLoadFailed,
         body: l10n.errorGeneric,
         actionLabel: l10n.actionRetry,
-        onAction: () => ref.invalidate(notificationsEnabledProvider),
+        onAction: () => ref.invalidate(reminderPermissionsProvider),
       ),
-      data: (enabled) {
-        if (enabled && !_permissionDenied) return const SizedBox.shrink();
+      data: (status) {
+        if (status.allGranted && !_permissionDenied) {
+          return const SizedBox.shrink();
+        }
+        if (!status.notifications) {
+          return _NoticeRow(
+            title: l10n.reminderNotificationsOff,
+            body: l10n.reminderBody,
+            errorBody: _permissionDenied ? l10n.errorGeneric : null,
+            actionLabel: _permissionDenied
+                ? l10n.actionRetry
+                : _requesting
+                ? l10n.statusLoading
+                : l10n.reminderAllow,
+            busy: _requesting,
+            onAction: _requestPermission,
+          );
+        }
+        // Notifications are allowed but exact alarms are not: reminders still
+        // arrive, just possibly minutes late.
         return _NoticeRow(
-          title: l10n.reminderNotificationsOff,
-          body: l10n.reminderBody,
-          errorBody: _permissionDenied ? l10n.errorGeneric : null,
-          actionLabel: _permissionDenied
-              ? l10n.actionRetry
-              : _requesting
-              ? l10n.statusLoading
-              : l10n.reminderAllow,
+          title: l10n.reminderExactAlarmsOff,
+          body: l10n.reminderExactAlarmsBody,
+          actionLabel: _requesting ? l10n.statusLoading : l10n.reminderAllow,
           busy: _requesting,
-          onAction: _requestPermission,
+          onAction: _requestExactAlarms,
         );
       },
     );
@@ -128,7 +170,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     final colors = context.colors;
     final reminders = ref.watch(remindersProvider);
     final smart = ref.watch(smartReminderProvider);
-    final permission = ref.watch(notificationsEnabledProvider);
+    final permission = ref.watch(reminderPermissionsProvider);
     final subjectsAsync = ref.watch(subjectsProvider);
     final subjects = subjectsAsync is AsyncData<List<Subject>>
         ? subjectsAsync.value
@@ -146,13 +188,21 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
       );
 
     return AppScaffold(
-      appBar: AppAppBar(title: l10n.reminders),
+      appBar: AppAppBar(
+        title: l10n.reminders,
+        actions: [
+          IconButton(
+            tooltip: l10n.reminderTest,
+            icon: const Icon(Icons.notifications_active_outlined),
+            onPressed: () => unawaited(_sendTest()),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         icon: const Icon(Icons.add_alert_outlined),
         label: Text(l10n.reminderAdd),
-        onPressed: () => _edit(
-          const Reminder(id: 0, title: '', hour: 18, minute: 0),
-        ),
+        onPressed: () =>
+            _edit(const Reminder(id: 0, title: '', hour: 18, minute: 0)),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
@@ -167,9 +217,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
           // --- Smart reminder ------------------------------------------
           DecoratedBox(
             decoration: BoxDecoration(
-              border: Border(
-                bottom: BorderSide(color: colors.outlineVariant),
-              ),
+              border: Border(bottom: BorderSide(color: colors.outlineVariant)),
             ),
             child: Column(
               children: [
@@ -212,8 +260,9 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
                           value: smart.enabled,
                           onChanged: _savingSmart
                               ? null
-                              : (value) =>
-                                  unawaited(_updateSmart(smart.copyWith(enabled: value))),
+                              : (value) => unawaited(
+                                  _updateSmart(smart.copyWith(enabled: value)),
+                                ),
                         ),
                       ),
                     ],
@@ -353,7 +402,9 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
                       ? l10n.reminderDefaultTitle
                       : reminder.title,
                 )) {
-                  await ref.read(remindersProvider.notifier).remove(reminder.id);
+                  await ref
+                      .read(remindersProvider.notifier)
+                      .remove(reminder.id);
                 }
               },
             ),
@@ -390,9 +441,7 @@ class _NoticeRow extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: AppSpacing.md),
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: error
-            ? colors.errorContainer
-            : colors.primaryContainer,
+        color: error ? colors.errorContainer : colors.primaryContainer,
         borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
         border: Border.all(color: colors.outlineVariant),
       ),
@@ -400,9 +449,7 @@ class _NoticeRow extends StatelessWidget {
         children: [
           Icon(
             error ? Icons.error_outline : Icons.notifications_none,
-            color: error
-                ? colors.onErrorContainer
-                : colors.onPrimaryContainer,
+            color: error ? colors.onErrorContainer : colors.onPrimaryContainer,
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
@@ -483,7 +530,9 @@ class _ReminderCard extends StatelessWidget {
     return Column(
       children: [
         ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: AppSpacing.minTouchTarget),
+          constraints: const BoxConstraints(
+            minHeight: AppSpacing.minTouchTarget,
+          ),
           child: Row(
             children: [
               Expanded(
@@ -552,10 +601,7 @@ class _ReminderCard extends StatelessWidget {
                 value: reminder.enabled
                     ? l10n.statusEnabled
                     : l10n.statusDisabled,
-                child: Switch(
-                  value: reminder.enabled,
-                  onChanged: onToggle,
-                ),
+                child: Switch(value: reminder.enabled, onChanged: onToggle),
               ),
               PopupMenuButton<_ReminderMenu>(
                 tooltip: l10n.actionMore,

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
+import '../../../../../../core/widgets/collage/paper_progress.dart';
+import '../../../../../../core/widgets/collage/paper_surface.dart';
 import '../../../../domain/stats/focus_models.dart';
 import '../../formatting/report_texts.dart';
 import '../../theme/report_palette.dart';
@@ -58,7 +60,10 @@ class AchievementTracksCard extends StatelessWidget {
           for (var i = 0; i < tracks.length; i++) ...[
             _TrackRow(track: tracks[i], icon: _icon(tracks[i].id)),
             if (i != tracks.length - 1)
-              Divider(height: AppSpacing.lg, color: context.rc.border),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                child: PaperDivider(color: context.rc.border),
+              ),
           ],
         ],
       ),
@@ -92,7 +97,8 @@ class _TrackRow extends StatelessWidget {
           height: 40,
           decoration: BoxDecoration(
             color: color.withValues(alpha: 0.15),
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
+            border: Border.all(color: color.withValues(alpha: 0.5)),
           ),
           child: Icon(icon, color: color),
         ),
@@ -119,14 +125,12 @@ class _TrackRow extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 6),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(3),
-                child: LinearProgressIndicator(
-                  value: track.progressToNext,
-                  minHeight: 5,
-                  color: color,
-                  backgroundColor: context.rc.cardElevated,
-                ),
+              TornProgressBar(
+                progress: track.progressToNext,
+                color: color,
+                track: context.rc.cardElevated,
+                height: 6,
+                seed: 41 + track.id.index,
               ),
               const SizedBox(height: 8),
               // Every level, so the user sees where they can get to.

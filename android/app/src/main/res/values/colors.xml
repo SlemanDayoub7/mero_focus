@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paper field behind the launcher icon (see tool/icon). -->
+    <color name="ic_launcher_background">#FF121211</color>
+    <!-- Window background before the first Flutter frame. -->
+    <color name="launch_background">#FF121211</color>
+</resources>

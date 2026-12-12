@@ -27,14 +27,14 @@ abstract final class AmbientSounds {
   /// Asset path relative to `assets/` (audioplayers' AssetSource root).
   static String? assetFor(String id) {
     return switch (id) {
-      white => 'sounds/white_noise.wav',
-      pink => 'sounds/pink_noise.wav',
-      brown => 'sounds/brown_noise.wav',
-      rain => 'sounds/rain.wav',
-      sea => 'sounds/sea.wav',
-      forest => 'sounds/forest.wav',
-      birds => 'sounds/birds.wav',
-      cafe => 'sounds/cafe.wav',
+      white => 'sounds/white_noise.mp3',
+      pink => 'sounds/pink_noise.mp3',
+      brown => 'sounds/brown_noise.mp3',
+      rain => 'sounds/rain.mp3',
+      sea => 'sounds/sea.mp3',
+      forest => 'sounds/forest.mp3',
+      birds => 'sounds/birds.mp3',
+      cafe => 'sounds/cafe.mp3',
       _ => null,
     };
   }

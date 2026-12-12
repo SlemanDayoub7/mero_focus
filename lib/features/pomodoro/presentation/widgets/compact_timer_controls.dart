@@ -28,9 +28,9 @@ class CompactTimerControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const shape = StadiumBorder();
-    const padding = EdgeInsets.symmetric(horizontal: 22);
-    const minSize = Size(0, 44);
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
+    );
 
     final hasSecondary = secondaryLabel != null && onSecondary != null;
 

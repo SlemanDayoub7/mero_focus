@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
+import '../../../../../../core/widgets/collage/paper_progress.dart';
 import '../../../../domain/stats/day_math.dart';
 import '../../formatting/report_texts.dart';
 import '../../notifications/weekly_report_scheduler.dart';
@@ -138,14 +139,12 @@ class WeeklyGoalCard extends ConsumerWidget {
             style: AppTypography.body.copyWith(color: context.rc.text),
           ),
           const SizedBox(height: AppSpacing.xs),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: LinearProgressIndicator(
-              value: progress,
-              minHeight: 10,
-              color: color,
-              backgroundColor: context.rc.cardElevated,
-            ),
+          TornProgressBar(
+            progress: progress,
+            color: color,
+            track: context.rc.cardElevated,
+            height: 10,
+            seed: 23,
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(

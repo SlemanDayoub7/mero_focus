@@ -135,7 +135,28 @@ final studiedTodayProvider = Provider<bool>((ref) {
   );
 });
 
-/// Whether the system lets the app show notifications right now.
-final notificationsEnabledProvider = FutureProvider.autoDispose<bool>((ref) {
-  return ref.watch(reminderServiceProvider).notificationsEnabled();
-});
+/// Whether the system lets reminders actually reach the user.
+///
+/// Both halves matter: without notification permission nothing is shown at
+/// all, and without exact alarms Android may delay a "21:00" reminder by
+/// minutes or hours.
+class ReminderPermissions {
+  const ReminderPermissions({
+    required this.notifications,
+    required this.exactAlarms,
+  });
+
+  final bool notifications;
+  final bool exactAlarms;
+
+  bool get allGranted => notifications && exactAlarms;
+}
+
+final reminderPermissionsProvider =
+    FutureProvider.autoDispose<ReminderPermissions>((ref) async {
+      final service = ref.watch(reminderServiceProvider);
+      return ReminderPermissions(
+        notifications: await service.notificationsEnabled(),
+        exactAlarms: await service.exactAlarmsAllowed(),
+      );
+    });

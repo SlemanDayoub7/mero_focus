@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/routing/app_router.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_scaffold.dart';
 import '../../domain/entities/session_type.dart';
@@ -169,8 +170,7 @@ class PomodoroTimerPage extends ConsumerWidget {
                               onFullscreen: () =>
                                   unawaited(_openFullscreen(context)),
                               onSettings: () => _openSettings(context),
-                              onCharacterPlayground: () =>
-                                  AppRouter.toCharacterPlayground(context),
+
                               onMore: () => _openMore(context),
                             ),
                             const SizedBox(height: AppSpacing.sm),
@@ -197,14 +197,13 @@ class _SecondaryActions extends StatelessWidget {
     required this.onStyle,
     required this.onFullscreen,
     required this.onSettings,
-    required this.onCharacterPlayground,
+
     required this.onMore,
   });
 
   final VoidCallback onStyle;
   final VoidCallback onFullscreen;
   final VoidCallback onSettings;
-  final VoidCallback onCharacterPlayground;
   final VoidCallback onMore;
 
   @override
@@ -217,7 +216,8 @@ class _SecondaryActions extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             color: colors.surfaceContainerLow,
-            borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+            borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
+            border: Border.all(color: AppColors.border),
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
@@ -239,11 +239,7 @@ class _SecondaryActions extends StatelessWidget {
                   icon: const Icon(Icons.tune),
                   onPressed: onSettings,
                 ),
-                IconButton(
-                  tooltip: l10n.characterPlayground,
-                  icon: const Icon(Icons.face_retouching_natural_outlined),
-                  onPressed: onCharacterPlayground,
-                ),
+
                 IconButton(
                   tooltip: l10n.actionMore,
                   icon: const Icon(Icons.more_horiz),

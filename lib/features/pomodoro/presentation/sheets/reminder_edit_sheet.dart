@@ -98,7 +98,7 @@ class _ReminderEditSheetState extends ConsumerState<ReminderEditSheet> {
   Future<void> _retryPermission() async {
     if (!mounted) return;
     final granted = await ref.read(reminderServiceProvider).requestPermission();
-    ref.invalidate(notificationsEnabledProvider);
+    ref.invalidate(reminderPermissionsProvider);
     if (!granted) _showPermissionError();
   }
 
@@ -128,10 +128,10 @@ class _ReminderEditSheetState extends ConsumerState<ReminderEditSheet> {
       final service = ref.read(reminderServiceProvider);
       if (!await service.notificationsEnabled()) {
         if (!await service.requestPermission()) {
-          ref.invalidate(notificationsEnabledProvider);
+          ref.invalidate(reminderPermissionsProvider);
           _showPermissionError();
         } else {
-          ref.invalidate(notificationsEnabledProvider);
+          ref.invalidate(reminderPermissionsProvider);
         }
       }
       if (mounted) Navigator.of(context).pop();
@@ -210,10 +210,7 @@ class _ReminderEditSheetState extends ConsumerState<ReminderEditSheet> {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.access_time),
             title: Text(l10n.reminderTime, style: AppTypography.body),
-            trailing: Text(
-              _time.format(context),
-              style: AppTypography.title,
-            ),
+            trailing: Text(_time.format(context), style: AppTypography.title),
             onTap: () => unawaited(_pickTime()),
           ),
           SegmentedButton<ReminderRepeat>(
@@ -301,9 +298,7 @@ class _ReminderEditSheetState extends ConsumerState<ReminderEditSheet> {
           Row(
             children: [
               TextButton(
-                onPressed: _saving
-                    ? null
-                    : () => Navigator.of(context).pop(),
+                onPressed: _saving ? null : () => Navigator.of(context).pop(),
                 child: Text(l10n.actionCancel),
               ),
               const Spacer(),

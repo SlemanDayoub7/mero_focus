@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/session_type.dart';
 
 /// Pill above the timer showing the session type and the round together, for
 /// example "Focus · Round 1". The dot keeps the two values readable in RTL.
+///
+/// It is drawn as a cut piece of collage paper rather than a theme chip: salmon
+/// for focus, printed paper for a break. Like the artwork, it keeps the brand
+/// colours even when the user picks a different accent for the rest of the app,
+/// which is what makes the timer still look like Mero Focus.
 class PhaseIndicator extends StatelessWidget {
   const PhaseIndicator({
     super.key,
@@ -21,16 +26,11 @@ class PhaseIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final isWork = phase == SessionType.work;
-    final pillColor = isWork
-        ? colors.primaryContainer
-        : colors.tertiaryContainer;
-    final onPill = isWork
-        ? colors.onPrimaryContainer
-        : colors.onTertiaryContainer;
+    const onPaper = AppColors.onAccent;
+    final paper = isWork ? AppColors.paper : AppColors.paperInk;
     final style = AppTypography.caption.copyWith(
-      color: onPill,
+      color: onPaper,
       fontWeight: FontWeight.w600,
     );
 
@@ -43,8 +43,14 @@ class PhaseIndicator extends StatelessWidget {
             vertical: AppSpacing.xs,
           ),
           decoration: BoxDecoration(
-            color: pillColor,
-            borderRadius: BorderRadius.circular(AppSpacing.xl),
+            color: paper,
+            borderRadius: BorderRadius.circular(3),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.onAccent.withValues(alpha: 0.35),
+                offset: const Offset(2, 2),
+              ),
+            ],
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -56,7 +62,7 @@ class PhaseIndicator extends StatelessWidget {
                   width: 3,
                   height: 3,
                   decoration: BoxDecoration(
-                    color: onPill.withValues(alpha: 0.5),
+                    color: onPaper.withValues(alpha: 0.5),
                     shape: BoxShape.circle,
                   ),
                 ),

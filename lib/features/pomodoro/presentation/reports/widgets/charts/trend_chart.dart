@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../../../../core/l10n/l10n_context.dart';
 import '../../../../../../core/theme/app_spacing.dart';
 import '../../../../../../core/theme/app_typography.dart';
+import '../../../../../../core/widgets/collage/paper_halftone.dart';
 import '../../../formatting/duration_labels.dart';
 import '../../models/trend_point.dart';
 import '../../theme/report_palette.dart';
@@ -112,19 +113,17 @@ class _TrendChartState extends State<TrendChart> {
                               1.0,
                             ),
                             alignment: Alignment.bottomCenter,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: points[i].$2 == 0
-                                    ? context.rc.cardElevated
-                                    : (selected == null || selected == i
-                                          ? widget.barColor
-                                          : widget.barColor.withValues(
-                                              alpha: 0.45,
-                                            )),
-                                borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(4),
-                                ),
-                              ),
+                            // Unselected bars are a dot screen; the tapped bar
+                            // is the only one printed solid, so selecting a
+                            // point literally inks it.
+                            child: PaperBar(
+                              color: points[i].$2 == 0
+                                  ? context.rc.textMuted
+                                  : widget.barColor,
+                              holes: context.rc.card,
+                              selected: selected == i && points[i].$2 > 0,
+                              empty: points[i].$2 == 0,
+                              seed: i,
                             ),
                           ),
                         ),
