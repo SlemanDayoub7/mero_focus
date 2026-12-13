@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/platform/app_lifecycle_channel.dart';
 import '../../../../core/widgets/nav/paper_nav_bar.dart';
+import '../../../../core/widgets/nav/paper_nav_destination.dart';
 import '../../../../core/widgets/nav/paper_nav_icons.dart';
 import '../../../background_overlay/domain/entities/overlay_timer_data.dart';
 import '../../../background_overlay/presentation/controllers/background_session_controller.dart';

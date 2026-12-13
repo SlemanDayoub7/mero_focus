@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mero_focus/core/widgets/collage/paper_surface.dart';
 import 'package:mero_focus/core/widgets/collage/path_data.dart';
 import 'package:mero_focus/core/widgets/nav/paper_nav_bar.dart';
+import 'package:mero_focus/core/widgets/nav/paper_nav_destination.dart';
 import 'package:mero_focus/core/widgets/nav/paper_nav_icons.dart';
 
 const List<PaperNavDestination> _destinations = <PaperNavDestination>[
