@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same strip in squiggle red, so the Habits tile keeps the 5% accent. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#C63A2E" />
+    <corners android:radius="3dp" />
+</shape>

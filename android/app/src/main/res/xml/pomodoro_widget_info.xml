@@ -2,6 +2,7 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_pomodoro_description"
     android:initialLayout="@layout/pomodoro_widget"
+    android:previewLayout="@layout/pomodoro_widget"
     android:minWidth="110dp"
     android:minHeight="110dp"
     android:resizeMode="horizontal|vertical"

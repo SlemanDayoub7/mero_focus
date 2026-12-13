@@ -48,12 +48,19 @@ Future<void> reminderNotificationTapBackground(
 /// platform errors: a missing permission or plugin must never crash the app.
 class ReminderNotificationService {
   static const String _channelId = 'study_reminders';
-  static const String _icon = '@drawable/ic_notification';
+
+  // Both names are bare drawable names on purpose: the plugin resolves them
+  // with `Resources.getIdentifier(name, "drawable", package)`, and a
+  // `@drawable/` prefix makes that lookup return 0. That lookup failing is
+  // not cosmetic — initialize() then reports `invalid_icon` and every
+  // schedule call reports `invalid_large_icon`, so no reminder is ever
+  // registered.
+  static const String _icon = 'ic_notification';
 
   /// The app tile beside the reminder text: the only place the brand can
   /// appear in a system notification.
   static const AndroidBitmap<Object> _largeIcon =
-      DrawableResourceAndroidBitmap('@drawable/ic_notification_large');
+      DrawableResourceAndroidBitmap('ic_notification_large');
 
   final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
@@ -73,8 +80,11 @@ class ReminderNotificationService {
   Future<void> init() => _initFuture ??= _doInit();
 
   Future<void> _doInit() async {
-    await ensureLocalTimezone();
     try {
+      // A failed time-zone lookup must not poison `_initFuture`: moving it
+      // inside the guard keeps `init()` retryable and lets scheduling fall
+      // back to the device zone.
+      await ensureLocalTimezone();
       await _plugin.initialize(
         const InitializationSettings(
           android: AndroidInitializationSettings(_icon),
