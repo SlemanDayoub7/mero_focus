@@ -1,17 +1,17 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
-import '../../../../../core/formatting/duration_labels.dart';
 import '../../../../../core/l10n/l10n_context.dart';
 import '../../../../../core/theme/app_typography.dart';
-import '../../../../focus/domain/analytics/day_math.dart';
 import '../../../data/export/export_data.dart';
 import '../../formatting/date_labels.dart';
 import '../../formatting/report_locale.dart';
 import '../../formatting/report_texts.dart';
 import '../../theme/report_palette.dart';
 import '../achievements/hours_badge.dart';
+import 'share_pill.dart';
+import 'share_stat.dart';
+import 'share_task_bar.dart';
+import 'share_week_bars.dart';
 
 /// The shareable image. What it shows depends on what the user selected: the
 /// hero number, a mini chart of the last 7 days, the goal ring, the streak and
@@ -87,7 +87,7 @@ class ReportImageCard extends StatelessWidget {
         ),
       ),
       const SizedBox(height: 4),
-      _Pill(text: ReportTexts.rangeLabel(context, data.range)),
+      SharePill(text: ReportTexts.rangeLabel(context, data.range)),
       if (heroValue != null) ...[
         const SizedBox(height: 18),
         Text(
@@ -114,26 +114,26 @@ class ReportImageCard extends StatelessWidget {
       ],
       if (showWeek) ...[
         const SizedBox(height: 20),
-        _WeekBars(minutes: data.last7Minutes, today: data.today),
+        ShareWeekBars(minutes: data.last7Minutes, today: data.today),
       ],
       if (items.contains(ExportItem.summary)) ...[
         const SizedBox(height: 20),
         Row(
           children: [
             Expanded(
-              child: _Stat(
+              child: ShareStat(
                 value: '${summary.completed}',
                 label: l10n.reportsTrackSessions,
               ),
             ),
             Expanded(
-              child: _Stat(
+              child: ShareStat(
                 value: '${summary.activeDays}',
                 label: l10n.reportsFocusDays,
               ),
             ),
             Expanded(
-              child: _Stat(
+              child: ShareStat(
                 value: ReportTexts.duration(
                   context,
                   heroIsSummary
@@ -205,14 +205,14 @@ class ReportImageCard extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: _Stat(
+              child: ShareStat(
                 value: '${data.streak.current}',
                 label: l10n.reportsCurrentStreak,
                 icon: Icons.local_fire_department,
               ),
             ),
             Expanded(
-              child: _Stat(
+              child: ShareStat(
                 value: '${data.streak.longest}',
                 label: l10n.reportsLongestStreak,
                 icon: Icons.emoji_events_outlined,
@@ -229,7 +229,7 @@ class ReportImageCard extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         for (final entry in data.topLabels)
-          _TaskBar(
+          ShareTaskBar(
             name: entry.key,
             seconds: entry.value,
             fraction: entry.value / data.topLabels.first.value,
@@ -262,178 +262,6 @@ class ReportImageCard extends StatelessWidget {
           width: width - 48,
           child: Column(mainAxisSize: MainAxisSize.min, children: blocks),
         ),
-      ),
-    );
-  }
-}
-
-class _Pill extends StatelessWidget {
-  const _Pill({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.rc;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      decoration: BoxDecoration(
-        color: c.accent.withValues(alpha: 0.18),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        text,
-        style: AppTypography.caption.copyWith(
-          color: c.accent,
-          fontWeight: FontWeight.w700,
-          decoration: TextDecoration.none,
-        ),
-      ),
-    );
-  }
-}
-
-class _Stat extends StatelessWidget {
-  const _Stat({required this.value, required this.label, this.icon});
-
-  final String value;
-  final String label;
-  final IconData? icon;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.rc;
-    return Column(
-      children: [
-        if (icon != null) Icon(icon, color: c.accent, size: 22),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            value,
-            style: TextStyle(
-              color: c.text,
-              fontSize: 26,
-              fontWeight: FontWeight.w700,
-              decoration: TextDecoration.none,
-            ),
-          ),
-        ),
-        Text(
-          label,
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          style: AppTypography.caption.copyWith(
-            color: c.textMuted,
-            decoration: TextDecoration.none,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _WeekBars extends StatelessWidget {
-  const _WeekBars({required this.minutes, required this.today});
-
-  final List<int> minutes;
-  final DateTime today;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.rc;
-    final locale = context.reportLocale;
-    final maxValue = math.max(1, minutes.fold<int>(0, math.max));
-    return SizedBox(
-      height: 70,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          for (var i = 0; i < minutes.length; i++)
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Container(
-                    height: math.max(3.0, 46.0 * minutes[i] / maxValue),
-                    margin: const EdgeInsets.symmetric(horizontal: 5),
-                    decoration: BoxDecoration(
-                      color: minutes[i] == 0 ? c.cardElevated : c.accent,
-                      borderRadius: const BorderRadius.vertical(
-                        top: Radius.circular(4),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    weekdayShort(locale, weekdayIndex(addDays(today, i - 6))),
-                    maxLines: 1,
-                    softWrap: false,
-                    style: AppTypography.caption.copyWith(
-                      color: c.textMuted,
-                      fontSize: 10,
-                      decoration: TextDecoration.none,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TaskBar extends StatelessWidget {
-  const _TaskBar({
-    required this.name,
-    required this.seconds,
-    required this.fraction,
-  });
-
-  final String name;
-  final int seconds;
-  final double fraction;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.rc;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.body.copyWith(
-                    color: c.text,
-                    decoration: TextDecoration.none,
-                  ),
-                ),
-              ),
-              Text(
-                Duration(seconds: seconds).labelOf(context),
-                style: AppTypography.caption.copyWith(
-                  color: c.textMuted,
-                  decoration: TextDecoration.none,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 3),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(3),
-            child: LinearProgressIndicator(
-              value: fraction.clamp(0.0, 1.0),
-              minHeight: 5,
-              color: c.accent,
-              backgroundColor: c.cardElevated,
-            ),
-          ),
-        ],
       ),
     );
   }
