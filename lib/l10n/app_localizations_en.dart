@@ -1713,6 +1713,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get timerNotificationPaused => 'Paused';
 
   @override
+  String get timerChannelName => 'Focus timer';
+
+  @override
+  String get timerChannelDescription =>
+      'Keeps the focus timer running in the background.';
+
+  @override
   String timerNotificationEndsAt(String time) {
     return 'Ends at $time';
   }

@@ -1329,6 +1329,8 @@
   "exitConfirmExit": "خروج",
   "exitConfirmStay": "بقاء",
   "timerNotificationPaused": "متوقف مؤقتًا",
+  "timerChannelName": "مؤقت التركيز",
+  "timerChannelDescription": "يبقي مؤقت التركيز يعمل في الخلفية.",
   "timerNotificationEndsAt": "ينتهي عند {time}",
   "@timerNotificationEndsAt": {
     "placeholders": {

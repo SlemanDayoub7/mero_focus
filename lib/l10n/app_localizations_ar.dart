@@ -1728,6 +1728,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get timerNotificationPaused => 'متوقف مؤقتًا';
 
   @override
+  String get timerChannelName => 'مؤقت التركيز';
+
+  @override
+  String get timerChannelDescription => 'يبقي مؤقت التركيز يعمل في الخلفية.';
+
+  @override
   String timerNotificationEndsAt(String time) {
     return 'ينتهي عند $time';
   }

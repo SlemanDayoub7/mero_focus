@@ -2,7 +2,13 @@ import '../entities/overlay_timer_data.dart';
 
 /// Platform-agnostic port for the Android foreground service (ADR-0009).
 abstract class ForegroundTimerService {
-  Future<bool> initialize();
+  /// Prepares the plugin. The channel texts are parameters because Android
+  /// shows them in the app's notification settings, so they must follow the
+  /// selected language instead of a hard-coded string.
+  Future<bool> initialize({
+    String? channelName,
+    String? channelDescription,
+  });
 
   Future<bool> start({
     required String notificationTitle,

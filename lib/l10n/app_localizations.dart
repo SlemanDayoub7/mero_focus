@@ -3019,6 +3019,18 @@ abstract class AppLocalizations {
   /// **'Paused'**
   String get timerNotificationPaused;
 
+  /// No description provided for @timerChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus timer'**
+  String get timerChannelName;
+
+  /// No description provided for @timerChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps the focus timer running in the background.'**
+  String get timerChannelDescription;
+
   /// No description provided for @timerNotificationEndsAt.
   ///
   /// In en, this message translates to:

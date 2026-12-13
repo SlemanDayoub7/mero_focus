@@ -92,6 +92,11 @@ class ForegroundService : Service() {
     private var prevNotificationOptions: NotificationOptions? = null
     private var prevNotificationContent: NotificationContent? = null
 
+    // Mero Focus patch: the channel labels last pushed to the system, so an
+    // update only rewrites the channel when the language actually changed.
+    private var appliedChannelName: String? = null
+    private var appliedChannelDescription: String? = null
+
     private var wakeLock: PowerManager.WakeLock? = null
     private var wifiLock: WifiManager.WifiLock? = null
 
@@ -312,19 +317,23 @@ class ForegroundService : Service() {
         val channelImportance = notificationOptions.channelImportance
 
         val nm = getSystemService(NotificationManager::class.java)
-        if (nm.getNotificationChannel(channelId) == null) {
-            val channel = NotificationChannel(channelId, channelName, channelImportance).apply {
-                if (channelDesc != null) {
-                    description = channelDesc
-                }
-                enableVibration(notificationOptions.enableVibration)
-                if (!notificationOptions.playSound) {
-                    setSound(null, null)
-                }
-                setShowBadge(notificationOptions.showBadge)
+        // Mero Focus patch: create the channel even when it exists. The system
+        // keeps the user's own settings (importance, sound) but replaces the
+        // name and description, which is how a language switch reaches the
+        // app's notification settings without a reinstall.
+        val channel = NotificationChannel(channelId, channelName, channelImportance).apply {
+            if (channelDesc != null) {
+                description = channelDesc
             }
-            nm.createNotificationChannel(channel)
+            enableVibration(notificationOptions.enableVibration)
+            if (!notificationOptions.playSound) {
+                setSound(null, null)
+            }
+            setShowBadge(notificationOptions.showBadge)
         }
+        nm.createNotificationChannel(channel)
+        appliedChannelName = channelName
+        appliedChannelDescription = channelDesc
     }
 
     private fun createNotification(): Notification {
@@ -466,6 +475,14 @@ class ForegroundService : Service() {
     }
 
     private fun updateNotification() {
+        // Mero Focus patch: pick up a renamed channel while the service keeps
+        // running, without touching the channel on every one-second tick.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            (notificationOptions.channelName != appliedChannelName ||
+                notificationOptions.channelDescription != appliedChannelDescription)) {
+            createNotificationChannel()
+        }
+
         val serviceId = notificationOptions.serviceId
         val notification = createNotification()
         val nm = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {

@@ -146,6 +146,8 @@ class _BackgroundSessionCoordinatorState
             appInBackground: _appInBackground,
             notificationTitle: notificationTitle,
             notificationText: notificationText,
+            channelName: l10n.timerChannelName,
+            channelDescription: l10n.timerChannelDescription,
             toggleActionLabel: canToggle
                 ? (paused ? l10n.timerStart : l10n.timerPause)
                 : null,
