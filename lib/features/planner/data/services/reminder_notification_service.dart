@@ -5,31 +5,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../../core/platform/local_timezone.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../domain/entities/reminder.dart';
 import '../../domain/entities/reminder_payload.dart';
 import '../../domain/entities/scheduled_item.dart';
+import 'reminder_notification_channel.dart';
+import 'reminder_notification_ids.dart';
+import 'reminder_schedule.dart';
 
 final reminderServiceProvider = Provider<ReminderNotificationService>((ref) {
   final service = ReminderNotificationService();
   ref.onDispose(service.dispose);
   return service;
 });
-
-/// Snoozed copies live at or above this id, so a normal resync — which cancels
-/// every reminder notification and re-creates the set — never drops a nudge the
-/// user asked to be reminded about again.
-const int kSnoozeIdBase = 900000000;
-
-/// How long the notification's "remind me later" button waits.
-const Duration kSnoozeDelay = Duration(minutes: 10);
-
-/// Action id of that button, shared with the background handler.
-const String kSnoozeActionId = 'snooze';
-
-/// Action id of the "start now" button. Unlike snooze it opens the app, so the
-/// regular tap handler starts the focus session.
-const String kStartActionId = 'start';
 
 /// Runs the notification actions while the app is not in the foreground.
 ///
@@ -47,21 +33,6 @@ Future<void> reminderNotificationTapBackground(
 /// Local (offline) notifications for study reminders. Every call swallows
 /// platform errors: a missing permission or plugin must never crash the app.
 class ReminderNotificationService {
-  static const String _channelId = 'study_reminders';
-
-  // Both names are bare drawable names on purpose: the plugin resolves them
-  // with `Resources.getIdentifier(name, "drawable", package)`, and a
-  // `@drawable/` prefix makes that lookup return 0. That lookup failing is
-  // not cosmetic — initialize() then reports `invalid_icon` and every
-  // schedule call reports `invalid_large_icon`, so no reminder is ever
-  // registered.
-  static const String _icon = 'ic_notification';
-
-  /// The app tile beside the reminder text: the only place the brand can
-  /// appear in a system notification.
-  static const AndroidBitmap<Object> _largeIcon =
-      DrawableResourceAndroidBitmap('ic_notification_large');
-
   final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
   final StreamController<String> _taps = StreamController<String>.broadcast();
@@ -87,7 +58,7 @@ class ReminderNotificationService {
       await ensureLocalTimezone();
       await _plugin.initialize(
         const InitializationSettings(
-          android: AndroidInitializationSettings(_icon),
+          android: AndroidInitializationSettings(kReminderIcon),
         ),
         onDidReceiveNotificationResponse: _onResponse,
         onDidReceiveBackgroundNotificationResponse:
@@ -197,13 +168,17 @@ class ReminderNotificationService {
         if (request.id < kSnoozeIdBase) await _plugin.cancel(request.id);
       }
 
-      await _createChannel(channelName, channelDescription);
+      await createReminderChannel(
+        _android,
+        name: channelName,
+        description: channelDescription,
+      );
 
       for (final item in items) {
         // Absolute instant: correct whatever the device time zone is. The
         // repeat itself is matched by wall-clock time in the zone tz.local
         // points at (see ensureLocalTimezone).
-        final details = _details(
+        final details = reminderDetails(
           channelName: channelName,
           channelDescription: channelDescription,
           snoozeAction: snoozeAction,
@@ -240,7 +215,7 @@ class ReminderNotificationService {
       tz.TZDateTime.from(item.when, tz.local),
       details,
       androidScheduleMode: mode,
-      matchDateTimeComponents: _components(item.match),
+      matchDateTimeComponents: reminderComponents(item.match),
       payload: item.payload,
     );
   }
@@ -256,12 +231,16 @@ class ReminderNotificationService {
   }) async {
     try {
       await init();
-      await _createChannel(channelName, channelDescription);
+      await createReminderChannel(
+        _android,
+        name: channelName,
+        description: channelDescription,
+      );
       await _plugin.show(
         kSnoozeIdBase - 1,
         title,
         body,
-        _details(
+        reminderDetails(
           channelName: channelName,
           channelDescription: channelDescription,
           snoozeAction: '',
@@ -282,7 +261,7 @@ class ReminderNotificationService {
       final plugin = FlutterLocalNotificationsPlugin();
       await plugin.initialize(
         const InitializationSettings(
-          android: AndroidInitializationSettings(_icon),
+          android: AndroidInitializationSettings(kReminderIcon),
         ),
         onDidReceiveBackgroundNotificationResponse:
             reminderNotificationTapBackground,
@@ -293,35 +272,12 @@ class ReminderNotificationService {
             AndroidFlutterLocalNotificationsPlugin
           >();
       final exact = await android?.canScheduleExactNotifications() ?? true;
-      final snooze = payload.snoozeAction.trim();
-      final start = payload.startAction.trim();
-      final title = payload.title.isNotEmpty ? payload.title : payload.body;
-      final body = payload.title.isNotEmpty ? payload.body : '';
       await plugin.zonedSchedule(
         _snoozeId(),
-        title.isEmpty ? null : title,
-        body.isEmpty ? null : body,
+        snoozeTitle(payload),
+        snoozeBody(payload),
         tz.TZDateTime.now(tz.local).add(kSnoozeDelay),
-        NotificationDetails(
-          android: AndroidNotificationDetails(
-            _channelId,
-            payload.channelName.isEmpty
-                ? 'Study reminders'
-                : payload.channelName,
-            channelDescription: payload.channelDescription.isEmpty
-                ? null
-                : payload.channelDescription,
-            importance: Importance.high,
-            priority: Priority.high,
-            category: AndroidNotificationCategory.reminder,
-            color: AppColors.paper,
-            largeIcon: _largeIcon,
-            styleInformation: body.isEmpty
-                ? null
-                : BigTextStyleInformation(body),
-            actions: _actions(snooze: snooze, start: start),
-          ),
-        ),
+        snoozeDetails(payload),
         androidScheduleMode: exact
             ? AndroidScheduleMode.exactAllowWhileIdle
             : AndroidScheduleMode.inexactAllowWhileIdle,
@@ -334,80 +290,6 @@ class ReminderNotificationService {
   /// instead of overwriting each other.
   static int _snoozeId() =>
       kSnoozeIdBase + DateTime.now().microsecondsSinceEpoch % 100000000;
-
-  Future<void> _createChannel(String name, String description) async {
-    try {
-      await _android?.createNotificationChannel(
-        AndroidNotificationChannel(
-          _channelId,
-          name,
-          description: description,
-          importance: Importance.high,
-        ),
-      );
-    } catch (_) {}
-  }
-
-  NotificationDetails _details({
-    required String channelName,
-    required String channelDescription,
-    required String snoozeAction,
-    required String startAction,
-    String? bigText,
-  }) {
-    return NotificationDetails(
-      android: AndroidNotificationDetails(
-        _channelId,
-        channelName,
-        channelDescription: channelDescription,
-        importance: Importance.high,
-        priority: Priority.high,
-        category: AndroidNotificationCategory.reminder,
-        visibility: NotificationVisibility.public,
-        // The brand shows in the small icon tint and in the app tile beside the
-        // text; the long body is shown in full instead of being ellipsised.
-        color: AppColors.paper,
-        largeIcon: _largeIcon,
-        styleInformation: (bigText == null || bigText.isEmpty)
-            ? null
-            : BigTextStyleInformation(bigText),
-        actions: _actions(
-          snooze: snoozeAction.trim(),
-          start: startAction.trim(),
-        ),
-      ),
-    );
-  }
-
-  /// "Start now" is the primary action and opens the app; "remind me later"
-  /// runs in the background isolate and re-posts the notification. Both are
-  /// dropped for the test notification, which only checks the channel.
-  static List<AndroidNotificationAction>? _actions({
-    required String snooze,
-    required String start,
-  }) {
-    final actions = <AndroidNotificationAction>[
-      if (start.isNotEmpty)
-        AndroidNotificationAction(
-          kStartActionId,
-          start,
-          showsUserInterface: true,
-        ),
-      if (snooze.isNotEmpty)
-        AndroidNotificationAction(
-          kSnoozeActionId,
-          snooze,
-          cancelNotification: true,
-        ),
-    ];
-    return actions.isEmpty ? null : actions;
-  }
-
-  DateTimeComponents? _components(ReminderMatch match) => switch (match) {
-    ReminderMatch.once => null,
-    ReminderMatch.daily => DateTimeComponents.time,
-    ReminderMatch.weekly => DateTimeComponents.dayOfWeekAndTime,
-  };
 
   void dispose() {
     unawaited(_taps.close());
