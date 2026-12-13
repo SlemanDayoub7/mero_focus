@@ -8,7 +8,7 @@ import '../../../../../core/theme/app_typography.dart';
 import '../../../../../core/widgets/collage/ink_stamp.dart';
 import '../../../../../core/widgets/collage/paper_progress.dart';
 import '../../../../focus/domain/analytics/focus_analytics.dart';
-import '../../../../focus/domain/analytics/focus_models.dart';
+import '../../../../focus/domain/models/achievement_track.dart';
 import '../../formatting/report_texts.dart';
 import '../../theme/report_palette.dart';
 import '../common/report_card.dart';

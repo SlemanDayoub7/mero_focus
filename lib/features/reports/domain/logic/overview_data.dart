@@ -2,10 +2,12 @@ import 'dart:math' as math;
 
 import '../../../focus/domain/analytics/day_math.dart';
 import '../../../focus/domain/analytics/focus_analytics.dart';
-import '../../../focus/domain/analytics/focus_models.dart';
 import '../../../focus/domain/analytics/pomodoro_stats.dart';
 import '../../../focus/domain/entities/focus_session.dart';
 import '../../../focus/domain/entities/stat_range.dart';
+import '../../../focus/domain/models/focus_insight.dart';
+import '../../../focus/domain/models/period_delta.dart';
+import '../../../focus/domain/models/weekly_review.dart';
 import '../models/report_period.dart';
 import '../models/trend_point.dart';
 import 'period_window.dart';

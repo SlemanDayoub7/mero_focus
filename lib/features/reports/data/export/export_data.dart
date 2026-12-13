@@ -2,8 +2,9 @@ import 'dart:math' as math;
 
 import '../../../focus/domain/analytics/day_math.dart';
 import '../../../focus/domain/analytics/focus_analytics.dart';
-import '../../../focus/domain/analytics/focus_models.dart';
 import '../../../focus/domain/analytics/pomodoro_stats.dart';
+import '../../../focus/domain/models/analysis_summary.dart';
+import '../../../focus/domain/models/streak_info.dart';
 
 /// What can be included when sharing (text, image or file).
 enum ExportItem { summary, goal, streak, achievements, labels }

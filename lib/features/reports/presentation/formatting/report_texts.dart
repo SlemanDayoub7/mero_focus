@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/formatting/duration_labels.dart';
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../focus/domain/analytics/focus_models.dart';
+import '../../../focus/domain/models/achievement_track.dart';
+import '../../../focus/domain/models/focus_insight.dart';
+import '../../../focus/domain/models/peak_summary.dart';
 import '../../data/export/export_data.dart';
 import 'date_labels.dart';
 import 'report_locale.dart';

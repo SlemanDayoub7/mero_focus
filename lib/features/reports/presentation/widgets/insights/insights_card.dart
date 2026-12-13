@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/l10n/l10n_context.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/theme/app_typography.dart';
-import '../../../../focus/domain/analytics/focus_models.dart';
+import '../../../../focus/domain/models/focus_insight.dart';
 import '../../formatting/report_texts.dart';
 import '../../theme/report_palette.dart';
 import '../common/empty_data_box.dart';

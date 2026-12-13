@@ -4,7 +4,7 @@ import '../../../../../core/l10n/l10n_context.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/theme/app_typography.dart';
 import '../../../../focus/domain/analytics/day_math.dart';
-import '../../../../focus/domain/analytics/focus_models.dart';
+import '../../../../focus/domain/models/weekly_review.dart';
 import '../../formatting/date_labels.dart';
 import '../../formatting/report_locale.dart';
 import '../../formatting/report_texts.dart';
