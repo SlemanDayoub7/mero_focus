@@ -1,5 +1,4 @@
 import 'package:hive/hive.dart';
-
 import 'package:mero_focus/features/review/domain/entities/review_entry.dart';
 
 // NOTE: hive_generator is intentionally not used in this project.

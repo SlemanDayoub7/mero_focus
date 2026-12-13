@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/constants/ambient_sounds.dart';
 import '../../../../core/di/core_providers.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/l10n/l10n_context.dart';
@@ -12,9 +13,8 @@ import '../../../../core/widgets/app_app_bar.dart';
 import '../../../../core/widgets/app_scaffold.dart';
 import '../../../../core/widgets/app_text.dart';
 import '../../../../core/widgets/collage/paper_surface.dart';
-import '../../../pomodoro/data/services/audio_white_noise.dart';
-import '../../../pomodoro/presentation/controllers/planner_actions.dart';
-import '../../../pomodoro/presentation/controllers/planner_providers.dart';
+import '../../../focus/presentation/controllers/focus_actions.dart';
+import '../../../focus/presentation/providers/focus_providers.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key, this.applySafeArea = true});
@@ -45,7 +45,7 @@ class SettingsPage extends ConsumerWidget {
       final next = id == null
           ? prefs.copyWith(clearWhiteNoiseSoundId: true)
           : prefs.copyWith(whiteNoiseSoundId: id);
-      await ref.read(plannerActionsProvider).savePreferences(next);
+      await ref.read(focusActionsProvider).savePreferences(next);
     }
 
     return AppScaffold(

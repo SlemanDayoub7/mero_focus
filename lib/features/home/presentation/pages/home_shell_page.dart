@@ -8,12 +8,12 @@ import '../../../../core/widgets/nav/paper_nav_bar.dart';
 import '../../../../core/widgets/nav/paper_nav_icons.dart';
 import '../../../background_overlay/domain/entities/overlay_timer_data.dart';
 import '../../../background_overlay/presentation/controllers/background_session_controller.dart';
-import '../../../pomodoro/domain/entities/session_type.dart';
-import '../../../pomodoro/presentation/controllers/pomodoro_timer_controller.dart';
-import '../../../pomodoro/presentation/pages/pomodoro_timer_page.dart';
-import '../../../pomodoro/presentation/pages/tasks_page.dart';
-import '../../../pomodoro/presentation/reports/reports_page.dart';
+import '../../../focus/domain/entities/session_type.dart';
+import '../../../planner/presentation/pages/tasks_page.dart';
+import '../../../reports/presentation/pages/reports_page.dart';
 import '../../../settings/presentation/pages/settings_page.dart';
+import '../../../timer/presentation/controllers/pomodoro_timer_controller.dart';
+import '../../../timer/presentation/pages/pomodoro_timer_page.dart';
 import '../controllers/home_tab_provider.dart';
 
 /// What the exit dialog decided. `null` (dismissed) and [stay] both keep the

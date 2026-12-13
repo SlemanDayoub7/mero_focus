@@ -8,7 +8,7 @@ import 'core/theme/app_font.dart';
 import 'core/theme/app_theme.dart';
 import 'features/background_overlay/presentation/widgets/background_session_coordinator.dart';
 import 'features/home/presentation/pages/home_shell_page.dart';
-import 'features/pomodoro/presentation/widgets/reminder_bridge.dart';
+import 'features/planner/presentation/widgets/reminder_bridge.dart';
 import 'l10n/app_localizations.dart';
 
 class MeroFocusApp extends ConsumerWidget {

@@ -6,8 +6,8 @@ import 'package:mero_focus/core/widgets/collage/paper_halftone.dart';
 import 'package:mero_focus/core/widgets/collage/paper_number.dart';
 import 'package:mero_focus/core/widgets/collage/paper_progress.dart';
 import 'package:mero_focus/core/widgets/collage/paper_surface.dart';
-import 'package:mero_focus/features/pomodoro/domain/entities/timer_style.dart';
-import 'package:mero_focus/features/pomodoro/presentation/widgets/timer_style_view.dart';
+import 'package:mero_focus/features/timer/domain/entities/timer_style.dart';
+import 'package:mero_focus/features/timer/presentation/widgets/timer_style_view.dart';
 
 /// The paper kit is pure painting, so a widget test is enough to prove that
 /// every mark builds and lays out at the sizes the app actually uses.

@@ -9,8 +9,8 @@ import 'package:mero_focus/core/widgets/collage/paper_halftone.dart';
 import 'package:mero_focus/core/widgets/collage/paper_number.dart';
 import 'package:mero_focus/core/widgets/collage/paper_progress.dart';
 import 'package:mero_focus/core/widgets/collage/paper_surface.dart';
-import 'package:mero_focus/features/pomodoro/domain/entities/timer_style.dart';
-import 'package:mero_focus/features/pomodoro/presentation/widgets/timer_style_view.dart';
+import 'package:mero_focus/features/timer/domain/entities/timer_style.dart';
+import 'package:mero_focus/features/timer/presentation/widgets/timer_style_view.dart';
 
 /// Renders the paper identity kit with the real bundled fonts so the result can
 /// be looked at as PNGs instead of guessed from code.

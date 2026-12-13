@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'package:mero_focus/features/capture/domain/entities/capture_entry.dart';
 
 /// Preview of a stored capture.

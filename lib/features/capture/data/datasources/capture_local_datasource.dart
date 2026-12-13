@@ -1,5 +1,4 @@
 import 'package:hive/hive.dart';
-
 import 'package:mero_focus/features/capture/data/models/capture_entry_model.dart';
 
 /// Local (Hive) data source for captures.
