@@ -2,14 +2,15 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../../../core/l10n/l10n_context.dart';
 import '../../../../../core/theme/app_spacing.dart';
-import '../../../../../core/theme/app_typography.dart';
 import '../../../../focus/domain/analytics/day_math.dart';
 import '../../../../focus/domain/analytics/pomodoro_stats.dart';
 import '../../formatting/date_labels.dart';
 import '../../formatting/report_locale.dart';
 import '../../theme/report_palette.dart';
+import 'heatmap_day_cell.dart';
+import 'heatmap_legend.dart';
+import 'heatmap_week_column.dart';
 
 /// Calendar-year heatmap (Saturday-first columns), GitHub style.
 /// In [goalOnly] mode only days that reached the daily goal are filled.
@@ -39,7 +40,7 @@ class YearActivityHeatmap extends StatefulWidget {
 }
 
 class _YearActivityHeatmapState extends State<YearActivityHeatmap> {
-  static const double _cell = 13;
+  static const double _cell = HeatmapDayCell.size;
 
   final _controller = ScrollController();
 
@@ -72,6 +73,31 @@ class _YearActivityHeatmapState extends State<YearActivityHeatmap> {
     return null;
   }
 
+  /// Null for a day that is outside the year or in the future.
+  Color? _colorFor(DateTime date, DateTime todayDate) {
+    if (date.year != widget.year || date.isAfter(todayDate)) return null;
+
+    final seconds = widget.secondsByDay[date] ?? 0;
+    final goal = widget.dailyGoalSeconds;
+    if (widget.goalOnly) {
+      return goal > 0 && seconds >= goal
+          ? context.rc.accent
+          : context.rc.cardElevated;
+    }
+    final ratio = goal <= 0 ? 0.0 : seconds / goal;
+    if (seconds <= 0) return context.rc.cardElevated;
+    if (ratio >= 1) return context.rc.accent;
+    if (ratio >= 0.5) return context.rc.accent.withValues(alpha: 0.6);
+    return context.rc.accent.withValues(alpha: 0.3);
+  }
+
+  bool _inStreak(DateTime date) {
+    final highlight = widget.highlight;
+    return highlight != null &&
+        !date.isBefore(highlight.start) &&
+        !date.isAfter(highlight.end);
+  }
+
   @override
   Widget build(BuildContext context) {
     final todayDate = startOfDay(widget.today);
@@ -79,6 +105,16 @@ class _YearActivityHeatmapState extends State<YearActivityHeatmap> {
     final gridStart = startOfWeek(firstDay);
     final lastWeekStart = startOfWeek(DateTime(widget.year, 12, 31));
     final weeks = daysBetween(gridStart, lastWeekStart) ~/ 7 + 1;
+
+    // Week data first, so the widgets below stay declarative.
+    final grid = <({String label, List<DateTime> days})>[];
+    for (var w = 0; w < weeks; w++) {
+      final start = addDays(gridStart, w * 7);
+      grid.add((
+        label: _monthLabel(start) ?? '',
+        days: [for (var d = 0; d < 7; d++) addDays(start, d)],
+      ));
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -89,124 +125,23 @@ class _YearActivityHeatmapState extends State<YearActivityHeatmap> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (var w = 0; w < weeks; w++)
-                _weekColumn(addDays(gridStart, w * 7), todayDate),
+              for (final week in grid)
+                HeatmapWeekColumn(
+                  label: week.label,
+                  cells: [
+                    for (final date in week.days)
+                      HeatmapDayCell(
+                        color: _colorFor(date, todayDate),
+                        inStreak: _inStreak(date),
+                        onTap: () => widget.onDayTap(date),
+                      ),
+                  ],
+                ),
             ],
           ),
         ),
         const SizedBox(height: AppSpacing.xs),
-        _legend(),
-      ],
-    );
-  }
-
-  Widget _weekColumn(DateTime weekStart, DateTime todayDate) {
-    return Column(
-      children: [
-        SizedBox(
-          width: _cell,
-          height: 14,
-          child: OverflowBox(
-            maxWidth: 40,
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(
-              _monthLabel(weekStart) ?? '',
-              softWrap: false,
-              style: AppTypography.caption.copyWith(
-                color: context.rc.textMuted,
-                fontSize: 9,
-              ),
-            ),
-          ),
-        ),
-        for (var d = 0; d < 7; d++) _dayCell(addDays(weekStart, d), todayDate),
-      ],
-    );
-  }
-
-  Widget _dayCell(DateTime date, DateTime todayDate) {
-    if (date.year != widget.year || date.isAfter(todayDate)) {
-      return const SizedBox(width: _cell, height: _cell);
-    }
-
-    final seconds = widget.secondsByDay[date] ?? 0;
-    final goal = widget.dailyGoalSeconds;
-    final ratio = goal <= 0 ? 0.0 : seconds / goal;
-    final Color color;
-    if (widget.goalOnly) {
-      color = goal > 0 && seconds >= goal
-          ? context.rc.accent
-          : context.rc.cardElevated;
-    } else {
-      color = seconds <= 0
-          ? context.rc.cardElevated
-          : ratio >= 1
-          ? context.rc.accent
-          : ratio >= 0.5
-          ? context.rc.accent.withValues(alpha: 0.6)
-          : context.rc.accent.withValues(alpha: 0.3);
-    }
-
-    final h = widget.highlight;
-    final inStreak =
-        h != null && !date.isBefore(h.start) && !date.isAfter(h.end);
-
-    return Padding(
-      padding: const EdgeInsets.all(1.5),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(3),
-        onTap: () => widget.onDayTap(date),
-        child: Container(
-          width: 10,
-          height: 10,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(3),
-            border: inStreak
-                ? Border.all(color: context.rc.warning, width: 1.4)
-                : null,
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _legend() {
-    final style = AppTypography.caption.copyWith(
-      color: context.rc.textMuted,
-      fontSize: 10,
-    );
-    return Row(
-      children: [
-        if (widget.highlight != null) ...[
-          Container(
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(3),
-              border: Border.all(color: context.rc.warning, width: 1.4),
-            ),
-          ),
-          const SizedBox(width: 4),
-          Text(context.l10n.reportsLongestStreak, style: style),
-        ],
-        const Spacer(),
-        Text(context.l10n.reportsLess, style: style),
-        const SizedBox(width: 4),
-        for (final o in const [0.0, 0.3, 0.6, 1.0])
-          Container(
-            width: 9,
-            height: 9,
-            margin: const EdgeInsets.symmetric(horizontal: 1),
-            decoration: BoxDecoration(
-              color: o == 0
-                  ? context.rc.cardElevated
-                  : context.rc.accent.withValues(alpha: o),
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-        const SizedBox(width: 4),
-        Text(context.l10n.reportsMore, style: style),
+        HeatmapLegend(showStreak: widget.highlight != null),
       ],
     );
   }

@@ -9,7 +9,6 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_app_bar.dart';
 import '../../../../core/widgets/app_scaffold.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../../focus/domain/entities/subject.dart';
 import '../../../focus/presentation/providers/study_context_providers.dart';
 import '../../data/services/reminder_notification_service.dart';
@@ -17,8 +16,8 @@ import '../../domain/entities/reminder.dart';
 import '../controllers/reminders_provider.dart';
 import '../sheets/reminder_edit_sheet.dart';
 import '../widgets/confirm_delete_dialog.dart';
-
-enum _ReminderMenu { edit, delete }
+import '../widgets/reminder_card.dart';
+import '../widgets/reminder_permission_notice.dart';
 
 /// Study reminders: the user's own, plus ready-made suggestions and a smart
 /// reminder that only fires on days nothing has been studied. Everything is
@@ -103,67 +102,6 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     }
   }
 
-  String _summary(BuildContext context, Reminder reminder) {
-    final l10n = context.l10n;
-    return switch (reminder.repeat) {
-      ReminderRepeat.daily => l10n.reminderEveryDay,
-      ReminderRepeat.days => [
-        for (final day in kWeekOrder)
-          if (reminder.weekdays.contains(day)) weekdayName(l10n, day),
-      ].join(' • '),
-      ReminderRepeat.once =>
-        reminder.date == null
-            ? l10n.reminderRepeatOnce
-            : l10n.reminderOnceOn(
-                '${reminder.date!.year}/${reminder.date!.month}/${reminder.date!.day}',
-              ),
-    };
-  }
-
-  Widget _permissionNotice(AsyncValue<ReminderPermissions> permission) {
-    final l10n = context.l10n;
-    return permission.when(
-      loading: () => const Padding(
-        padding: EdgeInsets.all(AppSpacing.md),
-        child: LinearProgressIndicator(minHeight: 3),
-      ),
-      error: (_, _) => _NoticeRow(
-        title: l10n.errorLoadFailed,
-        body: l10n.errorGeneric,
-        actionLabel: l10n.actionRetry,
-        onAction: () => ref.invalidate(reminderPermissionsProvider),
-      ),
-      data: (status) {
-        if (status.allGranted && !_permissionDenied) {
-          return const SizedBox.shrink();
-        }
-        if (!status.notifications) {
-          return _NoticeRow(
-            title: l10n.reminderNotificationsOff,
-            body: l10n.reminderBody,
-            errorBody: _permissionDenied ? l10n.errorGeneric : null,
-            actionLabel: _permissionDenied
-                ? l10n.actionRetry
-                : _requesting
-                ? l10n.statusLoading
-                : l10n.reminderAllow,
-            busy: _requesting,
-            onAction: _requestPermission,
-          );
-        }
-        // Notifications are allowed but exact alarms are not: reminders still
-        // arrive, just possibly minutes late.
-        return _NoticeRow(
-          title: l10n.reminderExactAlarmsOff,
-          body: l10n.reminderExactAlarmsBody,
-          actionLabel: _requesting ? l10n.statusLoading : l10n.reminderAllow,
-          busy: _requesting,
-          onAction: _requestExactAlarms,
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -212,7 +150,14 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
           96,
         ),
         children: [
-          _permissionNotice(permission),
+          ReminderPermissionNotice(
+            permission: permission,
+            requesting: _requesting,
+            denied: _permissionDenied,
+            onRequest: _requestPermission,
+            onRequestExactAlarms: _requestExactAlarms,
+            onRetry: () => ref.invalidate(reminderPermissionsProvider),
+          ),
 
           // --- Smart reminder ------------------------------------------
           DecoratedBox(
@@ -381,14 +326,12 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
               ),
             ),
           for (final reminder in sorted)
-            _ReminderCard(
+            ReminderCard(
               reminder: reminder,
-              summary: _summary(context, reminder),
               subjectName: subjects
                   .where((subject) => subject.id == reminder.subjectId)
                   .map((subject) => subject.name)
                   .firstOrNull,
-              l10n: l10n,
               onToggle: (value) => unawaited(
                 ref
                     .read(remindersProvider.notifier)
@@ -410,227 +353,6 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
             ),
         ],
       ),
-    );
-  }
-}
-
-/// Permission and failure states use the same quiet shape: what happened, why
-/// it matters, and one accessible next step.
-class _NoticeRow extends StatelessWidget {
-  const _NoticeRow({
-    required this.title,
-    required this.body,
-    required this.actionLabel,
-    required this.onAction,
-    this.errorBody,
-    this.busy = false,
-  });
-
-  final String title;
-  final String body;
-  final String? errorBody;
-  final String actionLabel;
-  final VoidCallback onAction;
-  final bool busy;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final error = errorBody != null;
-    return Container(
-      margin: const EdgeInsets.only(bottom: AppSpacing.md),
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: error ? colors.errorContainer : colors.primaryContainer,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-        border: Border.all(color: colors.outlineVariant),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            error ? Icons.error_outline : Icons.notifications_none,
-            color: error ? colors.onErrorContainer : colors.onPrimaryContainer,
-          ),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: AppTypography.bodyStrong.copyWith(
-                    color: error
-                        ? colors.onErrorContainer
-                        : colors.onPrimaryContainer,
-                  ),
-                ),
-                Text(
-                  body,
-                  style: AppTypography.caption.copyWith(
-                    color: error
-                        ? colors.onErrorContainer
-                        : colors.onPrimaryContainer,
-                  ),
-                ),
-                if (errorBody != null)
-                  Text(
-                    errorBody!,
-                    style: AppTypography.caption.copyWith(
-                      color: colors.onErrorContainer,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Semantics(
-            button: true,
-            label: actionLabel,
-            child: OutlinedButton(
-              onPressed: busy ? null : onAction,
-              child: Text(actionLabel),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ReminderCard extends StatelessWidget {
-  const _ReminderCard({
-    required this.reminder,
-    required this.summary,
-    required this.subjectName,
-    required this.l10n,
-    required this.onToggle,
-    required this.onEdit,
-    required this.onDelete,
-  });
-
-  final Reminder reminder;
-  final String summary;
-  final String? subjectName;
-  final AppLocalizations l10n;
-  final ValueChanged<bool> onToggle;
-  final VoidCallback onEdit;
-  final Future<void> Function() onDelete;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final title = reminder.title.isEmpty
-        ? l10n.reminderDefaultTitle
-        : reminder.title;
-    final time = TimeOfDay(
-      hour: reminder.hour,
-      minute: reminder.minute,
-    ).format(context);
-
-    return Column(
-      children: [
-        ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: AppSpacing.minTouchTarget,
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Semantics(
-                  button: true,
-                  label: '${l10n.actionEdit}: $title, $time',
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                    onTap: onEdit,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: AppSpacing.sm,
-                      ),
-                      child: Row(
-                        children: [
-                          Text(time, style: AppTypography.title),
-                          const SizedBox(width: AppSpacing.md),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  title,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: AppTypography.body,
-                                ),
-                                Text(
-                                  summary,
-                                  style: AppTypography.caption.copyWith(
-                                    color: colors.onSurfaceVariant,
-                                  ),
-                                ),
-                                if (subjectName != null)
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(
-                                        Icons.link,
-                                        size: 16,
-                                        color: colors.onSurfaceVariant,
-                                      ),
-                                      const SizedBox(width: AppSpacing.xs),
-                                      Flexible(
-                                        child: Text(
-                                          subjectName!,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: AppTypography.caption.copyWith(
-                                            color: colors.onSurfaceVariant,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              Semantics(
-                label: title,
-                value: reminder.enabled
-                    ? l10n.statusEnabled
-                    : l10n.statusDisabled,
-                child: Switch(value: reminder.enabled, onChanged: onToggle),
-              ),
-              PopupMenuButton<_ReminderMenu>(
-                tooltip: l10n.actionMore,
-                onSelected: (value) {
-                  switch (value) {
-                    case _ReminderMenu.edit:
-                      onEdit();
-                    case _ReminderMenu.delete:
-                      unawaited(onDelete());
-                  }
-                },
-                itemBuilder: (_) => [
-                  PopupMenuItem(
-                    value: _ReminderMenu.edit,
-                    height: AppSpacing.minTouchTarget,
-                    child: Text(l10n.actionEdit),
-                  ),
-                  PopupMenuItem(
-                    value: _ReminderMenu.delete,
-                    height: AppSpacing.minTouchTarget,
-                    child: Text(l10n.actionDelete),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-        Divider(height: 1, color: colors.outlineVariant),
-      ],
     );
   }
 }

@@ -75,16 +75,6 @@ class PlannerActions {
     );
   }
 
-  /// True for a task created by tapping a subject (same name, same subject).
-  static bool isSubjectDailyTask(Task task, List<Subject> subjects) {
-    final subjectId = task.subjectId;
-    if (subjectId == null) return false;
-    for (final subject in subjects) {
-      if (subject.id == subjectId) return subject.name == task.title;
-    }
-    return false;
-  }
-
   Future<int> addTask(Task task) => tasks.addTask(task);
 
   Future<void> updateTask(Task task) => tasks.updateTask(task);

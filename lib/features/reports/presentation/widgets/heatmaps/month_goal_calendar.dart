@@ -6,6 +6,7 @@ import '../../../../focus/domain/analytics/day_math.dart';
 import '../../formatting/date_labels.dart';
 import '../../formatting/report_locale.dart';
 import '../../theme/report_palette.dart';
+import 'goal_calendar_day.dart';
 
 /// Month grid (Saturday first) where each day shows a progress ring toward the
 /// daily goal. Tap a day to open its details.
@@ -33,6 +34,24 @@ class MonthGoalCalendar extends StatelessWidget {
     final daysInMonth = DateTime(month.year, month.month + 1, 0).day;
     final leadingEmpty = weekdayIndex(firstDay);
     final rows = ((leadingEmpty + daysInMonth) / 7).ceil();
+
+    // Fill the grid once, then lay the widgets out row by row.
+    final slots = <({DateTime? date, double progress})>[];
+    for (var i = 0; i < rows * 7; i++) {
+      final dayNum = i - leadingEmpty + 1;
+      if (dayNum < 1 || dayNum > daysInMonth) {
+        slots.add((date: null, progress: 0));
+        continue;
+      }
+      final date = DateTime(month.year, month.month, dayNum);
+      final seconds = secondsByDay[date] ?? 0;
+      slots.add((
+        date: date,
+        progress: dailyGoalSeconds <= 0
+            ? 0.0
+            : (seconds / dailyGoalSeconds).clamp(0.0, 1.0),
+      ));
+    }
 
     return Column(
       children: [
@@ -77,10 +96,10 @@ class MonthGoalCalendar extends StatelessWidget {
             children: [
               for (var c = 0; c < 7; c++)
                 Expanded(
-                  child: _dayCell(
-                    context,
-                    r * 7 + c - leadingEmpty + 1,
-                    daysInMonth,
+                  child: GoalCalendarDay(
+                    date: slots[r * 7 + c].date,
+                    progress: slots[r * 7 + c].progress,
+                    onTap: onDayTap,
                   ),
                 ),
             ],
@@ -88,44 +107,6 @@ class MonthGoalCalendar extends StatelessWidget {
           if (r != rows - 1) const SizedBox(height: AppSpacing.xs),
         ],
       ],
-    );
-  }
-
-  Widget _dayCell(BuildContext context, int dayNum, int daysInMonth) {
-    if (dayNum < 1 || dayNum > daysInMonth) return const SizedBox(height: 36);
-
-    final dateKey = DateTime(month.year, month.month, dayNum);
-    final seconds = secondsByDay[dateKey] ?? 0;
-    final progress = dailyGoalSeconds <= 0
-        ? 0.0
-        : (seconds / dailyGoalSeconds).clamp(0.0, 1.0);
-
-    return InkWell(
-      borderRadius: BorderRadius.circular(18),
-      onTap: () => onDayTap(dateKey),
-      child: SizedBox(
-        height: 36,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            if (progress > 0)
-              SizedBox(
-                width: 30,
-                height: 30,
-                child: CircularProgressIndicator(
-                  value: progress,
-                  strokeWidth: 2.5,
-                  color: context.rc.accent,
-                  backgroundColor: context.rc.border,
-                ),
-              ),
-            Text(
-              '$dayNum',
-              style: AppTypography.caption.copyWith(color: context.rc.text),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

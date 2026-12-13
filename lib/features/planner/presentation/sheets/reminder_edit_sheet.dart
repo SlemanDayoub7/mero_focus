@@ -6,28 +6,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../../focus/domain/entities/subject.dart';
 import '../../../focus/presentation/providers/study_context_providers.dart';
 import '../../data/services/reminder_notification_service.dart';
 import '../../domain/entities/reminder.dart';
 import '../controllers/reminders_provider.dart';
-
-/// Name of an ISO weekday (1 = Monday ... 7 = Sunday).
-String weekdayName(AppLocalizations l10n, int isoDay) {
-  return switch (isoDay) {
-    1 => l10n.weekday1,
-    2 => l10n.weekday2,
-    3 => l10n.weekday3,
-    4 => l10n.weekday4,
-    5 => l10n.weekday5,
-    6 => l10n.weekday6,
-    _ => l10n.weekday7,
-  };
-}
-
-/// Week shown Saturday first, like the rest of the app.
-const List<int> kWeekOrder = <int>[6, 7, 1, 2, 3, 4, 5];
+import '../formatting/reminder_text.dart';
 
 /// Create or edit a reminder. [initial] with id 0 is a new reminder, which
 /// is how the suggestions pre-fill the form.
