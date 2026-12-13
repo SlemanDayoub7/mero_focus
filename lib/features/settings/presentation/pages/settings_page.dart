@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/di/core_providers.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/theme/app_accent.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_app_bar.dart';
@@ -27,7 +26,6 @@ class SettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final currentAccent = ref.watch(primaryAccentProvider);
     final currentLocale = ref.watch(localeProvider);
     final prefs = ref.watch(plannerPreferencesProvider).value;
 
@@ -56,36 +54,6 @@ class SettingsPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.md),
         children: [
-          const _SectionTitle('accentSection'),
-          const SizedBox(height: AppSpacing.xs),
-          AppText(l10n.accentHint, variant: AppTextVariant.caption),
-          const SizedBox(height: AppSpacing.sm),
-          _ChooserTile(
-            icon: Icons.palette_outlined,
-            label: l10n.accentSection,
-            value: _accentLabel(context, currentAccent.labelKey),
-            swatch: currentAccent.color,
-            onTap: () => _openChooser(
-              context: context,
-              title: l10n.accentSection,
-              choices: [
-                for (final accent in AppAccent.values)
-                  _Choice(
-                    label: _accentLabel(context, accent.labelKey),
-                    selected: accent == currentAccent,
-                    swatch: accent.color,
-                    onSelected: () => ref
-                        .read(primaryAccentProvider.notifier)
-                        .setAccent(accent),
-                  ),
-              ],
-            ),
-          ),
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
-            child: PaperDivider(),
-          ),
-
           const _SectionTitle('settingsSoundSection'),
           const SizedBox(height: AppSpacing.sm),
           _ChooserTile(
@@ -190,7 +158,6 @@ class _SectionTitle extends StatelessWidget {
 
   String _label(BuildContext context) => switch (labelKey) {
     'themeSection' => context.l10n.themeSection,
-    'accentSection' => context.l10n.accentSection,
     'settingsSoundSection' => context.l10n.settingsSoundSection,
     'languageSection' => context.l10n.languageSection,
     _ => labelKey,
@@ -208,14 +175,12 @@ class _ChooserTile extends StatelessWidget {
     required this.label,
     required this.value,
     required this.onTap,
-    this.swatch,
   });
 
   final IconData icon;
   final String label;
   final String value;
   final VoidCallback onTap;
-  final Color? swatch;
 
   @override
   Widget build(BuildContext context) {
@@ -224,17 +189,7 @@ class _ChooserTile extends StatelessWidget {
       child: Card(
         margin: EdgeInsets.zero,
         child: ListTile(
-          leading: swatch == null
-              ? Icon(icon, color: AppColors.ink)
-              : Container(
-                  width: 24,
-                  height: 24,
-                  decoration: BoxDecoration(
-                    color: swatch,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.inkMuted, width: 2),
-                  ),
-                ),
+          leading: Icon(icon, color: AppColors.ink),
           title: AppText(label, variant: AppTextVariant.body),
           subtitle: AppText(value, variant: AppTextVariant.caption),
           trailing: const Icon(Icons.chevron_right, color: AppColors.inkMuted),
@@ -251,30 +206,17 @@ class _Choice extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onSelected,
-    this.swatch,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onSelected;
-  final Color? swatch;
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
       selected: selected,
       selectedTileColor: context.colors.primaryContainer,
-      leading: swatch == null
-          ? null
-          : Container(
-              width: 24,
-              height: 24,
-              decoration: BoxDecoration(
-                color: swatch,
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.inkMuted, width: 2),
-              ),
-            ),
       title: AppText(label, variant: AppTextVariant.body),
       trailing: selected ? const Icon(Icons.check, color: AppColors.ink) : null,
       onTap: () {
@@ -322,30 +264,6 @@ class _ChoiceRow<T> extends StatelessWidget {
       ),
     );
   }
-}
-
-String _accentLabel(BuildContext context, String key) {
-  final l10n = context.l10n;
-  return switch (key) {
-    'accentRoyal' => l10n.accentRoyal,
-    'accentViolet' => l10n.accentViolet,
-    'accentCrimson' => l10n.accentCrimson,
-    'accentAmber' => l10n.accentAmber,
-    'accentEmerald' => l10n.accentEmerald,
-    'accentMagenta' => l10n.accentMagenta,
-    'accentIndigo' => l10n.accentIndigo,
-    'accentOlive' => l10n.accentOlive,
-    'accentTeal' => l10n.accentTeal,
-    'accentCyan' => l10n.accentCyan,
-    'accentOrange' => l10n.accentOrange,
-    'accentRose' => l10n.accentRose,
-    'accentGrass' => l10n.accentGrass,
-    'accentPlum' => l10n.accentPlum,
-    'accentSlate' => l10n.accentSlate,
-    'accentCopper' => l10n.accentCopper,
-    'accentPeach' => l10n.accentPeach,
-    _ => key,
-  };
 }
 
 String _soundLabel(BuildContext context, String? id) {

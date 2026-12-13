@@ -711,63 +711,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Start when you\'re ready. The timer keeps running in the background.';
 
   @override
-  String get accentSection => 'Primary colour';
-
-  @override
-  String get accentHint => 'Used for buttons, progress and selected items.';
-
-  @override
-  String get accentRoyal => 'Royal blue';
-
-  @override
-  String get accentViolet => 'Violet';
-
-  @override
-  String get accentCrimson => 'Crimson';
-
-  @override
-  String get accentAmber => 'Amber';
-
-  @override
-  String get accentEmerald => 'Emerald';
-
-  @override
-  String get accentMagenta => 'Magenta';
-
-  @override
-  String get accentIndigo => 'Indigo';
-
-  @override
-  String get accentOlive => 'Olive';
-
-  @override
-  String get accentTeal => 'Teal';
-
-  @override
-  String get accentCyan => 'Cyan';
-
-  @override
-  String get accentOrange => 'Orange';
-
-  @override
-  String get accentRose => 'Rose';
-
-  @override
-  String get accentGrass => 'Grass';
-
-  @override
-  String get accentPlum => 'Plum';
-
-  @override
-  String get accentSlate => 'Slate';
-
-  @override
-  String get accentCopper => 'Copper';
-
-  @override
-  String get accentPeach => 'Peach';
-
-  @override
   String get timerStyle => 'Timer style';
 
   @override

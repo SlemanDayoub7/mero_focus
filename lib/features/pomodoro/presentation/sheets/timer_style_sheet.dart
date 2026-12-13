@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mero_focus/core/di/core_providers.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -18,7 +17,7 @@ class TimerStyleSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final selected = ref.watch(timerStyleProvider);
-    final accent = ref.watch(primaryAccentProvider).color;
+    final accent = Theme.of(context).colorScheme.primary;
 
     String labelOf(TimerStyle s) => switch (s) {
       TimerStyle.arc => l10n.timerStyleArc,

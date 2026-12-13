@@ -708,63 +708,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'ابدأ عندما تكون جاهزًا. سيستمر المؤقت في الخلفية.';
 
   @override
-  String get accentSection => 'اللون الأساسي';
-
-  @override
-  String get accentHint => 'يُستخدم للأزرار والتقدّم والعناصر المحددة.';
-
-  @override
-  String get accentRoyal => 'أزرق ملكي';
-
-  @override
-  String get accentViolet => 'بنفسجي';
-
-  @override
-  String get accentCrimson => 'أحمر قاني';
-
-  @override
-  String get accentAmber => 'كهرماني';
-
-  @override
-  String get accentEmerald => 'زمردي';
-
-  @override
-  String get accentMagenta => 'أرجواني وردي';
-
-  @override
-  String get accentIndigo => 'نيلي';
-
-  @override
-  String get accentOlive => 'زيتي';
-
-  @override
-  String get accentTeal => 'تركوازي';
-
-  @override
-  String get accentCyan => 'سماوي';
-
-  @override
-  String get accentOrange => 'برتقالي';
-
-  @override
-  String get accentRose => 'وردي';
-
-  @override
-  String get accentGrass => 'أخضر عشبي';
-
-  @override
-  String get accentPlum => 'خوخي';
-
-  @override
-  String get accentSlate => 'رمادي مائل للأزرق';
-
-  @override
-  String get accentCopper => 'نحاسي';
-
-  @override
-  String get accentPeach => 'خوخي فاتح';
-
-  @override
   String get timerStyle => 'نمط المؤقت';
 
   @override

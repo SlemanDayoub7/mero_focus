@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mero_focus/core/di/core_providers.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
 import '../../domain/entities/timer_snapshot.dart';
@@ -27,7 +26,7 @@ class PomodoroTimerDisplay extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final style = ref.watch(timerStyleProvider);
-    final accent = ref.watch(primaryAccentProvider).color;
+    final accent = Theme.of(context).colorScheme.primary;
 
     final totalSeconds = snapshot.remaining.inSeconds;
     final minutes = totalSeconds ~/ 60;
