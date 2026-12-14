@@ -3,76 +3,15 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/formatting/duration_labels.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/widgets/minutes_picker_dialog.dart';
 import '../../../focus/domain/entities/planner_preferences.dart';
 import '../../../focus/domain/entities/session_type.dart';
 import '../../../focus/presentation/controllers/focus_actions.dart';
 import '../../../focus/presentation/providers/focus_providers.dart';
-import '../controllers/timer_extras_settings.dart';
-
-/// Runs a settings write and reports failures in plain language with a retry
-/// action, instead of letting an `unawaited` future fail silently.
-Future<void> _runWithFeedback(
-  BuildContext context,
-  Future<void> Function() action,
-) async {
-  try {
-    await action();
-  } catch (error, stackTrace) {
-    debugPrint('Timer settings action failed: $error\n$stackTrace');
-    if (!context.mounted) return;
-    final messenger = ScaffoldMessenger.maybeOf(context);
-    if (messenger == null) return;
-    final l10n = context.l10n;
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(l10n.errorGeneric),
-        action: SnackBarAction(
-          label: l10n.actionRetry,
-          onPressed: () => unawaited(_runWithFeedback(context, action)),
-        ),
-      ),
-    );
-  }
-}
-
-/// Opens the wheel picker for one phase and stores the result. The timer
-/// controller listens to the preferences stream and refreshes the idle
-/// countdown by itself.
-Future<void> editPhaseDuration(
-  BuildContext context,
-  WidgetRef ref,
-  SessionType phase,
-  String label,
-) async {
-  await _runWithFeedback(context, () async {
-    final prefs = await ref.read(plannerPreferencesProvider.future);
-    if (!context.mounted) return;
-
-    final current = switch (phase) {
-      SessionType.work => prefs.focusDuration,
-      SessionType.shortBreak => prefs.shortBreakDuration,
-      SessionType.longBreak => prefs.longBreakDuration,
-    };
-    final minutes = await showMinutesPicker(
-      context,
-      title: label,
-      initialMinutes: current.inMinutes,
-    );
-    if (minutes == null || !context.mounted) return;
-
-    final duration = Duration(minutes: minutes);
-    final next = switch (phase) {
-      SessionType.work => prefs.copyWith(focusDuration: duration),
-      SessionType.shortBreak => prefs.copyWith(shortBreakDuration: duration),
-      SessionType.longBreak => prefs.copyWith(longBreakDuration: duration),
-    };
-    await ref.read(focusActionsProvider).savePreferences(next);
-  });
-}
+import '../controllers/timer_settings_actions.dart';
+import '../widgets/end_sound_switch.dart';
+import '../widgets/timer_duration_tile.dart';
 
 /// Timer settings: focus / short break / long break durations and how many
 /// rounds pass before a long break.
@@ -104,21 +43,9 @@ class TimerSettingsSheet extends ConsumerWidget {
     }
     final prefs = prefsAsync.value;
 
-    Widget durationTile(SessionType phase, String label, Duration value) {
-      return ListTile(
-        contentPadding: EdgeInsets.zero,
-        title: Text(label, style: Theme.of(context).textTheme.bodyLarge),
-        trailing: Text(
-          value.labelOf(context),
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        onTap: () => unawaited(editPhaseDuration(context, ref, phase, label)),
-      );
-    }
-
     void setRounds(int value) {
       unawaited(
-        _runWithFeedback(
+        runTimerSettingsAction(
           context,
           () => ref
               .read(focusActionsProvider)
@@ -142,20 +69,41 @@ class TimerSettingsSheet extends ConsumerWidget {
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: AppSpacing.sm),
-            durationTile(
-              SessionType.work,
-              l10n.pomodoroWork,
-              prefs.focusDuration,
+            TimerDurationTile(
+              label: l10n.pomodoroWork,
+              value: prefs.focusDuration,
+              onTap: () => unawaited(
+                editPhaseDuration(
+                  context,
+                  ref,
+                  SessionType.work,
+                  l10n.pomodoroWork,
+                ),
+              ),
             ),
-            durationTile(
-              SessionType.shortBreak,
-              l10n.pomodoroShortBreak,
-              prefs.shortBreakDuration,
+            TimerDurationTile(
+              label: l10n.pomodoroShortBreak,
+              value: prefs.shortBreakDuration,
+              onTap: () => unawaited(
+                editPhaseDuration(
+                  context,
+                  ref,
+                  SessionType.shortBreak,
+                  l10n.pomodoroShortBreak,
+                ),
+              ),
             ),
-            durationTile(
-              SessionType.longBreak,
-              l10n.pomodoroLongBreak,
-              prefs.longBreakDuration,
+            TimerDurationTile(
+              label: l10n.pomodoroLongBreak,
+              value: prefs.longBreakDuration,
+              onTap: () => unawaited(
+                editPhaseDuration(
+                  context,
+                  ref,
+                  SessionType.longBreak,
+                  l10n.pomodoroLongBreak,
+                ),
+              ),
             ),
             Row(
               children: [
@@ -188,33 +136,8 @@ class TimerSettingsSheet extends ConsumerWidget {
               ],
             ),
             const Divider(height: AppSpacing.xl),
-            const _EndSoundSwitch(),
+            const EndSoundSwitch(),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Only the timer-specific sound switch stays here; ambience and background
-/// are chosen from Settings.
-class _EndSoundSwitch extends ConsumerWidget {
-  const _EndSoundSwitch();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final enabled = ref.watch(timerExtrasProvider).endSoundEnabled;
-
-    return SwitchListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(l10n.soundEndTimer),
-      value: enabled,
-      onChanged: (value) => unawaited(
-        _runWithFeedback(
-          context,
-          () =>
-              ref.read(timerExtrasProvider.notifier).setEndSoundEnabled(value),
         ),
       ),
     );

@@ -6,9 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/actions/focus_launcher.dart';
 import '../../../../core/formatting/duration_labels.dart';
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
 import '../../../focus/domain/entities/subject.dart';
 import '../../../focus/presentation/providers/study_context_providers.dart';
 import '../../../focus/presentation/providers/subtasks_provider.dart';
@@ -16,12 +14,12 @@ import '../controllers/focus_totals.dart';
 import '../controllers/planner_actions.dart';
 import '../sheets/subject_editor_sheet.dart';
 import '../sheets/subject_tasks_sheet.dart';
-import '../theme/subject_palette.dart';
+import 'add_subject_card.dart';
 import 'confirm_delete_dialog.dart';
+import 'subject_strip_card.dart';
 
 /// Always-visible row of fixed tasks (subjects) on the tasks screen.
 ///
-/// Each entry is a solid raised card with the subject colour reduced to a dot.
 /// Tap = add today's task for the subject (once per day) and start focus,
 /// long-press = edit / subtasks / delete, trailing "+" = add a subject.
 class SubjectsStrip extends ConsumerWidget {
@@ -115,14 +113,14 @@ class SubjectsStrip extends ConsumerWidget {
         separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.sm),
         itemBuilder: (context, index) {
           if (index == subjects.length) {
-            return _AddSubjectCard(
+            return AddSubjectCard(
               label: l10n.actionAdd,
               onTap: () => _openEditor(context),
             );
           }
           final subject = subjects[index];
           final total = totals[subject.id] ?? const FocusTotal();
-          return _SubjectCard(
+          return SubjectStripCard(
             subject: subject,
             subtitle:
                 '${total.time.label(l10n)} · '
@@ -131,136 +129,6 @@ class SubjectsStrip extends ConsumerWidget {
             onLongPress: () => _showMenu(context, ref, subject),
           );
         },
-      ),
-    );
-  }
-}
-
-class _SubjectCard extends StatelessWidget {
-  const _SubjectCard({
-    required this.subject,
-    required this.subtitle,
-    required this.onTap,
-    required this.onLongPress,
-  });
-
-  final Subject subject;
-  final String subtitle;
-  final VoidCallback onTap;
-  final VoidCallback onLongPress;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = SubjectPalette.fromHex(subject.colorHex);
-
-    return SizedBox(
-      width: 150,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
-          onTap: onTap,
-          onLongPress: onLongPress,
-          child: Ink(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.md,
-              vertical: 10,
-            ),
-            decoration: BoxDecoration(
-              color: AppColors.elevated,
-              borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        subject.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.caption.copyWith(
-                          color: AppColors.ink,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  subtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.label.copyWith(
-                    color: AppColors.inkMuted,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _AddSubjectCard extends StatelessWidget {
-  const _AddSubjectCard({required this.label, required this.onTap});
-
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 96,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
-          onTap: onTap,
-          child: Ink(
-            decoration: BoxDecoration(
-              color: AppColors.elevated,
-              borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(
-                  Icons.add_rounded,
-                  size: 20,
-                  color: AppColors.inkMuted,
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.label.copyWith(
-                    color: AppColors.inkMuted,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }

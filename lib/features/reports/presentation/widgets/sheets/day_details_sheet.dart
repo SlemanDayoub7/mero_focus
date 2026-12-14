@@ -9,11 +9,11 @@ import '../../../../focus/domain/analytics/pomodoro_stats.dart';
 import '../../../../focus/domain/entities/focus_session.dart';
 import '../../../../focus/domain/entities/session_type.dart';
 import '../../formatting/date_labels.dart';
-import '../../formatting/phase_label.dart';
 import '../../formatting/report_locale.dart';
 import '../../theme/report_palette.dart';
 import '../common/empty_data_box.dart';
 import '../common/metric_tile.dart';
+import 'day_session_tile.dart';
 
 /// Bottom sheet with everything that happened on [day]. Scrolls when the
 /// content is taller than the screen; days without sessions show an empty
@@ -46,8 +46,6 @@ void showDayDetailsSheet(
   final pct = dailyGoalSeconds <= 0
       ? 0
       : ((totalSec / dailyGoalSeconds) * 100).clamp(0, 999).round();
-  final title =
-      '${day.day} ${monthName(context.reportLocale, day.month)} ${day.year}';
 
   showModalBottomSheet<void>(
     context: context,
@@ -57,9 +55,42 @@ void showDayDetailsSheet(
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
     ),
-    builder: (sheetContext) => ConstrainedBox(
+    builder: (_) => DayDetailsSheet(
+      title:
+          '${day.day} ${monthName(context.reportLocale, day.month)} ${day.year}',
+      sessions: daySessions,
+      totalSeconds: totalSec,
+      completedCount: completedCount,
+      progress: progress,
+      percent: pct,
+    ),
+  );
+}
+
+/// The day summary itself: goal ring, the three figures and the session list.
+class DayDetailsSheet extends StatelessWidget {
+  const DayDetailsSheet({
+    super.key,
+    required this.title,
+    required this.sessions,
+    required this.totalSeconds,
+    required this.completedCount,
+    required this.progress,
+    required this.percent,
+  });
+
+  final String title;
+  final List<FocusSession> sessions;
+  final int totalSeconds;
+  final int completedCount;
+  final double progress;
+  final int percent;
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
       constraints: BoxConstraints(
-        maxHeight: MediaQuery.of(sheetContext).size.height * 0.8,
+        maxHeight: MediaQuery.of(context).size.height * 0.8,
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
@@ -69,7 +100,7 @@ void showDayDetailsSheet(
           children: [
             Row(
               children: [
-                if (daySessions.isNotEmpty) ...[
+                if (sessions.isNotEmpty) ...[
                   SizedBox(
                     width: 56,
                     height: 56,
@@ -89,7 +120,7 @@ void showDayDetailsSheet(
                           ),
                         ),
                         Text(
-                          '$pct%',
+                          '$percent%',
                           style: AppTypography.caption.copyWith(
                             color: context.rc.text,
                             fontWeight: FontWeight.w600,
@@ -108,7 +139,7 @@ void showDayDetailsSheet(
                 ),
               ],
             ),
-            if (daySessions.isEmpty)
+            if (sessions.isEmpty)
               EmptyDataBox(label: context.l10n.reportsNoDataThisDay)
             else ...[
               const SizedBox(height: AppSpacing.md),
@@ -116,7 +147,7 @@ void showDayDetailsSheet(
                 children: [
                   Expanded(
                     child: MetricTile(
-                      value: Duration(seconds: totalSec).labelOf(context),
+                      value: Duration(seconds: totalSeconds).labelOf(context),
                       label: context.l10n.reportsFocusTime,
                       accentColor: context.rc.accent,
                     ),
@@ -130,7 +161,7 @@ void showDayDetailsSheet(
                   ),
                   Expanded(
                     child: MetricTile(
-                      value: '$pct%',
+                      value: '$percent%',
                       label: context.l10n.reportsGoalAchievement,
                       accentColor: context.rc.text,
                     ),
@@ -141,56 +172,18 @@ void showDayDetailsSheet(
               Flexible(
                 child: ListView.separated(
                   shrinkWrap: true,
-                  itemCount: daySessions.length,
+                  itemCount: sessions.length,
                   separatorBuilder: (context, index) =>
                       Divider(height: 1, color: context.rc.border),
-                  itemBuilder: (_, idx) {
-                    final s = daySessions[idx];
-                    final typeColor = switch (s.sessionType) {
-                      SessionType.work => context.rc.accent,
-                      SessionType.shortBreak => context.rc.accentAlt,
-                      SessionType.longBreak => context.rc.success,
-                    };
-                    return ListTile(
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      leading: Container(
-                        width: 8,
-                        height: 8,
-                        margin: const EdgeInsets.only(top: 6),
-                        decoration: BoxDecoration(
-                          color: typeColor,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      title: Text(
-                        s.label.isEmpty
-                            ? phaseLabel(s.sessionType, context.l10n)
-                            : s.label,
-                        style: AppTypography.body.copyWith(
-                          color: context.rc.text,
-                        ),
-                      ),
-                      subtitle: Text(
-                        timeOfDayLabel(context.l10n, s.startTime),
-                        style: AppTypography.caption.copyWith(
-                          color: context.rc.textMuted,
-                        ),
-                      ),
-                      trailing: Text(
-                        s.actualDuration.labelOf(context),
-                        style: AppTypography.caption.copyWith(
-                          color: context.rc.textMuted,
-                        ),
-                      ),
-                    );
-                  },
+                  itemBuilder: (_, idx) => DaySessionTile(
+                    session: sessions[idx],
+                  ),
                 ),
               ),
             ],
           ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }
