@@ -5,11 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/routing/app_router.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../core/widgets/add_task_field.dart';
-import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../focus/domain/analytics/pomodoro_stats.dart';
 import '../../../focus/domain/entities/focus_session.dart';
@@ -23,9 +19,11 @@ import '../../domain/entities/task_scope.dart';
 import '../../domain/logic/task_queries.dart';
 import '../controllers/focus_totals.dart';
 import '../controllers/planner_actions.dart';
+import '../widgets/done_tasks_section.dart';
+import '../widgets/quick_add_task_card.dart';
 import '../widgets/scope_selector.dart';
 import '../widgets/subjects_strip.dart';
-import '../widgets/task_list_entry.dart';
+import '../widgets/task_entry_list.dart';
 import '../widgets/tasks_empty_state.dart';
 import '../widgets/tasks_overview_card.dart';
 
@@ -116,29 +114,13 @@ class TasksBody extends ConsumerWidget {
           completed: done.length,
         ),
         const SizedBox(height: AppSpacing.md),
-        AppCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                l10n.tasksAddTitle,
-                style: AppTypography.label.copyWith(color: AppColors.inkMuted),
+        QuickAddTaskCard(
+          focusNode: addFocusNode,
+          onCreate: (title) => ref
+              .read(plannerActionsProvider)
+              .addTask(
+                Task(title: title, createdAt: DateTime.now(), dueDate: due),
               ),
-              const SizedBox(height: AppSpacing.sm),
-              AddTaskField(
-                focusNode: addFocusNode,
-                onCreate: (title) => ref
-                    .read(plannerActionsProvider)
-                    .addTask(
-                      Task(
-                        title: title,
-                        createdAt: DateTime.now(),
-                        dueDate: due,
-                      ),
-                    ),
-              ),
-            ],
-          ),
         ),
         const SizedBox(height: AppSpacing.lg),
         SectionHeader(
@@ -154,55 +136,19 @@ class TasksBody extends ConsumerWidget {
         if (nothingToShow)
           TasksEmptyState(onAdd: onAddRequested)
         else ...[
-          for (final task in pendingSorted)
-            Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-              child: TaskListEntry(
-                task: task,
-                subjects: subjects,
-                total:
-                    (task.id == null ? null : taskTotals[task.id!]) ??
-                    const FocusTotal(),
-              ),
+          TaskEntryList(
+            tasks: pendingSorted,
+            subjects: subjects,
+            totals: taskTotals,
+          ),
+          if (done.isNotEmpty)
+            DoneTasksSection(
+              tasks: done,
+              subjects: subjects,
+              totals: taskTotals,
+              expanded: showDone,
+              onToggle: onToggleShowDone,
             ),
-          if (done.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.sm),
-            SectionHeader(
-              title: l10n.tasksDone,
-              count: done.length,
-              onTap: onToggleShowDone,
-              trailing: Icon(
-                showDone ? Icons.expand_less : Icons.expand_more,
-                color: AppColors.inkMuted,
-              ),
-            ),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 200),
-              alignment: Alignment.topCenter,
-              child: showDone
-                  ? Column(
-                      children: [
-                        const SizedBox(height: AppSpacing.sm),
-                        for (final task in done)
-                          Padding(
-                            padding: const EdgeInsets.only(
-                              bottom: AppSpacing.sm,
-                            ),
-                            child: TaskListEntry(
-                              task: task,
-                              subjects: subjects,
-                              total:
-                                  (task.id == null
-                                      ? null
-                                      : taskTotals[task.id!]) ??
-                                  const FocusTotal(),
-                            ),
-                          ),
-                      ],
-                    )
-                  : const SizedBox(width: double.infinity),
-            ),
-          ],
         ],
       ],
     );

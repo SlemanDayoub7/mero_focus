@@ -14,8 +14,8 @@ import '../../../data/export/report_sharer.dart';
 import '../../../data/export/report_text_export.dart';
 import '../../pages/report_image_preview_page.dart';
 import '../../theme/report_palette.dart';
-import '../common/choice_pills.dart';
 import 'export_format.dart';
+import 'export_format_section.dart';
 import 'export_items_picker.dart';
 
 /// Share sheet: the user picks the format (text, image, file), the period and
@@ -119,12 +119,6 @@ class _ExportSheetState extends ConsumerState<ExportSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final muted = AppTypography.caption.copyWith(color: context.rc.textMuted);
-    final hint = switch (_format) {
-      ExportFormat.text => null,
-      ExportFormat.image => l10n.reportsImageHint,
-      ExportFormat.file => l10n.reportsFileHint,
-    };
 
     return SafeArea(
       child: SingleChildScrollView(
@@ -143,47 +137,14 @@ class _ExportSheetState extends ConsumerState<ExportSheet> {
               style: AppTypography.title.copyWith(color: context.rc.text),
             ),
             const SizedBox(height: AppSpacing.md),
-            Text(l10n.reportsChooseFormat, style: muted),
-            const SizedBox(height: AppSpacing.xs),
-            ChoicePills<ExportFormat>(
-              items: [
-                (ExportFormat.text, l10n.reportsFormatText),
-                (ExportFormat.image, l10n.reportsFormatImage),
-                (ExportFormat.file, l10n.reportsFormatFile),
-              ],
-              selected: _format,
-              onChanged: (v) => setState(() => _format = v),
+            ExportFormatSection(
+              format: _format,
+              range: _range,
+              size: _size,
+              onFormatChanged: (v) => setState(() => _format = v),
+              onRangeChanged: (v) => setState(() => _range = v),
+              onSizeChanged: (v) => setState(() => _size = v),
             ),
-            if (hint != null) ...[
-              const SizedBox(height: AppSpacing.xs),
-              Text(hint, style: muted),
-            ],
-            const SizedBox(height: AppSpacing.md),
-            Text(l10n.reportsPeriodFilter, style: muted),
-            const SizedBox(height: AppSpacing.xs),
-            ChoicePills<ExportRange>(
-              items: [
-                (ExportRange.week, l10n.reportsRangeWeek),
-                (ExportRange.month, l10n.reportsLast30Days),
-                (ExportRange.year, l10n.reportsRangeYear),
-                (ExportRange.all, l10n.reportsRangeAll),
-              ],
-              selected: _range,
-              onChanged: (v) => setState(() => _range = v),
-            ),
-            if (_format == ExportFormat.image) ...[
-              const SizedBox(height: AppSpacing.md),
-              Text(l10n.reportsImageSize, style: muted),
-              const SizedBox(height: AppSpacing.xs),
-              ChoicePills<ExportImageSize>(
-                items: [
-                  (ExportImageSize.story, l10n.reportsSizeStory),
-                  (ExportImageSize.post, l10n.reportsSizePost),
-                ],
-                selected: _size,
-                onChanged: (v) => setState(() => _size = v),
-              ),
-            ],
             const SizedBox(height: AppSpacing.md),
             ExportItemsPicker(
               items: _items,

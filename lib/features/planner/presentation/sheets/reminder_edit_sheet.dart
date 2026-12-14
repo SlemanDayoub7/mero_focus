@@ -10,12 +10,14 @@ import '../../../focus/domain/entities/subject.dart';
 import '../../../focus/presentation/providers/study_context_providers.dart';
 import '../../data/services/reminder_notification_service.dart';
 import '../../domain/entities/reminder.dart';
+import '../controllers/reminder_permission_feedback.dart';
 import '../controllers/reminders_provider.dart';
 import '../widgets/reminder_date_tile.dart';
 import '../widgets/reminder_form_actions.dart';
 import '../widgets/reminder_repeat_picker.dart';
 import '../widgets/reminder_subject_dropdown.dart';
 import '../widgets/reminder_time_tile.dart';
+import '../widgets/reminder_title_field.dart';
 
 /// Create or edit a reminder. [initial] with id 0 is a new reminder, which
 /// is how the suggestions pre-fill the form.
@@ -69,27 +71,6 @@ class _ReminderEditSheetState extends ConsumerState<ReminderEditSheet> {
     return true;
   }
 
-  void _showPermissionError() {
-    if (!mounted) return;
-    final l10n = context.l10n;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('${l10n.reminderNotificationsOff} ${l10n.errorGeneric}'),
-        action: SnackBarAction(
-          label: l10n.actionRetry,
-          onPressed: () => unawaited(_retryPermission()),
-        ),
-      ),
-    );
-  }
-
-  Future<void> _retryPermission() async {
-    if (!mounted) return;
-    final granted = await ref.read(reminderServiceProvider).requestPermission();
-    ref.invalidate(reminderPermissionsProvider);
-    if (!granted) _showPermissionError();
-  }
-
   Future<void> _save() async {
     if (_saving || !mounted) return;
     setState(() => _saving = true);
@@ -117,7 +98,7 @@ class _ReminderEditSheetState extends ConsumerState<ReminderEditSheet> {
       if (!await service.notificationsEnabled()) {
         if (!await service.requestPermission()) {
           ref.invalidate(reminderPermissionsProvider);
-          _showPermissionError();
+          if (mounted) showReminderPermissionError(context, ref);
         } else {
           ref.invalidate(reminderPermissionsProvider);
         }
@@ -181,18 +162,7 @@ class _ReminderEditSheetState extends ConsumerState<ReminderEditSheet> {
             style: AppTypography.title,
           ),
           const SizedBox(height: AppSpacing.md),
-          TextField(
-            controller: _title,
-            maxLines: 2,
-            minLines: 1,
-            style: AppTypography.body,
-            textInputAction: TextInputAction.done,
-            decoration: InputDecoration(
-              labelText: l10n.reminderTitleLabel,
-              hintText: l10n.reminderTitleHint,
-              border: const OutlineInputBorder(),
-            ),
-          ),
+          ReminderTitleField(controller: _title),
           const SizedBox(height: AppSpacing.md),
           ReminderTimeTile(time: _time, onTap: () => unawaited(_pickTime())),
           ReminderRepeatPicker(
