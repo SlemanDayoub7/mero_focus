@@ -11,6 +11,7 @@ import '../../../focus/domain/entities/session_type.dart';
 import '../../domain/entities/timer_snapshot.dart';
 import '../controllers/pomodoro_timer_controller.dart';
 import '../controllers/timer_actions.dart';
+import '../controllers/timer_settings_actions.dart';
 import '../sheets/task_picker_sheet.dart';
 import '../sheets/timer_settings_sheet.dart';
 import '../sheets/timer_style_sheet.dart';
