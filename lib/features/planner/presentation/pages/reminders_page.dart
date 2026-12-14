@@ -3,21 +3,15 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_app_bar.dart';
 import '../../../../core/widgets/app_scaffold.dart';
-import '../../../focus/domain/entities/subject.dart';
-import '../../../focus/presentation/providers/study_context_providers.dart';
 import '../../data/services/reminder_notification_service.dart';
 import '../../domain/entities/reminder.dart';
 import '../controllers/reminders_provider.dart';
 import '../sheets/reminder_edit_sheet.dart';
 import '../widgets/confirm_delete_dialog.dart';
-import '../widgets/reminder_card.dart';
-import '../widgets/reminder_permission_notice.dart';
+import 'reminders_body.dart';
 
 /// Study reminders: the user's own, plus ready-made suggestions and a smart
 /// reminder that only fires on days nothing has been studied. Everything is
@@ -102,28 +96,29 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     }
   }
 
+  void _toggle(Reminder reminder, bool enabled) {
+    unawaited(
+      ref
+          .read(remindersProvider.notifier)
+          .setEnabled(reminder.id, enabled: enabled),
+    );
+  }
+
+  Future<void> _delete(Reminder reminder) async {
+    final l10n = context.l10n;
+    if (await confirmDelete(
+      context,
+      name: reminder.title.isEmpty
+          ? l10n.reminderDefaultTitle
+          : reminder.title,
+    )) {
+      await ref.read(remindersProvider.notifier).remove(reminder.id);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
-    final reminders = ref.watch(remindersProvider);
-    final smart = ref.watch(smartReminderProvider);
-    final permission = ref.watch(reminderPermissionsProvider);
-    final subjectsAsync = ref.watch(subjectsProvider);
-    final subjects = subjectsAsync is AsyncData<List<Subject>>
-        ? subjectsAsync.value
-        : const <Subject>[];
-
-    final suggestions = <({String title, int hour, int minute})>[
-      (title: l10n.reminderSuggestMorning, hour: 8, minute: 0),
-      (title: l10n.reminderSuggestEvening, hour: 20, minute: 0),
-      (title: l10n.reminderSuggestPlan, hour: 22, minute: 0),
-    ];
-
-    final sorted = <Reminder>[...reminders]
-      ..sort(
-        (a, b) => (a.hour * 60 + a.minute).compareTo(b.hour * 60 + b.minute),
-      );
 
     return AppScaffold(
       appBar: AppAppBar(
@@ -142,216 +137,16 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
         onPressed: () =>
             _edit(const Reminder(id: 0, title: '', hour: 18, minute: 0)),
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.md,
-          AppSpacing.sm,
-          AppSpacing.md,
-          96,
-        ),
-        children: [
-          ReminderPermissionNotice(
-            permission: permission,
-            requesting: _requesting,
-            denied: _permissionDenied,
-            onRequest: _requestPermission,
-            onRequestExactAlarms: _requestExactAlarms,
-            onRetry: () => ref.invalidate(reminderPermissionsProvider),
-          ),
-
-          // --- Smart reminder ------------------------------------------
-          DecoratedBox(
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: colors.outlineVariant)),
-            ),
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-                  child: Row(
-                    children: [
-                      Icon(Icons.auto_awesome, color: colors.primary),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.reminderSmartSwitch,
-                              style: AppTypography.bodyStrong,
-                            ),
-                            Text(
-                              l10n.reminderSmartSubtitle,
-                              style: AppTypography.caption.copyWith(
-                                color: colors.onSurfaceVariant,
-                              ),
-                            ),
-                            if (_savingSmart)
-                              Text(
-                                l10n.statusSaving,
-                                style: AppTypography.caption.copyWith(
-                                  color: colors.primary,
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      Semantics(
-                        label: l10n.reminderSmartSwitch,
-                        value: smart.enabled
-                            ? l10n.statusEnabled
-                            : l10n.statusDisabled,
-                        child: Switch(
-                          value: smart.enabled,
-                          onChanged: _savingSmart
-                              ? null
-                              : (value) => unawaited(
-                                  _updateSmart(smart.copyWith(enabled: value)),
-                                ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                if (smart.enabled)
-                  Semantics(
-                    button: true,
-                    label:
-                        '${l10n.reminderTime}, '
-                        '${TimeOfDay(hour: smart.hour, minute: smart.minute).format(context)}',
-                    child: ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: Icon(Icons.access_time, color: colors.primary),
-                      title: Text(l10n.reminderTime, style: AppTypography.body),
-                      trailing: Text(
-                        TimeOfDay(
-                          hour: smart.hour,
-                          minute: smart.minute,
-                        ).format(context),
-                        style: AppTypography.label,
-                      ),
-                      onTap: () async {
-                        final picked = await showTimePicker(
-                          context: context,
-                          initialTime: TimeOfDay(
-                            hour: smart.hour,
-                            minute: smart.minute,
-                          ),
-                        );
-                        if (picked != null) {
-                          await _updateSmart(
-                            smart.copyWith(
-                              hour: picked.hour,
-                              minute: picked.minute,
-                            ),
-                          );
-                        }
-                      },
-                    ),
-                  ),
-              ],
-            ),
-          ),
-
-          // --- Suggestions ---------------------------------------------
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              0,
-              AppSpacing.lg,
-              0,
-              AppSpacing.sm,
-            ),
-            child: Text(
-              l10n.reminderSuggestedTitle,
-              style: AppTypography.title,
-            ),
-          ),
-          Wrap(
-            spacing: AppSpacing.touchTargetGap,
-            runSpacing: AppSpacing.touchTargetGap,
-            children: [
-              for (final suggestion in suggestions)
-                Semantics(
-                  button: true,
-                  label:
-                      '${suggestion.title}, '
-                      '${TimeOfDay(hour: suggestion.hour, minute: suggestion.minute).format(context)}',
-                  child: ActionChip(
-                    avatar: const Icon(Icons.add, size: 20),
-                    label: Text(
-                      '${suggestion.title} • '
-                      '${TimeOfDay(hour: suggestion.hour, minute: suggestion.minute).format(context)}',
-                      style: AppTypography.caption,
-                    ),
-                    onPressed: () => _edit(
-                      Reminder(
-                        id: 0,
-                        title: suggestion.title,
-                        hour: suggestion.hour,
-                        minute: suggestion.minute,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-
-          // --- My reminders --------------------------------------------
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              0,
-              AppSpacing.lg,
-              0,
-              AppSpacing.sm,
-            ),
-            child: Text(l10n.reminders, style: AppTypography.title),
-          ),
-          if (sorted.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.xl),
-              child: Column(
-                children: [
-                  Icon(
-                    Icons.notifications_none,
-                    size: 32,
-                    color: colors.onSurfaceVariant,
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  Text(
-                    l10n.remindersEmpty,
-                    style: AppTypography.body,
-                    textAlign: TextAlign.center,
-                  ),
-                ],
-              ),
-            ),
-          for (final reminder in sorted)
-            ReminderCard(
-              reminder: reminder,
-              subjectName: subjects
-                  .where((subject) => subject.id == reminder.subjectId)
-                  .map((subject) => subject.name)
-                  .firstOrNull,
-              onToggle: (value) => unawaited(
-                ref
-                    .read(remindersProvider.notifier)
-                    .setEnabled(reminder.id, enabled: value),
-              ),
-              onEdit: () => _edit(reminder),
-              onDelete: () async {
-                if (await confirmDelete(
-                  context,
-                  name: reminder.title.isEmpty
-                      ? l10n.reminderDefaultTitle
-                      : reminder.title,
-                )) {
-                  await ref
-                      .read(remindersProvider.notifier)
-                      .remove(reminder.id);
-                }
-              },
-            ),
-        ],
+      body: RemindersBody(
+        requesting: _requesting,
+        permissionDenied: _permissionDenied,
+        savingSmart: _savingSmart,
+        onRequestPermission: () => unawaited(_requestPermission()),
+        onRequestExactAlarms: () => unawaited(_requestExactAlarms()),
+        onEdit: _edit,
+        onToggle: _toggle,
+        onDelete: _delete,
+        onSmartChanged: (value) => unawaited(_updateSmart(value)),
       ),
     );
   }

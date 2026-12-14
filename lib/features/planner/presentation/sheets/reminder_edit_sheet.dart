@@ -11,7 +11,11 @@ import '../../../focus/presentation/providers/study_context_providers.dart';
 import '../../data/services/reminder_notification_service.dart';
 import '../../domain/entities/reminder.dart';
 import '../controllers/reminders_provider.dart';
-import '../formatting/reminder_text.dart';
+import '../widgets/reminder_date_tile.dart';
+import '../widgets/reminder_form_actions.dart';
+import '../widgets/reminder_repeat_picker.dart';
+import '../widgets/reminder_subject_dropdown.dart';
+import '../widgets/reminder_time_tile.dart';
 
 /// Create or edit a reminder. [initial] with id 0 is a new reminder, which
 /// is how the suggestions pre-fill the form.
@@ -190,107 +194,36 @@ class _ReminderEditSheetState extends ConsumerState<ReminderEditSheet> {
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.access_time),
-            title: Text(l10n.reminderTime, style: AppTypography.body),
-            trailing: Text(_time.format(context), style: AppTypography.title),
-            onTap: () => unawaited(_pickTime()),
+          ReminderTimeTile(time: _time, onTap: () => unawaited(_pickTime())),
+          ReminderRepeatPicker(
+            repeat: _repeat,
+            days: _days,
+            onRepeatChanged: (repeat) => setState(() => _repeat = repeat),
+            onDayToggled: (day, selected) => setState(() {
+              if (selected) {
+                _days.add(day);
+              } else {
+                _days.remove(day);
+              }
+            }),
           ),
-          SegmentedButton<ReminderRepeat>(
-            segments: [
-              ButtonSegment(
-                value: ReminderRepeat.daily,
-                label: Text(l10n.reminderRepeatDaily),
-              ),
-              ButtonSegment(
-                value: ReminderRepeat.days,
-                label: Text(l10n.reminderRepeatDays),
-              ),
-              ButtonSegment(
-                value: ReminderRepeat.once,
-                label: Text(l10n.reminderRepeatOnce),
-              ),
-            ],
-            selected: {_repeat},
-            onSelectionChanged: (selection) =>
-                setState(() => _repeat = selection.first),
-          ),
-          if (_repeat == ReminderRepeat.days) ...[
-            const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              spacing: AppSpacing.touchTargetGap,
-              runSpacing: AppSpacing.touchTargetGap,
-              children: [
-                for (final day in kWeekOrder)
-                  Semantics(
-                    button: true,
-                    selected: _days.contains(day),
-                    label: weekdayName(l10n, day),
-                    child: FilterChip(
-                      label: Text(
-                        weekdayName(l10n, day),
-                        style: AppTypography.label,
-                      ),
-                      selected: _days.contains(day),
-                      onSelected: (selected) => setState(() {
-                        if (selected) {
-                          _days.add(day);
-                        } else {
-                          _days.remove(day);
-                        }
-                      }),
-                    ),
-                  ),
-              ],
-            ),
-          ],
           if (_repeat == ReminderRepeat.once)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.event),
-              title: Text(l10n.reminderDate, style: AppTypography.body),
-              trailing: Text(
-                _date == null
-                    ? '${_defaultOnceDate().year}/${_defaultOnceDate().month}/${_defaultOnceDate().day}'
-                    : '${_date!.year}/${_date!.month}/${_date!.day}',
-                style: AppTypography.label,
-              ),
+            ReminderDateTile(
+              date: _date ?? _defaultOnceDate(),
               onTap: () => unawaited(_pickDate()),
             ),
           const SizedBox(height: AppSpacing.sm),
-          DropdownButtonFormField<int?>(
-            initialValue: linked,
-            decoration: InputDecoration(
-              labelText: l10n.reminderLinkedTask,
-              border: const OutlineInputBorder(),
-            ),
-            items: [
-              DropdownMenuItem<int?>(
-                value: null,
-                child: Text(l10n.reminderNoLink),
-              ),
-              for (final subject in subjects)
-                DropdownMenuItem<int?>(
-                  value: subject.id,
-                  child: Text(subject.name),
-                ),
-            ],
+          ReminderSubjectDropdown(
+            subjects: subjects,
+            selectedId: linked,
             onChanged: (value) => setState(() => _subjectId = value),
           ),
           const SizedBox(height: AppSpacing.md),
-          Row(
-            children: [
-              TextButton(
-                onPressed: _saving ? null : () => Navigator.of(context).pop(),
-                child: Text(l10n.actionCancel),
-              ),
-              const Spacer(),
-              FilledButton(
-                onPressed: _valid && !_saving ? () => unawaited(_save()) : null,
-                child: Text(_saving ? l10n.statusSaving : l10n.actionSave),
-              ),
-            ],
+          ReminderFormActions(
+            saving: _saving,
+            valid: _valid,
+            onCancel: () => Navigator.of(context).pop(),
+            onSave: () => unawaited(_save()),
           ),
         ],
       ),
