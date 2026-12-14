@@ -69,12 +69,11 @@ Most competitors lock real analysis behind a subscription. Here it is part of th
 - Ambient soundscape while you focus: white, brown and pink noise, rain, forest, sea, café and birds.
 - A separate timer-end chime.
 
-### 🎨 Make it yours
-- Light, dark or system theme with layered, low-glare surfaces.
-- **16 hand-picked accent colors** applied consistently across the whole app.
+### 🎨 A calm, consistent identity
+- One deliberate look: dark, low-glare paper surfaces over a generated collage backdrop, with torn-paper progress marks and no drop shadows.
+- A **single fixed salmon accent** — no colour picker — so the timer, planner and reports all read as the same app.
 - IBM Plex Sans + IBM Plex Sans Arabic typography, with a tightened, modern type scale.
-- Full **Arabic and English** localization, including RTL layout.
-- A study companion: an animated Rive character (currently a placeholder rig) that reacts to the timer and speaks short coaching lines.
+- Full **Arabic and English** localization, including RTL layout, switchable from Settings.
 
 ---
 
@@ -86,29 +85,32 @@ The project is deliberately structured to stay maintainable as features grow.
 
 ```
 lib/
-├── app/                   # composition helpers that stitch features together
-├── core/                  # theme, routing, DI, database, widgets, l10n
+├── app/                   # app-level actions that stitch features together
+├── core/                  # theme, routing, DI, database, platform, widgets
+├── l10n/                  # generated ARB localizations
 └── features/
     ├── focus/             # shared focus core: sessions, analytics, tasks
     │   ├── domain/        # entities, repositories, pure-Dart analytics
     │   ├── data/          # Drift repositories, session store
-    │   └── presentation/  # providers and shared widgets
-    ├── timer/             # Pomodoro timer screen and controller
+    │   └── presentation/  # providers, actions and shared widgets
+    ├── timer/             # Pomodoro screen, engine and styles
     ├── planner/           # tasks, subjects, reminders
     ├── reports/           # insights, calendars, sharing
     ├── home/              # tab shell and the deliberate exit flow
     ├── background_overlay/# foreground service + floating timer
-    ├── integrations/      # home widgets and other system surfaces
-    ├── settings/
+    ├── integrations/      # home widget bridge and system surfaces
+    ├── settings/          # sound, language and app actions
     ├── capture/           # quick capture (in progress)
     └── review/            # spaced review (in progress)
 ```
 
-Each feature is split into `domain/` (pure Dart: no Flutter, Drift or
+Features that own state are split into `domain/` (pure Dart: no Flutter, Drift or
 data/presentation imports), `data/` (implements the domain ports) and
-`presentation/` (providers, pages, widgets). `timer`, `planner`, `reports` and
-`settings` depend only on the shared `focus` core; `home` composes their pages
-and `background_overlay` may reach `timer` for the live session.
+`presentation/` (providers, pages, widgets); `home` and `settings` are
+presentation-only, and `integrations` hosts the home-widget bridge. `timer`,
+`planner`, `reports` and `settings` depend only on the shared `focus` core;
+`home` composes their pages and `background_overlay` may reach `timer` for the
+live session.
 
 The dependency graph is enforced by
 [`test/architecture/feature_boundaries_test.dart`](test/architecture/feature_boundaries_test.dart),
@@ -121,10 +123,10 @@ composition root) and vendor and generated code untouched.
 | --- | --- | --- |
 | **State** | `flutter_riverpod` 3 with hand-written providers | Testable DI and easy overrides without codegen constraints |
 | **Persistence** | Drift 2.34 on SQLite | Typed queries, migrations and reactive streams |
-| **Local settings** | `shared_preferences` + Hive (legacy) | Small, fast key-value state |
+| **Local settings** | `shared_preferences` | Small, fast key-value state; Hive only inside the capture/review scaffolds |
 | **Navigation** | Small explicit router on Navigator 1.0 | No route strings scattered through widgets |
 | **Localization** | Flutter `gen-l10n` + ARB files | Type-safe strings and first-class RTL |
-| **Theme** | Token-based palette, spacing and type scale | One source of truth for both themes |
+| **Theme** | Token-based paper palette, spacing and type scale | One source of truth; the app ships a single dark identity |
 | **Native** | `flutter_foreground_task`, `flutter_overlay_window`, `flutter_local_notifications`, `home_widget` | Real background timers, not fake ones |
 
 ### Implementation notes (SDK-forced)
@@ -240,16 +242,25 @@ To deobfuscate crash reports later, add `--obfuscate --split-debug-info=build/sy
 
 ```bash
 flutter analyze
+flutter test
 ```
 
-CI runs `flutter pub get`, `flutter gen-l10n` and `flutter analyze` on every push and pull request to `main`.
+`flutter test` runs the unit and widget suites, including
+[`test/architecture/feature_boundaries_test.dart`](test/architecture/feature_boundaries_test.dart),
+which fails the build if a feature starts importing across the boundaries above.
+The golden previews under `test/preview/` are review artefacts: they are
+rendered on demand with
+`flutter test test/preview/paper_preview_golden.dart --update-goldens` and are
+deliberately excluded from the normal suite.
+
+CI runs `flutter pub get`, `flutter gen-l10n`, `flutter analyze` and
+`flutter test` on every push and pull request to `main`.
 
 ---
 
 ## 🗺️ Roadmap
 
 - **Capture → Review**: quick capture of notes/questions and spaced-repetition review (screens are scaffolded).
-- **Study companion**: replace the placeholder Rive rig with full character animation and richer voice coaching.
 - **App locking**: block distracting apps during a focus session.
 - **Local backup/restore** and, later, optional cloud sync.
 - **Gamified modes**: evolving characters and long-term progression.
@@ -258,7 +269,7 @@ CI runs `flutter pub get`, `flutter gen-l10n` and `flutter analyze` on every pus
 
 ## 🤝 Contributing
 
-Contributions, issues and feature requests are welcome. Open an issue first for larger changes, keep commits focused, and make sure `flutter analyze` is clean.
+Contributions, issues and feature requests are welcome. Open an issue first for larger changes, keep commits focused, and make sure `flutter analyze` and `flutter test` are clean.
 
 ## 👨‍💻 Developer
 
