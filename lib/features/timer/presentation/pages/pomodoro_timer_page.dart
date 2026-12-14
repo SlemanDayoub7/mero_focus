@@ -4,10 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/routing/app_router.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_scaffold.dart';
 import '../../../focus/domain/entities/session_type.dart';
@@ -21,6 +18,8 @@ import '../widgets/compact_timer_controls.dart';
 import '../widgets/pomodoro_timer_display.dart';
 import '../widgets/timer_background.dart';
 import '../widgets/timer_header.dart';
+import '../widgets/timer_more_sheet.dart';
+import '../widgets/timer_secondary_actions.dart';
 import '../widgets/timer_theme.dart';
 import 'timer_fullscreen_page.dart';
 
@@ -63,7 +62,7 @@ class PomodoroTimerPage extends ConsumerWidget {
   void _openMore(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,
-      builder: (_) => const _TimerMoreSheet(),
+      builder: (_) => const TimerMoreSheet(),
     );
   }
 
@@ -165,7 +164,7 @@ class PomodoroTimerPage extends ConsumerWidget {
                               onSecondary: actions.onSecondary,
                             ),
                             const SizedBox(height: AppSpacing.md),
-                            _SecondaryActions(
+                            TimerSecondaryActions(
                               onStyle: () => _openStyles(context),
                               onFullscreen: () =>
                                   unawaited(_openFullscreen(context)),
@@ -183,113 +182,6 @@ class PomodoroTimerPage extends ConsumerWidget {
               ),
             );
           },
-        ),
-      ),
-    );
-  }
-}
-
-/// A visually quiet, grouped glass bar for everything that is not the timer's
-/// primary action. Each control keeps a 48 dp target and a localised tooltip,
-/// so the icons are labelled for both sighted and screen-reader users.
-class _SecondaryActions extends StatelessWidget {
-  const _SecondaryActions({
-    required this.onStyle,
-    required this.onFullscreen,
-    required this.onSettings,
-
-    required this.onMore,
-  });
-
-  final VoidCallback onStyle;
-  final VoidCallback onFullscreen;
-  final VoidCallback onSettings;
-  final VoidCallback onMore;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final colors = context.colors;
-    return Semantics(
-      container: true,
-      child: Center(
-        child: Container(
-          decoration: BoxDecoration(
-            color: colors.surfaceContainerLow,
-            borderRadius: BorderRadius.circular(AppSpacing.radiusPaper),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                IconButton(
-                  tooltip: l10n.timerStyle,
-                  icon: const Icon(Icons.palette_outlined),
-                  onPressed: onStyle,
-                ),
-                IconButton(
-                  tooltip: l10n.timerFullscreen,
-                  icon: const Icon(Icons.fullscreen),
-                  onPressed: onFullscreen,
-                ),
-                IconButton(
-                  tooltip: l10n.timerSettings,
-                  icon: const Icon(Icons.tune),
-                  onPressed: onSettings,
-                ),
-
-                IconButton(
-                  tooltip: l10n.actionMore,
-                  icon: const Icon(Icons.more_horiz),
-                  onPressed: onMore,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// App-level controls that do not belong in the focus row.
-class _TimerMoreSheet extends StatelessWidget {
-  const _TimerMoreSheet();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.xs,
-                AppSpacing.md,
-                AppSpacing.xs,
-              ),
-              child: Text(
-                l10n.actionMore,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.settings_overscan_outlined),
-              title: Text(l10n.backgroundPermissions),
-              onTap: () {
-                final navigator = Navigator.of(context);
-                navigator.pop();
-                navigator.pushNamed(AppRouter.backgroundPermissions);
-              },
-            ),
-          ],
         ),
       ),
     );
