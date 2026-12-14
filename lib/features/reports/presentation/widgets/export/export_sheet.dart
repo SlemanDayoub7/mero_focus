@@ -15,8 +15,8 @@ import '../../../data/export/report_text_export.dart';
 import '../../pages/report_image_preview_page.dart';
 import '../../theme/report_palette.dart';
 import '../common/choice_pills.dart';
-
-enum ExportFormat { text, image, file }
+import 'export_format.dart';
+import 'export_items_picker.dart';
 
 /// Share sheet: the user picks the format (text, image, file), the period and
 /// exactly what to include.
@@ -59,17 +59,6 @@ class _ExportSheetState extends ConsumerState<ExportSheet> {
   final Set<ExportItem> _items = {...ExportItem.values};
   bool _hideNames = false;
   bool _busy = false;
-
-  String _itemLabel(ExportItem item) {
-    final l10n = context.l10n;
-    return switch (item) {
-      ExportItem.summary => l10n.reportsItemSummary,
-      ExportItem.goal => l10n.reportsGoalAchievement,
-      ExportItem.streak => l10n.reportsStreak,
-      ExportItem.achievements => l10n.reportsTrackHours,
-      ExportItem.labels => l10n.reportsItemTopTasks,
-    };
-  }
 
   Future<void> _run() async {
     final sharer = ref.read(reportSharerProvider);
@@ -196,41 +185,17 @@ class _ExportSheetState extends ConsumerState<ExportSheet> {
               ),
             ],
             const SizedBox(height: AppSpacing.md),
-            Text(l10n.reportsWhatToInclude, style: muted),
-            const SizedBox(height: AppSpacing.xs),
-            Wrap(
-              spacing: AppSpacing.xs,
-              runSpacing: AppSpacing.xs,
-              children: [
-                for (final item in ExportItem.values)
-                  FilterChip(
-                    label: Text(_itemLabel(item)),
-                    selected: _items.contains(item),
-                    onSelected: (on) => setState(() {
-                      if (on) {
-                        _items.add(item);
-                      } else if (_items.length > 1) {
-                        _items.remove(item);
-                      }
-                    }),
-                    backgroundColor: context.rc.cardElevated,
-                    selectedColor: context.rc.accent.withValues(alpha: 0.3),
-                    checkmarkColor: context.rc.text,
-                    side: BorderSide(color: context.rc.border),
-                    labelStyle: TextStyle(color: context.rc.text),
-                  ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              value: _hideNames,
-              onChanged: (v) => setState(() => _hideNames = v),
-              title: Text(
-                l10n.reportsHideNames,
-                style: AppTypography.body.copyWith(color: context.rc.text),
-              ),
-              subtitle: Text(l10n.reportsHideNamesHint, style: muted),
+            ExportItemsPicker(
+              items: _items,
+              hideNames: _hideNames,
+              onToggle: (item, on) => setState(() {
+                if (on) {
+                  _items.add(item);
+                } else if (_items.length > 1) {
+                  _items.remove(item);
+                }
+              }),
+              onHideNamesChanged: (v) => setState(() => _hideNames = v),
             ),
             const SizedBox(height: AppSpacing.md),
             FilledButton.icon(

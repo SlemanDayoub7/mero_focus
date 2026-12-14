@@ -12,8 +12,10 @@ import '../../../focus/domain/entities/task.dart';
 import '../../../focus/domain/entities/task_priority.dart';
 import '../../../focus/presentation/providers/study_context_providers.dart';
 import '../controllers/planner_actions.dart';
-import '../theme/subject_palette.dart';
 import '../widgets/confirm_delete_dialog.dart';
+import '../widgets/subject_choice_chip.dart';
+import '../widgets/task_due_date_tile.dart';
+import '../widgets/task_estimate_stepper.dart';
 
 /// Full editor for a task: estimate, priority, due date, subject and delete.
 class TaskEditSheet extends ConsumerStatefulWidget {
@@ -77,6 +79,14 @@ class _TaskEditSheetState extends ConsumerState<TaskEditSheet> {
     }
   }
 
+  void _setDueDate(DateTime? date) {
+    setState(
+      () => _task = date == null
+          ? _task.copyWith(clearDueDate: true)
+          : _task.copyWith(dueDate: date),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -84,7 +94,6 @@ class _TaskEditSheetState extends ConsumerState<TaskEditSheet> {
     final subjects = subjectsAsync is AsyncData<List<Subject>>
         ? subjectsAsync.value
         : const <Subject>[];
-    final estimateTooltip = l10n.taskEstimatedPomodoros;
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
@@ -102,44 +111,13 @@ class _TaskEditSheetState extends ConsumerState<TaskEditSheet> {
             decoration: InputDecoration(labelText: l10n.taskTitleLabel),
           ),
           const SizedBox(height: AppSpacing.md),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l10n.taskEstimatedPomodoros,
-                  style: context.textStyles.bodyMedium,
-                ),
-              ),
-              IconButton(
-                tooltip: estimateTooltip,
-                icon: const Icon(Icons.remove_circle_outline),
-                onPressed: _task.estimatedPomodoros > 0
-                    ? () => setState(
-                        () => _task = _task.copyWith(
-                          estimatedPomodoros: _task.estimatedPomodoros - 1,
-                        ),
-                      )
-                    : null,
-              ),
-              Semantics(
-                label: estimateTooltip,
-                child: Text(
-                  _task.estimatedPomodoros == 0
-                      ? l10n.taskEstimateNotSet
-                      : '${_task.estimatedPomodoros}',
-                  style: context.textStyles.titleMedium,
-                ),
-              ),
-              IconButton(
-                tooltip: estimateTooltip,
-                icon: const Icon(Icons.add_circle_outline),
-                onPressed: () => setState(
-                  () => _task = _task.copyWith(
-                    estimatedPomodoros: _task.estimatedPomodoros + 1,
-                  ),
-                ),
-              ),
-            ],
+          TaskEstimateStepper(
+            value: _task.estimatedPomodoros,
+            label: l10n.taskEstimatedPomodoros,
+            unsetLabel: l10n.taskEstimateNotSet,
+            onChanged: (value) => setState(
+              () => _task = _task.copyWith(estimatedPomodoros: value),
+            ),
           ),
           const SizedBox(height: AppSpacing.sm),
           SegmentedButton<TaskPriority>(
@@ -166,34 +144,11 @@ class _TaskEditSheetState extends ConsumerState<TaskEditSheet> {
             },
           ),
           const SizedBox(height: AppSpacing.sm),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.event),
-            title: Text(
-              _task.dueDate == null
-                  ? l10n.taskNoDueDate
-                  : '${_task.dueDate!.year}/${_task.dueDate!.month}/${_task.dueDate!.day}',
-            ),
-            trailing: _task.dueDate == null
-                ? null
-                : IconButton(
-                    tooltip: l10n.actionClear,
-                    icon: const Icon(Icons.clear),
-                    onPressed: () => setState(
-                      () => _task = _task.copyWith(clearDueDate: true),
-                    ),
-                  ),
-            onTap: () async {
-              final picked = await showDatePicker(
-                context: context,
-                initialDate: _task.dueDate ?? DateTime.now(),
-                firstDate: DateTime(2020),
-                lastDate: DateTime(2100),
-              );
-              if (picked != null) {
-                setState(() => _task = _task.copyWith(dueDate: picked));
-              }
-            },
+          TaskDueDateTile(
+            dueDate: _task.dueDate,
+            emptyLabel: l10n.taskNoDueDate,
+            clearLabel: l10n.actionClear,
+            onChanged: _setDueDate,
           ),
           if (subjects.isNotEmpty)
             Wrap(
@@ -201,7 +156,7 @@ class _TaskEditSheetState extends ConsumerState<TaskEditSheet> {
               runSpacing: AppSpacing.sm,
               children: [
                 for (final subject in subjects)
-                  _SubjectChoice(
+                  SubjectChoiceChip(
                     subject: subject,
                     selected: _task.subjectId == subject.id,
                     onSelected: (selected) => setState(
@@ -233,42 +188,6 @@ class _TaskEditSheetState extends ConsumerState<TaskEditSheet> {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// Subject chip with a checkmark for selection, so the choice is not carried
-/// by a tint alone. Uses the accessible primary container pair for selected
-/// ink instead of an alpha-blended subject colour.
-class _SubjectChoice extends StatelessWidget {
-  const _SubjectChoice({
-    required this.subject,
-    required this.selected,
-    required this.onSelected,
-  });
-
-  final Subject subject;
-  final bool selected;
-  final ValueChanged<bool> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    return ChoiceChip(
-      avatar: selected
-          ? Icon(
-              Icons.check,
-              size: 16,
-              color: context.colors.onPrimaryContainer,
-            )
-          : Icon(
-              Icons.circle,
-              size: 12,
-              color: SubjectPalette.fromHex(subject.colorHex),
-            ),
-      label: Text(subject.name),
-      selected: selected,
-      showCheckmark: false,
-      onSelected: onSelected,
     );
   }
 }

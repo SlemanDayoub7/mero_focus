@@ -2,21 +2,21 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/formatting/duration_labels.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_text.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../../focus/domain/entities/subject.dart';
 import '../../../focus/domain/entities/task.dart';
 import '../../../focus/domain/entities/task_priority.dart';
 import '../controllers/focus_totals.dart';
-import '../theme/subject_palette.dart';
 import 'confirm_delete_dialog.dart';
 import 'task_done_toggle.dart';
+import 'task_focus_row.dart';
+import 'task_meta_row.dart';
+import 'task_priority_flag.dart';
 
 enum _TaskMenu { edit, toggleDone, delete }
 
@@ -52,9 +52,6 @@ class TaskTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final subject = _subjectFor(task.subjectId);
-    final accent = subject == null
-        ? AppColors.inkFaint
-        : SubjectPalette.fromHex(subject.colorHex);
 
     final meta = <String>[
       if (subject != null) subject.name,
@@ -100,30 +97,7 @@ class TaskTile extends StatelessWidget {
                       ),
                       if (meta.isNotEmpty) ...[
                         const SizedBox(height: 2),
-                        Row(
-                          children: [
-                            if (subject != null) ...[
-                              Container(
-                                width: 6,
-                                height: 6,
-                                decoration: BoxDecoration(
-                                  color: accent,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                              const SizedBox(width: 6),
-                            ],
-                            Expanded(
-                              child: AppText(
-                                meta,
-                                variant: AppTextVariant.caption,
-                                color: AppColors.inkMuted,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ],
-                        ),
+                        TaskMetaRow(meta: meta, subject: subject),
                       ],
                     ],
                   ),
@@ -132,14 +106,7 @@ class TaskTile extends StatelessWidget {
               if (task.priority != TaskPriority.low)
                 Padding(
                   padding: const EdgeInsetsDirectional.only(top: 12),
-                  child: Tooltip(
-                    message: _priorityLabel(task.priority, l10n),
-                    child: Icon(
-                      Icons.flag_rounded,
-                      size: 16,
-                      color: _priorityColor(task.priority, context),
-                    ),
-                  ),
+                  child: TaskPriorityFlag(priority: task.priority),
                 ),
               PopupMenuButton<_TaskMenu>(
                 tooltip: l10n.actionMore,
@@ -181,45 +148,10 @@ class TaskTile extends StatelessWidget {
               start: 40,
               end: AppSpacing.sm,
             ),
-            child: Row(
-              children: [
-                const Icon(
-                  Icons.timer_outlined,
-                  size: 15,
-                  color: AppColors.inkMuted,
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: AppText(
-                    focusStats,
-                    variant: AppTextVariant.caption,
-                    color: AppColors.inkMuted,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                if (onStartFocus != null) ...[
-                  const SizedBox(width: AppSpacing.sm),
-                  IconButton(
-                    tooltip: l10n.taskStartFocus,
-                    onPressed: onStartFocus,
-                    icon: const Icon(Icons.play_arrow_rounded, size: 20),
-                    style: IconButton.styleFrom(
-                      backgroundColor: AppColors.elevated,
-                      foregroundColor: context.colors.primary,
-                      minimumSize: const Size(40, 40),
-                      maximumSize: const Size(40, 40),
-                      padding: EdgeInsets.zero,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          AppSpacing.radiusInner,
-                        ),
-                        side: const BorderSide(color: AppColors.border),
-                      ),
-                    ),
-                  ),
-                ],
-              ],
+            child: TaskFocusRow(
+              stats: focusStats,
+              startTooltip: l10n.taskStartFocus,
+              onStart: onStartFocus,
             ),
           ),
         ],
@@ -237,23 +169,4 @@ class TaskTile extends StatelessWidget {
     }
     return null;
   }
-
-  Color _priorityColor(TaskPriority priority, BuildContext context) {
-    return switch (priority) {
-      TaskPriority.high => context.colors.error,
-      TaskPriority.medium => context.colors.tertiary,
-      TaskPriority.low => context.colors.outline,
-    };
-  }
-
-  String _priorityLabel(TaskPriority priority, AppLocalizations l10n) {
-    return switch (priority) {
-      TaskPriority.high => l10n.taskPriorityHigh,
-      TaskPriority.medium => l10n.taskPriorityMedium,
-      TaskPriority.low => l10n.taskPriorityLow,
-    };
-  }
 }
-
-/// Exposed so other planner widgets can render subject avatars consistently.
-Color subjectColor(Subject subject) => SubjectPalette.fromHex(subject.colorHex);

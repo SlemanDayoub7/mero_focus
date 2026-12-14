@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/actions/focus_launcher.dart';
-import '../../../../core/extensions/context_extensions.dart';
-import '../../../../core/formatting/duration_labels.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../focus/domain/entities/subject.dart';
@@ -14,8 +12,9 @@ import '../../../focus/presentation/providers/subtasks_provider.dart';
 import '../controllers/focus_totals.dart';
 import '../theme/subject_palette.dart';
 import '../widgets/confirm_delete_dialog.dart';
-
-enum _SubtaskMenu { rename, delete }
+import '../widgets/subject_general_tile.dart';
+import '../widgets/subtask_tile.dart';
+import '../widgets/subtask_total_card.dart';
 
 /// A fixed task with its optional subtasks: the all-time total on top, the
 /// time of each subtask below, and play buttons that start a focus session on
@@ -94,7 +93,6 @@ class _SubjectTasksSheetState extends ConsumerState<SubjectTasksSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final subject = widget.subject;
     final subjectId = subject.id;
     final subtasks = <Subtask>[
@@ -115,8 +113,6 @@ class _SubjectTasksSheetState extends ConsumerState<SubjectTasksSheet> {
         ? total.time - subtaskTime
         : Duration.zero;
 
-    final color = SubjectPalette.fromHex(subject.colorHex);
-
     return SafeArea(
       child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(
@@ -131,105 +127,33 @@ class _SubjectTasksSheetState extends ConsumerState<SubjectTasksSheet> {
           children: [
             Row(
               children: [
-                CircleAvatar(radius: 10, backgroundColor: color),
+                CircleAvatar(
+                  radius: 10,
+                  backgroundColor: SubjectPalette.fromHex(subject.colorHex),
+                ),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
-                  child: Text(subject.name, style: theme.textTheme.titleLarge),
+                  child: Text(
+                    subject.name,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: AppSpacing.md),
-            Card(
-              elevation: 0,
-              color: context.colors.surfaceContainerHigh,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.subtaskTotalAllTime,
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: context.colors.onSurfaceVariant,
-                            ),
-                          ),
-                          Text(
-                            total.time.label(l10n),
-                            style: theme.textTheme.headlineSmall,
-                          ),
-                        ],
-                      ),
-                    ),
-                    Text(
-                      l10n.subjectSessionsDone(total.sessions),
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: context.colors.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            SubtaskTotalCard(total: total),
             const SizedBox(height: AppSpacing.sm),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.layers_outlined),
-              title: Text(l10n.subtaskGeneral),
-              subtitle: Text(generalTime.label(l10n)),
-              trailing: IconButton.filledTonal(
-                tooltip: l10n.taskStartFocus,
-                icon: const Icon(Icons.play_arrow),
-                onPressed: () => unawaited(_start()),
-              ),
-              onTap: () => unawaited(_start()),
+            SubjectGeneralTile(
+              elapsed: generalTime,
+              onStart: () => unawaited(_start()),
             ),
             for (final subtask in subtasks)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.subdirectory_arrow_right),
-                title: Text(subtask.name),
-                subtitle: Text(
-                  '${(subtaskTotals[subtask.id] ?? const FocusTotal()).time.label(l10n)}'
-                  ' • ${l10n.subjectSessionsDone((subtaskTotals[subtask.id] ?? const FocusTotal()).sessions)}',
-                ),
-                onTap: () => unawaited(_start(subtaskId: subtask.id)),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton.filledTonal(
-                      tooltip: l10n.taskStartFocus,
-                      icon: const Icon(Icons.play_arrow),
-                      onPressed: () => unawaited(_start(subtaskId: subtask.id)),
-                    ),
-                    PopupMenuButton<_SubtaskMenu>(
-                      tooltip: l10n.actionMore,
-                      onSelected: (value) {
-                        switch (value) {
-                          case _SubtaskMenu.rename:
-                            unawaited(_rename(subtask));
-                          case _SubtaskMenu.delete:
-                            unawaited(_delete(subtask));
-                        }
-                      },
-                      itemBuilder: (_) => [
-                        PopupMenuItem(
-                          value: _SubtaskMenu.rename,
-                          child: Text(l10n.subtaskRename),
-                        ),
-                        PopupMenuItem(
-                          value: _SubtaskMenu.delete,
-                          child: Text(l10n.actionDelete),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+              SubtaskTile(
+                subtask: subtask,
+                total: subtaskTotals[subtask.id] ?? const FocusTotal(),
+                onStart: () => unawaited(_start(subtaskId: subtask.id)),
+                onRename: () => unawaited(_rename(subtask)),
+                onDelete: () => unawaited(_delete(subtask)),
               ),
             const Divider(height: AppSpacing.lg),
             Row(
