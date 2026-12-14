@@ -53,30 +53,3 @@ class LocaleNotifier extends Notifier<Locale> {
   }
 }
 
-/// The user's theme selection. Persisted through [sharedPreferencesProvider].
-///
-/// Full `AppSettings` table integration lands with the settings feature rebuild;
-/// the table itself is already defined in `core/database/tables.dart`.
-final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(
-  ThemeModeNotifier.new,
-);
-
-class ThemeModeNotifier extends Notifier<ThemeMode> {
-  static const _storageKey = 'theme_mode';
-
-  @override
-  ThemeMode build() {
-    final value = ref.watch(sharedPreferencesProvider).getString(_storageKey);
-    return switch (value) {
-      'light' => ThemeMode.light,
-      'dark' => ThemeMode.dark,
-      _ => ThemeMode.system,
-    };
-  }
-
-  Future<void> setThemeMode(ThemeMode mode) async {
-    state = mode;
-    await ref.read(sharedPreferencesProvider).setString(_storageKey, mode.name);
-  }
-}
-
