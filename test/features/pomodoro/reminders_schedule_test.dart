@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mero_focus/features/pomodoro/domain/entities/reminder.dart';
-import 'package:mero_focus/features/pomodoro/domain/entities/reminder_payload.dart';
-import 'package:mero_focus/features/pomodoro/domain/entities/scheduled_item.dart';
-import 'package:mero_focus/features/pomodoro/domain/reminders_schedule.dart';
+import 'package:mero_focus/features/planner/domain/entities/reminder.dart';
+import 'package:mero_focus/features/planner/domain/entities/reminder_payload.dart';
+import 'package:mero_focus/features/planner/domain/entities/scheduled_item.dart';
+import 'package:mero_focus/features/planner/domain/reminders_schedule.dart';
 
 const ReminderTexts _texts = ReminderTexts(
   defaultTitle: 'Time to study',

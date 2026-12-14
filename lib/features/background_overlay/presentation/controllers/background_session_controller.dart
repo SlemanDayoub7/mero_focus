@@ -78,6 +78,8 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
     required bool appInBackground,
     required String notificationTitle,
     required String notificationText,
+    required String channelName,
+    required String channelDescription,
     String? toggleActionLabel,
     String? stopActionLabel,
     required OverlayTimerData overlayData,
@@ -89,6 +91,8 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
         appInBackground: appInBackground,
         notificationTitle: notificationTitle,
         notificationText: notificationText,
+        channelName: channelName,
+        channelDescription: channelDescription,
         toggleActionLabel: toggleActionLabel,
         stopActionLabel: stopActionLabel,
         overlayData: overlayData,
@@ -103,6 +107,8 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
     required bool appInBackground,
     required String notificationTitle,
     required String notificationText,
+    required String channelName,
+    required String channelDescription,
     String? toggleActionLabel,
     String? stopActionLabel,
     required OverlayTimerData overlayData,
@@ -114,6 +120,15 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
       final shouldRun = BackgroundSessionPolicy.shouldRunForegroundService(
         timerRunning: timerRunning,
       );
+      if (shouldRun) {
+        // Android shows the channel name and description in the app's
+        // notification settings, so they follow the selected language too.
+        // The service itself ignores this call unless the text changed.
+        await foreground.initialize(
+          channelName: channelName,
+          channelDescription: channelDescription,
+        );
+      }
       if (shouldRun && !state.serviceRunning) {
         if (!await foreground.start(
           notificationTitle: notificationTitle,

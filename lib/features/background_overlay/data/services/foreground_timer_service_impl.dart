@@ -11,20 +11,46 @@ class ForegroundTimerServiceImpl implements ForegroundTimerService {
   static const int serviceId = 1001;
   static const String notificationChannelId = 'pomodoro_timer';
 
+  /// Used only when the caller has no localized text yet. The app always passes
+  /// the strings from `AppLocalizations`, because Android shows this channel
+  /// name and description in the system's notification settings.
+  static const String _fallbackChannelName = 'Focus timer';
+  static const String _fallbackChannelDescription =
+      'Keeps the focus timer running in the background.';
+
   /// Button ids understood by [foregroundTaskCallback].
   static const String toggleActionId = 'timer_toggle';
   static const String stopActionId = 'timer_stop';
 
   bool _initialized = false;
 
+  /// The labels currently stored in the plugin, so a language switch can be
+  /// detected and written again.
+  String? _channelName;
+  String? _channelDescription;
+
   @override
-  Future<bool> initialize() async {
-    if (_initialized) return true;
+  Future<bool> initialize({
+    String? channelName,
+    String? channelDescription,
+  }) async {
+    final name = _resolve(channelName, _channelName ?? _fallbackChannelName);
+    final description = _resolve(
+      channelDescription,
+      _channelDescription ?? _fallbackChannelDescription,
+    );
+    if (_initialized &&
+        _channelName == name &&
+        _channelDescription == description) {
+      return true;
+    }
+    // Re-running init only rewrites the plugin's stored options; a running
+    // service reads them on its next update and refreshes the channel labels.
     FlutterForegroundTask.init(
       androidNotificationOptions: AndroidNotificationOptions(
         channelId: notificationChannelId,
-        channelName: 'Focus timer',
-        channelDescription: 'Keeps the focus timer running in the background.',
+        channelName: name,
+        channelDescription: description,
         // A live countdown must never buzz or chime once per second, but it
         // stays visible and is tinted with the brand paper below.
         channelImportance: NotificationChannelImportance.LOW,
@@ -51,9 +77,16 @@ class ForegroundTimerServiceImpl implements ForegroundTimerService {
     // Notification buttons run in the service isolate; this opens the port they
     // use to forward "pause" / "resume" / "end" back to the countdown. The
     // plugin never calls it by itself.
-    FlutterForegroundTask.initCommunicationPort();
+    if (!_initialized) FlutterForegroundTask.initCommunicationPort();
+    _channelName = name;
+    _channelDescription = description;
     _initialized = true;
     return true;
+  }
+
+  static String _resolve(String? value, String fallback) {
+    final trimmed = value?.trim() ?? '';
+    return trimmed.isEmpty ? fallback : trimmed;
   }
 
   @override

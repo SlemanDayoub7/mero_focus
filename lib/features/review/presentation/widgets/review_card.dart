@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'package:mero_focus/features/review/domain/entities/review_entry.dart';
 
 /// Card that shows a single entry inside the daily review list.

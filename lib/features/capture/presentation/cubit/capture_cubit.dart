@@ -1,5 +1,7 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
+// WIP scaffold: these collaborators are wired when the screen ships.
+// ignore_for_file: unused_field
 
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mero_focus/features/capture/domain/usecases/delete_capture.dart';
 import 'package:mero_focus/features/capture/domain/usecases/get_captures.dart';
 import 'package:mero_focus/features/capture/domain/usecases/save_capture.dart';

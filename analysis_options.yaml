@@ -8,10 +8,10 @@ analyzer:
     # native patches documented in third_party/README.md are ours.
     - "third_party/**"
   errors:
-    # Legacy feature scaffolding intentionally keeps injected-but-unused fields
-    # until each feature is rebuilt (see the build order roadmap).
-    unused_field: ignore
-    unused_local_variable: ignore
+    # Keep the codebase honest: an injected-but-unused field or a dead local
+    # must fail analysis instead of lingering silently.
+    unused_field: warning
+    unused_local_variable: warning
 
 linter:
   rules:

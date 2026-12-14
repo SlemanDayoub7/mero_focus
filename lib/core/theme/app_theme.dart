@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'app_accent.dart';
 import 'app_colors.dart';
 import 'app_font.dart';
 import 'app_motion.dart';
@@ -11,14 +10,15 @@ import 'app_theme_extension.dart';
 /// Builds the single dark [ThemeData] used across the app.
 ///
 /// Surfaces are solid and layered (canvas → card → elevated) with 1 px borders;
-/// there are no shadows. The user-selected [AppAccent] only overrides the
-/// primary roles, while the secondary blue and semantic colors stay fixed.
+/// there are no shadows. The accent is fixed to the brand salmon in
+/// [AppColors.dark]: the app no longer offers a colour chooser, so the chrome
+/// always matches the collage paper.
 abstract final class AppTheme {
-  /// Default theme kept for callers that do not watch the accent provider.
-  static ThemeData get dark => darkFor(AppAccent.defaultAccent);
+  /// The one theme. Kept as a getter for tests and previews.
+  static ThemeData get dark => darkFor();
 
-  static ThemeData darkFor(AppAccent accent, {String? fontFamily}) =>
-      _build(accent.schemeFor(), fontFamily: fontFamily);
+  static ThemeData darkFor({String? fontFamily}) =>
+      _build(AppColors.dark, fontFamily: fontFamily);
 
   static ThemeData _build(ColorScheme scheme, {String? fontFamily}) {
     final family = fontFamily ?? AppFonts.arabic;

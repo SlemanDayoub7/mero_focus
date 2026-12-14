@@ -998,30 +998,6 @@ abstract class AppLocalizations {
   /// **'No end date'**
   String get goalNoDate;
 
-  /// No description provided for @reportExportPdf.
-  ///
-  /// In en, this message translates to:
-  /// **'Export / share PDF'**
-  String get reportExportPdf;
-
-  /// No description provided for @reportExportFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not create the PDF'**
-  String get reportExportFailed;
-
-  /// No description provided for @reportPdfTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Focus report'**
-  String get reportPdfTitle;
-
-  /// No description provided for @reportPdfGenerated.
-  ///
-  /// In en, this message translates to:
-  /// **'Created on {date}'**
-  String reportPdfGenerated(String date);
-
   /// No description provided for @reportPeak.
   ///
   /// In en, this message translates to:
@@ -1405,120 +1381,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start when you\'re ready. The timer keeps running in the background.'**
   String get focusPrimaryHint;
-
-  /// No description provided for @accentSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Primary colour'**
-  String get accentSection;
-
-  /// No description provided for @accentHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Used for buttons, progress and selected items.'**
-  String get accentHint;
-
-  /// No description provided for @accentRoyal.
-  ///
-  /// In en, this message translates to:
-  /// **'Royal blue'**
-  String get accentRoyal;
-
-  /// No description provided for @accentViolet.
-  ///
-  /// In en, this message translates to:
-  /// **'Violet'**
-  String get accentViolet;
-
-  /// No description provided for @accentCrimson.
-  ///
-  /// In en, this message translates to:
-  /// **'Crimson'**
-  String get accentCrimson;
-
-  /// No description provided for @accentAmber.
-  ///
-  /// In en, this message translates to:
-  /// **'Amber'**
-  String get accentAmber;
-
-  /// No description provided for @accentEmerald.
-  ///
-  /// In en, this message translates to:
-  /// **'Emerald'**
-  String get accentEmerald;
-
-  /// No description provided for @accentMagenta.
-  ///
-  /// In en, this message translates to:
-  /// **'Magenta'**
-  String get accentMagenta;
-
-  /// No description provided for @accentIndigo.
-  ///
-  /// In en, this message translates to:
-  /// **'Indigo'**
-  String get accentIndigo;
-
-  /// No description provided for @accentOlive.
-  ///
-  /// In en, this message translates to:
-  /// **'Olive'**
-  String get accentOlive;
-
-  /// No description provided for @accentTeal.
-  ///
-  /// In en, this message translates to:
-  /// **'Teal'**
-  String get accentTeal;
-
-  /// No description provided for @accentCyan.
-  ///
-  /// In en, this message translates to:
-  /// **'Cyan'**
-  String get accentCyan;
-
-  /// No description provided for @accentOrange.
-  ///
-  /// In en, this message translates to:
-  /// **'Orange'**
-  String get accentOrange;
-
-  /// No description provided for @accentRose.
-  ///
-  /// In en, this message translates to:
-  /// **'Rose'**
-  String get accentRose;
-
-  /// No description provided for @accentGrass.
-  ///
-  /// In en, this message translates to:
-  /// **'Grass'**
-  String get accentGrass;
-
-  /// No description provided for @accentPlum.
-  ///
-  /// In en, this message translates to:
-  /// **'Plum'**
-  String get accentPlum;
-
-  /// No description provided for @accentSlate.
-  ///
-  /// In en, this message translates to:
-  /// **'Slate'**
-  String get accentSlate;
-
-  /// No description provided for @accentCopper.
-  ///
-  /// In en, this message translates to:
-  /// **'Copper'**
-  String get accentCopper;
-
-  /// No description provided for @accentPeach.
-  ///
-  /// In en, this message translates to:
-  /// **'Peach'**
-  String get accentPeach;
 
   /// No description provided for @timerStyle.
   ///
@@ -3018,6 +2880,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paused'**
   String get timerNotificationPaused;
+
+  /// No description provided for @timerChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus timer'**
+  String get timerChannelName;
+
+  /// No description provided for @timerChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps the focus timer running in the background.'**
+  String get timerChannelDescription;
 
   /// No description provided for @timerNotificationEndsAt.
   ///

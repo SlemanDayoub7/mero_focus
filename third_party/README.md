@@ -40,6 +40,11 @@ Dart baseline (see `pubspec.yaml`).
   two supporting lines come from the notification text (split on `\n`).
 - Layout direction follows the script of the text (Arabic → RTL), and the body
   colours adapt to light/dark mode. The time pill always stays LTR.
+- `createNotificationChannel()` now creates the channel even when it exists,
+  and `updateNotification()` calls it whenever the channel name or description
+  changed. Android keeps the user's own channel settings but replaces the
+  labels, so switching the app language also renames the channel in the
+  system's notification settings while a session is running.
 
 The layout, drawable and fonts live in `android/app/src/main/res/` of the app,
 not in this package, so the design stays with the rest of the identity.

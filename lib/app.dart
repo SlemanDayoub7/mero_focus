@@ -8,7 +8,7 @@ import 'core/theme/app_font.dart';
 import 'core/theme/app_theme.dart';
 import 'features/background_overlay/presentation/widgets/background_session_coordinator.dart';
 import 'features/home/presentation/pages/home_shell_page.dart';
-import 'features/pomodoro/presentation/widgets/reminder_bridge.dart';
+import 'features/planner/presentation/widgets/reminder_bridge.dart';
 import 'l10n/app_localizations.dart';
 
 class MeroFocusApp extends ConsumerWidget {
@@ -16,7 +16,6 @@ class MeroFocusApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final accent = ref.watch(primaryAccentProvider);
     final locale = ref.watch(localeProvider);
     final fontFamily = AppFonts.familyFor(locale);
 
@@ -26,8 +25,8 @@ class MeroFocusApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       locale: locale,
-      theme: AppTheme.darkFor(accent, fontFamily: fontFamily),
-      darkTheme: AppTheme.darkFor(accent, fontFamily: fontFamily),
+      theme: AppTheme.darkFor(fontFamily: fontFamily),
+      darkTheme: AppTheme.darkFor(fontFamily: fontFamily),
       themeMode: ThemeMode.dark,
       routes: AppRouter.routes,
       home: const ReminderBridge(

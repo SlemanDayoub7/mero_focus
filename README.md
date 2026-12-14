@@ -60,7 +60,6 @@ Most competitors lock real analysis behind a subscription. Here it is part of th
 - One-tap **text summary** for chats.
 - Share-ready **story / post images** with your top tasks and stats.
 - **CSV** export for spreadsheets.
-- Designed one-page **PDF** report via the system share sheet.
 
 ### 🔔 Reminders & ambience
 - One-off, daily or weekday reminders, optionally linked to a task, with smart morning/evening suggestions.
@@ -87,20 +86,34 @@ The project is deliberately structured to stay maintainable as features grow.
 
 ```
 lib/
+├── app/                   # composition helpers that stitch features together
 ├── core/                  # theme, routing, DI, database, widgets, l10n
 └── features/
-    ├── pomodoro/          # timer, planner, reports
-    │   ├── domain/        # entities, repositories, use cases, stats
-    │   ├── data/          # Drift repositories, services
-    │   └── presentation/  # pages, widgets, controllers
+    ├── focus/             # shared focus core: sessions, analytics, tasks
+    │   ├── domain/        # entities, repositories, pure-Dart analytics
+    │   ├── data/          # Drift repositories, session store
+    │   └── presentation/  # providers and shared widgets
+    ├── timer/             # Pomodoro timer screen and controller
+    ├── planner/           # tasks, subjects, reminders
+    ├── reports/           # insights, calendars, sharing
+    ├── home/              # tab shell and the deliberate exit flow
     ├── background_overlay/# foreground service + floating timer
-    ├── characters/        # Rive companion + speech
+    ├── integrations/      # home widgets and other system surfaces
+    ├── settings/
     ├── capture/           # quick capture (in progress)
-    ├── review/            # spaced review (in progress)
-    └── settings/
+    └── review/            # spaced review (in progress)
 ```
 
-Domain code has no Flutter or database imports. Data implements domain ports. Presentation talks to providers, never to Drift directly.
+Each feature is split into `domain/` (pure Dart: no Flutter, Drift or
+data/presentation imports), `data/` (implements the domain ports) and
+`presentation/` (providers, pages, widgets). `timer`, `planner`, `reports` and
+`settings` depend only on the shared `focus` core; `home` composes their pages
+and `background_overlay` may reach `timer` for the live session.
+
+The dependency graph is enforced by
+[`test/architecture/feature_boundaries_test.dart`](test/architecture/feature_boundaries_test.dart),
+which also keeps `core` free of feature imports (the router is the single
+composition root) and vendor and generated code untouched.
 
 ### Key decisions
 

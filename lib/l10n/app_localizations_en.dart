@@ -490,20 +490,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goalNoDate => 'No end date';
 
   @override
-  String get reportExportPdf => 'Export / share PDF';
-
-  @override
-  String get reportExportFailed => 'Could not create the PDF';
-
-  @override
-  String get reportPdfTitle => 'Focus report';
-
-  @override
-  String reportPdfGenerated(String date) {
-    return 'Created on $date';
-  }
-
-  @override
   String reportPeak(String value) {
     return 'Peak: $value';
   }
@@ -709,63 +695,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get focusPrimaryHint =>
       'Start when you\'re ready. The timer keeps running in the background.';
-
-  @override
-  String get accentSection => 'Primary colour';
-
-  @override
-  String get accentHint => 'Used for buttons, progress and selected items.';
-
-  @override
-  String get accentRoyal => 'Royal blue';
-
-  @override
-  String get accentViolet => 'Violet';
-
-  @override
-  String get accentCrimson => 'Crimson';
-
-  @override
-  String get accentAmber => 'Amber';
-
-  @override
-  String get accentEmerald => 'Emerald';
-
-  @override
-  String get accentMagenta => 'Magenta';
-
-  @override
-  String get accentIndigo => 'Indigo';
-
-  @override
-  String get accentOlive => 'Olive';
-
-  @override
-  String get accentTeal => 'Teal';
-
-  @override
-  String get accentCyan => 'Cyan';
-
-  @override
-  String get accentOrange => 'Orange';
-
-  @override
-  String get accentRose => 'Rose';
-
-  @override
-  String get accentGrass => 'Grass';
-
-  @override
-  String get accentPlum => 'Plum';
-
-  @override
-  String get accentSlate => 'Slate';
-
-  @override
-  String get accentCopper => 'Copper';
-
-  @override
-  String get accentPeach => 'Peach';
 
   @override
   String get timerStyle => 'Timer style';
@@ -1711,6 +1640,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timerNotificationPaused => 'Paused';
+
+  @override
+  String get timerChannelName => 'Focus timer';
+
+  @override
+  String get timerChannelDescription =>
+      'Keeps the focus timer running in the background.';
 
   @override
   String timerNotificationEndsAt(String time) {

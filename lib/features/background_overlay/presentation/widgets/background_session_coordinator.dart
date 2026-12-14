@@ -5,11 +5,11 @@ import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../home_widgets/presentation/widgets/home_widget_bridge.dart';
-import '../../../pomodoro/domain/entities/planner_preferences.dart';
-import '../../../pomodoro/domain/entities/session_type.dart';
-import '../../../pomodoro/presentation/controllers/planner_providers.dart';
-import '../../../pomodoro/presentation/controllers/pomodoro_timer_controller.dart';
+import '../../../focus/domain/entities/planner_preferences.dart';
+import '../../../focus/domain/entities/session_type.dart';
+import '../../../focus/presentation/providers/focus_providers.dart';
+import '../../../integrations/home_widget/presentation/widgets/home_widget_bridge.dart';
+import '../../../timer/presentation/controllers/pomodoro_timer_controller.dart';
 import '../../data/services/foreground_task_callback.dart';
 import '../../domain/entities/overlay_timer_data.dart';
 import '../controllers/background_session_controller.dart';
@@ -146,6 +146,8 @@ class _BackgroundSessionCoordinatorState
             appInBackground: _appInBackground,
             notificationTitle: notificationTitle,
             notificationText: notificationText,
+            channelName: l10n.timerChannelName,
+            channelDescription: l10n.timerChannelDescription,
             toggleActionLabel: canToggle
                 ? (paused ? l10n.timerStart : l10n.timerPause)
                 : null,

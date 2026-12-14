@@ -196,9 +196,21 @@ public class OverlayService extends Service implements View.OnTouchListener {
         fullCoverHeight = windowSetup.getHeight() == -1999;
         int dx = startX == OverlayConstants.DEFAULT_XY ? 0 : startX;
         int dy = startY == OverlayConstants.DEFAULT_XY ? -statusBarHeightPx() : startY;
+        // width/height arrive from Dart in dp, like every other geometry value
+        // in this plugin. The initial window used them as raw pixels, so a
+        // 204x96 dp chip was created as 204x96 px (about a third of its size
+        // on a 3x screen) while the Flutter content still laid out in dp.
+        int requestedWidth = windowSetup.getWidth();
+        int requestedHeight = windowSetup.getHeight();
+        int layoutWidth = requestedWidth == -1999 || requestedWidth == -1
+                ? -1
+                : dpToPx(requestedWidth);
+        int layoutHeight = requestedHeight == -1999
+                ? screenHeight()
+                : (requestedHeight == -1 ? -1 : dpToPx(requestedHeight));
         WindowManager.LayoutParams params = new WindowManager.LayoutParams(
-                windowSetup.getWidth() == -1999 ? -1 : windowSetup.getWidth(),
-                windowSetup.getHeight() != -1999 ? windowSetup.getHeight() : screenHeight(),
+                layoutWidth,
+                layoutHeight,
                 0,
                 -statusBarHeightPx(),
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY : WindowManager.LayoutParams.TYPE_PHONE,

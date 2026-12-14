@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_colors.dart';
 import 'collage_art.dart';
-import 'path_data.dart';
+import 'collage_grain.dart';
+import 'collage_piece.dart';
+import 'collage_scrim.dart';
 
 /// Full-bleed background of the app identity.
 ///
@@ -131,15 +133,17 @@ class _CollageBackdropState extends State<CollageBackdrop>
                         ? (_breath.value - 0.5) * 0.09
                         : 0.0;
                     final rest = widget.separation + drift;
-                    final factor =
-                        ui.lerpDouble(1.0, rest, settled)!.clamp(-0.2, 1.2);
+                    final factor = ui.lerpDouble(1.0, rest, settled)!.clamp(
+                      -0.2,
+                      1.2,
+                    );
                     final reach = width * _explodeScale * factor;
                     return Stack(
                       fit: StackFit.expand,
                       children: [
                         for (final layer in kCollageLayers)
                           if (layer.ops.isNotEmpty)
-                            _CollagePiece(
+                            CollagePiece(
                               layer: layer,
                               offset: layer.explode * reach,
                               rotation:
@@ -151,157 +155,11 @@ class _CollageBackdropState extends State<CollageBackdrop>
                 );
               },
             ),
-            if (widget.grain) const _Grain(),
-            if (widget.scrim) const _Scrim(),
+            if (widget.grain) const CollageGrain(),
+            if (widget.scrim) const CollageScrim(),
           ],
         ),
       ),
     );
   }
-}
-
-/// Static paper grain. Animating it would shimmer and tire the eye, so it is a
-/// plain repeated image instead of a shader.
-class _Grain extends StatelessWidget {
-  const _Grain();
-
-  @override
-  Widget build(BuildContext context) {
-    return const IgnorePointer(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage('assets/images/collage/grain.png'),
-            repeat: ImageRepeat.repeat,
-            opacity: 0.55,
-            filterQuality: FilterQuality.none,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Barely-there darkening under the status bar and the controls. The middle of
-/// the screen stays untouched so the artwork still reads.
-class _Scrim extends StatelessWidget {
-  const _Scrim();
-
-  @override
-  Widget build(BuildContext context) {
-    return const IgnorePointer(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: <Color>[
-              Color(0x330A0A0A),
-              Color(0x000A0A0A),
-              Color(0x000A0A0A),
-              Color(0x400A0A0A),
-            ],
-            stops: <double>[0, 0.16, 0.74, 1],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CollagePiece extends StatelessWidget {
-  const _CollagePiece({
-    required this.layer,
-    required this.offset,
-    required this.rotation,
-  });
-
-  final CollageLayer layer;
-  final Offset offset;
-  final double rotation;
-
-  @override
-  Widget build(BuildContext context) {
-    return Transform(
-      alignment: Alignment.center,
-      transform: Matrix4.identity()
-        ..translateByDouble(offset.dx, offset.dy, 0, 1)
-        ..rotateZ(rotation),
-      child: RepaintBoundary(
-        child: CustomPaint(
-          painter: CollageLayerPainter(layer),
-          child: const SizedBox.expand(),
-        ),
-      ),
-    );
-  }
-}
-
-/// Paints one collage layer, placed so its [CollageLayer.anchor] lands on
-/// [CollageLayer.at].
-///
-/// The single flat artwork was cropped by `BoxFit.cover` on a 2:3 image, which
-/// on a tall phone cuts off both edge squiggles and most of the right border.
-/// Now each piece is placed by its own edge, so the composition survives any
-/// aspect ratio: the corners stay in their corners and the field simply grows.
-class CollageLayerPainter extends CustomPainter {
-  CollageLayerPainter(this.layer);
-
-  final CollageLayer layer;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final scale = switch (layer.fit) {
-      CollageFit.cover => math.max(
-        size.width / kCollageWidth,
-        size.height / kCollageHeight,
-      ),
-      CollageFit.width => size.width / kCollageWidth,
-      CollageFit.height => size.height / kCollageHeight,
-    };
-    final origin = Offset(
-      size.width * layer.at.dx - layer.anchor.dx * scale,
-      size.height * layer.at.dy - layer.anchor.dy * scale,
-    );
-
-    canvas
-      ..save()
-      ..clipRect(Offset.zero & size)
-      ..translate(origin.dx, origin.dy)
-      ..scale(scale);
-
-    final paint = Paint()..isAntiAlias = true;
-    for (final op in layer.ops) {
-      final clipped = op.clip.isNotEmpty;
-      if (clipped) {
-        canvas
-          ..save()
-          ..clipPath(parsePathData(op.clip));
-      }
-
-      paint.color = Color(op.color);
-      if (op.strokeWidth > 0) {
-        paint
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = op.strokeWidth
-          ..strokeCap = op.round ? StrokeCap.round : StrokeCap.butt
-          ..strokeJoin = op.round ? StrokeJoin.round : StrokeJoin.miter;
-        canvas.drawPath(parsePathData(op.d), paint);
-      } else {
-        paint.style = PaintingStyle.fill;
-        if (op.isCircle) {
-          canvas.drawCircle(Offset(op.cx, op.cy), op.r, paint);
-        } else {
-          canvas.drawPath(parsePathData(op.d), paint);
-        }
-      }
-
-      if (clipped) canvas.restore();
-    }
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(CollageLayerPainter oldDelegate) =>
-      !identical(oldDelegate.layer, layer);
 }

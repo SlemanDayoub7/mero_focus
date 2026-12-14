@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../../features/background_overlay/presentation/pages/background_permissions_page.dart';
 import '../../features/capture/presentation/pages/placeholder_capture_page.dart';
-import '../../features/pomodoro/presentation/pages/done_tasks_page.dart';
-import '../../features/pomodoro/presentation/pages/pomodoro_timer_page.dart';
-import '../../features/pomodoro/presentation/pages/subjects_page.dart';
-import '../../features/pomodoro/presentation/pages/tasks_page.dart';
-import '../../features/pomodoro/presentation/reports/reports_page.dart';
+import '../../features/planner/presentation/pages/done_tasks_page.dart';
+import '../../features/planner/presentation/pages/subjects_page.dart';
+import '../../features/planner/presentation/pages/tasks_page.dart';
+import '../../features/reports/presentation/pages/reports_page.dart';
 import '../../features/review/presentation/pages/placeholder_review_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
+import '../../features/timer/presentation/pages/pomodoro_timer_page.dart';
 
 /// Lightweight manual router on top of Navigator 1.0 (ADR-0007).
 ///
