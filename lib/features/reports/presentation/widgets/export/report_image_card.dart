@@ -7,9 +7,11 @@ import '../../formatting/date_labels.dart';
 import '../../formatting/report_locale.dart';
 import '../../formatting/report_texts.dart';
 import '../../theme/report_palette.dart';
-import '../achievements/hours_badge.dart';
+import 'share_goal_row.dart';
+import 'share_hero.dart';
 import 'share_pill.dart';
-import 'share_stat.dart';
+import 'share_streak_row.dart';
+import 'share_summary_row.dart';
 import 'share_task_bar.dart';
 import 'share_week_bars.dart';
 
@@ -88,138 +90,31 @@ class ReportImageCard extends StatelessWidget {
       ),
       const SizedBox(height: 4),
       SharePill(text: ReportTexts.rangeLabel(context, data.range)),
-      if (heroValue != null) ...[
-        const SizedBox(height: 18),
-        Text(
-          heroValue,
-          maxLines: 1,
-          style: TextStyle(
-            color: c.accent,
-            fontSize: 72,
-            fontWeight: FontWeight.w800,
-            decoration: TextDecoration.none,
-          ),
-        ),
-        Text(
-          heroLabel ?? '',
-          style: AppTypography.title.copyWith(
-            color: c.text,
-            decoration: TextDecoration.none,
-          ),
-        ),
-        if (items.contains(ExportItem.achievements)) ...[
-          const SizedBox(height: 8),
-          HoursBadge(hours: data.allTimeHours, compact: true),
-        ],
-      ],
+      ShareHero(
+        value: heroValue,
+        label: heroLabel,
+        achievements: items.contains(ExportItem.achievements),
+        allTimeHours: data.allTimeHours,
+      ),
       if (showWeek) ...[
         const SizedBox(height: 20),
         ShareWeekBars(minutes: data.last7Minutes, today: data.today),
       ],
       if (items.contains(ExportItem.summary)) ...[
         const SizedBox(height: 20),
-        Row(
-          children: [
-            Expanded(
-              child: ShareStat(
-                value: '${summary.completed}',
-                label: l10n.reportsTrackSessions,
-              ),
-            ),
-            Expanded(
-              child: ShareStat(
-                value: '${summary.activeDays}',
-                label: l10n.reportsFocusDays,
-              ),
-            ),
-            Expanded(
-              child: ShareStat(
-                value: ReportTexts.duration(
-                  context,
-                  heroIsSummary
-                      ? summary.avgSessionMinutes.round()
-                      : summary.totalMinutes,
-                ),
-                label: heroIsSummary
-                    ? l10n.reportsHlAvgSession
-                    : l10n.reportsFocusTime,
-              ),
-            ),
-          ],
-        ),
+        ShareSummaryRow(summary: summary, heroIsSummary: heroIsSummary),
       ],
       if (items.contains(ExportItem.goal) && !heroIsGoal) ...[
         const SizedBox(height: 20),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SizedBox(
-              width: 56,
-              height: 56,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  SizedBox(
-                    width: 56,
-                    height: 56,
-                    child: CircularProgressIndicator(
-                      value: (goalPercent / 100).clamp(0.0, 1.0),
-                      strokeWidth: 6,
-                      color: c.accent,
-                      backgroundColor: c.cardElevated,
-                    ),
-                  ),
-                  Text(
-                    '$goalPercent%',
-                    style: AppTypography.caption.copyWith(
-                      color: c.text,
-                      fontWeight: FontWeight.w700,
-                      decoration: TextDecoration.none,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.reportsGoalDays,
-                  style: AppTypography.body.copyWith(
-                    color: c.text,
-                    decoration: TextDecoration.none,
-                  ),
-                ),
-                Text(
-                  l10n.reportsGoalDaysRatio(data.goalDays, data.rangeDays),
-                  style: muted,
-                ),
-              ],
-            ),
-          ],
+        ShareGoalRow(
+          percent: goalPercent,
+          goalDays: data.goalDays,
+          rangeDays: data.rangeDays,
         ),
       ],
       if (items.contains(ExportItem.streak) && !heroIsStreak) ...[
         const SizedBox(height: 20),
-        Row(
-          children: [
-            Expanded(
-              child: ShareStat(
-                value: '${data.streak.current}',
-                label: l10n.reportsCurrentStreak,
-                icon: Icons.local_fire_department,
-              ),
-            ),
-            Expanded(
-              child: ShareStat(
-                value: '${data.streak.longest}',
-                label: l10n.reportsLongestStreak,
-                icon: Icons.emoji_events_outlined,
-              ),
-            ),
-          ],
-        ),
+        ShareStreakRow(streak: data.streak),
       ],
       if (showLabels) ...[
         const SizedBox(height: 20),
