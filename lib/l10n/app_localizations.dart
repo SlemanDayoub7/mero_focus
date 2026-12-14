@@ -998,30 +998,6 @@ abstract class AppLocalizations {
   /// **'No end date'**
   String get goalNoDate;
 
-  /// No description provided for @reportExportPdf.
-  ///
-  /// In en, this message translates to:
-  /// **'Export / share PDF'**
-  String get reportExportPdf;
-
-  /// No description provided for @reportExportFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not create the PDF'**
-  String get reportExportFailed;
-
-  /// No description provided for @reportPdfTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Focus report'**
-  String get reportPdfTitle;
-
-  /// No description provided for @reportPdfGenerated.
-  ///
-  /// In en, this message translates to:
-  /// **'Created on {date}'**
-  String reportPdfGenerated(String date);
-
   /// No description provided for @reportPeak.
   ///
   /// In en, this message translates to:

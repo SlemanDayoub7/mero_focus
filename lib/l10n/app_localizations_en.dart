@@ -491,20 +491,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goalNoDate => 'No end date';
 
   @override
-  String get reportExportPdf => 'Export / share PDF';
-
-  @override
-  String get reportExportFailed => 'Could not create the PDF';
-
-  @override
-  String get reportPdfTitle => 'Focus report';
-
-  @override
-  String reportPdfGenerated(String date) {
-    return 'Created on $date';
-  }
-
-  @override
   String reportPeak(String value) {
     return 'Peak: $value';
   }

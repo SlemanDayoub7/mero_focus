@@ -1,3 +1,6 @@
+// WIP scaffold: these collaborators are wired when the screen ships.
+// ignore_for_file: unused_field
+
 import 'package:mero_focus/features/review/data/datasources/review_local_datasource.dart';
 import 'package:mero_focus/features/review/domain/entities/review_entry.dart';
 import 'package:mero_focus/features/review/domain/repositories/review_repository.dart';

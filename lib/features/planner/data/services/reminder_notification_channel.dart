@@ -97,7 +97,6 @@ NotificationDetails reminderDetails({
 NotificationDetails snoozeDetails(ReminderPayload payload) {
   final snooze = payload.snoozeAction.trim();
   final start = payload.startAction.trim();
-  final title = payload.title.isNotEmpty ? payload.title : payload.body;
   final body = payload.title.isNotEmpty ? payload.body : '';
   return NotificationDetails(
     android: AndroidNotificationDetails(

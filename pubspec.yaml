@@ -24,10 +24,8 @@ dependencies:
   path_provider: ^2.1.6
   path: ^1.9.1
 
-  # Localization, formatting, reporting.
+  # Localization and formatting.
   intl: 0.20.2
-  pdf: ^3.12.0
-  printing: ^5.14.3
 
   # Permissions, notifications and background execution.
   # 13.x pulls permission_handler_android 14.x, whose Gradle script requires

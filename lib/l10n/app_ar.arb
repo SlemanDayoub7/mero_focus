@@ -396,20 +396,6 @@
   "@goalDateLabel": {},
   "goalNoDate": "بدون تاريخ انتهاء",
   "@goalNoDate": {},
-  "reportExportPdf": "تصدير ومشاركة PDF",
-  "@reportExportPdf": {},
-  "reportExportFailed": "تعذّر إنشاء ملف PDF",
-  "@reportExportFailed": {},
-  "reportPdfTitle": "تقرير التركيز",
-  "@reportPdfTitle": {},
-  "reportPdfGenerated": "أُنشئ بتاريخ {date}",
-  "@reportPdfGenerated": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "reportPeak": "الأعلى: {value}",
   "@reportPeak": {
     "placeholders": {

@@ -1,3 +1,6 @@
+// WIP scaffold: these collaborators are wired when the screen ships.
+// ignore_for_file: unused_field
+
 import 'package:mero_focus/features/capture/data/datasources/capture_local_datasource.dart';
 import 'package:mero_focus/features/capture/domain/entities/capture_entry.dart';
 import 'package:mero_focus/features/capture/domain/repositories/capture_repository.dart';

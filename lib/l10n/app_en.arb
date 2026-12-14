@@ -396,20 +396,6 @@
   "@goalDateLabel": {},
   "goalNoDate": "No end date",
   "@goalNoDate": {},
-  "reportExportPdf": "Export / share PDF",
-  "@reportExportPdf": {},
-  "reportExportFailed": "Could not create the PDF",
-  "@reportExportFailed": {},
-  "reportPdfTitle": "Focus report",
-  "@reportPdfTitle": {},
-  "reportPdfGenerated": "Created on {date}",
-  "@reportPdfGenerated": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "reportPeak": "Peak: {value}",
   "@reportPeak": {
     "placeholders": {

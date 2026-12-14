@@ -1,3 +1,6 @@
+// WIP scaffold: these collaborators are wired when the screen ships.
+// ignore_for_file: unused_field
+
 import 'package:hive/hive.dart';
 import 'package:mero_focus/features/review/data/models/review_entry_model.dart';
 
