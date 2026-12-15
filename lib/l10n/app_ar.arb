@@ -64,6 +64,8 @@
   "@overlayTimeLabel": {},
   "overlayCloseTooltip": "إخفاء المؤقت العائم",
   "@overlayCloseTooltip": {},
+  "overlayOpenLabel": "العودة إلى ميرو فوكس",
+  "@overlayOpenLabel": {},
   "backgroundPermissions": "الخلفية والنافذة العائمة",
   "@backgroundPermissions": {},
   "backgroundPermissionsIntro": "حافظ على تشغيل المؤقت وظهوره بعد مغادرة التطبيق.",

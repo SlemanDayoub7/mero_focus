@@ -9,6 +9,7 @@ import '../../../focus/domain/entities/planner_preferences.dart';
 import '../../../focus/domain/entities/session_type.dart';
 import '../../../focus/presentation/providers/focus_providers.dart';
 import '../../../integrations/home_widget/presentation/widgets/home_widget_bridge.dart';
+import '../../../timer/domain/entities/timer_config.dart';
 import '../../../timer/presentation/controllers/pomodoro_timer_controller.dart';
 import '../../data/services/foreground_task_callback.dart';
 import '../../domain/entities/overlay_timer_data.dart';
@@ -109,8 +110,13 @@ class _BackgroundSessionCoordinatorState
       SessionType.longBreak => l10n.pomodoroLongBreak,
     };
 
+    final prefs = ref.read(plannerPreferencesProvider);
+    final config = prefs is AsyncData<PlannerPreferences>
+        ? TimerConfig.fromPreferences(prefs.value)
+        : const TimerConfig();
     final overlayData = OverlayTimerData(
       remainingSeconds: snapshot.remaining.inSeconds,
+      totalSeconds: config.durationFor(snapshot.phase).inSeconds,
       phaseLabel: phaseLabel,
       timeLabel: l10n.overlayTimeLabel,
     );
@@ -132,7 +138,6 @@ class _BackgroundSessionCoordinatorState
 
     // Strict mode refuses to pause a focus session, so the button is not
     // offered there — a disabled-looking action is worse than none.
-    final prefs = ref.read(plannerPreferencesProvider);
     final strict = prefs is AsyncData<PlannerPreferences>
         ? prefs.value.strictMode
         : false;

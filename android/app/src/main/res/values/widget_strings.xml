@@ -3,9 +3,13 @@
     <string name="widget_pomodoro_label">Mero Pomodoro</string>
     <string name="widget_pomodoro_title">Pomodoro</string>
     <string name="widget_pomodoro_subtitle">Tap to start</string>
+    <string name="widget_pomodoro_phase_default">Focus</string>
     <string name="widget_pomodoro_description">Open Mero Focus and start the Pomodoro timer</string>
-    <string name="widget_habits_label">Mero Habits</string>
-    <string name="widget_habits_title">Habits</string>
-    <string name="widget_habits_subtitle">Tap to open</string>
-    <string name="widget_habits_description">Open Mero Focus to track your habits</string>
+    <string name="widget_pomodoro_a11y">Mero Focus timer. Tap to open the app, or the strip to start a session.</string>
+    <string name="widget_tasks_label">Mero Tasks</string>
+    <string name="widget_tasks_title">Tasks</string>
+    <string name="widget_tasks_subtitle">Tap to open</string>
+    <string name="widget_tasks_today">Open today</string>
+    <string name="widget_tasks_description">Open Mero Focus on the tasks screen</string>
+    <string name="widget_tasks_a11y">Mero Focus tasks. Tap to open the app.</string>
 </resources>

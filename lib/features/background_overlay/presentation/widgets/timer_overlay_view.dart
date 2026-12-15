@@ -7,17 +7,16 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/collage/paper_surface.dart';
 import '../../domain/entities/overlay_timer_data.dart';
 
-/// Floating overlay content: the time, its phase and an obvious way out.
+/// Floating overlay content: a small cut-paper chip with the time, its phase,
+/// a progress mark and an obvious way out.
 ///
-/// This isolate runs without the app Theme, so every colour is taken from
+/// This isolate runs without the app Theme, so every colour comes from
 /// [AppColors] and every size from the shared spacing/typography scales. The
-/// window itself is transparent (the plugin sets a transparent view); only the
-/// card paints, so the timer reads as a small paper chip over any app.
-///
-/// A tap anywhere on the chip (except the close target) brings Mero Focus back
-/// to the front, matching what people expect from a floating widget.
+/// window itself is transparent; only the paper chip paints, so the timer
+/// reads as a printed scrap over any app.
 class TimerOverlayView extends StatefulWidget {
   const TimerOverlayView({super.key});
 
@@ -48,6 +47,7 @@ class _TimerOverlayViewState extends State<TimerOverlayView> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final data = _data;
+    final progress = data?.progress ?? 0;
 
     // A floating chip has a fixed size, so the user's text scale is clamped
     // instead of letting the digits push the card out of its window.
@@ -56,79 +56,109 @@ class _TimerOverlayViewState extends State<TimerOverlayView> {
       child: Material(
         type: MaterialType.transparency,
         child: Padding(
-          padding: const EdgeInsets.all(6),
-          child: Material(
+          padding: const EdgeInsets.all(AppSpacing.sm - 2),
+          child: PaperPatch(
             color: AppColors.card,
-            clipBehavior: Clip.antiAlias,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-              side: const BorderSide(color: AppColors.border),
+            shadowColor: AppColors.paperShade,
+            shadowOffset: AppSpacing.paperShadow,
+            edge: 2.6,
+            padding: const EdgeInsetsDirectional.only(
+              start: AppSpacing.md - 4,
+              end: AppSpacing.xs,
+              top: AppSpacing.sm,
+              bottom: AppSpacing.sm,
             ),
-            child: InkWell(
-              onTap: () => FlutterOverlayWindow.openApp(),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(
-                      start: 16,
-                      end: 34,
-                      top: 10,
-                      bottom: 10,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          data?.phaseLabel ?? l10n.statusLoading,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTypography.label.copyWith(
-                            color: AppColors.paper,
-                            letterSpacing: 0.2,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: AlignmentDirectional.centerStart,
-                          child: Text(
-                            data?.formattedTime ?? '--:--',
+            seed: 11,
+            child: SizedBox.expand(
+              child: InkWell(
+                onTap: () => FlutterOverlayWindow.openApp(),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 44),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            data?.phaseLabel ?? l10n.statusLoading,
                             maxLines: 1,
-                            style: AppTypography.heading.copyWith(
-                              fontSize: 30,
-                              color: AppColors.ink,
-                              height: 1.1,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures(),
-                              ],
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.label.copyWith(
+                              color: AppColors.inkMuted,
+                              fontSize: 11,
+                              letterSpacing: 0.2,
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  PositionedDirectional(
-                    top: 2,
-                    end: 2,
-                    child: SizedBox(
-                      width: 28,
-                      height: 28,
-                      child: IconButton(
-                        tooltip: l10n.overlayCloseTooltip,
-                        icon: const Icon(Icons.close, size: 16),
-                        color: AppColors.inkFaint,
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints.tightFor(
-                          width: 28,
-                          height: 28,
-                        ),
-                        onPressed: () => FlutterOverlayWindow.closeOverlay(),
+                          const SizedBox(height: 1),
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Text(
+                              data?.formattedTime ?? '--:--',
+                              maxLines: 1,
+                              style: AppTypography.heading.copyWith(
+                                fontSize: 30,
+                                color: AppColors.paper,
+                                height: 1.1,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  l10n.overlayOpenLabel,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTypography.label.copyWith(
+                                    color: AppColors.inkFaint,
+                                    fontSize: 9,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: AppSpacing.sm),
+                              SizedBox(
+                                width: 48,
+                                height: 3,
+                                child: Align(
+                                  alignment: AlignmentDirectional.centerStart,
+                                  widthFactor: progress,
+                                  child: Container(color: AppColors.paper),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
-                  ),
-                ],
+                    PositionedDirectional(
+                      top: 0,
+                      end: 0,
+                      bottom: 0,
+                      child: SizedBox(
+                        width: AppSpacing.minTouchTarget,
+                        height: AppSpacing.minTouchTarget,
+                        child: IconButton(
+                          tooltip: l10n.overlayCloseTooltip,
+                          icon: const Icon(Icons.close, size: 16),
+                          color: AppColors.inkMuted,
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints.tightFor(
+                            width: AppSpacing.minTouchTarget,
+                            height: AppSpacing.minTouchTarget,
+                          ),
+                          onPressed: () => FlutterOverlayWindow.closeOverlay(),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

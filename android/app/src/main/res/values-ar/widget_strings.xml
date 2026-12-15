@@ -3,9 +3,13 @@
     <string name="widget_pomodoro_label">بومودورو ميرو</string>
     <string name="widget_pomodoro_title">بومودورو</string>
     <string name="widget_pomodoro_subtitle">اضغط للبدء</string>
+    <string name="widget_pomodoro_phase_default">تركيز</string>
     <string name="widget_pomodoro_description">يفتح ميرو فوكس ويبدأ مؤقت البومودورو مباشرة</string>
-    <string name="widget_habits_label">عادات ميرو</string>
-    <string name="widget_habits_title">العادات</string>
-    <string name="widget_habits_subtitle">اضغط للفتح</string>
-    <string name="widget_habits_description">يفتح ميرو فوكس لتتبع عاداتك</string>
+    <string name="widget_pomodoro_a11y">مؤقت ميرو فوكس. اضغط لفتح التطبيق، أو اضغط الشريط لبدء جلسة.</string>
+    <string name="widget_tasks_label">مهام ميرو</string>
+    <string name="widget_tasks_title">المهام</string>
+    <string name="widget_tasks_subtitle">اضغط للفتح</string>
+    <string name="widget_tasks_today">مهام اليوم المفتوحة</string>
+    <string name="widget_tasks_description">يفتح ميرو فوكس على شاشة المهام</string>
+    <string name="widget_tasks_a11y">مهام ميرو فوكس. اضغط لفتح التطبيق.</string>
 </resources>
