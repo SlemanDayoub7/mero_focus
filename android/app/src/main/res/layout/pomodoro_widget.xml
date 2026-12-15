@@ -1,30 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Mero Focus home-screen tile. Quiet collage: a charcoal card with a hard
-     salmon under-print showing along its end/bottom edge, a halftone patch in
-     the corner and one salmon tear-off strip as the call to action. -->
+<!-- Compact 2x2 tile: the live time is the hero, the strip is the action. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/pomodoro_widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_card_pomodoro">
 
-    <ImageView
-        android:layout_width="54dp"
-        android:layout_height="46dp"
-        android:layout_gravity="top|end"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="17dp"
-        android:contentDescription="@null"
-        android:src="@drawable/widget_halftone_paper" />
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:paddingStart="14dp"
-        android:paddingTop="13dp"
-        android:paddingEnd="21dp"
-        android:paddingBottom="22dp">
+        android:paddingStart="12dp"
+        android:paddingTop="9dp"
+        android:paddingEnd="15dp"
+        android:paddingBottom="12dp">
 
         <TextView
             android:layout_width="wrap_content"
@@ -35,33 +24,50 @@
             android:maxLines="1"
             android:text="MERO FOCUS"
             android:textColor="#FF9E8D"
-            android:textSize="8sp" />
+            android:textSize="7sp" />
 
         <TextView
+            android:id="@+id/pomodoro_widget_time"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="7dp"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/ibm_plex_sans_bold"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="25:00"
+            android:textColor="#FF9E8D"
+            android:textSize="27sp" />
+
+        <TextView
+            android:id="@+id/pomodoro_widget_phase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:ellipsize="end"
             android:fontFamily="@font/ibm_plex_sans_arabic_medium"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:text="@string/widget_pomodoro_title"
+            android:text="@string/widget_pomodoro_phase_default"
             android:textColor="#F4EFE7"
-            android:textSize="19sp" />
+            android:textSize="10sp" />
 
-        <ImageView
-            android:layout_width="42dp"
-            android:layout_height="6dp"
-            android:layout_marginTop="4dp"
-            android:contentDescription="@null"
-            android:src="@drawable/widget_squiggle_salmon" />
+        <ProgressBar
+            android:id="@+id/pomodoro_widget_progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_marginTop="5dp"
+            android:max="100"
+            android:progress="100"
+            android:progressDrawable="@drawable/widget_progress_salmon" />
 
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:layout_weight="1"
+            android:minHeight="2dp" />
 
         <TextView
+            android:id="@+id/pomodoro_widget_action"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/widget_strip_pomodoro"
@@ -70,10 +76,10 @@
             android:gravity="center"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:paddingTop="7dp"
-            android:paddingBottom="7dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
             android:text="@string/widget_pomodoro_subtitle"
             android:textColor="#121211"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
     </LinearLayout>
 </FrameLayout>

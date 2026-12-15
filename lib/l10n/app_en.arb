@@ -64,6 +64,8 @@
   "@overlayTimeLabel": {},
   "overlayCloseTooltip": "Hide floating timer",
   "@overlayCloseTooltip": {},
+  "overlayOpenLabel": "Return to Mero Focus",
+  "@overlayOpenLabel": {},
   "backgroundPermissions": "Background & overlay",
   "@backgroundPermissions": {},
   "backgroundPermissionsIntro": "Keep your timer running and visible after you leave the app.",

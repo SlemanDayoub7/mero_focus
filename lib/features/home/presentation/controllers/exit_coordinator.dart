@@ -6,7 +6,10 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/platform/app_lifecycle_channel.dart';
 import '../../../background_overlay/domain/entities/overlay_timer_data.dart';
 import '../../../background_overlay/presentation/controllers/background_session_controller.dart';
+import '../../../focus/domain/entities/planner_preferences.dart';
 import '../../../focus/domain/entities/session_type.dart';
+import '../../../focus/presentation/providers/focus_providers.dart';
+import '../../../timer/domain/entities/timer_config.dart';
 import '../../../timer/presentation/controllers/pomodoro_timer_controller.dart';
 import '../widgets/exit_confirmation_dialog.dart';
 
@@ -66,8 +69,13 @@ class ExitCoordinator {
         SessionType.shortBreak => l10n.pomodoroShortBreak,
         SessionType.longBreak => l10n.pomodoroLongBreak,
       };
+      final prefs = ref.read(plannerPreferencesProvider);
+      final config = prefs is AsyncData<PlannerPreferences>
+          ? TimerConfig.fromPreferences(prefs.value)
+          : const TimerConfig();
       final data = OverlayTimerData(
         remainingSeconds: snapshot.remaining.inSeconds,
+        totalSeconds: config.durationFor(snapshot.phase).inSeconds,
         phaseLabel: phaseLabel,
         timeLabel: l10n.overlayTimeLabel,
       );

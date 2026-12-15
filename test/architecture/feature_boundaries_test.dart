@@ -25,7 +25,7 @@ const _allowedEdges = <String, Set<String>>{
     'settings',
     'timer',
   },
-  'integrations': <String>{},
+  'integrations': {'focus', 'home', 'timer'},
   'planner': {'focus'},
   'reports': {'focus'},
   'review': <String>{},

@@ -272,6 +272,12 @@ abstract class AppLocalizations {
   /// **'Hide floating timer'**
   String get overlayCloseTooltip;
 
+  /// No description provided for @overlayOpenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to Mero Focus'**
+  String get overlayOpenLabel;
+
   /// No description provided for @backgroundPermissions.
   ///
   /// In en, this message translates to:
