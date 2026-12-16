@@ -40,7 +40,7 @@ A showcase of production-grade Flutter development: Clean Architecture, Drift pe
 - The notification is designed to be read at a glance — the remaining time sits in a salmon pill, with the phase and round on one line and the finish time on the next, plus pause/resume and end actions (pause is hidden while strict mode forbids it).
 - Leaving the app is deliberate: with a session live the exit dialog offers to keep it running, and the floating timer appears however you leave — back, home or recents — so the countdown is never silently killed. Tap the chip to come straight back; close it to keep it out of the way until next time. Only one notification is shown.
 
-### 🗓️ A planner built around real study days
+### 🗓️ A planner built around real focus days
 - **Today / Tomorrow / This week** scopes with a day overview of completed vs. remaining work.
 - Tasks with priorities, due dates, estimated pomodoros and subtasks.
 - **Fixed tasks** (subjects) for the things you work on all year, with their own labels and colors.
@@ -64,7 +64,7 @@ Most competitors lock real analysis behind a subscription. Here it is part of th
 ### 🔔 Reminders & ambience
 - One-off, daily or weekday reminders, optionally linked to a task, with smart morning/evening suggestions.
 - Repeating alarms are handed to Android itself, so they survive reboots, app updates and long stretches without opening the app; exact alarms fire to the minute when the system permission is granted.
-- A "start now" button on every reminder notification that jumps straight into a focus session, and a "remind me in 10 minutes" action; the reminders screen is one tap away from the tasks app bar, and a test notification button checks the channel.
+- A "start now" button on every reminder notification that jumps straight into a focus session, and a "remind me in 10 minutes" action; reminders live in their own tab in the bottom bar, and a test notification button checks the channel.
 - Optional weekly report notification.
 - Ambient soundscape while you focus: white, brown and pink noise, rain, forest, sea, café and birds.
 - A separate timer-end chime.
@@ -108,9 +108,9 @@ Features that own state are split into `domain/` (pure Dart: no Flutter, Drift o
 data/presentation imports), `data/` (implements the domain ports) and
 `presentation/` (providers, pages, widgets); `home` and `settings` are
 presentation-only, and `integrations` hosts the home-widget bridge. `timer`,
-`planner`, `reports` and `settings` depend only on the shared `focus` core;
-`home` composes their pages and `background_overlay` may reach `timer` for the
-live session.
+`planner` and `reports` depend only on the shared `focus` core, `settings`
+also reads `background_overlay` for the permission controls, `home` composes
+their pages and `background_overlay` may reach `timer` for the live session.
 
 The dependency graph is enforced by
 [`test/architecture/feature_boundaries_test.dart`](test/architecture/feature_boundaries_test.dart),
@@ -234,7 +234,7 @@ To deobfuscate crash reports later, add `--obfuscate --split-debug-info=build/sy
   - `SYSTEM_ALERT_WINDOW` — the floating focus timer.
   - `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` — keeps focus/reminder timers alive (restricted; explain the core flow).
   - `FOREGROUND_SERVICE_SPECIAL_USE` — subtypes `focus_timer_continuity` and `floating_focus_timer`.
-  - `SCHEDULE_EXACT_ALARM` — study reminders must fire to the minute.
+  - `SCHEDULE_EXACT_ALARM` — focus reminders must fire to the minute.
 - Run `flutter analyze` and `flutter test` on the release commit, then upload the AAB to the internal testing track first.
 
 
