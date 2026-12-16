@@ -7,6 +7,7 @@ import '../../features/planner/presentation/pages/subjects_page.dart';
 import '../../features/planner/presentation/pages/tasks_page.dart';
 import '../../features/reports/presentation/pages/reports_page.dart';
 import '../../features/review/presentation/pages/placeholder_review_page.dart';
+import '../../features/settings/presentation/pages/about_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
 import '../../features/timer/presentation/pages/pomodoro_timer_page.dart';
 
@@ -25,6 +26,7 @@ abstract final class AppRouter {
   static const String review = '/review';
   static const String capture = '/capture';
   static const String settings = '/settings';
+  static const String about = '/about';
   static const String characterPlayground = '/character-playground';
 
   /// Routes below the root; `/` is owned by `MaterialApp.home`.
@@ -38,6 +40,7 @@ abstract final class AppRouter {
     review: (_) => const PlaceholderReviewPage(),
     capture: (_) => const PlaceholderCapturePage(),
     settings: (_) => const SettingsPage(),
+    about: (_) => const AboutPage(),
   };
 
   static Future<T?> toBackgroundPermissions<T extends Object?>(
@@ -67,4 +70,7 @@ abstract final class AppRouter {
 
   static Future<T?> toSettings<T extends Object?>(BuildContext context) =>
       Navigator.of(context).pushNamed<T>(settings);
+
+  static Future<T?> toAbout<T extends Object?>(BuildContext context) =>
+      Navigator.of(context).pushNamed<T>(about);
 }

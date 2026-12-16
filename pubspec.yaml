@@ -104,6 +104,7 @@ flutter:
     # the only image the app loads at runtime. The layer SVGs stay in the repo
     # as the design source and are deliberately not bundled; regenerate them
     # with `python tool/collage/build_collage.py`.
+    - assets/images/app_icon.png
     - assets/images/collage/grain.png
     - assets/translations/
     - assets/sounds/
