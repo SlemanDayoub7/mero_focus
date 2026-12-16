@@ -13,8 +13,8 @@ import '../sheets/reminder_edit_sheet.dart';
 import '../widgets/confirm_delete_dialog.dart';
 import 'reminders_body.dart';
 
-/// Study reminders: the user's own, plus ready-made suggestions and a smart
-/// reminder that only fires on days nothing has been studied. Everything is
+/// Focus reminders: the user's own, plus ready-made suggestions and a smart
+/// reminder that only fires on days nothing has been focused on. Everything is
 /// stored and scheduled locally, so it works offline.
 class RemindersPage extends ConsumerStatefulWidget {
   const RemindersPage({super.key});
@@ -108,9 +108,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     final l10n = context.l10n;
     if (await confirmDelete(
       context,
-      name: reminder.title.isEmpty
-          ? l10n.reminderDefaultTitle
-          : reminder.title,
+      name: reminder.title.isEmpty ? l10n.reminderDefaultTitle : reminder.title,
     )) {
       await ref.read(remindersProvider.notifier).remove(reminder.id);
     }

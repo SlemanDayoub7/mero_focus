@@ -16,7 +16,7 @@ import '../../domain/reminders_schedule.dart';
 import '../controllers/reminders_provider.dart';
 
 /// Keeps the scheduled notifications in step with the saved reminders and
-/// turns a tapped notification into "open the app and start studying".
+/// turns a tapped notification into "open the app and start focusing".
 ///
 /// Refreshes when reminders change, when a session is recorded (the smart
 /// reminder skips a day already studied), when notification permissions change,

@@ -8,7 +8,7 @@ import '../../domain/entities/reminder.dart';
 
 /// The smart reminder: one switch, plus its time when it is on.
 ///
-/// It fires only on days nothing has been studied, so the copy explains what
+/// It fires only on days nothing has been focused on, so the copy explains what
 /// the switch does rather than offering a schedule.
 class SmartReminderTile extends StatelessWidget {
   const SmartReminderTile({
@@ -105,10 +105,7 @@ class SmartReminderTile extends StatelessWidget {
                   );
                   if (picked != null) {
                     onChanged(
-                      smart.copyWith(
-                        hour: picked.hour,
-                        minute: picked.minute,
-                      ),
+                      smart.copyWith(hour: picked.hour, minute: picked.minute),
                     );
                   }
                 },

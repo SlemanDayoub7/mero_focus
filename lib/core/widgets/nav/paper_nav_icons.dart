@@ -1,7 +1,7 @@
 // GENERATED FILE - do not edit by hand.
 // Source: tool/navicons/build_nav_icons.py  ->  python tool/navicons/build_nav_icons.py
 //
-// The four navigation marks as const data. Each mark is a list of
+// The navigation marks as const data. Each mark is a list of
 // sub-paths in M/L/Z form inside a 24 x 24 box, painted by
 // `PaperNavIcon` through `parsePathData` - no SVG package, and the
 // geometry stays in one editable place.
@@ -14,6 +14,7 @@
 enum PaperNavMark {
   timer,
   tasks,
+  reminders,
   reports,
   settings;
 
@@ -38,6 +39,16 @@ enum PaperNavMark {
       'M5.8 12.4L6.66 13.41L7.68 14.26L8.6 15.2L9.74 13.47L10.86 11.73L12.07 10.05L13.16 8.28L14.22 6.5L15.4 4.8',
       'M16.6 11.2L18 11.08L19.4 11.09L20.8 11',
       'M16.6 16.4L17.73 16.36L18.86 16.19L20 16.2',
+    ],
+    PaperNavMark.reminders: <String>[
+      'M6.62 10.8L6.53 9.71L6.77 8.63L7.39 7.72L8.11 6.91L8.93 6.2L9.91 5.77L10.94 5.49L12 5.28L13.07 5.4L14.05 5.84L15.02 6.28L15.99 6.81L16.69 7.67L17.09 8.69L17.41 9.72L17.52 10.8',
+      'M6.5 10.8L6.37 12.47L6.19 14.14L6 15.8',
+      'M17.5 10.8L17.62 12.47L17.93 14.12L18 15.8',
+      'M3.8 17.6L4.56 17.04L5.27 16.4L6 15.8',
+      'M18 15.8L18.77 16.36L19.47 16.99L20.2 17.6',
+      'M3.8 17.6L5.85 17.63L7.9 17.66L9.95 17.58L12 17.5L14.05 17.54L16.1 17.6L18.15 17.6L20.2 17.6',
+      'M13.41 19.4L13.27 20.14L12.67 20.56L12 20.78L11.3 20.62L10.73 20.14L10.66 19.4L10.8 18.71L11.3 18.18L12 17.93L12.67 18.24L13.2 18.71L13.41 19.4',
+      'M12 5.3L12.01 4.8L11.95 4.3L12 3.8',
     ],
     PaperNavMark.reports: <String>[
       'M3.4 19.4L5.31 19.39L7.22 19.33L9.13 19.29L11.04 19.33L12.96 19.39L14.87 19.35L16.78 19.25L18.69 19.2L20.6 19.2',

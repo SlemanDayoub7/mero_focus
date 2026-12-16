@@ -49,7 +49,11 @@ List<AndroidNotificationAction>? reminderActions({
 }) {
   final actions = <AndroidNotificationAction>[
     if (start.isNotEmpty)
-      AndroidNotificationAction(kStartActionId, start, showsUserInterface: true),
+      AndroidNotificationAction(
+        kStartActionId,
+        start,
+        showsUserInterface: true,
+      ),
     if (snooze.isNotEmpty)
       AndroidNotificationAction(
         kSnoozeActionId,
@@ -101,9 +105,7 @@ NotificationDetails snoozeDetails(ReminderPayload payload) {
   return NotificationDetails(
     android: AndroidNotificationDetails(
       kReminderChannelId,
-      payload.channelName.isEmpty
-          ? 'Study reminders'
-          : payload.channelName,
+      payload.channelName.isEmpty ? 'Focus reminders' : payload.channelName,
       channelDescription: payload.channelDescription.isEmpty
           ? null
           : payload.channelDescription,

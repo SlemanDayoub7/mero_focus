@@ -1,4 +1,4 @@
-"""Draws the four navigation marks of Mero Focus and emits them twice.
+"""Draws the navigation marks of Mero Focus and emits them twice.
 
 The marks are drawn in the same language as the rest of the identity: a
 monoline stroke, hand-cut, never a perfect circle or a perfect rectangle. They
@@ -157,7 +157,7 @@ def torn_rect(
 
 
 # --------------------------------------------------------------------------
-# The four marks
+# The marks
 # --------------------------------------------------------------------------
 def icon_timer() -> list[tuple[list[tuple[float, float]], bool]]:
     """A stopwatch: the ring is cut where the button is pushed into it."""
@@ -216,9 +216,25 @@ def icon_settings() -> list[tuple[list[tuple[float, float]], bool]]:
     return out
 
 
+def icon_reminders() -> list[tuple[list[tuple[float, float]], bool]]:
+    """A hand-cut bell: domed shoulder, flared lip and a small clapper."""
+
+    return [
+        (hand_arc(12.0, 10.8, 5.5, math.radians(180), math.radians(360), 61), False),
+        (hand_line((6.5, 10.8), (6.0, 15.8), 63, amp=0.12), False),
+        (hand_line((17.5, 10.8), (18.0, 15.8), 65, amp=0.12), False),
+        (hand_polyline([(3.8, 17.6), (6.0, 15.8)], 67), False),
+        (hand_polyline([(18.0, 15.8), (20.2, 17.6)], 69), False),
+        (hand_line((3.8, 17.6), (20.2, 17.6), 71, amp=0.12), False),
+        (hand_arc(12.0, 19.4, 1.4, 0, math.tau, 73), False),
+        (hand_line((12.0, 5.3), (12.0, 3.8), 75, amp=0.1), False),
+    ]
+
+
 ICONS: dict[str, list[tuple[list[tuple[float, float]], bool]]] = {
     "timer": icon_timer(),
     "tasks": icon_tasks(),
+    "reminders": icon_reminders(),
     "reports": icon_reports(),
     "settings": icon_settings(),
 }
@@ -258,7 +274,7 @@ def dart_for(icons: dict[str, list[tuple[list[tuple[float, float]], bool]]]) -> 
         "// GENERATED FILE - do not edit by hand.",
         "// Source: tool/navicons/build_nav_icons.py  ->  python tool/navicons/build_nav_icons.py",
         "//",
-        "// The four navigation marks as const data. Each mark is a list of",
+        "// The navigation marks as const data. Each mark is a list of",
         "// sub-paths in M/L/Z form inside a 24 x 24 box, painted by",
         "// `PaperNavIcon` through `parsePathData` - no SVG package, and the",
         "// geometry stays in one editable place.",
@@ -269,10 +285,10 @@ def dart_for(icons: dict[str, list[tuple[list[tuple[float, float]], bool]]]) -> 
         "/// a perfect rectangle. The paths are data, so a mark can be recoloured,",
         "/// scaled and animated by a `CustomPainter` at any size.",
         "enum PaperNavMark {",
-        "  timer,",
-        "  tasks,",
-        "  reports,",
-        "  settings;",
+        *[
+            f"  {name}{',' if index < len(icons) - 1 else ';'}"
+            for index, name in enumerate(icons)
+        ],
         "",
         "  /// Side of the square every path is drawn in.",
         "  static const double viewBox = 24;",
