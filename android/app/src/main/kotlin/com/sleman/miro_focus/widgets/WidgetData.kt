@@ -6,17 +6,42 @@ import android.content.Context
  * Reads the values written by the Flutter `home_widget` plugin.
  *
  * The plugin owns this SharedPreferences file, so the native side never writes
- * widget state; it only renders what the app last pushed.
+ * widget state; it only renders what the app last pushed. Labels are pushed
+ * from Dart as well so the widgets follow the in-app language instead of the
+ * system locale.
  */
 object WidgetData {
 
     private const val PREFERENCES = "HomeWidgetPreferences"
 
-    const val POMODORO_TIME = "pomodoro_widget_time"
-    const val POMODORO_PHASE = "pomodoro_widget_phase"
-    const val POMODORO_PROGRESS = "pomodoro_widget_progress"
-    const val TASKS_COUNT = "tasks_widget_count"
-    const val TASKS_PROGRESS = "tasks_widget_progress"
+    /** 1 when the in-app language is right-to-left (Arabic). */
+    const val IS_RTL = "widget_is_rtl"
+    const val BRAND_LABEL = "widget_brand_label"
+
+    const val STREAK_CURRENT = "streak_current"
+    const val STREAK_LONGEST = "streak_longest"
+    const val STREAK_GOAL = "streak_goal"
+    const val STREAK_CURRENT_LABEL = "streak_current_label"
+    const val STREAK_LONGEST_LABEL = "streak_longest_label"
+    const val STREAK_GOAL_LABEL = "streak_goal_label"
+    const val ACTION_LABEL = "pomodoro_action_label"
+
+    const val TODAY_TITLE_LABEL = "today_title_label"
+    const val TODAY_VALUE_LABEL = "today_value_label"
+    const val TODAY_GOAL_LABEL = "today_goal_label"
+    const val TODAY_PERCENT_LABEL = "today_percent_label"
+    const val TODAY_STATUS_LABEL = "today_status_label"
+    const val TODAY_PERCENT = "today_percent"
+    const val TODAY_GOAL_REACHED = "today_goal_reached"
+
+    const val NEXT_HAS = "next_reminder_has"
+    const val NEXT_CAPTION = "next_reminder_caption"
+    const val NEXT_TIME = "next_reminder_time"
+    const val NEXT_TITLE = "next_reminder_title"
+    const val NEXT_DATE = "next_reminder_date"
+    const val NEXT_WEEKDAY = "next_reminder_weekday"
+    const val NEXT_EMPTY_TITLE = "next_reminder_empty_title"
+    const val NEXT_EMPTY_HINT = "next_reminder_empty_hint"
 
     fun string(context: Context, key: String, fallback: String): String =
         context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)

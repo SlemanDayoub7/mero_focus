@@ -1,15 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_pomodoro_label">Mero Pomodoro</string>
-    <string name="widget_pomodoro_title">Pomodoro</string>
-    <string name="widget_pomodoro_subtitle">Tap to start</string>
-    <string name="widget_pomodoro_phase_default">Focus</string>
-    <string name="widget_pomodoro_description">Open Mero Focus and start the Pomodoro timer</string>
-    <string name="widget_pomodoro_a11y">Mero Focus timer. Tap to open the app, or the strip to start a session.</string>
-    <string name="widget_tasks_label">Mero Tasks</string>
-    <string name="widget_tasks_title">Tasks</string>
-    <string name="widget_tasks_subtitle">Tap to open</string>
-    <string name="widget_tasks_today">Open today</string>
-    <string name="widget_tasks_description">Open Mero Focus on the tasks screen</string>
-    <string name="widget_tasks_a11y">Mero Focus tasks. Tap to open the app.</string>
+    <string name="widget_pomodoro_label">Mero Focus</string>
+    <string name="widget_pomodoro_action">Start focus</string>
+    <string name="widget_pomodoro_description">Your focus streaks and a one-tap start</string>
+    <string name="widget_pomodoro_a11y">Mero Focus streaks. Tap Start focus to begin a focus session.</string>
+    <string name="widget_streak_current_label">Current</string>
+    <string name="widget_streak_longest_label">Longest</string>
+    <string name="widget_streak_goal_label">Goal</string>
+
+    <string name="widget_today_label">Today\'s focus</string>
+    <string name="widget_today_goal">of 120 min</string>
+    <string name="widget_today_percent">0%</string>
+    <string name="widget_today_status">120 min to go</string>
+    <string name="widget_today_description">Your daily focus progress at a glance</string>
+    <string name="widget_today_a11y">Today\'s focus progress. Tap to open reports.</string>
+
+    <string name="widget_next_reminder_label">Next reminder</string>
+    <string name="widget_next_reminder_time">--:--</string>
+    <string name="widget_next_reminder_title">Time to focus</string>
+    <string name="widget_next_reminder_date">--</string>
+    <string name="widget_next_reminder_weekday">Today</string>
+    <string name="widget_next_reminder_empty">No upcoming reminders</string>
+    <string name="widget_next_reminder_empty_hint">Tap to add a reminder</string>
+    <string name="widget_next_reminder_description">Your upcoming reminder at a glance</string>
+    <string name="widget_next_reminder_a11y">Next reminder. Tap to open reminders.</string>
 </resources>

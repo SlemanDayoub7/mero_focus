@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Small brand dot printed before the widget wordmark. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <size
+        android:width="5dp"
+        android:height="5dp" />
+    <solid android:color="#FFFF9E8D" />
+</shape>

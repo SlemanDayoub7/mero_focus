@@ -1,15 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_pomodoro_label">بومودورو ميرو</string>
-    <string name="widget_pomodoro_title">بومودورو</string>
-    <string name="widget_pomodoro_subtitle">اضغط للبدء</string>
-    <string name="widget_pomodoro_phase_default">تركيز</string>
-    <string name="widget_pomodoro_description">يفتح ميرو فوكس ويبدأ مؤقت البومودورو مباشرة</string>
-    <string name="widget_pomodoro_a11y">مؤقت ميرو فوكس. اضغط لفتح التطبيق، أو اضغط الشريط لبدء جلسة.</string>
-    <string name="widget_tasks_label">مهام ميرو</string>
-    <string name="widget_tasks_title">المهام</string>
-    <string name="widget_tasks_subtitle">اضغط للفتح</string>
-    <string name="widget_tasks_today">مهام اليوم المفتوحة</string>
-    <string name="widget_tasks_description">يفتح ميرو فوكس على شاشة المهام</string>
-    <string name="widget_tasks_a11y">مهام ميرو فوكس. اضغط لفتح التطبيق.</string>
+    <string name="widget_pomodoro_label">ميرو فوكس</string>
+    <string name="widget_pomodoro_action">ابدأ التركيز</string>
+    <string name="widget_pomodoro_description">سلاسل التركيز وبدء سريع في ميرو فوكس</string>
+    <string name="widget_pomodoro_a11y">سلاسل التركيز في ميرو فوكس. اضغط ابدأ التركيز لبدء جلسة تركيز.</string>
+    <string name="widget_streak_current_label">الحالية</string>
+    <string name="widget_streak_longest_label">الأطول</string>
+    <string name="widget_streak_goal_label">الهدف</string>
+
+    <string name="widget_today_label">تركيز اليوم</string>
+    <string name="widget_today_goal">من 120 دقيقة</string>
+    <string name="widget_today_percent">0%</string>
+    <string name="widget_today_status">متبقٍ 120 دقيقة</string>
+    <string name="widget_today_description">تقدم تركيزك اليومي في لمحة</string>
+    <string name="widget_today_a11y">تقدم تركيز اليوم. اضغط لفتح التقارير.</string>
+
+    <string name="widget_next_reminder_label">التذكير القادم</string>
+    <string name="widget_next_reminder_time">--:--</string>
+    <string name="widget_next_reminder_title">وقت التركيز</string>
+    <string name="widget_next_reminder_date">--</string>
+    <string name="widget_next_reminder_weekday">اليوم</string>
+    <string name="widget_next_reminder_empty">لا توجد تذكيرات قادمة</string>
+    <string name="widget_next_reminder_empty_hint">اضغط لإضافة تذكير</string>
+    <string name="widget_next_reminder_description">تذكيرك القادم في لمحة</string>
+    <string name="widget_next_reminder_a11y">التذكير القادم. اضغط لفتح التذكيرات.</string>
 </resources>

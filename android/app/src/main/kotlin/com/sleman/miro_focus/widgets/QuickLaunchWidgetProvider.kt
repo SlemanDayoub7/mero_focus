@@ -7,19 +7,26 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.RemoteViews
 
 /**
  * Base class of the home-screen widgets.
  *
- * Tapping the card opens the app; tapping the printed strip uses a second
- * deep link. Resources are looked up by name at runtime, so this file does not
- * depend on the generated R class or on the application id / build flavor.
+ * Tapping the card opens the app; tapping an optional printed pill uses a
+ * second deep link. Resources are looked up by name at runtime, so this file
+ * does not depend on the generated R class or on the application id / build
+ * flavor.
  */
 abstract class QuickLaunchWidgetProvider : AppWidgetProvider() {
 
     protected abstract val layoutName: String
-    protected abstract val wideLayoutName: String
+
+    /** Compact layout, used until the launcher gives the tile more width. */
+    protected open val compactLayoutName: String get() = layoutName
+
+    /** Roomier layout for wide tiles; widgets opt in by overriding this. */
+    protected open val wideLayoutName: String get() = layoutName
     protected abstract val rootViewName: String
     protected abstract val actionViewName: String
     protected abstract val contentDescriptionName: String
@@ -32,7 +39,8 @@ abstract class QuickLaunchWidgetProvider : AppWidgetProvider() {
         appWidgetIds: IntArray
     ) {
         for (appWidgetId in appWidgetIds) {
-            updateWidget(context, appWidgetManager, appWidgetId, layoutName)
+            val options = appWidgetManager.getAppWidgetOptions(appWidgetId)
+            updateWidget(context, appWidgetManager, appWidgetId, layoutFor(options))
         }
     }
 
@@ -42,9 +50,12 @@ abstract class QuickLaunchWidgetProvider : AppWidgetProvider() {
         appWidgetId: Int,
         newOptions: Bundle
     ) {
-        val minWidth = newOptions.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)
-        val layout = if (minWidth >= WIDE_WIDTH_DP) wideLayoutName else layoutName
-        updateWidget(context, appWidgetManager, appWidgetId, layout)
+        updateWidget(context, appWidgetManager, appWidgetId, layoutFor(newOptions))
+    }
+
+    private fun layoutFor(options: Bundle): String {
+        val minWidth = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)
+        return if (minWidth >= WIDE_WIDTH_DP) wideLayoutName else compactLayoutName
     }
 
     protected fun viewId(context: Context, name: String): Int =
@@ -52,6 +63,31 @@ abstract class QuickLaunchWidgetProvider : AppWidgetProvider() {
 
     /** Hook for the live text and progress of a concrete widget. */
     protected open fun RemoteViews.applyContent(context: Context, appWidgetId: Int) = Unit
+
+    /** Sets [text] on [view] when the id exists in the current layout. */
+    protected fun RemoteViews.setText(context: Context, view: String, text: String) {
+        val id = viewId(context, view)
+        if (id != 0) setTextViewText(id, text)
+    }
+
+    /** Prefers a label pushed by the app, falling back to the resource string. */
+    protected fun RemoteViews.setLabel(
+        context: Context,
+        view: String,
+        textKey: String,
+        fallbackResource: String
+    ) {
+        setText(
+            context,
+            view,
+            WidgetData.string(context, textKey, stringResource(context, fallbackResource)),
+        )
+    }
+
+    protected fun stringResource(context: Context, name: String): String {
+        val id = context.resources.getIdentifier(name, "string", context.packageName)
+        return if (id == 0) name else context.getString(id)
+    }
 
     private fun updateWidget(
         context: Context,
@@ -66,6 +102,16 @@ abstract class QuickLaunchWidgetProvider : AppWidgetProvider() {
 
         val views = RemoteViews(context.packageName, layoutId)
         views.applyContent(context, appWidgetId)
+        // The widget follows the in-app language, not the launcher locale.
+        val rtlFallback = if (
+            context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+        ) 1 else 0
+        val rtl = WidgetData.int(context, WidgetData.IS_RTL, rtlFallback) == 1
+        views.setInt(
+            rootId,
+            "setLayoutDirection",
+            if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR,
+        )
         views.setContentDescription(
             rootId,
             stringResource(context, contentDescriptionName)
@@ -99,13 +145,8 @@ abstract class QuickLaunchWidgetProvider : AppWidgetProvider() {
         )
     }
 
-    private fun stringResource(context: Context, name: String): String {
-        val id = context.resources.getIdentifier(name, "string", context.packageName)
-        return if (id == 0) name else context.getString(id)
-    }
-
     private companion object {
-        const val WIDE_WIDTH_DP = 180
+        const val WIDE_WIDTH_DP = 200
         const val ACTION_REQUEST_OFFSET = 100_000
     }
 }

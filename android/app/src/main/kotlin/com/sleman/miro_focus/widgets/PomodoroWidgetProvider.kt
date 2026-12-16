@@ -3,42 +3,71 @@ package com.sleman.miro_focus.widgets
 import android.content.Context
 import android.widget.RemoteViews
 
-/** Opens the app and starts the Pomodoro timer immediately. */
+/**
+ * Glass tile: the current streak as a hero figure, the longest and goal
+ * streaks as frosted chips, and a one-tap start pill. A compact layout fits
+ * 2x2; stretching the tile past 200 dp swaps in a roomier horizontal layout.
+ *
+ * Values and labels are pushed by the Flutter bridge; the layout carries
+ * native fallbacks for the first launch before the app has run.
+ */
 class PomodoroWidgetProvider : QuickLaunchWidgetProvider() {
     override val layoutName = "pomodoro_widget"
     override val wideLayoutName = "pomodoro_widget_wide"
     override val rootViewName = "pomodoro_widget_root"
     override val actionViewName = "pomodoro_widget_action"
     override val contentDescriptionName = "widget_pomodoro_a11y"
-    override val launchUri = "merofocus://pomodoro/open"
+    override val launchUri = "merofocus://open"
     override val actionUri = "merofocus://pomodoro/start"
 
     override fun RemoteViews.applyContent(context: Context, appWidgetId: Int) {
-        val timeId = viewId(context, "pomodoro_widget_time")
-        val phaseId = viewId(context, "pomodoro_widget_phase")
-        val progressId = viewId(context, "pomodoro_widget_progress")
-
-        if (timeId != 0) {
-            setTextViewText(
-                timeId,
-                WidgetData.string(context, WidgetData.POMODORO_TIME, DEFAULT_TIME)
-            )
-        }
-        if (phaseId != 0) {
-            setTextViewText(
-                phaseId,
-                WidgetData.string(context, WidgetData.POMODORO_PHASE, DEFAULT_PHASE)
-            )
-        }
-        if (progressId != 0) {
-            val progress = WidgetData.int(context, WidgetData.POMODORO_PROGRESS, 100)
-            setProgressBar(progressId, PROGRESS_MAX, progress.coerceIn(0, 100), false)
-        }
+        setLabel(
+            context,
+            "pomodoro_widget_brand",
+            WidgetData.BRAND_LABEL,
+            "widget_pomodoro_label",
+        )
+        setStreak(
+            context,
+            valueView = "pomodoro_widget_streak_current",
+            labelView = "pomodoro_widget_streak_current_label",
+            valueKey = WidgetData.STREAK_CURRENT,
+            labelKey = WidgetData.STREAK_CURRENT_LABEL,
+            labelFallback = "widget_streak_current_label",
+        )
+        setStreak(
+            context,
+            valueView = "pomodoro_widget_streak_longest",
+            labelView = "pomodoro_widget_streak_longest_label",
+            valueKey = WidgetData.STREAK_LONGEST,
+            labelKey = WidgetData.STREAK_LONGEST_LABEL,
+            labelFallback = "widget_streak_longest_label",
+        )
+        setStreak(
+            context,
+            valueView = "pomodoro_widget_streak_goal",
+            labelView = "pomodoro_widget_streak_goal_label",
+            valueKey = WidgetData.STREAK_GOAL,
+            labelKey = WidgetData.STREAK_GOAL_LABEL,
+            labelFallback = "widget_streak_goal_label",
+        )
+        setLabel(
+            context,
+            "pomodoro_widget_action_label",
+            WidgetData.ACTION_LABEL,
+            "widget_pomodoro_action",
+        )
     }
 
-    private companion object {
-        const val DEFAULT_TIME = "25:00"
-        const val DEFAULT_PHASE = "Focus"
-        const val PROGRESS_MAX = 100
+    private fun RemoteViews.setStreak(
+        context: Context,
+        valueView: String,
+        labelView: String,
+        valueKey: String,
+        labelKey: String,
+        labelFallback: String,
+    ) {
+        setText(context, valueView, WidgetData.int(context, valueKey, 0).toString())
+        setLabel(context, labelView, labelKey, labelFallback)
     }
 }

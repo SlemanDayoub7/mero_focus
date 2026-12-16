@@ -5,7 +5,7 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Study reminders: survive a reboot and fire to the minute. Exact alarms
+    <!-- Focus reminders: survive a reboot and fire to the minute. Exact alarms
          are a user-grantable permission on Android 12+; the reminders screen
          asks for it and scheduling falls back to inexact alarms without it. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -94,7 +94,9 @@
             android:exported="false"
             android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver" />
 
-        <!-- Home-screen widgets. -->
+        <!-- Home-screen widgets: focus streaks, today's goal progress and the
+             next reminder. The three receivers share the Flutter bridge that
+             pushes fresh values. -->
         <receiver
             android:name="com.sleman.miro_focus.widgets.PomodoroWidgetProvider"
             android:exported="true"
@@ -108,15 +110,27 @@
         </receiver>
 
         <receiver
-            android:name="com.sleman.miro_focus.widgets.HabitsWidgetProvider"
+            android:name="com.sleman.miro_focus.widgets.TodayProgressWidgetProvider"
             android:exported="true"
-            android:label="@string/widget_tasks_label">
+            android:label="@string/widget_today_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/habits_widget_info" />
+                android:resource="@xml/today_progress_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.sleman.miro_focus.widgets.NextReminderWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_next_reminder_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/next_reminder_widget_info" />
         </receiver>
 
         <!-- Don't delete the meta-data below.
