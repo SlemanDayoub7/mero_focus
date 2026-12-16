@@ -14,13 +14,11 @@ class TimerSecondaryActions extends StatelessWidget {
     required this.onStyle,
     required this.onFullscreen,
     required this.onSettings,
-    required this.onMore,
   });
 
   final VoidCallback onStyle;
   final VoidCallback onFullscreen;
   final VoidCallback onSettings;
-  final VoidCallback onMore;
 
   @override
   Widget build(BuildContext context) {
@@ -54,11 +52,6 @@ class TimerSecondaryActions extends StatelessWidget {
                   tooltip: l10n.timerSettings,
                   icon: const Icon(Icons.tune),
                   onPressed: onSettings,
-                ),
-                IconButton(
-                  tooltip: l10n.actionMore,
-                  icon: const Icon(Icons.more_horiz),
-                  onPressed: onMore,
                 ),
               ],
             ),
