@@ -63,14 +63,17 @@ Future<T> _withLoading<T>(
   }
 }
 
+/// Shows [tab] in the home shell, closing any route opened above it so the
+/// selected tab is actually visible.
+void showHomeTab(WidgetRef ref, NavigatorState navigator, HomeTab tab) {
+  ref.read(homeTabProvider.notifier).select(tab);
+  if (navigator.canPop()) navigator.popUntil((route) => route.isFirst);
+}
+
 /// Shows the timer by switching the shell to its Timer tab instead of pushing
 /// a second Pomodoro screen on top of the app.
-///
-/// Any route opened above the shell (a subject page, a sheet) is closed on the
-/// way, so the tab is actually visible when it is selected.
 void showTimer(WidgetRef ref, NavigatorState navigator) {
-  ref.read(homeTabProvider.notifier).select(HomeTab.timer);
-  if (navigator.canPop()) navigator.popUntil((route) => route.isFirst);
+  showHomeTab(ref, navigator, HomeTab.timer);
 }
 
 /// Selects the task (and optional subtask) and starts the timer, without

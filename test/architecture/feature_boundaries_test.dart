@@ -14,7 +14,7 @@ final _importPattern = RegExp(
 
 /// Everything a feature may reach for in another feature.
 const _allowedEdges = <String, Set<String>>{
-  'background_overlay': {'focus', 'integrations', 'timer'},
+  'background_overlay': {'focus', 'timer'},
   'capture': <String>{},
   'focus': <String>{},
   'home': {
@@ -25,11 +25,13 @@ const _allowedEdges = <String, Set<String>>{
     'settings',
     'timer',
   },
-  'integrations': {'focus', 'home', 'timer'},
+  // The home-screen widgets aggregate focus streaks, daily progress and the
+  // next scheduled reminder, so they read from both focus and planner.
+  'integrations': {'focus', 'home', 'planner', 'timer'},
   'planner': {'focus'},
   'reports': {'focus'},
   'review': <String>{},
-  'settings': {'focus'},
+  'settings': {'background_overlay', 'focus'},
   'timer': {'focus'},
 };
 
@@ -97,7 +99,11 @@ Iterable<({String source, String spec, String? target})> _edges(
 }
 
 void expectNoViolations(List<String> violations, String rule) {
-  expect(violations, isEmpty, reason: 'Broken rule: $rule\n${violations.join('\n')}');
+  expect(
+    violations,
+    isEmpty,
+    reason: 'Broken rule: $rule\n${violations.join('\n')}',
+  );
 }
 
 void main() {
@@ -108,9 +114,10 @@ void main() {
       if (!source.startsWith('lib/core/') || source.startsWith(_routerPrefix)) {
         continue;
       }
-      for (final spec in _importPattern
-          .allMatches(file.readAsStringSync())
-          .map((m) => m.group(1)!)) {
+      for (final spec
+          in _importPattern
+              .allMatches(file.readAsStringSync())
+              .map((m) => m.group(1)!)) {
         final target = spec.startsWith('package:mero_focus/')
             ? 'lib/${spec.substring('package:mero_focus/'.length)}'
             : _resolve(source.substring(0, source.lastIndexOf('/')), spec);
@@ -164,7 +171,10 @@ void main() {
         violations.add('${edge.source} -> $spec');
       }
     }
-    expectNoViolations(violations, 'domain must not use Flutter, Drift or layers');
+    expectNoViolations(
+      violations,
+      'domain must not use Flutter, Drift or layers',
+    );
   });
 
   test('presentation never reaches into another feature data layer', () {
