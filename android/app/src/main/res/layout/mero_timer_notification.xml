@@ -10,31 +10,31 @@
     android:gravity="center_vertical"
     android:paddingStart="2dp"
     android:paddingEnd="2dp"
-    android:paddingTop="7dp"
-    android:paddingBottom="7dp">
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
 
     <TextView
         android:id="@+id/mero_timer_badge"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:minWidth="78dp"
+        android:minWidth="82dp"
         android:gravity="center"
         android:background="@drawable/mero_timer_badge_bg"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp"
-        android:paddingTop="5dp"
-        android:paddingBottom="5dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
         android:fontFamily="@font/ibm_plex_sans_bold"
         android:includeFontPadding="false"
         android:maxLines="1"
         android:textColor="#121211"
-        android:textSize="21sp" />
+        android:textSize="22sp" />
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:layout_marginStart="12dp"
+        android:layout_marginStart="14dp"
         android:layout_marginEnd="2dp"
         android:orientation="vertical">
 
@@ -46,7 +46,7 @@
             android:fontFamily="@font/ibm_plex_sans_arabic_medium"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:textSize="15sp" />
+            android:textSize="16sp" />
 
         <TextView
             android:id="@+id/mero_timer_meta"
@@ -57,6 +57,6 @@
             android:fontFamily="@font/ibm_plex_sans_arabic_regular"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
     </LinearLayout>
 </LinearLayout>
