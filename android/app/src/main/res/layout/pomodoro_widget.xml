@@ -44,7 +44,8 @@
                 android:textColor="#CCF4EFE7"
                 android:textSize="9sp" />
 
-            <View
+            <TextView
+                android:text="@null"
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1" />
@@ -78,7 +79,8 @@
                 android:textColor="#B8F4EFE7"
                 android:textSize="8sp" />
 
-            <View
+            <TextView
+                android:text="@null"
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1" />
