@@ -72,13 +72,6 @@ class _TimerOverlayViewState extends State<TimerOverlayView> {
                 color: AppColors.outline.withValues(alpha: 0.45),
                 width: 1,
               ),
-              boxShadow: <BoxShadow>[
-                BoxShadow(
-                  color: AppColors.canvas.withValues(alpha: 0.55),
-                  blurRadius: 18,
-                  offset: const Offset(0, 8),
-                ),
-              ],
             ),
             child: SizedBox.expand(
               child: InkWell(
@@ -90,8 +83,8 @@ class _TimerOverlayViewState extends State<TimerOverlayView> {
                         padding: const EdgeInsetsDirectional.only(
                           start: AppSpacing.md - 4,
                           end: AppSpacing.xs,
-                          top: AppSpacing.sm,
-                          bottom: AppSpacing.sm,
+                          top: AppSpacing.xs,
+                          bottom: AppSpacing.xs,
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,

@@ -20,8 +20,8 @@ class FloatingOverlayServiceImpl implements FloatingOverlayService {
   FloatingOverlayServiceImpl();
 
   // Compact chip: phase, task name, time, progress and a full-size close target.
-  static const int overlayHeight = 136;
-  static const int overlayWidth = 248;
+  static const int overlayHeight = 116;
+  static const int overlayWidth = 220;
   static const Duration _grace = Duration(seconds: 4);
 
   bool _shown = false;
