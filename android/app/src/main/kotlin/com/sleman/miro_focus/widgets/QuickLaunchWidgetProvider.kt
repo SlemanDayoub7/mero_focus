@@ -4,12 +4,14 @@ import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
+import android.graphics.Bitmap
 import android.os.Build
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.RemoteViews
+import kotlin.reflect.KClass
 
 /**
  * Base class of the home-screen widgets.
@@ -91,6 +93,41 @@ abstract class QuickLaunchWidgetProvider : AppWidgetProvider() {
     protected fun stringResource(context: Context, name: String): String {
         val id = context.resources.getIdentifier(name, "string", context.packageName)
         return if (id == 0) name else context.getString(id)
+    }
+
+    protected fun drawableId(context: Context, name: String): Int =
+        context.resources.getIdentifier(name, "drawable", context.packageName)
+
+    protected fun RemoteViews.setImage(context: Context, view: String, drawable: String) {
+        val id = viewId(context, view)
+        if (id != 0) setImageViewResource(id, drawableId(context, drawable))
+    }
+
+    protected fun RemoteViews.setBitmap(context: Context, view: String, bitmap: Bitmap) {
+        val id = viewId(context, view)
+        if (id != 0) setImageViewBitmap(id, bitmap)
+    }
+
+    /** Opens a configuration activity bound to one widget instance. */
+    protected fun configPendingIntent(
+        context: Context,
+        activity: KClass<out android.app.Activity>,
+        appWidgetId: Int,
+    ): PendingIntent {
+        val intent = Intent(context, activity.java)
+        intent.putExtra(EXTRA_APP_WIDGET_ID, appWidgetId)
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        val mutable = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            PendingIntent.FLAG_MUTABLE
+        } else {
+            0
+        }
+        return PendingIntent.getActivity(
+            context,
+            appWidgetId + CONFIG_REQUEST_OFFSET,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or mutable,
+        )
     }
 
     protected fun updateWidget(
@@ -176,8 +213,10 @@ abstract class QuickLaunchWidgetProvider : AppWidgetProvider() {
         )
     }
 
-    private companion object {
-        const val WIDE_WIDTH_DP = 200
-        const val ACTION_REQUEST_OFFSET = 100_000
+    companion object {
+        const val EXTRA_APP_WIDGET_ID = "appWidgetId"
+        private const val WIDE_WIDTH_DP = 200
+        private const val ACTION_REQUEST_OFFSET = 100_000
+        private const val CONFIG_REQUEST_OFFSET = 500_000
     }
 }

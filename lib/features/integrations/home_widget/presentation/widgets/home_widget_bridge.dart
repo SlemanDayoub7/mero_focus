@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:home_widget/home_widget.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../app/actions/focus_launcher.dart';
 import '../../../../../core/di/core_providers.dart';
@@ -13,31 +14,19 @@ import '../../../../focus/domain/analytics/focus_analytics.dart';
 import '../../../../focus/domain/analytics/pomodoro_stats.dart';
 import '../../../../focus/domain/entities/session_type.dart';
 import '../../../../focus/domain/entities/stat_range.dart';
+import '../../../../focus/domain/entities/subject.dart';
 import '../../../../focus/domain/entities/task.dart';
 import '../../../../focus/presentation/providers/focus_providers.dart';
 import '../../../../focus/presentation/providers/study_context_providers.dart';
 import '../../../../home/presentation/controllers/home_tab_provider.dart';
-import '../../../../planner/domain/upcoming_reminder.dart';
-import '../../../../planner/presentation/controllers/reminders_provider.dart';
+import '../../../../timer/domain/entities/timer_snapshot.dart';
 import '../../../../timer/presentation/controllers/pomodoro_timer_controller.dart';
 
-/// Connects the Android home-screen widgets to the rest of the app.
+/// Connects the home-screen tiles to the app.
 ///
-/// Taps arrive as `merofocus://<target>/...` addresses:
-/// * the Pomodoro tile shows the current, longest and goal streaks and starts
-///   a focus session from its button;
-/// * the Today tile shows focused minutes against the daily goal and opens
-///   the reports tab;
-/// * the Next reminder tile shows the earliest upcoming reminder (or a friendly
-///   empty state) and opens the reminders tab;
-/// * the Tasks tile shows a scrollable list of today's open tasks with direct
-///   complete / focus actions, the Add tile focuses the in-app add field, and
-///   the Timer tile mirrors the current session.
-///
-/// The bridge pushes fresh values whenever sessions, tasks, timer state,
-/// preferences, reminders or the app language change, and when the app returns
-/// to the foreground.
-/// Everything is a no-op off Android.
+/// Taps arrive as `merofocus://<target>/...` addresses and are handled by the
+/// shared focus actions. Fresh values are pushed whenever sessions, tasks,
+/// timer state, subjects or the app language change, and on resume.
 class HomeWidgetBridge extends ConsumerStatefulWidget {
   const HomeWidgetBridge({super.key, required this.child});
 
@@ -49,66 +38,66 @@ class HomeWidgetBridge extends ConsumerStatefulWidget {
 
 class _HomeWidgetBridgeState extends ConsumerState<HomeWidgetBridge>
     with WidgetsBindingObserver {
-  static const _pomodoroProvider =
-      'com.sleman.miro_focus.widgets.PomodoroWidgetProvider';
-  static const _todayProvider =
-      'com.sleman.miro_focus.widgets.TodayProgressWidgetProvider';
-  static const _nextReminderProvider =
-      'com.sleman.miro_focus.widgets.NextReminderWidgetProvider';
-  static const _tasksProvider =
-      'com.sleman.miro_focus.widgets.TodayTasksWidgetProvider';
+  static const _taskProvider =
+      'com.sleman.miro_focus.widgets.TaskWidgetProvider';
   static const _addTaskProvider =
       'com.sleman.miro_focus.widgets.AddTaskWidgetProvider';
   static const _timerProvider =
-      'com.sleman.miro_focus.widgets.WidgetTimerProvider';
+      'com.sleman.miro_focus.widgets.TimerWidgetProvider';
+  static const _focusTodayProvider =
+      'com.sleman.miro_focus.widgets.FocusTimeTodayWidgetProvider';
+  static const _todayDetailProvider =
+      'com.sleman.miro_focus.widgets.TodayDetailWidgetProvider';
+  static const _weekProvider =
+      'com.sleman.miro_focus.widgets.WeekWidgetProvider';
+  static const _monthProvider =
+      'com.sleman.miro_focus.widgets.MonthWidgetProvider';
 
-  // Shared.
   static const _rtlKey = 'widget_is_rtl';
 
-  // Pomodoro / streak tile.
-  static const _brandKey = 'widget_brand_label';
-  static const _streakCurrentKey = 'streak_current';
-  static const _streakLongestKey = 'streak_longest';
-  static const _streakGoalKey = 'streak_goal';
-  static const _streakCurrentLabelKey = 'streak_current_label';
-  static const _streakLongestLabelKey = 'streak_longest_label';
-  static const _streakGoalLabelKey = 'streak_goal_label';
-  static const _actionLabelKey = 'pomodoro_action_label';
-
-  // Today's focus tile.
-  static const _todayTitleKey = 'today_title_label';
-  static const _todayValueKey = 'today_value_label';
-  static const _todayGoalKey = 'today_goal_label';
-  static const _todayPercentLabelKey = 'today_percent_label';
-  static const _todayStatusKey = 'today_status_label';
-  static const _todayPercentKey = 'today_percent';
-  static const _todayReachedKey = 'today_goal_reached';
-
-  // Next reminder tile.
-  static const _nextHasKey = 'next_reminder_has';
-  static const _nextCaptionKey = 'next_reminder_caption';
-  static const _nextTimeKey = 'next_reminder_time';
-  static const _nextTitleKey = 'next_reminder_title';
-  static const _nextDateKey = 'next_reminder_date';
-  static const _nextWeekdayKey = 'next_reminder_weekday';
-  static const _nextEmptyTitleKey = 'next_reminder_empty_title';
-  static const _nextEmptyHintKey = 'next_reminder_empty_hint';
-
-  // Today's tasks tile.
+  // Task tile.
   static const _tasksJsonKey = 'widget_tasks_json';
+  static const _subjectsJsonKey = 'widget_subjects_json';
+  static const _listsJsonKey = 'widget_lists_json';
+  static const _todayDayKey = 'widget_today_day';
+  static const _weekStartDayKey = 'widget_week_start_day';
+  static const _last7StartDayKey = 'widget_last7_start_day';
   static const _tasksTitleKey = 'widget_tasks_title';
-  static const _tasksRemainingKey = 'widget_tasks_remaining';
-  static const _tasksEmptyTitleKey = 'widget_tasks_empty_title';
-  static const _tasksEmptyHintKey = 'widget_tasks_empty_hint';
-  static const _addTaskHintKey = 'widget_add_task_hint';
+  static const _tasksEmptyKey = 'widget_tasks_empty_title';
+  static const _addHintKey = 'widget_add_task_hint';
+  static const _listSelectorTitleKey = 'widget_list_selector_title';
+  static const _cancelKey = 'widget_cancel_label';
 
   // Timer tile.
+  static const _timerStateKey = 'widget_timer_state';
   static const _timerTimeKey = 'widget_timer_time';
-  static const _timerRunningKey = 'widget_timer_running';
   static const _timerTaskKey = 'widget_timer_task';
-  static const _timerActionKey = 'widget_timer_action_label';
+  static const _timerPlayKey = 'widget_timer_play_label';
+  static const _timerPauseKey = 'widget_timer_pause_label';
+  static const _timerContinueKey = 'widget_timer_continue_label';
   static const _timerStopKey = 'widget_timer_stop_label';
-  static const _timerSkipKey = 'widget_timer_skip_label';
+  static const _timerStartBreakKey = 'widget_timer_start_break_label';
+  static const _timerFinishBreakKey = 'widget_timer_finish_break_label';
+
+  // Focus total tile.
+  static const _focusHoursKey = 'widget_focus_today_hours';
+  static const _focusMinutesKey = 'widget_focus_today_minutes';
+  static const _focusLabelKey = 'widget_focus_today_label';
+  static const _hourUnitKey = 'widget_hour_unit';
+  static const _minuteUnitKey = 'widget_minute_unit';
+
+  // Today detail tile.
+  static const _focusItemsKey = 'widget_focus_items_json';
+  static const _ganttKey = 'widget_gantt_json';
+  static const _todayDetailTitleKey = 'widget_today_detail_title';
+  static const _noDataKey = 'widget_no_data_label';
+  static const _noTaskKey = 'widget_no_task_specified_label';
+
+  // Week and month tiles.
+  static const _weekJsonKey = 'widget_week_json';
+  static const _weekTitleKey = 'widget_week_title';
+  static const _monthJsonKey = 'widget_month_json';
+  static const _monthLabelKey = 'widget_month_label';
 
   StreamSubscription<Uri?>? _subscription;
   bool _supported = false;
@@ -121,33 +110,15 @@ class _HomeWidgetBridgeState extends ConsumerState<HomeWidgetBridge>
     _supported = defaultTargetPlatform == TargetPlatform.android;
     if (!_supported) return;
     WidgetsBinding.instance.addObserver(this);
-    ref.listenManual(
-      focusSessionsProvider,
-      (_, _) => unawaited(_pushWidgets()),
-    );
+    ref.listenManual(focusSessionsProvider, (_, _) => unawaited(_pushWidgets()));
     ref.listenManual(
       plannerPreferencesProvider,
       (_, _) => unawaited(_pushWidgets()),
     );
-    ref.listenManual(
-      remindersProvider,
-      (_, _) => unawaited(_pushWidgets()),
-    );
-    ref.listenManual(
-      tasksProvider,
-      (_, _) => unawaited(_pushWidgets()),
-    );
-    ref.listenManual(
-      pomodoroTimerProvider,
-      (_, _) => unawaited(_pushWidgets()),
-    );
-    ref.listenManual(
-      smartReminderProvider,
-      (_, _) => unawaited(_pushWidgets()),
-    );
+    ref.listenManual(tasksProvider, (_, _) => unawaited(_pushWidgets()));
+    ref.listenManual(pomodoroTimerProvider, (_, _) => unawaited(_pushWidgets()));
+    ref.listenManual(subjectsProvider, (_, _) => unawaited(_pushWidgets()));
     ref.listenManual(localeProvider, (_, _) {
-      // MaterialApp re-localizes on the next frame; push the formatted time
-      // and labels after that so the widgets follow the new language.
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => unawaited(_pushWidgets()),
       );
@@ -171,43 +142,61 @@ class _HomeWidgetBridgeState extends ConsumerState<HomeWidgetBridge>
     if (uri == null || !mounted) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      if (uri.host == 'pomodoro' && uri.path == '/start') {
-        unawaited(startPomodoroFromWidget(context, ref));
-      } else if (uri.host == 'reminders') {
-        showHomeTab(ref, Navigator.of(context), HomeTab.reminders);
-      } else if (uri.host == 'reports') {
-        showHomeTab(ref, Navigator.of(context), HomeTab.reports);
-      } else if (uri.host == 'tasks' && uri.path == '/add') {
-        unawaited(addTaskFromWidget(context, ref));
-      } else if (uri.host == 'tasks') {
-        showHomeTab(ref, Navigator.of(context), HomeTab.tasks);
-      } else if (uri.host == 'task' && uri.pathSegments.length >= 2) {
-        final id = int.tryParse(uri.pathSegments.first);
-        if (id == null) return;
-        if (uri.pathSegments[1] == 'done') {
-          unawaited(completeTaskFromWidget(context, ref, id));
-        } else if (uri.pathSegments[1] == 'focus') {
-          unawaited(startFocusOnTask(context, ref, id));
-        } else {
-          showHomeTab(ref, Navigator.of(context), HomeTab.tasks);
-        }
-      } else if (uri.host == 'timer') {
-        switch (uri.path) {
-          case '/toggle':
-            unawaited(toggleTimerFromWidget(context, ref));
-          case '/stop':
-            unawaited(stopTimerFromWidget(context, ref));
-          case '/skip':
-            unawaited(skipBreakFromWidget(context, ref));
-          default:
-            showTimer(ref, Navigator.of(context));
-        }
+      switch (uri.host) {
+        case 'pomodoro':
+          unawaited(startPomodoroFromWidget(context, ref));
+        case 'tasks':
+          if (uri.path == '/add') {
+            unawaited(addTaskFromWidget(context, ref));
+          } else {
+            showHomeTab(ref, Navigator.of(context), HomeTab.tasks);
+          }
+        case 'task':
+          _handleTask(uri);
+        case 'timer':
+          _handleTimer(uri.path);
+        case 'reports':
+          showHomeTab(ref, Navigator.of(context), HomeTab.reports);
       }
     });
   }
 
-  /// Coalesces bursts (sessions + preferences + reminders landing together)
-  /// into one push, always ending with the freshest state.
+  void _handleTask(Uri uri) {
+    final id = int.tryParse(uri.pathSegments.firstOrNull ?? '');
+    if (id == null) return;
+    if (uri.pathSegments.length >= 2) {
+      switch (uri.pathSegments[1]) {
+        case 'done':
+          unawaited(completeTaskFromWidget(context, ref, id));
+        case 'focus':
+          unawaited(startFocusOnTask(context, ref, id));
+        default:
+          unawaited(openTaskFromWidget(context, ref, id));
+      }
+      return;
+    }
+    unawaited(openTaskFromWidget(context, ref, id));
+  }
+
+  void _handleTimer(String path) {
+    switch (path) {
+      case '/start':
+        unawaited(startTimerFromWidget(context, ref));
+      case '/pause':
+        unawaited(pauseTimerFromWidget(context, ref));
+      case '/continue':
+        unawaited(continueTimerFromWidget(context, ref));
+      case '/stop':
+        unawaited(stopTimerFromWidget(context, ref));
+      case '/start-break':
+        unawaited(startBreakFromWidget(context, ref));
+      case '/complete-break':
+        unawaited(completeBreakFromWidget(context, ref));
+      default:
+        showTimer(ref, Navigator.of(context));
+    }
+  }
+
   Future<void> _pushWidgets() async {
     if (!_supported || !mounted) return;
     if (_pushing) {
@@ -234,79 +223,34 @@ class _HomeWidgetBridgeState extends ConsumerState<HomeWidgetBridge>
     final now = DateTime.now();
     final locale = ref.read(localeProvider);
     final l10n = lookupAppLocalizations(locale);
-
-    // Streaks and today's focus come from the same analytics used by the
-    // reports, so the tiles and the in-app numbers can never disagree.
     final analytics = FocusAnalytics(
       sessions,
       dailyGoalMinutes: preferences.dailyGoalMinutes,
       now: now,
     );
-    final streaks = analytics.streaks();
 
-    final dayWindow = windowFor(StatRange.day, now);
-    final todayMinutes = analytics.stats
-        .totalDuration(dayWindow.from, dayWindow.to)
-        .inMinutes;
-    final goalMinutes = preferences.dailyGoalMinutes;
-    final percent = goalMinutes <= 0
-        ? 0
-        : ((todayMinutes / goalMinutes) * 100).clamp(0, 100).round();
-    final goalReached = goalMinutes > 0 && todayMinutes >= goalMinutes;
-    final remaining =
-        (goalMinutes - todayMinutes).clamp(0, goalMinutes).toInt();
-    final todayStatus = goalReached
-        ? l10n.widgetTodayGoalReached
-        : l10n.widgetTodayRemaining(remaining);
+    final allTasks = ref.read(tasksProvider).value ?? <Task>[];
+    final subjects = ref.read(subjectsProvider).value ?? <Subject>[];
+    final colors = <int, String>{
+      for (final subject in subjects)
+        if (subject.id != null) subject.id!: subject.colorHex,
+    };
+    final taskById = <int, Task>{
+      for (final task in allTasks)
+        if (task.id != null) task.id!: task,
+    };
 
-    final studiedToday = sessions.any(
-      (session) =>
-          session.sessionType == SessionType.work &&
-          isSameDay(session.startTime, now),
-    );
-    final next = findUpcomingReminder(
-      reminders: ref.read(remindersProvider),
-      smart: ref.read(smartReminderProvider),
-      studiedToday: studiedToday,
-      now: now,
-      defaultTitle: l10n.reminderDefaultTitle,
-      smartTitle: l10n.reminderSmartTitle,
-    );
-
-    final localizations = MaterialLocalizations.of(context);
-    final always24h = MediaQuery.alwaysUse24HourFormatOf(context);
-    final nextTime = next == null
-        ? ''
-        : localizations.formatTimeOfDay(
-            TimeOfDay(hour: next.when.hour, minute: next.when.minute),
-            alwaysUse24HourFormat: always24h,
-          );
-
-    // Tasks are sent as one JSON string so the native collection widget can
-    // render a real, scrollable list without reaching into the app database.
     final completedByTask = <int, int>{};
-    for (final session in sessions) {
+    final todaySessions = analytics.work.where(
+      (session) => isSameDay(session.startTime, now),
+    );
+    for (final session in todaySessions) {
       final taskId = session.taskId;
-      if (taskId == null ||
-          session.sessionType != SessionType.work ||
-          !isSameDay(session.startTime, now)) {
-        continue;
-      }
+      if (taskId == null) continue;
       completedByTask[taskId] = (completedByTask[taskId] ?? 0) + 1;
     }
-    final List<Task> openTasks =
-        ref.read(tasksProvider).value
-            ?.where(
-              (task) =>
-                  task.id != null &&
-                  !task.done &&
-                  isSameDay(task.effectiveDue, now),
-            )
-            .toList() ??
-        <Task>[];
-    openTasks.sort(
-      (a, b) => b.priority.storageValue.compareTo(a.priority.storageValue),
-    );
+
+    final openTasks = allTasks.where((task) => !task.done).toList();
     final tasksJson = jsonEncode(<Map<String, Object?>>[
       for (final task in openTasks)
         <String, Object?>{
@@ -314,143 +258,215 @@ class _HomeWidgetBridgeState extends ConsumerState<HomeWidgetBridge>
           'title': task.title,
           'priority': task.priority.storageValue,
           'estimate': task.estimatedPomodoros,
-          'completed': completedByTask[task.id] ?? 0,
+          'completed': task.id == null ? 0 : completedByTask[task.id] ?? 0,
+          'hasDue': task.dueDate != null,
+          'dueDay': task.dueDate == null ? 0 : epochDay(task.dueDate!),
+          'subjectId': task.subjectId ?? 0,
+          'color': task.subjectId == null
+              ? '#FF9E8D'
+              : colors[task.subjectId] ?? '#FF9E8D',
         },
     ]);
 
-    final timerSnapshot = ref.read(pomodoroTimerProvider);
-    final timerSeconds = timerSnapshot.remaining.inSeconds.clamp(0, 3599).toInt();
+    final subjectsJson = jsonEncode(<Map<String, Object?>>[
+      for (final subject in subjects)
+        <String, Object?>{
+          'id': subject.id,
+          'name': subject.name,
+          'color': subject.colorHex,
+        },
+    ]);
+
+    final lists = <Map<String, String>>[
+      {'key': 'today', 'label': l10n.widgetListToday},
+      {'key': 'tomorrow', 'label': l10n.widgetListTomorrow},
+      {'key': 'upcoming', 'label': l10n.widgetListUpcoming},
+      {'key': 'someday', 'label': l10n.widgetListSomeday},
+      {'key': 'overdue', 'label': l10n.widgetListOverdue},
+      {'key': 'thisweek', 'label': l10n.widgetListThisWeek},
+      {'key': 'last7days', 'label': l10n.widgetListLast7Days},
+      {'key': 'all', 'label': l10n.widgetListAll},
+      {'key': 'high', 'label': l10n.widgetListHigh},
+      {'key': 'medium', 'label': l10n.widgetListMedium},
+      {'key': 'low', 'label': l10n.widgetListLow},
+      for (final subject in subjects)
+        if (subject.id != null)
+          {'key': 'subject:${subject.id}', 'label': subject.name},
+    ];
+
+    final dayWindow = windowFor(StatRange.day, now);
+    final todayMinutes = analytics.stats
+        .totalDuration(dayWindow.from, dayWindow.to)
+        .inMinutes;
+
+    // Today detail: one row per task and a compact timeline of the sessions.
+    final grouped = <String, Map<String, Object>>{};
+    final gantt = <Map<String, Object>>[];
+    for (final session in todaySessions) {
+      final taskId = session.taskId;
+      final key = taskId?.toString() ?? 'label:${session.label}';
+      final task = taskId == null ? null : taskById[taskId];
+      final color = task?.subjectId == null
+          ? '#FF9E8D'
+          : colors[task!.subjectId] ?? '#FF9E8D';
+      final row = grouped.putIfAbsent(
+        key,
+        () => <String, Object>{
+          'title': task?.title ??
+              (session.label.isNotEmpty
+                  ? session.label
+                  : l10n.widgetNoTaskSpecified),
+          'minutes': 0,
+          'color': color,
+        },
+      );
+      row['minutes'] =
+          (row['minutes'] as int) + session.actualDuration.inMinutes;
+      gantt.add(<String, Object>{
+        'start': session.startTime.hour * 60 + session.startTime.minute,
+        'duration': session.actualDuration.inMinutes.clamp(1, 1440),
+        'color': color,
+      });
+    }
+
+    // Week: seven day totals starting on Sunday.
+    final weekStart = DateTime(now.year, now.month, now.day - now.weekday % 7);
+    final weekSeconds = analytics.stats.secondsByDay(
+      weekStart,
+      DateTime(now.year, now.month, now.day + 1),
+    );
+    final weekLabels = [
+      l10n.weekday7,
+      l10n.weekday1,
+      l10n.weekday2,
+      l10n.weekday3,
+      l10n.weekday4,
+      l10n.weekday5,
+      l10n.weekday6,
+    ];
+    final weekDays = <Map<String, Object>>[];
+    for (var index = 0; index < 7; index++) {
+      final day = DateTime(weekStart.year, weekStart.month, weekStart.day + index);
+      final label = weekLabels[index];
+      weekDays.add(<String, Object>{
+        'minutes': (weekSeconds[day] ?? 0) ~/ 60,
+        'label': label.characters.take(2).toString(),
+        'today': isSameDay(day, now),
+      });
+    }
+
+    // Month: one bar per day of the current month.
+    final daysInMonth = DateTime(now.year, now.month + 1, 0).day;
+    final monthStart = DateTime(now.year, now.month, 1);
+    final monthEnd = DateTime(now.year, now.month, daysInMonth + 1);
+    final monthSeconds = analytics.stats.secondsByDay(monthStart, monthEnd);
+    final monthDays = <Map<String, Object>>[
+      for (var day = 1; day <= daysInMonth; day++)
+        <String, Object>{
+          'minutes': (monthSeconds[DateTime(now.year, now.month, day)] ?? 0) ~/ 60,
+          'today': day == now.day,
+        },
+    ];
+
+    final timer = ref.read(pomodoroTimerProvider);
+    final timerState = _timerState(timer);
+    final timerSeconds = timer.remaining.inSeconds.clamp(0, 3599).toInt();
     final timerTime =
         '${(timerSeconds ~/ 60).toString().padLeft(2, '0')}:'
         '${(timerSeconds % 60).toString().padLeft(2, '0')}';
     final timerTask = ref.read(activeTaskProvider)?.title ?? l10n.widgetTimerIdle;
-    final timerAction =
-        timerSnapshot.isRunning ? l10n.widgetTimerPause : l10n.widgetTimerPlay;
 
     try {
       await Future.wait(<Future<bool?>>[
         HomeWidget.saveWidgetData<int>(
-          _rtlKey,
-          locale.languageCode == 'ar' ? 1 : 0,
-        ),
-        HomeWidget.saveWidgetData<String>(_brandKey, l10n.appName),
-        HomeWidget.saveWidgetData<int>(_streakCurrentKey, streaks.current),
-        HomeWidget.saveWidgetData<int>(_streakLongestKey, streaks.longest),
-        HomeWidget.saveWidgetData<int>(_streakGoalKey, streaks.goalCurrent),
-        HomeWidget.saveWidgetData<String>(
-          _streakCurrentLabelKey,
-          l10n.widgetStreakCurrentLabel,
-        ),
-        HomeWidget.saveWidgetData<String>(
-          _streakLongestLabelKey,
-          l10n.widgetStreakLongestLabel,
-        ),
-        HomeWidget.saveWidgetData<String>(
-          _streakGoalLabelKey,
-          l10n.widgetStreakGoalLabel,
-        ),
-        HomeWidget.saveWidgetData<String>(
-          _actionLabelKey,
-          l10n.widgetStartFocus,
-        ),
-        HomeWidget.saveWidgetData<String>(
-          _todayTitleKey,
-          l10n.widgetTodayLabel,
-        ),
-        HomeWidget.saveWidgetData<String>(_todayValueKey, '$todayMinutes'),
-        HomeWidget.saveWidgetData<String>(
-          _todayGoalKey,
-          l10n.widgetTodayGoalOf(goalMinutes),
-        ),
-        HomeWidget.saveWidgetData<String>(
-          _todayPercentLabelKey,
-          l10n.widgetTodayPercent(percent),
-        ),
-        HomeWidget.saveWidgetData<String>(_todayStatusKey, todayStatus),
-        HomeWidget.saveWidgetData<int>(_todayPercentKey, percent),
-        HomeWidget.saveWidgetData<int>(_todayReachedKey, goalReached ? 1 : 0),
-        HomeWidget.saveWidgetData<int>(_nextHasKey, next == null ? 0 : 1),
-        HomeWidget.saveWidgetData<String>(
-          _nextCaptionKey,
-          l10n.widgetNextReminderLabel,
-        ),
-        HomeWidget.saveWidgetData<String>(
-          _nextEmptyTitleKey,
-          l10n.widgetNextReminderEmpty,
-        ),
-        HomeWidget.saveWidgetData<String>(
-          _nextEmptyHintKey,
-          l10n.widgetNextReminderEmptyHint,
-        ),
-        if (next != null) ...<Future<bool?>>[
-          HomeWidget.saveWidgetData<String>(_nextTimeKey, nextTime),
-          HomeWidget.saveWidgetData<String>(_nextTitleKey, next.title),
-          HomeWidget.saveWidgetData<String>(
-            _nextDateKey,
-            '${next.when.day}',
-          ),
-          HomeWidget.saveWidgetData<String>(
-            _nextWeekdayKey,
-            _weekdayLabel(l10n, next.when.weekday),
-          ),
-        ],
+            _rtlKey, locale.languageCode == 'ar' ? 1 : 0),
         HomeWidget.saveWidgetData<String>(_tasksJsonKey, tasksJson),
-        HomeWidget.saveWidgetData<String>(_tasksTitleKey, l10n.widgetTasksLabel),
-        HomeWidget.saveWidgetData<String>(
-          _tasksRemainingKey,
-          l10n.widgetTasksRemaining(openTasks.length),
-        ),
-        HomeWidget.saveWidgetData<String>(
-          _tasksEmptyTitleKey,
-          l10n.widgetTasksEmpty,
-        ),
-        HomeWidget.saveWidgetData<String>(
-          _tasksEmptyHintKey,
-          l10n.widgetTasksEmptyHint,
-        ),
-        HomeWidget.saveWidgetData<String>(
-          _addTaskHintKey,
-          l10n.widgetAddTaskHint,
-        ),
-        HomeWidget.saveWidgetData<String>(_timerTimeKey, timerTime),
+        HomeWidget.saveWidgetData<String>(_subjectsJsonKey, subjectsJson),
+        HomeWidget.saveWidgetData<String>(_listsJsonKey, jsonEncode(lists)),
+        HomeWidget.saveWidgetData<int>(_todayDayKey, epochDay(now)),
+        HomeWidget.saveWidgetData<int>(_weekStartDayKey, epochDay(weekStart)),
         HomeWidget.saveWidgetData<int>(
-          _timerRunningKey,
-          timerSnapshot.isRunning ? 1 : 0,
+          _last7StartDayKey,
+          epochDay(DateTime(now.year, now.month, now.day - 6)),
         ),
+        HomeWidget.saveWidgetData<String>(_tasksTitleKey, l10n.widgetTasksLabel),
+        HomeWidget.saveWidgetData<String>(_tasksEmptyKey, l10n.widgetTasksEmpty),
+        HomeWidget.saveWidgetData<String>(_addHintKey, l10n.widgetAddTaskHint),
+        HomeWidget.saveWidgetData<String>(
+            _listSelectorTitleKey, l10n.widgetListSelectorTitle),
+        HomeWidget.saveWidgetData<String>(_cancelKey, l10n.widgetCancel),
+
+        HomeWidget.saveWidgetData<int>(_timerStateKey, timerState),
+        HomeWidget.saveWidgetData<String>(_timerTimeKey, timerTime),
         HomeWidget.saveWidgetData<String>(_timerTaskKey, timerTask),
-        HomeWidget.saveWidgetData<String>(_timerActionKey, timerAction),
         HomeWidget.saveWidgetData<String>(
-          _timerStopKey,
-          l10n.widgetTimerStop,
-        ),
+            _timerPlayKey, l10n.widgetTimerPlay),
         HomeWidget.saveWidgetData<String>(
-          _timerSkipKey,
-          l10n.widgetTimerSkip,
-        ),
+            _timerPauseKey, l10n.widgetTimerPause),
+        HomeWidget.saveWidgetData<String>(
+            _timerContinueKey, l10n.widgetTimerContinue),
+        HomeWidget.saveWidgetData<String>(
+            _timerStopKey, l10n.widgetTimerStop),
+        HomeWidget.saveWidgetData<String>(
+            _timerStartBreakKey, l10n.widgetTimerStartBreak),
+        HomeWidget.saveWidgetData<String>(
+            _timerFinishBreakKey, l10n.widgetTimerFinishBreak),
+
+        HomeWidget.saveWidgetData<int>(_focusHoursKey, todayMinutes ~/ 60),
+        HomeWidget.saveWidgetData<int>(_focusMinutesKey, todayMinutes % 60),
+        HomeWidget.saveWidgetData<String>(
+            _focusLabelKey, l10n.widgetFocusTodayLabel),
+        HomeWidget.saveWidgetData<String>(_hourUnitKey, l10n.widgetHourUnit),
+        HomeWidget.saveWidgetData<String>(
+            _minuteUnitKey, l10n.widgetMinuteUnit),
+
+        HomeWidget.saveWidgetData<String>(
+            _focusItemsKey, jsonEncode(grouped.values.toList())),
+        HomeWidget.saveWidgetData<String>(_ganttKey, jsonEncode(gantt)),
+        HomeWidget.saveWidgetData<String>(
+            _todayDetailTitleKey, l10n.widgetTodayDetailLabel),
+        HomeWidget.saveWidgetData<String>(_noDataKey, l10n.widgetNoData),
+        HomeWidget.saveWidgetData<String>(
+            _noTaskKey, l10n.widgetNoTaskSpecified),
+
+        HomeWidget.saveWidgetData<String>(_weekJsonKey, jsonEncode(weekDays)),
+        HomeWidget.saveWidgetData<String>(
+            _weekTitleKey, l10n.widgetWeekLabel),
+        HomeWidget.saveWidgetData<String>(_monthJsonKey, jsonEncode(monthDays)),
+        HomeWidget.saveWidgetData<String>(
+            _monthLabelKey,
+            DateFormat.MMMM(locale.languageCode).format(now),
+          ),
       ]);
       await Future.wait(<Future<bool?>>[
-        HomeWidget.updateWidget(qualifiedAndroidName: _pomodoroProvider),
-        HomeWidget.updateWidget(qualifiedAndroidName: _todayProvider),
-        HomeWidget.updateWidget(qualifiedAndroidName: _nextReminderProvider),
-        HomeWidget.updateWidget(qualifiedAndroidName: _tasksProvider),
+        HomeWidget.updateWidget(qualifiedAndroidName: _taskProvider),
         HomeWidget.updateWidget(qualifiedAndroidName: _addTaskProvider),
         HomeWidget.updateWidget(qualifiedAndroidName: _timerProvider),
+        HomeWidget.updateWidget(qualifiedAndroidName: _focusTodayProvider),
+        HomeWidget.updateWidget(qualifiedAndroidName: _todayDetailProvider),
+        HomeWidget.updateWidget(qualifiedAndroidName: _weekProvider),
+        HomeWidget.updateWidget(qualifiedAndroidName: _monthProvider),
       ]);
     } catch (_) {
       // A widget may not be placed yet; the next push will update it.
     }
   }
 
-  String _weekdayLabel(AppLocalizations l10n, int isoDay) {
-    return switch (isoDay) {
-      1 => l10n.weekday1,
-      2 => l10n.weekday2,
-      3 => l10n.weekday3,
-      4 => l10n.weekday4,
-      5 => l10n.weekday5,
-      6 => l10n.weekday6,
-      _ => l10n.weekday7,
-    };
+  static int epochDay(DateTime day) =>
+      DateTime.utc(day.year, day.month, day.day)
+          .difference(DateTime.utc(1970))
+          .inDays;
+
+  static int _timerState(TimerSnapshot timer) {
+    if (timer.isBreakOffer) return 3;
+    if (timer.phase == SessionType.work) {
+      if (timer.isRunning) return 1;
+      if (timer.isPaused) return 2;
+      return 0;
+    }
+    if (timer.isRunning) return 4;
+    if (timer.isPaused) return 5;
+    return 0;
   }
 
   @override

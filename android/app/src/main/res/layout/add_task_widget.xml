@@ -1,29 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 3x1 shortcut strip: accent plus, placeholder and a direction arrow. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/add_task_widget_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:layoutDirection="locale"
-    android:background="@drawable/widget_glass_card"
+    android:layout_height="52dp"
+    android:background="@drawable/widget_card_solid"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="14dp"
-    android:paddingEnd="14dp">
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:layoutDirection="locale">
 
     <ImageView
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        android:background="@drawable/widget_control_accent"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
         android:contentDescription="@null"
         android:importantForAccessibility="no"
-        android:src="@drawable/ic_widget_add" />
+        android:src="@drawable/ic_widget_add_accent" />
 
     <TextView
         android:id="@+id/add_task_widget_hint"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
         android:layout_weight="1"
         android:ellipsize="end"
         android:fontFamily="@font/ibm_plex_sans_arabic_medium"
@@ -31,11 +30,11 @@
         android:maxLines="1"
         android:text="@string/widget_add_task_hint"
         android:textColor="#FFA29C93"
-        android:textSize="13sp" />
+        android:textSize="16sp" />
 
     <ImageView
-        android:layout_width="20dp"
-        android:layout_height="20dp"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
         android:contentDescription="@null"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_widget_arrow" />

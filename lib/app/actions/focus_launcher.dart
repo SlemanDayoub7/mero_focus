@@ -261,3 +261,95 @@ Future<void> skipBreakFromWidget(
   if (!context.mounted) return;
   showTimer(ref, Navigator.of(context));
 }
+
+/// Starts a fresh focus phase from the widget.
+Future<void> startTimerFromWidget(
+  BuildContext context,
+  WidgetRef ref,
+) async {
+  if (!context.mounted) return;
+  await _withLoading(context, () => _beginFocus(ref));
+  if (!context.mounted) return;
+  showTimer(ref, Navigator.of(context));
+}
+
+/// Pauses the running phase from the widget.
+Future<void> pauseTimerFromWidget(
+  BuildContext context,
+  WidgetRef ref,
+) async {
+  if (!context.mounted) return;
+  await _withLoading(context, () async {
+    await ref.read(plannerPreferencesProvider.future);
+    ref.read(pomodoroTimerProvider.notifier).pause();
+  });
+  if (!context.mounted) return;
+  showTimer(ref, Navigator.of(context));
+}
+
+/// Resumes a paused phase from the widget.
+Future<void> continueTimerFromWidget(
+  BuildContext context,
+  WidgetRef ref,
+) async {
+  if (!context.mounted) return;
+  await _withLoading(context, () async {
+    await ref.read(plannerPreferencesProvider.future);
+    final controller = ref.read(pomodoroTimerProvider.notifier);
+    if (ref.read(pomodoroTimerProvider).isPaused) controller.start();
+  });
+  if (!context.mounted) return;
+  showTimer(ref, Navigator.of(context));
+}
+
+/// Starts the offered break from the widget.
+Future<void> startBreakFromWidget(
+  BuildContext context,
+  WidgetRef ref,
+) async {
+  if (!context.mounted) return;
+  await _withLoading(context, () async {
+    await ref.read(plannerPreferencesProvider.future);
+    final controller = ref.read(pomodoroTimerProvider.notifier);
+    final snapshot = ref.read(pomodoroTimerProvider);
+    if (snapshot.isBreakOffer) {
+      controller.startBreak();
+    } else {
+      controller.skipBreak();
+      controller.refreshDuration();
+      controller.start();
+    }
+  });
+  if (!context.mounted) return;
+  showTimer(ref, Navigator.of(context));
+}
+
+/// Finishes the running break from the widget.
+Future<void> completeBreakFromWidget(
+  BuildContext context,
+  WidgetRef ref,
+) async {
+  if (!context.mounted) return;
+  await _withLoading(context, () async {
+    await ref.read(plannerPreferencesProvider.future);
+    final controller = ref.read(pomodoroTimerProvider.notifier);
+    final snapshot = ref.read(pomodoroTimerProvider);
+    if (snapshot.isBreakOffer) {
+      controller.startBreak();
+    }
+    controller.skipBreak();
+    controller.refreshDuration();
+  });
+  if (!context.mounted) return;
+  showTimer(ref, Navigator.of(context));
+}
+
+/// Opens the task list from a widget row.
+Future<void> openTaskFromWidget(
+  BuildContext context,
+  WidgetRef ref,
+  int taskId,
+) async {
+  if (!context.mounted) return;
+  showHomeTab(ref, Navigator.of(context), HomeTab.tasks);
+}

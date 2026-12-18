@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_item_base_view"
+    android:layout_width="match_parent"
+    android:layout_height="52dp"
+    android:background="@null"
+    android:layoutDirection="locale">
+
+    <ImageView
+        android:id="@+id/color_view"
+        android:layout_width="4dp"
+        android:layout_height="12dp"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="16dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:id="@+id/task_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp"
+        android:layout_toEndOf="@+id/color_view"
+        android:ellipsize="end"
+        android:fontFamily="@font/ibm_plex_sans_arabic_medium"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="@string/widget_no_task_specified"
+        android:textColor="#FFF3F0EA"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/focus_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/task_title"
+        android:layout_marginStart="8dp"
+        android:layout_toEndOf="@+id/color_view"
+        android:fontFamily="@font/ibm_plex_sans_arabic_medium"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="0m"
+        android:textColor="#FFA29C93"
+        android:textSize="12sp" />
+</RelativeLayout>

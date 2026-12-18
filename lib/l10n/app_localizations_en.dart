@@ -1118,6 +1118,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetTimerIdle => 'Start a session';
 
   @override
+  String get widgetTimerContinue => 'Continue';
+
+  @override
+  String get widgetTimerStartBreak => 'Start break';
+
+  @override
+  String get widgetTimerFinishBreak => 'Finish break';
+
+  @override
+  String get widgetListSelectorTitle => 'Choose list';
+
+  @override
+  String get widgetCancel => 'Cancel';
+
+  @override
+  String get widgetListToday => 'Today';
+
+  @override
+  String get widgetListTomorrow => 'Tomorrow';
+
+  @override
+  String get widgetListUpcoming => 'Upcoming';
+
+  @override
+  String get widgetListSomeday => 'Someday';
+
+  @override
+  String get widgetListOverdue => 'Overdue';
+
+  @override
+  String get widgetListThisWeek => 'This week';
+
+  @override
+  String get widgetListLast7Days => 'Last 7 days';
+
+  @override
+  String get widgetListAll => 'All tasks';
+
+  @override
+  String get widgetListHigh => 'High priority';
+
+  @override
+  String get widgetListMedium => 'Medium priority';
+
+  @override
+  String get widgetListLow => 'Low priority';
+
+  @override
+  String get widgetFocusTodayLabel => 'Focus time today';
+
+  @override
+  String get widgetTodayDetailLabel => 'Today';
+
+  @override
+  String get widgetWeekLabel => 'This week';
+
+  @override
+  String get widgetMonthLabel => 'This month';
+
+  @override
+  String get widgetNoData => 'No data available';
+
+  @override
+  String get widgetNoTaskSpecified => 'No task specified';
+
+  @override
+  String get widgetHourUnit => 'h';
+
+  @override
+  String get widgetMinuteUnit => 'm';
+
+  @override
   String get reportsCalendar => 'Calendar';
 
   @override

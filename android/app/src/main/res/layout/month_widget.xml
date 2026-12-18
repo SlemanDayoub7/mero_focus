@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/month_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_card_solid"
+    android:layoutDirection="locale">
+
+    <RelativeLayout
+        android:id="@+id/month_nav"
+        android:layout_width="match_parent"
+        android:layout_height="34dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="16dp">
+
+        <TextView
+            android:id="@+id/month_info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="16dp"
+            android:text="@string/widget_month_label"
+            android:textColor="#FFA29C93"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/month_focus_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="16dp"
+            android:fontFamily="@font/ibm_plex_sans_arabic_medium"
+            android:includeFontPadding="false"
+            android:text="0m"
+            android:textColor="#FFFF9E8D"
+            android:textSize="24sp" />
+    </RelativeLayout>
+
+    <ImageView
+        android:id="@+id/month_chart"
+        android:layout_width="300dp"
+        android:layout_height="130dp"
+        android:layout_below="@+id/month_nav"
+        android:layout_centerHorizontal="true"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no" />
+</RelativeLayout>

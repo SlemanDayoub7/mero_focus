@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/focus_today_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_card_solid"
+    android:layoutDirection="locale">
+
+    <ImageView
+        android:id="@+id/focus_today_icon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_alignParentStart="true"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_widget_focus_ring" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentStart="true"
+        android:layout_marginBottom="12dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/focus_today_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/ibm_plex_sans_arabic_medium"
+            android:includeFontPadding="false"
+            android:maxLines="2"
+            android:text="@string/widget_focus_today_label"
+            android:textColor="#FFF3F0EA"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="4dp">
+
+            <TextView
+                android:id="@+id/focus_today_hours"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/ibm_plex_sans_arabic_medium"
+                android:includeFontPadding="false"
+                android:text="0"
+                android:textColor="#FFFF9E8D"
+                android:textSize="36sp" />
+
+            <TextView
+                android:id="@+id/focus_today_hours_unit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:layout_gravity="bottom"
+                android:text="@string/widget_hour_unit"
+                android:textColor="#FFA29C93"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/focus_today_minutes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:fontFamily="@font/ibm_plex_sans_arabic_medium"
+                android:includeFontPadding="false"
+                android:text="0"
+                android:textColor="#FFFF9E8D"
+                android:textSize="36sp" />
+
+            <TextView
+                android:id="@+id/focus_today_minutes_unit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:layout_gravity="bottom"
+                android:text="@string/widget_minute_unit"
+                android:textColor="#FFA29C93"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

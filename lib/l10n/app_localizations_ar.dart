@@ -1131,6 +1131,78 @@ class AppLocalizationsAr extends AppLocalizations {
   String get widgetTimerIdle => 'ابدأ جلسة';
 
   @override
+  String get widgetTimerContinue => 'متابعة';
+
+  @override
+  String get widgetTimerStartBreak => 'بدء الاستراحة';
+
+  @override
+  String get widgetTimerFinishBreak => 'إنهاء الاستراحة';
+
+  @override
+  String get widgetListSelectorTitle => 'اختر القائمة';
+
+  @override
+  String get widgetCancel => 'إلغاء';
+
+  @override
+  String get widgetListToday => 'اليوم';
+
+  @override
+  String get widgetListTomorrow => 'الغد';
+
+  @override
+  String get widgetListUpcoming => 'القادمة';
+
+  @override
+  String get widgetListSomeday => 'يوم ما';
+
+  @override
+  String get widgetListOverdue => 'المتأخرة';
+
+  @override
+  String get widgetListThisWeek => 'هذا الأسبوع';
+
+  @override
+  String get widgetListLast7Days => 'آخر ٧ أيام';
+
+  @override
+  String get widgetListAll => 'كل المهام';
+
+  @override
+  String get widgetListHigh => 'أولوية عالية';
+
+  @override
+  String get widgetListMedium => 'أولوية متوسطة';
+
+  @override
+  String get widgetListLow => 'أولوية منخفضة';
+
+  @override
+  String get widgetFocusTodayLabel => 'وقت التركيز اليوم';
+
+  @override
+  String get widgetTodayDetailLabel => 'اليوم';
+
+  @override
+  String get widgetWeekLabel => 'هذا الأسبوع';
+
+  @override
+  String get widgetMonthLabel => 'هذا الشهر';
+
+  @override
+  String get widgetNoData => 'لا توجد بيانات';
+
+  @override
+  String get widgetNoTaskSpecified => 'بدون مهمة';
+
+  @override
+  String get widgetHourUnit => 'س';
+
+  @override
+  String get widgetMinuteUnit => 'د';
+
+  @override
   String get reportsCalendar => 'التقويم';
 
   @override

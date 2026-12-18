@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_item_base_view"
+    android:layout_width="match_parent"
+    android:layout_height="50dp"
+    android:layoutDirection="locale">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/widget_task_row" />
+
+    <LinearLayout
+        android:id="@+id/content_base_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignStart="@+id/widget_task_name"
+        android:layout_alignEnd="@+id/widget_task_name"
+        android:orientation="horizontal" />
+
+    <ImageButton
+        android:id="@+id/complete_btn"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="8dp"
+        android:background="@null"
+        android:contentDescription="@string/widget_tasks_done_a11y"
+        android:src="@drawable/ic_widget_check_medium" />
+
+    <ImageButton
+        android:id="@+id/play_btn"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:layout_marginEnd="8dp"
+        android:background="@null"
+        android:contentDescription="@string/widget_tasks_focus_a11y"
+        android:src="@drawable/ic_widget_row_play" />
+
+    <TextView
+        android:id="@+id/widget_task_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_toStartOf="@+id/play_btn"
+        android:layout_toEndOf="@+id/complete_btn"
+        android:ellipsize="end"
+        android:fontFamily="@font/ibm_plex_sans_arabic_medium"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="@string/widget_tasks_row_title_fallback"
+        android:textColor="#FFF3F0EA"
+        android:textSize="13sp" />
+</RelativeLayout>

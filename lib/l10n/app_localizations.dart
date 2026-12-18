@@ -2108,6 +2108,150 @@ abstract class AppLocalizations {
   /// **'Start a session'**
   String get widgetTimerIdle;
 
+  /// No description provided for @widgetTimerContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get widgetTimerContinue;
+
+  /// No description provided for @widgetTimerStartBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Start break'**
+  String get widgetTimerStartBreak;
+
+  /// No description provided for @widgetTimerFinishBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish break'**
+  String get widgetTimerFinishBreak;
+
+  /// No description provided for @widgetListSelectorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose list'**
+  String get widgetListSelectorTitle;
+
+  /// No description provided for @widgetCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get widgetCancel;
+
+  /// No description provided for @widgetListToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get widgetListToday;
+
+  /// No description provided for @widgetListTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get widgetListTomorrow;
+
+  /// No description provided for @widgetListUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get widgetListUpcoming;
+
+  /// No description provided for @widgetListSomeday.
+  ///
+  /// In en, this message translates to:
+  /// **'Someday'**
+  String get widgetListSomeday;
+
+  /// No description provided for @widgetListOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get widgetListOverdue;
+
+  /// No description provided for @widgetListThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get widgetListThisWeek;
+
+  /// No description provided for @widgetListLast7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get widgetListLast7Days;
+
+  /// No description provided for @widgetListAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All tasks'**
+  String get widgetListAll;
+
+  /// No description provided for @widgetListHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High priority'**
+  String get widgetListHigh;
+
+  /// No description provided for @widgetListMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium priority'**
+  String get widgetListMedium;
+
+  /// No description provided for @widgetListLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low priority'**
+  String get widgetListLow;
+
+  /// No description provided for @widgetFocusTodayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time today'**
+  String get widgetFocusTodayLabel;
+
+  /// No description provided for @widgetTodayDetailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get widgetTodayDetailLabel;
+
+  /// No description provided for @widgetWeekLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get widgetWeekLabel;
+
+  /// No description provided for @widgetMonthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get widgetMonthLabel;
+
+  /// No description provided for @widgetNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data available'**
+  String get widgetNoData;
+
+  /// No description provided for @widgetNoTaskSpecified.
+  ///
+  /// In en, this message translates to:
+  /// **'No task specified'**
+  String get widgetNoTaskSpecified;
+
+  /// No description provided for @widgetHourUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'h'**
+  String get widgetHourUnit;
+
+  /// No description provided for @widgetMinuteUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'m'**
+  String get widgetMinuteUnit;
+
   /// No description provided for @reportsCalendar.
   ///
   /// In en, this message translates to:

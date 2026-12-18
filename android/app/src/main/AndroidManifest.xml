@@ -94,47 +94,10 @@
             android:exported="false"
             android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver" />
 
-        <!-- Home-screen widgets: focus streaks, today's goal progress, the next
-             reminder, today's task list, a quick-add strip and the timer. They
-             all share the Flutter bridge that pushes fresh values. -->
+        <!-- Home-screen widgets. The Flutter bridge pushes their values; the
+             native receivers only render them. -->
         <receiver
-            android:name="com.sleman.miro_focus.widgets.PomodoroWidgetProvider"
-            android:exported="true"
-            android:label="@string/widget_pomodoro_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/pomodoro_widget_info" />
-        </receiver>
-
-        <receiver
-            android:name="com.sleman.miro_focus.widgets.TodayProgressWidgetProvider"
-            android:exported="true"
-            android:label="@string/widget_today_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/today_progress_widget_info" />
-        </receiver>
-
-        <receiver
-            android:name="com.sleman.miro_focus.widgets.NextReminderWidgetProvider"
-            android:exported="true"
-            android:label="@string/widget_next_reminder_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/next_reminder_widget_info" />
-        </receiver>
-
-        <receiver
-            android:name="com.sleman.miro_focus.widgets.TodayTasksWidgetProvider"
+            android:name="com.sleman.miro_focus.widgets.TaskWidgetProvider"
             android:exported="true"
             android:label="@string/widget_tasks_label">
             <intent-filter>
@@ -142,7 +105,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/today_tasks_widget_info" />
+                android:resource="@xml/task_widget_info" />
         </receiver>
 
         <receiver
@@ -158,7 +121,7 @@
         </receiver>
 
         <receiver
-            android:name="com.sleman.miro_focus.widgets.WidgetTimerProvider"
+            android:name="com.sleman.miro_focus.widgets.TimerWidgetProvider"
             android:exported="true"
             android:label="@string/widget_timer_label">
             <intent-filter>
@@ -166,13 +129,72 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_timer_info" />
+                android:resource="@xml/timer_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.sleman.miro_focus.widgets.FocusTimeTodayWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_focus_today_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/focus_time_today_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.sleman.miro_focus.widgets.TodayDetailWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_today_detail_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/today_detail_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.sleman.miro_focus.widgets.WeekWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_week_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/week_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name="com.sleman.miro_focus.widgets.MonthWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_month_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/month_widget_info" />
         </receiver>
 
         <service
-            android:name="com.sleman.miro_focus.widgets.TodayTasksWidgetService"
+            android:name="com.sleman.miro_focus.widgets.TaskWidgetService"
             android:exported="false"
             android:permission="android.permission.BIND_REMOTEVIEWS" />
+
+        <service
+            android:name="com.sleman.miro_focus.widgets.TodayDetailGridService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+
+        <activity
+            android:name="com.sleman.miro_focus.widgets.WidgetListSelectorActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
