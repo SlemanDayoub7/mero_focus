@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3x1 timer tile: live time, the active task and three direct controls. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_timer_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="locale"
+    android:background="@drawable/widget_glass_card">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widget_timer_task"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/ibm_plex_sans_arabic_medium"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="@string/widget_timer_idle"
+                android:textColor="#FFA29C93"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/widget_timer_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/ibm_plex_sans_arabic_medium"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="25:00"
+                android:textColor="#FFFF9E8D"
+                android:textSize="32sp" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/widget_timer_toggle"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/widget_control_accent"
+            android:contentDescription="@string/widget_timer_toggle_a11y"
+            android:src="@drawable/ic_widget_play_ink" />
+
+        <ImageView
+            android:id="@+id/widget_timer_stop"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/widget_control_plain"
+            android:contentDescription="@string/widget_timer_stop_a11y"
+            android:src="@drawable/ic_widget_stop" />
+
+        <ImageView
+            android:id="@+id/widget_timer_skip"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/widget_control_plain"
+            android:contentDescription="@string/widget_timer_skip_a11y"
+            android:src="@drawable/ic_widget_skip" />
+    </LinearLayout>
+</FrameLayout>

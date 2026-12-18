@@ -4,6 +4,7 @@ import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
+import android.os.Build
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -64,6 +65,9 @@ abstract class QuickLaunchWidgetProvider : AppWidgetProvider() {
     /** Hook for the live text and progress of a concrete widget. */
     protected open fun RemoteViews.applyContent(context: Context, appWidgetId: Int) = Unit
 
+    /** Hook for widgets that add an adapter, extra click targets or empty views. */
+    protected open fun RemoteViews.applyExtra(context: Context, appWidgetId: Int) = Unit
+
     /** Sets [text] on [view] when the id exists in the current layout. */
     protected fun RemoteViews.setText(context: Context, view: String, text: String) {
         val id = viewId(context, view)
@@ -89,7 +93,7 @@ abstract class QuickLaunchWidgetProvider : AppWidgetProvider() {
         return if (id == 0) name else context.getString(id)
     }
 
-    private fun updateWidget(
+    protected fun updateWidget(
         context: Context,
         appWidgetManager: AppWidgetManager,
         appWidgetId: Int,
@@ -102,6 +106,7 @@ abstract class QuickLaunchWidgetProvider : AppWidgetProvider() {
 
         val views = RemoteViews(context.packageName, layoutId)
         views.applyContent(context, appWidgetId)
+        views.applyExtra(context, appWidgetId)
         // The widget follows the in-app language, not the launcher locale.
         val rtlFallback = if (
             context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
@@ -126,7 +131,11 @@ abstract class QuickLaunchWidgetProvider : AppWidgetProvider() {
         appWidgetManager.updateAppWidget(appWidgetId, views)
     }
 
-    private fun pendingIntent(context: Context, requestCode: Int, uri: String): PendingIntent {
+    protected fun pendingIntent(
+        context: Context,
+        requestCode: Int,
+        uri: String,
+    ): PendingIntent {
         val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)
             ?: return PendingIntent.getActivity(
                 context,
@@ -142,6 +151,28 @@ abstract class QuickLaunchWidgetProvider : AppWidgetProvider() {
             requestCode,
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
+    /** Mutable template for a collection row: each row fills in its own URI. */
+    protected fun collectionTemplatePendingIntent(
+        context: Context,
+        requestCode: Int,
+    ): PendingIntent {
+        val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)
+            ?: Intent()
+        intent.action = "es.antonborri.home_widget.action.LAUNCH"
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val mutable = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            PendingIntent.FLAG_MUTABLE
+        } else {
+            0
+        }
+        return PendingIntent.getActivity(
+            context,
+            requestCode,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or mutable
         )
     }
 

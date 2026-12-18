@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A single row of the scrollable task list. Each view carries information or
+     an action: priority check, title, session dots/count and a focus button. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/today_tasks_row_root"
+    android:layout_width="match_parent"
+    android:layout_height="52dp"
+    android:layoutDirection="locale"
+    android:background="@drawable/widget_task_row"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp">
+
+    <ImageView
+        android:id="@+id/today_tasks_row_check"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="@string/widget_tasks_done_a11y"
+        android:src="@drawable/ic_widget_check_medium" />
+
+    <TextView
+        android:id="@+id/today_tasks_row_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:fontFamily="@font/ibm_plex_sans_arabic_medium"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="@string/widget_tasks_row_title_fallback"
+        android:textColor="#FFF3F0EA"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:id="@+id/today_tasks_row_dots"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/today_tasks_row_dot_1"
+            android:layout_width="9dp"
+            android:layout_height="9dp"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:src="@drawable/widget_dot_todo" />
+
+        <ImageView
+            android:id="@+id/today_tasks_row_dot_2"
+            android:layout_width="9dp"
+            android:layout_height="9dp"
+            android:layout_marginStart="3dp"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:src="@drawable/widget_dot_todo" />
+
+        <ImageView
+            android:id="@+id/today_tasks_row_dot_3"
+            android:layout_width="9dp"
+            android:layout_height="9dp"
+            android:layout_marginStart="3dp"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:src="@drawable/widget_dot_todo" />
+
+        <ImageView
+            android:id="@+id/today_tasks_row_dot_4"
+            android:layout_width="9dp"
+            android:layout_height="9dp"
+            android:layout_marginStart="3dp"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:src="@drawable/widget_dot_todo" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/today_tasks_row_count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:fontFamily="@font/ibm_plex_sans_arabic_medium"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="@string/widget_tasks_row_count_fallback"
+        android:textColor="#FFA29C93"
+        android:textSize="10sp" />
+
+    <ImageView
+        android:id="@+id/today_tasks_row_play"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="6dp"
+        android:contentDescription="@string/widget_tasks_focus_a11y"
+        android:src="@drawable/ic_widget_row_play" />
+</LinearLayout>

@@ -67,6 +67,10 @@ class _TasksPageState extends ConsumerState<TasksPage> {
     final l10n = context.l10n;
     final sort = ref.watch(taskSortProvider);
 
+    ref.listen(taskAddFocusRequestProvider, (previous, next) {
+      if (previous != null && next != previous) _focusAddField();
+    });
+
     return AppScaffold(
       appBar: AppAppBar(
         title: l10n.tasks,

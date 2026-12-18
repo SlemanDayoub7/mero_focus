@@ -5,11 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/focus/domain/entities/session_type.dart';
 import '../../features/focus/domain/entities/subject.dart';
+import '../../features/focus/domain/entities/task.dart';
 import '../../features/focus/presentation/providers/focus_providers.dart';
 import '../../features/focus/presentation/providers/study_context_providers.dart';
 import '../../features/focus/presentation/providers/subtasks_provider.dart';
 import '../../features/home/presentation/controllers/home_tab_provider.dart';
 import '../../features/planner/presentation/controllers/planner_actions.dart';
+import '../../features/planner/presentation/controllers/planner_providers.dart';
 import '../../features/timer/domain/entities/timer_snapshot.dart';
 import '../../features/timer/presentation/controllers/pomodoro_timer_controller.dart';
 
@@ -162,6 +164,99 @@ Future<void> startFocusFromReminder(
         await _beginFocus(ref);
       }
     }
+  });
+  if (!context.mounted) return;
+  showTimer(ref, Navigator.of(context));
+}
+
+/// Widget entry point for the quick-add strip: shows the Tasks page and asks
+/// its add field to take focus once the page is mounted.
+Future<void> addTaskFromWidget(
+  BuildContext context,
+  WidgetRef ref,
+) async {
+  if (!context.mounted) return;
+  showHomeTab(ref, Navigator.of(context), HomeTab.tasks);
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (context.mounted) {
+      ref.read(taskAddFocusRequestProvider.notifier).request();
+    }
+  });
+}
+
+/// Completes a task straight from a widget row, then shows the updated list.
+Future<void> completeTaskFromWidget(
+  BuildContext context,
+  WidgetRef ref,
+  int taskId,
+) async {
+  if (!context.mounted) return;
+  await _withLoading(context, () async {
+    final List<Task> tasks =
+        ref.read(tasksProvider).value ?? await ref.read(tasksProvider.future);
+    for (final task in tasks) {
+      if (task.id == taskId) {
+        await ref.read(plannerActionsProvider).setTaskDone(task, done: true);
+        return;
+      }
+    }
+  });
+  if (!context.mounted) return;
+  showHomeTab(ref, Navigator.of(context), HomeTab.tasks);
+}
+
+/// Toggles the current timer from the widget: pause while running, resume when
+/// paused, otherwise start a fresh focus phase.
+Future<void> toggleTimerFromWidget(
+  BuildContext context,
+  WidgetRef ref,
+) async {
+  if (!context.mounted) return;
+  await _withLoading(context, () async {
+    await ref.read(plannerPreferencesProvider.future);
+    final controller = ref.read(pomodoroTimerProvider.notifier);
+    final snapshot = ref.read(pomodoroTimerProvider);
+    if (snapshot.isRunning) {
+      controller.pause();
+    } else if (snapshot.isPaused) {
+      controller.start();
+    } else if (snapshot.isBreakOffer) {
+      controller.skipBreak();
+      controller.refreshDuration();
+      controller.start();
+    } else {
+      await _beginFocus(ref);
+    }
+  });
+  if (!context.mounted) return;
+  showTimer(ref, Navigator.of(context));
+}
+
+/// Stops the current phase from the widget and returns to the timer tab.
+Future<void> stopTimerFromWidget(
+  BuildContext context,
+  WidgetRef ref,
+) async {
+  if (!context.mounted) return;
+  await _withLoading(context, () async {
+    await ref.read(plannerPreferencesProvider.future);
+    ref.read(pomodoroTimerProvider.notifier).stop();
+  });
+  if (!context.mounted) return;
+  showTimer(ref, Navigator.of(context));
+}
+
+/// Skips the break offer from the widget and returns to the timer tab.
+Future<void> skipBreakFromWidget(
+  BuildContext context,
+  WidgetRef ref,
+) async {
+  if (!context.mounted) return;
+  await _withLoading(context, () async {
+    await ref.read(plannerPreferencesProvider.future);
+    final controller = ref.read(pomodoroTimerProvider.notifier);
+    controller.skipBreak();
+    controller.refreshDuration();
   });
   if (!context.mounted) return;
   showTimer(ref, Navigator.of(context));

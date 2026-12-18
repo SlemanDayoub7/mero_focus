@@ -1089,6 +1089,48 @@ class AppLocalizationsAr extends AppLocalizations {
   String get widgetNextReminderEmptyHint => 'اضغط لإضافة تذكير';
 
   @override
+  String get widgetTasksLabel => 'مهام اليوم';
+
+  @override
+  String widgetTasksRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'متبقٍ $count مهمة',
+      many: 'متبقٍ $count مهمة',
+      few: 'متبقٍ $count مهام',
+      two: 'مهمتان',
+      one: 'مهمة واحدة',
+      zero: 'لا مهام',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get widgetTasksEmpty => 'لا توجد مهام اليوم';
+
+  @override
+  String get widgetTasksEmptyHint => 'أضف أول مهمة من الزر +';
+
+  @override
+  String get widgetAddTaskHint => 'أضف مهمة جديدة…';
+
+  @override
+  String get widgetTimerPlay => 'تشغيل';
+
+  @override
+  String get widgetTimerPause => 'إيقاف مؤقت';
+
+  @override
+  String get widgetTimerStop => 'إيقاف';
+
+  @override
+  String get widgetTimerSkip => 'تخطي';
+
+  @override
+  String get widgetTimerIdle => 'ابدأ جلسة';
+
+  @override
   String get reportsCalendar => 'التقويم';
 
   @override

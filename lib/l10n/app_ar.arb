@@ -810,6 +810,32 @@
   "@widgetNextReminderEmpty": {},
   "widgetNextReminderEmptyHint": "اضغط لإضافة تذكير",
   "@widgetNextReminderEmptyHint": {},
+  "widgetTasksLabel": "مهام اليوم",
+  "@widgetTasksLabel": {},
+  "widgetTasksRemaining": "{count, plural, =0{لا مهام} =1{مهمة واحدة} =2{مهمتان} few{متبقٍ {count} مهام} many{متبقٍ {count} مهمة} other{متبقٍ {count} مهمة}}",
+  "@widgetTasksRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetTasksEmpty": "لا توجد مهام اليوم",
+  "@widgetTasksEmpty": {},
+  "widgetTasksEmptyHint": "أضف أول مهمة من الزر +",
+  "@widgetTasksEmptyHint": {},
+  "widgetAddTaskHint": "أضف مهمة جديدة…",
+  "@widgetAddTaskHint": {},
+  "widgetTimerPlay": "تشغيل",
+  "@widgetTimerPlay": {},
+  "widgetTimerPause": "إيقاف مؤقت",
+  "@widgetTimerPause": {},
+  "widgetTimerStop": "إيقاف",
+  "@widgetTimerStop": {},
+  "widgetTimerSkip": "تخطي",
+  "@widgetTimerSkip": {},
+  "widgetTimerIdle": "ابدأ جلسة",
+  "@widgetTimerIdle": {},
   "reportsCalendar": "التقويم",
   "reportsMonth": "شهر",
   "reportsYear": "سنة",

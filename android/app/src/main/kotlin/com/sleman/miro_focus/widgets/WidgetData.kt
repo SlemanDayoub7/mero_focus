@@ -43,6 +43,20 @@ object WidgetData {
     const val NEXT_EMPTY_TITLE = "next_reminder_empty_title"
     const val NEXT_EMPTY_HINT = "next_reminder_empty_hint"
 
+    const val TASKS_JSON = "widget_tasks_json"
+    const val TASKS_TITLE_LABEL = "widget_tasks_title"
+    const val TASKS_REMAINING_LABEL = "widget_tasks_remaining"
+    const val TASKS_EMPTY_TITLE = "widget_tasks_empty_title"
+    const val TASKS_EMPTY_HINT = "widget_tasks_empty_hint"
+    const val ADD_TASK_HINT = "widget_add_task_hint"
+
+    const val TIMER_TIME = "widget_timer_time"
+    const val TIMER_RUNNING = "widget_timer_running"
+    const val TIMER_TASK_LABEL = "widget_timer_task"
+    const val TIMER_ACTION_LABEL = "widget_timer_action_label"
+    const val TIMER_STOP_LABEL = "widget_timer_stop_label"
+    const val TIMER_SKIP_LABEL = "widget_timer_skip_label"
+
     fun string(context: Context, key: String, fallback: String): String =
         context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
             .getString(key, fallback) ?: fallback

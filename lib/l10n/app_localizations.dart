@@ -2048,6 +2048,66 @@ abstract class AppLocalizations {
   /// **'Tap to add a reminder'**
   String get widgetNextReminderEmptyHint;
 
+  /// No description provided for @widgetTasksLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s tasks'**
+  String get widgetTasksLabel;
+
+  /// No description provided for @widgetTasksRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No tasks} =1{1 task left} other{{count} tasks left}}'**
+  String widgetTasksRemaining(int count);
+
+  /// No description provided for @widgetTasksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks for today'**
+  String get widgetTasksEmpty;
+
+  /// No description provided for @widgetTasksEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first task with +'**
+  String get widgetTasksEmptyHint;
+
+  /// No description provided for @widgetAddTaskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a new task…'**
+  String get widgetAddTaskHint;
+
+  /// No description provided for @widgetTimerPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get widgetTimerPlay;
+
+  /// No description provided for @widgetTimerPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get widgetTimerPause;
+
+  /// No description provided for @widgetTimerStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get widgetTimerStop;
+
+  /// No description provided for @widgetTimerSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get widgetTimerSkip;
+
+  /// No description provided for @widgetTimerIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a session'**
+  String get widgetTimerIdle;
+
   /// No description provided for @reportsCalendar.
   ///
   /// In en, this message translates to:

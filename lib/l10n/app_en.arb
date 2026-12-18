@@ -821,6 +821,32 @@
   "@widgetNextReminderEmpty": {},
   "widgetNextReminderEmptyHint": "Tap to add a reminder",
   "@widgetNextReminderEmptyHint": {},
+  "widgetTasksLabel": "Today's tasks",
+  "@widgetTasksLabel": {},
+  "widgetTasksRemaining": "{count, plural, =0{No tasks} =1{1 task left} other{{count} tasks left}}",
+  "@widgetTasksRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetTasksEmpty": "No tasks for today",
+  "@widgetTasksEmpty": {},
+  "widgetTasksEmptyHint": "Add your first task with +",
+  "@widgetTasksEmptyHint": {},
+  "widgetAddTaskHint": "Add a new task…",
+  "@widgetAddTaskHint": {},
+  "widgetTimerPlay": "Play",
+  "@widgetTimerPlay": {},
+  "widgetTimerPause": "Pause",
+  "@widgetTimerPause": {},
+  "widgetTimerStop": "Stop",
+  "@widgetTimerStop": {},
+  "widgetTimerSkip": "Skip",
+  "@widgetTimerSkip": {},
+  "widgetTimerIdle": "Start a session",
+  "@widgetTimerIdle": {},
   "reportsCalendar": "Calendar",
   "reportsMonth": "Month",
   "reportsYear": "Year",

@@ -24,4 +24,29 @@
     <string name="widget_next_reminder_empty_hint">Tap to add a reminder</string>
     <string name="widget_next_reminder_description">Your upcoming reminder at a glance</string>
     <string name="widget_next_reminder_a11y">Next reminder. Tap to open reminders.</string>
+
+    <string name="widget_tasks_label">Today\'s tasks</string>
+    <string name="widget_tasks_remaining">0 tasks</string>
+    <string name="widget_tasks_empty">No tasks for today</string>
+    <string name="widget_tasks_empty_hint">Add your first task with +</string>
+    <string name="widget_tasks_description">Today\'s tasks with one-tap done and focus</string>
+    <string name="widget_tasks_a11y">Today\'s tasks. Tap a row to open it, the check to finish it, or play to focus on it.</string>
+    <string name="widget_tasks_add_a11y">Add a task</string>
+    <string name="widget_tasks_done_a11y">Finish task</string>
+    <string name="widget_tasks_focus_a11y">Focus on task</string>
+    <string name="widget_tasks_row_title_fallback">Task</string>
+    <string name="widget_tasks_row_count_fallback">0/0</string>
+
+    <string name="widget_add_task_label">Add task</string>
+    <string name="widget_add_task_hint">Add a new task…</string>
+    <string name="widget_add_task_description">Open the task field in one tap</string>
+    <string name="widget_add_task_a11y">Add a task. Opens the task field.</string>
+
+    <string name="widget_timer_label">Focus timer</string>
+    <string name="widget_timer_idle">Start a session</string>
+    <string name="widget_timer_description">Current session with play, stop and skip</string>
+    <string name="widget_timer_a11y">Focus timer. Tap the card for details, or use play, stop and skip.</string>
+    <string name="widget_timer_toggle_a11y">Play or pause</string>
+    <string name="widget_timer_stop_a11y">Stop</string>
+    <string name="widget_timer_skip_a11y">Skip</string>
 </resources>

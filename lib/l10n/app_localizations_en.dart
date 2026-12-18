@@ -1079,6 +1079,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetNextReminderEmptyHint => 'Tap to add a reminder';
 
   @override
+  String get widgetTasksLabel => 'Today\'s tasks';
+
+  @override
+  String widgetTasksRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks left',
+      one: '1 task left',
+      zero: 'No tasks',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get widgetTasksEmpty => 'No tasks for today';
+
+  @override
+  String get widgetTasksEmptyHint => 'Add your first task with +';
+
+  @override
+  String get widgetAddTaskHint => 'Add a new task…';
+
+  @override
+  String get widgetTimerPlay => 'Play';
+
+  @override
+  String get widgetTimerPause => 'Pause';
+
+  @override
+  String get widgetTimerStop => 'Stop';
+
+  @override
+  String get widgetTimerSkip => 'Skip';
+
+  @override
+  String get widgetTimerIdle => 'Start a session';
+
+  @override
   String get reportsCalendar => 'Calendar';
 
   @override
