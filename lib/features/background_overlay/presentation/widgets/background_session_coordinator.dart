@@ -9,6 +9,7 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../focus/domain/entities/planner_preferences.dart';
 import '../../../focus/domain/entities/session_type.dart';
 import '../../../focus/presentation/providers/focus_providers.dart';
+import '../../../focus/presentation/providers/study_context_providers.dart';
 import '../../../timer/domain/entities/timer_config.dart';
 import '../../../timer/domain/entities/timer_snapshot.dart';
 import '../../../timer/presentation/controllers/pomodoro_timer_controller.dart';
@@ -99,6 +100,8 @@ class _BackgroundSessionCoordinatorState
   Widget build(BuildContext context) {
     ref.watch(pomodoroTimerProvider);
     ref.listen(pomodoroTimerProvider, _onTimerChanged);
+    // A task picked mid-session must reach the floating chip too.
+    ref.listen(activeTaskProvider, (_, _) => _sync());
 
     if (!_firstSyncScheduled) {
       _firstSyncScheduled = true;
@@ -166,6 +169,7 @@ class _BackgroundSessionCoordinatorState
       totalSeconds: config.durationFor(snapshot.phase).inSeconds,
       phaseLabel: phaseLabel,
       timeLabel: l10n.overlayTimeLabel,
+      taskTitle: ref.read(activeTaskProvider)?.title ?? '',
     );
 
     final roundLabel = l10n.timerRound(snapshot.completedRounds + 1);

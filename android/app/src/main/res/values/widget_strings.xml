@@ -1,69 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_tasks_label">Today\'s tasks</string>
-    <string name="widget_tasks_description">Tasks, focus and completion in one list</string>
-    <string name="widget_tasks_a11y">Task list. Tap the name to open it, the check to finish it, or play to focus on it.</string>
+    <string name="widget_tasks_description">Today\'s tasks with focus and completion</string>
+    <string name="widget_tasks_a11y">Today\'s tasks. Tap the name to open it, the check to finish it, or play to focus on it.</string>
     <string name="widget_tasks_add_a11y">Add a task</string>
     <string name="widget_tasks_done_a11y">Finish task</string>
     <string name="widget_tasks_focus_a11y">Focus on task</string>
     <string name="widget_tasks_row_title_fallback">Task</string>
-    <string name="widget_tasks_remaining">0 tasks</string>
-    <string name="widget_tasks_empty">No tasks here</string>
-    <string name="widget_tasks_empty_hint">Add a task with the plus button</string>
-
-    <string name="widget_list_selector_title">Choose list</string>
-    <string name="widget_cancel">Cancel</string>
-    <string name="widget_list_today">Today</string>
-    <string name="widget_list_tomorrow">Tomorrow</string>
-    <string name="widget_list_upcoming">Upcoming</string>
-    <string name="widget_list_someday">Someday</string>
-    <string name="widget_list_overdue">Overdue</string>
-    <string name="widget_list_thisweek">This week</string>
-    <string name="widget_list_last7days">Last 7 days</string>
-    <string name="widget_list_all">All tasks</string>
-    <string name="widget_list_high">High priority</string>
-    <string name="widget_list_medium">Medium priority</string>
-    <string name="widget_list_low">Low priority</string>
-
-    <string name="widget_add_task_label">Add task</string>
+    <string name="widget_tasks_empty">No tasks for today</string>
+    <string name="widget_tasks_empty_hint">Add your first task with +</string>
     <string name="widget_add_task_hint">Add a new task…</string>
-    <string name="widget_add_task_description">Open the task field in one tap</string>
-    <string name="widget_add_task_a11y">Add a task. Tap to open the task field.</string>
-
-    <string name="widget_next_reminder_time">--:--</string>
-    <string name="widget_timer_label">Focus timer</string>
-    <string name="widget_timer_idle">Start a session</string>
-    <string name="widget_timer_description">Current session with its phase controls</string>
-    <string name="widget_timer_a11y">Focus timer. Tap the card for details or use a phase control.</string>
-    <string name="widget_timer_toggle_a11y">Play or pause</string>
-    <string name="widget_timer_pause_a11y">Pause</string>
-    <string name="widget_timer_continue_a11y">Continue</string>
-    <string name="widget_timer_stop_a11y">Stop</string>
-    <string name="widget_timer_skip_a11y">Start break</string>
-    <string name="widget_timer_finish_break_a11y">Finish break</string>
-    <string name="widget_timer_play">Start focus</string>
-    <string name="widget_timer_pause">Pause</string>
-    <string name="widget_timer_continue">Continue</string>
-    <string name="widget_timer_start_break">Start break</string>
-    <string name="widget_timer_finish_break">Finish break</string>
 
     <string name="widget_focus_today_label">Focus time today</string>
-    <string name="widget_focus_today_description">Today\'s focus total</string>
-    <string name="widget_focus_today_a11y">Focus time today. Tap to open reports.</string>
-    <string name="widget_hour_unit">h</string>
-    <string name="widget_minute_unit">m</string>
-
-    <string name="widget_today_detail_label">Today</string>
-    <string name="widget_today_detail_description">Today\'s focus timeline and tasks</string>
-    <string name="widget_today_detail_a11y">Today\'s focus. Tap to open reports.</string>
-    <string name="widget_no_data">No data available</string>
-    <string name="widget_no_task_specified">No task specified</string>
-
-    <string name="widget_week_label">This week</string>
-    <string name="widget_week_description">Seven-day focus chart</string>
-    <string name="widget_week_a11y">This week\'s focus. Tap to open reports.</string>
-
-    <string name="widget_month_label">This month</string>
-    <string name="widget_month_description">Month focus histogram</string>
-    <string name="widget_month_a11y">This month\'s focus. Tap to open reports.</string>
+    <string name="widget_focus_summary_label">Focus summary</string>
+    <string name="widget_focus_summary_description">Today\'s focus, streak and goal days</string>
+    <string name="widget_focus_summary_a11y">Focus summary. Tap to open reports.</string>
+    <string name="widget_streak_label">Streak</string>
+    <string name="widget_goal_label">Goal days</string>
 </resources>

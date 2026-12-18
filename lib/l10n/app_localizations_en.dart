@@ -1169,6 +1169,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetFocusTodayLabel => 'Focus time today';
 
   @override
+  String get widgetStreakLabel => 'Streak';
+
+  @override
+  String get widgetGoalLabel => 'Goal days';
+
+  @override
   String get widgetTodayDetailLabel => 'Today';
 
   @override

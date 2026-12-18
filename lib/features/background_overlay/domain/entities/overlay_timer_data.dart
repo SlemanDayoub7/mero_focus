@@ -2,24 +2,28 @@
 ///
 /// Strings are included so those views do not need to initialize the
 /// localization delegates a second time. [totalSeconds] lets both surfaces
-/// draw a progress mark without guessing the length of the current phase.
+/// draw a progress mark without guessing the length of the current phase, and
+/// [taskTitle] names the task the current focus phase belongs to.
 class OverlayTimerData {
   const OverlayTimerData({
     required this.remainingSeconds,
     required this.totalSeconds,
     required this.phaseLabel,
     required this.timeLabel,
+    this.taskTitle = '',
   });
 
   final int remainingSeconds;
   final int totalSeconds;
   final String phaseLabel;
   final String timeLabel;
+  final String taskTitle;
 
   static const String remainingKey = 'remainingSeconds';
   static const String totalKey = 'totalSeconds';
   static const String phaseKey = 'phaseLabel';
   static const String timeKey = 'timeLabel';
+  static const String taskTitleKey = 'taskTitle';
 
   /// Remaining part of the phase, clamped to 0..1.
   double get progress => totalSeconds <= 0
@@ -31,6 +35,7 @@ class OverlayTimerData {
         totalKey: totalSeconds,
         phaseKey: phaseLabel,
         timeKey: timeLabel,
+        taskTitleKey: taskTitle,
       };
 
   static OverlayTimerData? fromJson(Object? value) {
@@ -45,6 +50,7 @@ class OverlayTimerData {
       totalSeconds: total is int ? total : 0,
       phaseLabel: phase,
       timeLabel: time,
+      taskTitle: value[taskTitleKey] as String? ?? '',
     );
   }
 

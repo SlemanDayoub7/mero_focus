@@ -10,19 +10,11 @@ import android.widget.RemoteViewsService
 /** Provides the rows of the task tile from the data pushed by the app. */
 class TaskWidgetService : RemoteViewsService() {
     override fun onGetViewFactory(intent: Intent): RemoteViewsFactory =
-        TaskRowsFactory(
-            applicationContext,
-            intent.getIntExtra(EXTRA_APP_WIDGET_ID, 0),
-        )
-
-    companion object {
-        const val EXTRA_APP_WIDGET_ID = QuickLaunchWidgetProvider.EXTRA_APP_WIDGET_ID
-    }
+        TaskRowsFactory(applicationContext)
 }
 
 private class TaskRowsFactory(
     private val context: Context,
-    private val appWidgetId: Int,
 ) : RemoteViewsService.RemoteViewsFactory {
 
     private var rows: List<TaskItem> = emptyList()
@@ -141,7 +133,7 @@ private class TaskRowsFactory(
     }
 
     private fun load() {
-        rows = TaskLists.load(context, appWidgetId)
+        rows = TaskLists.load(context)
     }
 
     private fun id(name: String): Int =

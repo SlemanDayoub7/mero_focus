@@ -9,6 +9,7 @@ void main() {
         totalSeconds: 1500,
         phaseLabel: 'Focus',
         timeLabel: 'Time remaining',
+        taskTitle: 'برمجة',
       );
 
       final json = data.toJson();
@@ -17,6 +18,7 @@ void main() {
       expect(restored, isNotNull);
       expect(restored!.remainingSeconds, 900);
       expect(restored.totalSeconds, 1500);
+      expect(restored.taskTitle, 'برمجة');
       expect(restored.formattedTime, '15:00');
       expect(restored.progress, closeTo(0.6, 0.001));
     });
@@ -30,6 +32,7 @@ void main() {
 
       expect(restored, isNotNull);
       expect(restored!.totalSeconds, 0);
+      expect(restored.taskTitle, isEmpty);
       expect(restored.progress, 0);
       expect(restored.formattedTime, '01:00');
     });

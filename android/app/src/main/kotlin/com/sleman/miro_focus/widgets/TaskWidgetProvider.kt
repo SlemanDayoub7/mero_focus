@@ -8,9 +8,8 @@ import android.view.View
 import android.widget.RemoteViews
 
 /**
- * Task list tile. The header shows the chosen list, the chevron opens the list
- * picker and the plus button opens the focused add field. Rows render from the
- * task data pushed by the app; every row carries its own tap action.
+ * Today's task list tile. The header is fixed to today, the plus button opens
+ * the focused add field, and every row carries its own tap action.
  */
 class TaskWidgetProvider : QuickLaunchWidgetProvider() {
     override val layoutName = "task_widget"
@@ -39,11 +38,6 @@ class TaskWidgetProvider : QuickLaunchWidgetProvider() {
         refresh(context, manager, intArrayOf(appWidgetId))
     }
 
-    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
-        for (id in appWidgetIds) WidgetData.clearSelectedList(context, id)
-        super.onDeleted(context, appWidgetIds)
-    }
-
     private fun refresh(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val listId = viewId(context, "task_widget_list")
         if (listId == 0) return
@@ -51,15 +45,11 @@ class TaskWidgetProvider : QuickLaunchWidgetProvider() {
     }
 
     override fun RemoteViews.applyContent(context: Context, appWidgetId: Int) {
-        val selected = WidgetData.selectedList(context, appWidgetId)
-        setText(
+        setLabel(
             context,
             "task_widget_list_name",
-            WidgetData.listLabel(
-                context,
-                selected,
-                stringResource(context, "widget_tasks_label"),
-            ),
+            WidgetData.TASKS_TITLE_LABEL,
+            "widget_tasks_label",
         )
         setLabel(
             context,
@@ -74,7 +64,7 @@ class TaskWidgetProvider : QuickLaunchWidgetProvider() {
             "widget_add_task_hint",
         )
 
-        val hasRows = TaskLists.load(context, appWidgetId).isNotEmpty()
+        val hasRows = TaskLists.load(context).isNotEmpty()
         val listId = viewId(context, "task_widget_list")
         val emptyId = viewId(context, "task_widget_empty")
         if (listId != 0) setViewVisibility(listId, if (hasRows) View.VISIBLE else View.GONE)
@@ -86,7 +76,6 @@ class TaskWidgetProvider : QuickLaunchWidgetProvider() {
         if (listId == 0) return
 
         val service = Intent(context, TaskWidgetService::class.java)
-        service.putExtra(EXTRA_APP_WIDGET_ID, appWidgetId)
         setRemoteAdapter(listId, service)
         val emptyId = viewId(context, "task_widget_empty")
         if (emptyId != 0) setEmptyView(listId, emptyId)
@@ -94,14 +83,6 @@ class TaskWidgetProvider : QuickLaunchWidgetProvider() {
             listId,
             collectionTemplatePendingIntent(context, appWidgetId + ROW_TEMPLATE_OFFSET),
         )
-
-        val selector = viewId(context, "task_widget_selector")
-        if (selector != 0) {
-            setOnClickPendingIntent(
-                selector,
-                configPendingIntent(context, WidgetListSelectorActivity::class, appWidgetId),
-            )
-        }
     }
 
     private companion object {

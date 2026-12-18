@@ -1,69 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_tasks_label">مهام اليوم</string>
-    <string name="widget_tasks_description">المهام والإنهاء والتركيز في قائمة واحدة</string>
-    <string name="widget_tasks_a11y">قائمة المهام. اضغط الاسم لفتحه، أو الصح لإنهائه، أو تشغيل للتركيز عليه.</string>
+    <string name="widget_tasks_description">مهام اليوم مع التركيز والإنهاء</string>
+    <string name="widget_tasks_a11y">مهام اليوم. اضغط الاسم لفتحه، أو الصح لإنهائه، أو تشغيل للتركيز عليه.</string>
     <string name="widget_tasks_add_a11y">إضافة مهمة</string>
     <string name="widget_tasks_done_a11y">إنهاء المهمة</string>
     <string name="widget_tasks_focus_a11y">التركيز على المهمة</string>
     <string name="widget_tasks_row_title_fallback">مهمة</string>
-    <string name="widget_tasks_remaining">0 مهام</string>
-    <string name="widget_tasks_empty">لا توجد مهام هنا</string>
-    <string name="widget_tasks_empty_hint">أضف مهمة من زر +\u200f</string>
-
-    <string name="widget_list_selector_title">اختر القائمة</string>
-    <string name="widget_cancel">إلغاء</string>
-    <string name="widget_list_today">اليوم</string>
-    <string name="widget_list_tomorrow">الغد</string>
-    <string name="widget_list_upcoming">القادمة</string>
-    <string name="widget_list_someday">يوم ما</string>
-    <string name="widget_list_overdue">المتأخرة</string>
-    <string name="widget_list_thisweek">هذا الأسبوع</string>
-    <string name="widget_list_last7days">آخر ٧ أيام</string>
-    <string name="widget_list_all">كل المهام</string>
-    <string name="widget_list_high">أولوية عالية</string>
-    <string name="widget_list_medium">أولوية متوسطة</string>
-    <string name="widget_list_low">أولوية منخفضة</string>
-
-    <string name="widget_add_task_label">إضافة مهمة</string>
+    <string name="widget_tasks_empty">لا توجد مهام اليوم</string>
+    <string name="widget_tasks_empty_hint">أضف أول مهمة من الزر +</string>
     <string name="widget_add_task_hint">أضف مهمة جديدة…</string>
-    <string name="widget_add_task_description">يفتح حقل الإضافة بضغطة واحدة</string>
-    <string name="widget_add_task_a11y">إضافة مهمة. اضغط لفتح حقل الإضافة.</string>
-
-    <string name="widget_next_reminder_time">--:--</string>
-    <string name="widget_timer_label">مؤقت التركيز</string>
-    <string name="widget_timer_idle">ابدأ جلسة</string>
-    <string name="widget_timer_description">الجلسة الحالية مع أدوات المرحلة</string>
-    <string name="widget_timer_a11y">مؤقت التركيز. اضغط البطاقة للتفاصيل أو استخدم أداة المرحلة.</string>
-    <string name="widget_timer_toggle_a11y">تشغيل أو إيقاف مؤقت</string>
-    <string name="widget_timer_pause_a11y">إيقاف مؤقت</string>
-    <string name="widget_timer_continue_a11y">متابعة</string>
-    <string name="widget_timer_stop_a11y">إيقاف</string>
-    <string name="widget_timer_skip_a11y">بدء الاستراحة</string>
-    <string name="widget_timer_finish_break_a11y">إنهاء الاستراحة</string>
-    <string name="widget_timer_play">ابدأ التركيز</string>
-    <string name="widget_timer_pause">إيقاف مؤقت</string>
-    <string name="widget_timer_continue">متابعة</string>
-    <string name="widget_timer_start_break">بدء الاستراحة</string>
-    <string name="widget_timer_finish_break">إنهاء الاستراحة</string>
 
     <string name="widget_focus_today_label">وقت التركيز اليوم</string>
-    <string name="widget_focus_today_description">إجمالي تركيز اليوم</string>
-    <string name="widget_focus_today_a11y">وقت تركيز اليوم. اضغط لفتح التقارير.</string>
-    <string name="widget_hour_unit">س</string>
-    <string name="widget_minute_unit">د</string>
-
-    <string name="widget_today_detail_label">اليوم</string>
-    <string name="widget_today_detail_description">جدول تركيز اليوم ومهامه</string>
-    <string name="widget_today_detail_a11y">تركيز اليوم. اضغط لفتح التقارير.</string>
-    <string name="widget_no_data">لا توجد بيانات</string>
-    <string name="widget_no_task_specified">بدون مهمة</string>
-
-    <string name="widget_week_label">هذا الأسبوع</string>
-    <string name="widget_week_description">مخطط تركيز سبعة أيام</string>
-    <string name="widget_week_a11y">تركيز هذا الأسبوع. اضغط لفتح التقارير.</string>
-
-    <string name="widget_month_label">هذا الشهر</string>
-    <string name="widget_month_description">مخطط تركيز الشهر</string>
-    <string name="widget_month_a11y">تركيز هذا الشهر. اضغط لفتح التقارير.</string>
+    <string name="widget_focus_summary_label">ملخص التركيز</string>
+    <string name="widget_focus_summary_description">تركيز اليوم والسلسلة وأيام الهدف</string>
+    <string name="widget_focus_summary_a11y">ملخص التركيز. اضغط لفتح التقارير.</string>
+    <string name="widget_streak_label">السلسلة</string>
+    <string name="widget_goal_label">تحقيق الهدف</string>
 </resources>

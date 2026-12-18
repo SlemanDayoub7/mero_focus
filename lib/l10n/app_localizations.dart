@@ -2210,6 +2210,18 @@ abstract class AppLocalizations {
   /// **'Focus time today'**
   String get widgetFocusTodayLabel;
 
+  /// No description provided for @widgetStreakLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get widgetStreakLabel;
+
+  /// No description provided for @widgetGoalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal days'**
+  String get widgetGoalLabel;
+
   /// No description provided for @widgetTodayDetailLabel.
   ///
   /// In en, this message translates to:

@@ -1182,6 +1182,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get widgetFocusTodayLabel => 'وقت التركيز اليوم';
 
   @override
+  String get widgetStreakLabel => 'السلسلة';
+
+  @override
+  String get widgetGoalLabel => 'تحقيق الهدف';
+
+  @override
   String get widgetTodayDetailLabel => 'اليوم';
 
   @override
