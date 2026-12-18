@@ -3342,6 +3342,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English'**
   String get languageEnglishNative;
+
+  /// No description provided for @demoDataSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo data'**
+  String get demoDataSection;
+
+  /// No description provided for @demoDataGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate demo data'**
+  String get demoDataGenerate;
+
+  /// No description provided for @demoDataSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fills every section with sample content'**
+  String get demoDataSubtitle;
+
+  /// No description provided for @demoDataDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo data is ready'**
+  String get demoDataDone;
+
+  /// No description provided for @demoDataAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo data was already generated'**
+  String get demoDataAlready;
 }
 
 class _AppLocalizationsDelegate

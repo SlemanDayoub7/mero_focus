@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mero_focus/core/config/app_environment.dart';
+import 'package:mero_focus/core/database/app_database.dart';
+import 'package:mero_focus/core/demo/demo_data_seeder.dart';
 import 'package:mero_focus/core/di/core_providers.dart';
 import 'package:mero_focus/core/routing/app_router.dart';
 import 'package:mero_focus/core/theme/app_theme.dart';
@@ -41,11 +44,14 @@ Future<void> _pumpSettings(
   WidgetTester tester, {
   Locale locale = const Locale('en'),
   Size size = const Size(900, 1800),
+  AppEnvironment environment = AppEnvironment.release,
 }) async {
   SharedPreferences.setMockInitialValues(<String, Object>{
     'locale': locale.languageCode,
   });
   final prefs = await SharedPreferences.getInstance();
+  final database = AppDatabase.forTesting();
+  addTearDown(database.close);
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(_infoChannel, (call) async {
@@ -63,6 +69,10 @@ Future<void> _pumpSettings(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        appEnvironmentProvider.overrideWithValue(environment),
+        demoDataSeederProvider.overrideWithValue(
+          DemoDataSeeder(database: database, preferences: prefs),
+        ),
         sharedPreferencesProvider.overrideWithValue(prefs),
         plannerPreferencesProvider.overrideWithValue(
           const AsyncData(PlannerPreferences()),
@@ -159,5 +169,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(find.text('الخلفية والنافذة العائمة'), findsOneWidget);
+  });
+
+  testWidgets('demo data action is hidden in release builds', (
+    tester,
+  ) async {
+    await _pumpSettings(tester);
+
+    expect(find.text('Generate demo data'), findsNothing);
+  });
+
+  testWidgets('demo data action is available in dev builds', (tester) async {
+    await _pumpSettings(tester, environment: AppEnvironment.dev);
+
+    expect(find.text('Generate demo data'), findsOneWidget);
+    expect(find.text('Fills every section with sample content'), findsOneWidget);
   });
 }

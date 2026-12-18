@@ -1467,5 +1467,10 @@
   "@characterReact": {},
   "aboutDeveloperRole": "مهندس برمجيات ومطوّر تطبيقات موبايل (Android وFlutter)",
   "languageArabicNative": "العربية",
-  "languageEnglishNative": "English"
+  "languageEnglishNative": "English",
+  "demoDataSection": "البيانات التجريبية",
+  "demoDataGenerate": "توليد بيانات تجريبية",
+  "demoDataSubtitle": "يملأ كل الأقسام بمحتوى تجريبي",
+  "demoDataDone": "البيانات التجريبية جاهزة",
+  "demoDataAlready": "البيانات التجريبية مولّدة بالفعل"
 }

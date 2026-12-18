@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/ambient_sounds.dart';
+import '../../../../core/demo/demo_data_seeder.dart';
 import '../../../../core/di/core_providers.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/routing/app_router.dart';
@@ -19,6 +20,7 @@ import '../widgets/about_section.dart';
 import '../widgets/chooser_choice.dart';
 import '../widgets/chooser_sheet.dart';
 import '../widgets/chooser_tile.dart';
+import '../widgets/demo_data_section.dart';
 import '../widgets/language_toggle.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -32,6 +34,7 @@ class SettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final currentLocale = ref.watch(localeProvider);
+    final isDev = ref.watch(appEnvironmentProvider).isDev;
     final prefs = ref.watch(plannerPreferencesProvider).value;
 
     Future<void> runAction(Future<void> Function() action) async {
@@ -48,6 +51,18 @@ class SettingsPage extends ConsumerWidget {
     Future<void> selectSound(String? id) async {
       if (prefs == null) return;
       await ref.read(settingsActionsProvider).selectSound(prefs, id);
+    }
+
+    Future<void> generateDemoData() async {
+      final generated = await ref.read(demoDataSeederProvider).seed();
+      if (!context.mounted) return;
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(
+            generated ? l10n.demoDataDone : l10n.demoDataAlready,
+          ),
+        ),
+      );
     }
 
     return AppScaffold(
@@ -104,6 +119,12 @@ class SettingsPage extends ConsumerWidget {
           AppText(l10n.backgroundPermissions, variant: AppTextVariant.title),
           const SizedBox(height: AppSpacing.sm),
           const BackgroundPermissionsSection(),
+          if (isDev) ...[
+            const SizedBox(height: AppSpacing.xl),
+            DemoDataSection(
+              onGenerate: () => unawaited(runAction(generateDemoData)),
+            ),
+          ],
         ],
       ),
     );

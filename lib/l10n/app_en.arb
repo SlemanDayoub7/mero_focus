@@ -1467,5 +1467,10 @@
   },
   "aboutDeveloperRole": "Software Engineer & Mobile App Developer (Android & Flutter)",
   "languageArabicNative": "العربية",
-  "languageEnglishNative": "English"
+  "languageEnglishNative": "English",
+  "demoDataSection": "Demo data",
+  "demoDataGenerate": "Generate demo data",
+  "demoDataSubtitle": "Fills every section with sample content",
+  "demoDataDone": "Demo data is ready",
+  "demoDataAlready": "Demo data was already generated"
 }

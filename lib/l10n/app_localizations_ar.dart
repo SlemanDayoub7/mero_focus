@@ -1922,4 +1922,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageEnglishNative => 'English';
+
+  @override
+  String get demoDataSection => 'البيانات التجريبية';
+
+  @override
+  String get demoDataGenerate => 'توليد بيانات تجريبية';
+
+  @override
+  String get demoDataSubtitle => 'يملأ كل الأقسام بمحتوى تجريبي';
+
+  @override
+  String get demoDataDone => 'البيانات التجريبية جاهزة';
+
+  @override
+  String get demoDataAlready => 'البيانات التجريبية مولّدة بالفعل';
 }
