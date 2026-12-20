@@ -1,7 +1,5 @@
 # Mero Focus
 
-<img width="1600" height="400" alt="Mero Focus cover" src="screenshots/cover.jpg" />
-
 **Your calm, offline-first focus companion — a Pomodoro timer, a daily planner, and beautiful analytics that are 100% free.**
 
 A showcase of production-grade Flutter development: Clean Architecture, Drift persistence, Riverpod state, full Arabic/English RTL support, and deep native Android integration (foreground service, floating overlay, notifications, home widgets).
@@ -16,16 +14,45 @@ A showcase of production-grade Flutter development: Clean Architecture, Drift pe
 ## 📸 App Preview
 
 <p align="center">
-  <img src="screenshots/1.jpg" alt="Focus timer" width="30%">
-  <img src="screenshots/2.jpg" alt="Planner" width="30%">
-  <img src="screenshots/3.jpg" alt="Reports overview" width="30%">
+  <img src="screenshots/timer.png" alt="Focus timer with the active task and countdown" width="30%">
+  <img src="screenshots/tasks.png" alt="Daily planner with today's plan, fixed tasks and task list" width="30%">
+  <img src="screenshots/reports.png" alt="Monthly report with focus time, goal line and daily chart" width="30%">
 </p>
 
 <p align="center">
-  <img src="screenshots/4.jpg" alt="Reports analysis" width="30%">
-  <img src="screenshots/5.jpg" alt="Achievements" width="30%">
-  <img src="screenshots/6.jpg" alt="Settings" width="30%">
+  <img src="screenshots/reminders.png" alt="Reminders tab with smart reminder, suggestions and scheduled reminders" width="30%">
+  <img src="screenshots/widgets.png" alt="Home-screen widgets: Today's tasks and Focus summary" width="30%">
+  <img src="screenshots/overlay.png" alt="Floating timer chip over the home screen" width="30%">
 </p>
+
+<details>
+<summary><strong>More screenshots: reports, sharing and the live notification</strong></summary>
+<br>
+
+<p align="center">
+  <img src="screenshots/notification.png" alt="Running timer notification with progress ring, task, phase and actions" width="30%">
+  <img src="screenshots/reports-overview.png" alt="Today's and weekly goals with focus totals" width="30%">
+  <img src="screenshots/reports-analysis.png" alt="Time distribution by fixed task" width="30%">
+</p>
+
+<p align="center">
+  <img src="screenshots/reports-peak-hours.png" alt="Peak hours grid by weekday and hour" width="30%">
+  <img src="screenshots/reports-day-parts.png" alt="Your day, part by part" width="30%">
+  <img src="screenshots/reports-streaks.png" alt="Streaks and goal calendar" width="30%">
+</p>
+
+<p align="center">
+  <img src="screenshots/reports-insights.png" alt="Weekly insights and last week summary" width="30%">
+  <img src="screenshots/reports-achievements.png" alt="Focus-hour tier, medals and achievements" width="30%">
+  <img src="screenshots/reports-day.png" alt="Single day breakdown with sessions" width="30%">
+</p>
+
+<p align="center">
+  <img src="screenshots/reports-preview.png" alt="Shareable story image preview" width="31%">
+  <img src="screenshots/reports-share.png" alt="Share and export options: text, story image, file and hide task names" width="31%">
+</p>
+
+</details>
 
 ---
 
@@ -36,9 +63,9 @@ A showcase of production-grade Flutter development: Clean Architecture, Drift pe
 - Two timer styles — a minimal rounded **arc** and a bold **flip-digit bar** — with a distraction-free fullscreen mode.
 - Pick a task (and a subtask) before you start, so every session is attributed to real work.
 - Auto-advance between focus and breaks, pause/resume, skip, reset and end.
-- Optionally **keep the timer running in the background** with a live notification, a floating overlay over other apps, and a battery-optimization exemption.
-- The notification is designed to be read at a glance — the remaining time sits in a salmon pill, with the phase and round on one line and the finish time on the next, plus pause/resume and end actions (pause is hidden while strict mode forbids it).
-- Leaving the app is deliberate: with a session live the exit dialog offers to keep it running, and the floating timer appears however you leave — back, home or recents — so the countdown is never silently killed. Tap the chip to come straight back; close it to keep it out of the way until next time. Only one notification is shown.
+- Optionally **keep the timer running in the background** with a live notification, a floating overlay over other apps, and a battery-optimization exemption; the first session asks once whether to enable the floating timer.
+- The running-timer notification is built to be read at a glance: the remaining time sits inside a progress ring, beside the task name, phase and round, with the finish time and Pause/End buttons underneath (pause is hidden while strict mode forbids it).
+- Leaving the app is deliberate: with a session live the exit dialog offers to keep it running, and the floating chip stays visible however you leave — back, home or recents — so the countdown is never silently killed. The chip shows the phase, task, time and a progress bar; tap it to return to Mero Focus, or tap × to hide it until you come back. Only one notification is shown.
 
 ### 🗓️ A planner built around real focus days
 - **Today / Tomorrow / This week** scopes with a day overview of completed vs. remaining work.
@@ -46,6 +73,11 @@ A showcase of production-grade Flutter development: Clean Architecture, Drift pe
 - **Fixed tasks** (subjects) for the things you work on all year, with their own labels and colors.
 - Goals and exam countdowns that translate a target date into a per-day plan.
 - Completed-task history and quick restart of finished work.
+
+### 🧩 Home-screen widgets
+- **Today's tasks** — unfinished tasks due today with their pomodoro dots; tick a task to finish it, tap play to start focusing on it, or tap **+** to add a task.
+- **Focus summary** — today's focus time, current streak and goal days in one row.
+- Both tiles redraw when tasks, sessions, preferences or the app language change, and keep the selected language and RTL layout.
 
 ### 📊 Analytics worth paying for — except they're free
 Most competitors lock real analysis behind a subscription. Here it is part of the app.
@@ -58,22 +90,23 @@ Most competitors lock real analysis behind a subscription. Here it is part of th
 
 ### 📤 Share your progress
 - One-tap **text summary** for chats.
-- Share-ready **story / post images** with your top tasks and stats.
+- Share-ready **story (9:16) and post (4:5) images** with your top tasks and stats, plus a **Hide task names** switch for privacy.
 - **CSV** export for spreadsheets.
 
 ### 🔔 Reminders & ambience
-- One-off, daily or weekday reminders, optionally linked to a task, with smart morning/evening suggestions.
+- One-off, daily or weekday reminders, optionally linked to a fixed task, with suggested focus sessions and a smart reminder that only nudges on days you haven't focused yet.
 - Repeating alarms are handed to Android itself, so they survive reboots, app updates and long stretches without opening the app; exact alarms fire to the minute when the system permission is granted.
-- A "start now" button on every reminder notification that jumps straight into a focus session, and a "remind me in 10 minutes" action; reminders live in their own tab in the bottom bar, and a test notification button checks the channel.
+- A "Start now" action on reminder notifications that opens the app straight into a focus session (for the linked task, or a general one), and a "Remind me in 10 minutes" action; reminders live in their own tab in the bottom bar, and a test-notification button checks the channel.
 - Optional weekly report notification.
 - Ambient soundscape while you focus: white, brown and pink noise, rain, forest, sea, café and birds.
 - A separate timer-end chime.
 
 ### 🎨 A calm, consistent identity
-- One deliberate look: dark, low-glare paper surfaces over a generated collage backdrop, with torn-paper progress marks and no drop shadows.
+- One deliberate look: dark, low-glare paper surfaces over a generated collage backdrop, with torn-paper progress marks and flat, zero-elevation cards.
 - A **single fixed salmon accent** — no colour picker — so the timer, planner and reports all read as the same app.
 - IBM Plex Sans + IBM Plex Sans Arabic typography, with a tightened, modern type scale.
 - Full **Arabic and English** localization, including RTL layout, switchable from Settings.
+- Settings also holds the focus-sound picker, background-permission controls and an About page with contact links.
 
 ---
 
@@ -147,9 +180,11 @@ These constraints will be revisited once the SDK moves to Dart 3.12+.
 `third_party/` so the app can own two pieces of native behaviour the published
 APIs do not expose: the floating timer no longer posts its own (second)
 notification, tapping it opens the app, and the single running-timer
-notification is drawn with the app's own paper-chip layout. Only those patches
-differ from upstream — see [`third_party/README.md`](third_party/README.md) for
-the exact files and how to re-apply them when updating.
+notification is drawn with the app's own dark card layout — a progress ring
+around the remaining time, task and phase/round text, finish time and
+in-layout actions. Only those patches differ from upstream — see
+[`third_party/README.md`](third_party/README.md) for the exact files and how
+to re-apply them when updating.
 
 ---
 
@@ -180,90 +215,14 @@ flutter run
 flutter run --flavor dev -t lib/main_dev.dart
 ```
 
-### Release build
-
-#### 1. Version
-
-`pubspec.yaml` holds `version: 1.0.0+1` (`versionName+versionCode`). Increase the build number (`+N`) for every store upload — Play rejects a repeated `versionCode`.
-
-#### 2. Signing (already set up, one-time)
-
-The upload key is deliberately outside git:
-
-- `android/upload-keystore.jks` — the private key (PKCS12, alias `upload`, valid until 2054).
-- `android/key.properties` — store/key passwords and alias; already ignored by git.
-
-**Back both files up now.** Losing the upload key means requesting a key reset from Play before shipping the next update. `android/app/build.gradle.kts` reads them automatically; it only falls back to the debug key when `key.properties` is missing (so `flutter run --release` keeps working).
-
-#### 3. Build the artifacts
-
-Play Store (recommended — Play splits per ABI and density automatically):
-
-```bash
-flutter build appbundle --release --flavor prod -t lib/main_release.dart
-```
-
-→ `build/app/outputs/bundle/prodRelease/app-prod-release.aab`
-
-Split per ABI, for direct install/distribution:
-
-```bash
-flutter build apk --release --split-per-abi --flavor prod -t lib/main_release.dart
-```
-
-→ `build/app/outputs/flutter-apk/`
-
-| File | Device |
-| --- | --- |
-| `app-arm64-v8a-prod-release.apk` | Almost every phone from ~2016 on (share this one) |
-| `app-armeabi-v7a-prod-release.apk` | Older 32-bit phones only |
-| `app-x86_64-prod-release.apk` | Emulators / Chromebooks |
-
-Each APK contains a single ABI, so it is much smaller than a universal build. Android gives each split its own `versionCode` (base `+1000` for armeabi-v7a, `+2000` for arm64-v8a, `+4000` for x86_64) so devices never consider an ABI downgrade, so `1.0.0+1` ships as `1001` / `2001` / `4001`. Split APKs are for direct distribution; upload the AAB to Play instead, where the version code stays the plain `+1`. The prod build uses `com.sleman.miro_focus` while the dev build is `com.sleman.miro_focus.dev`, so both can sit on the same phone. Installing an update signed with a different key (for example an older debug-signed release) requires uninstalling that copy first.
-
-To deobfuscate crash reports later, add `--obfuscate --split-debug-info=build/symbols` and archive the generated `build/symbols` folder **outside** the repo.
-
-#### 4. Play Console checklist
-
-- Create the app with package id `com.sleman.miro_focus` (cannot be changed later).
-- Play App Signing is mandatory for new apps; the `.jks` above is the *upload* key.
-- Store listing: 512×512 icon, 1024×500 feature graphic, at least 2 phone screenshots, short/full description (Arabic + English).
-- Privacy policy URL and the Data safety form. The app stores everything on-device, so declare "no data collected".
-- Content rating questionnaire, target audience, ads declaration (no ads).
-- Sensitive permissions to justify in App content → Permissions:
-  - `SYSTEM_ALERT_WINDOW` — the floating focus timer.
-  - `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` — keeps focus/reminder timers alive (restricted; explain the core flow).
-  - `FOREGROUND_SERVICE_SPECIAL_USE` — subtypes `focus_timer_continuity` and `floating_focus_timer`.
-  - `SCHEDULE_EXACT_ALARM` — focus reminders must fire to the minute.
-- Run `flutter analyze` and `flutter test` on the release commit, then upload the AAB to the internal testing track first.
-
-
-### Checks
-
-```bash
-flutter analyze
-flutter test
-```
-
-`flutter test` runs the unit and widget suites, including
-[`test/architecture/feature_boundaries_test.dart`](test/architecture/feature_boundaries_test.dart),
-which fails the build if a feature starts importing across the boundaries above.
-The golden previews under `test/preview/` are review artefacts: they are
-rendered on demand with
-`flutter test test/preview/paper_preview_golden.dart --update-goldens` and are
-deliberately excluded from the normal suite.
-
-CI runs `flutter pub get`, `flutter gen-l10n`, `flutter analyze` and
-`flutter test` on every push and pull request to `main`.
-
 ---
 
 ## 🗺️ Roadmap
 
 - **Capture → Review**: quick capture of notes/questions and spaced-repetition review (screens are scaffolded).
 - **App locking**: block distracting apps during a focus session.
-- **Local backup/restore** and, later, optional cloud sync.
-- **Gamified modes**: evolving characters and long-term progression.
+- **Local backup/restore**, then optional cloud sync and Google sign-in.
+- **Leaderboards**: daily, weekly and monthly boards — optional, with no account required to use the app and no task names shown on a leaderboard.
 
 ---
 
