@@ -21,7 +21,7 @@ class VersionLabel extends ConsumerWidget {
         ? (appInfo.isLoading
               ? '${l10n.settingsVersionLabel} …'
               : '${l10n.settingsVersionLabel} —')
-        : '${l10n.settingsVersionLabel} ${info.version} (${info.buildNumber})';
+        : '${l10n.settingsVersionLabel} ${info.version}';
     return AppText(text, variant: variant);
   }
 }
