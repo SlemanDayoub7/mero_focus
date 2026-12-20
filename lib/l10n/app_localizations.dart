@@ -3402,6 +3402,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sample data was already generated'**
   String get demoDataAlready;
+
+  /// No description provided for @settingsBackupSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & restore'**
+  String get settingsBackupSection;
+
+  /// No description provided for @settingsBackupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a copy of your data in a folder you choose. The app saves automatic backups after changes and keeps the latest 3.'**
+  String get settingsBackupIntro;
+
+  /// No description provided for @backupFolderNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No folder selected'**
+  String get backupFolderNone;
+
+  /// No description provided for @backupFolderNeedsAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Access to the folder was lost. Choose it again.'**
+  String get backupFolderNeedsAccess;
+
+  /// No description provided for @backupFolderTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to choose a folder'**
+  String get backupFolderTapHint;
+
+  /// No description provided for @backupFolderChangeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to change the folder'**
+  String get backupFolderChangeHint;
+
+  /// No description provided for @backupLastBackupAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {time}'**
+  String backupLastBackupAt(String time);
+
+  /// No description provided for @backupNeverBackedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup saved yet'**
+  String get backupNeverBackedUp;
+
+  /// No description provided for @backupNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get backupNow;
+
+  /// No description provided for @backupNowInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving backup…'**
+  String get backupNowInProgress;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore backup'**
+  String get backupRestore;
+
+  /// No description provided for @backupRestoreInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring…'**
+  String get backupRestoreInProgress;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get backupSaved;
+
+  /// No description provided for @backupRestoreSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get backupRestoreSuccess;
+
+  /// No description provided for @backupRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this backup?'**
+  String get backupRestoreTitle;
+
+  /// No description provided for @backupRestoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This replaces your current data with the contents of this backup.'**
+  String get backupRestoreBody;
+
+  /// No description provided for @backupPreviewCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created: {time}'**
+  String backupPreviewCreated(String time);
+
+  /// No description provided for @backupPreviewKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Type: {kind}'**
+  String backupPreviewKind(String kind);
+
+  /// No description provided for @backupPreviewAppVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'App version: {version}'**
+  String backupPreviewAppVersion(String version);
+
+  /// No description provided for @backupKindManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get backupKindManual;
+
+  /// No description provided for @backupKindAutomatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get backupKindAutomatic;
+
+  /// No description provided for @backupKindSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get backupKindSafety;
+
+  /// No description provided for @backupPreviewSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus sessions: {count}'**
+  String backupPreviewSessions(int count);
+
+  /// No description provided for @backupPreviewTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks: {count}'**
+  String backupPreviewTasks(int count);
+
+  /// No description provided for @backupPreviewSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Subjects & tags: {count}'**
+  String backupPreviewSubjects(int count);
+
+  /// No description provided for @backupPreviewHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits: {count}'**
+  String backupPreviewHabits(int count);
+
+  /// No description provided for @backupPreviewReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders: {count}'**
+  String backupPreviewReminders(int count);
+
+  /// No description provided for @backupPreviewGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals: {count}'**
+  String backupPreviewGoals(int count);
+
+  /// No description provided for @backupRestoreSafetyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A safety copy of your current data will be saved in your backup folder first.'**
+  String get backupRestoreSafetyNote;
+
+  /// No description provided for @backupRestoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get backupRestoreConfirm;
+
+  /// No description provided for @backupErrorFolderNotSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a backup folder first.'**
+  String get backupErrorFolderNotSelected;
+
+  /// No description provided for @backupErrorFolderAccessLost.
+  ///
+  /// In en, this message translates to:
+  /// **'The app can no longer access the backup folder. Choose it again.'**
+  String get backupErrorFolderAccessLost;
+
+  /// No description provided for @backupErrorStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t access storage. Please try again.'**
+  String get backupErrorStorage;
+
+  /// No description provided for @backupErrorInvalidFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a valid Mero Focus backup.'**
+  String get backupErrorInvalidFile;
+
+  /// No description provided for @backupErrorNewerVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made by a newer app version. Update the app, then try again.'**
+  String get backupErrorNewerVersion;
+
+  /// No description provided for @backupErrorDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup file is damaged or incomplete.'**
+  String get backupErrorDamaged;
+
+  /// No description provided for @backupErrorRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t restore this backup. Please try again.'**
+  String get backupErrorRestoreFailed;
+
+  /// No description provided for @backupErrorBackupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the backup. Check that the folder is available and has free space.'**
+  String get backupErrorBackupFailed;
 }
 
 class _AppLocalizationsDelegate

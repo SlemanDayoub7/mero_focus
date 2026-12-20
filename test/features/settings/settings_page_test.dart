@@ -74,6 +74,7 @@ Future<void> _pumpSettings(
           DemoDataSeeder(database: database, preferences: prefs),
         ),
         sharedPreferencesProvider.overrideWithValue(prefs),
+        appDatabaseProvider.overrideWithValue(database),
         plannerPreferencesProvider.overrideWithValue(
           const AsyncData(PlannerPreferences()),
         ),

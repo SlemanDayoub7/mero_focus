@@ -20,13 +20,13 @@ class AppButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final child = icon == null
-        ? Text(label)
+        ? Text(label, textAlign: TextAlign.center)
         : Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(icon, size: 20),
               const SizedBox(width: AppSpacing.sm),
-              Text(label),
+              Flexible(child: Text(label, textAlign: TextAlign.center)),
             ],
           );
 

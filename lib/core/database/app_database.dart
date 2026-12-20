@@ -29,8 +29,12 @@ class AppDatabase extends _$AppDatabase {
   /// An in-memory instance for unit tests.
   AppDatabase.forTesting() : super(NativeDatabase.memory());
 
+  /// Current SQLite schema version; backups record this so a restore never
+  /// feeds newer rows to an older app.
+  static const int currentSchemaVersion = 3;
+
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => currentSchemaVersion;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(

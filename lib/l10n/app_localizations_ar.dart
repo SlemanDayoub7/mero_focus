@@ -1952,4 +1952,147 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get demoDataAlready => 'البيانات النموذجية مولّدة بالفعل';
+
+  @override
+  String get settingsBackupSection => 'النسخ الاحتياطي والاستعادة';
+
+  @override
+  String get settingsBackupIntro =>
+      'احتفظ بنسخة من بياناتك في مجلد تختاره. ينشئ التطبيق نسخاً تلقائية بعد التغييرات ويحتفظ بأحدث 3 نسخ.';
+
+  @override
+  String get backupFolderNone => 'لم يتم اختيار مجلد';
+
+  @override
+  String get backupFolderNeedsAccess =>
+      'انتهت صلاحية الوصول إلى المجلد. اختره مرة أخرى.';
+
+  @override
+  String get backupFolderTapHint => 'اضغط لاختيار مجلد';
+
+  @override
+  String get backupFolderChangeHint => 'اضغط لتغيير المجلد';
+
+  @override
+  String backupLastBackupAt(String time) {
+    return 'آخر نسخة احتياطية: $time';
+  }
+
+  @override
+  String get backupNeverBackedUp => 'لم تُحفظ أي نسخة احتياطية بعد';
+
+  @override
+  String get backupNow => 'انسخ الآن';
+
+  @override
+  String get backupNowInProgress => 'جارٍ حفظ النسخة…';
+
+  @override
+  String get backupRestore => 'استعادة نسخة احتياطية';
+
+  @override
+  String get backupRestoreInProgress => 'جارٍ الاستعادة…';
+
+  @override
+  String get backupSaved => 'تم حفظ النسخة الاحتياطية';
+
+  @override
+  String get backupRestoreSuccess => 'تمت استعادة النسخة الاحتياطية';
+
+  @override
+  String get backupRestoreTitle => 'هل تريد استعادة هذه النسخة؟';
+
+  @override
+  String get backupRestoreBody =>
+      'سيستبدل هذا بياناتك الحالية بمحتوى هذه النسخة الاحتياطية.';
+
+  @override
+  String backupPreviewCreated(String time) {
+    return 'أُنشئت: $time';
+  }
+
+  @override
+  String backupPreviewKind(String kind) {
+    return 'النوع: $kind';
+  }
+
+  @override
+  String backupPreviewAppVersion(String version) {
+    return 'إصدار التطبيق: $version';
+  }
+
+  @override
+  String get backupKindManual => 'يدوية';
+
+  @override
+  String get backupKindAutomatic => 'تلقائية';
+
+  @override
+  String get backupKindSafety => 'أمان';
+
+  @override
+  String backupPreviewSessions(int count) {
+    return 'جلسات التركيز: $count';
+  }
+
+  @override
+  String backupPreviewTasks(int count) {
+    return 'المهام: $count';
+  }
+
+  @override
+  String backupPreviewSubjects(int count) {
+    return 'المواد والوسوم: $count';
+  }
+
+  @override
+  String backupPreviewHabits(int count) {
+    return 'العادات: $count';
+  }
+
+  @override
+  String backupPreviewReminders(int count) {
+    return 'التذكيرات: $count';
+  }
+
+  @override
+  String backupPreviewGoals(int count) {
+    return 'الأهداف: $count';
+  }
+
+  @override
+  String get backupRestoreSafetyNote =>
+      'ستُحفظ نسخة أمان من بياناتك الحالية في مجلد النسخ الاحتياطي أولاً.';
+
+  @override
+  String get backupRestoreConfirm => 'استعادة';
+
+  @override
+  String get backupErrorFolderNotSelected => 'اختر مجلد النسخ الاحتياطي أولاً.';
+
+  @override
+  String get backupErrorFolderAccessLost =>
+      'لم يعد التطبيق يستطيع الوصول إلى مجلد النسخ الاحتياطي. اختره مرة أخرى.';
+
+  @override
+  String get backupErrorStorage => 'تعذّر الوصول إلى التخزين. حاول مرة أخرى.';
+
+  @override
+  String get backupErrorInvalidFile =>
+      'هذا الملف ليس نسخة احتياطية صالحة لـ Mero Focus.';
+
+  @override
+  String get backupErrorNewerVersion =>
+      'أُنشئت هذه النسخة بإصدار أحدث من التطبيق. حدّث التطبيق ثم حاول مرة أخرى.';
+
+  @override
+  String get backupErrorDamaged => 'ملف النسخة الاحتياطية تالف أو غير مكتمل.';
+
+  @override
+  String get backupErrorRestoreFailed =>
+      'تعذّرت استعادة هذه النسخة. حاول مرة أخرى.';
+
+  @override
+  String get backupErrorBackupFailed =>
+      'تعذّر حفظ النسخة الاحتياطية. تأكد من أن المجلد متاح وفيه مساحة كافية.';
 }

@@ -1926,4 +1926,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoDataAlready => 'Sample data was already generated';
+
+  @override
+  String get settingsBackupSection => 'Backup & restore';
+
+  @override
+  String get settingsBackupIntro =>
+      'Keep a copy of your data in a folder you choose. The app saves automatic backups after changes and keeps the latest 3.';
+
+  @override
+  String get backupFolderNone => 'No folder selected';
+
+  @override
+  String get backupFolderNeedsAccess =>
+      'Access to the folder was lost. Choose it again.';
+
+  @override
+  String get backupFolderTapHint => 'Tap to choose a folder';
+
+  @override
+  String get backupFolderChangeHint => 'Tap to change the folder';
+
+  @override
+  String backupLastBackupAt(String time) {
+    return 'Last backup: $time';
+  }
+
+  @override
+  String get backupNeverBackedUp => 'No backup saved yet';
+
+  @override
+  String get backupNow => 'Back up now';
+
+  @override
+  String get backupNowInProgress => 'Saving backup…';
+
+  @override
+  String get backupRestore => 'Restore backup';
+
+  @override
+  String get backupRestoreInProgress => 'Restoring…';
+
+  @override
+  String get backupSaved => 'Backup saved';
+
+  @override
+  String get backupRestoreSuccess => 'Backup restored';
+
+  @override
+  String get backupRestoreTitle => 'Restore this backup?';
+
+  @override
+  String get backupRestoreBody =>
+      'This replaces your current data with the contents of this backup.';
+
+  @override
+  String backupPreviewCreated(String time) {
+    return 'Created: $time';
+  }
+
+  @override
+  String backupPreviewKind(String kind) {
+    return 'Type: $kind';
+  }
+
+  @override
+  String backupPreviewAppVersion(String version) {
+    return 'App version: $version';
+  }
+
+  @override
+  String get backupKindManual => 'Manual';
+
+  @override
+  String get backupKindAutomatic => 'Automatic';
+
+  @override
+  String get backupKindSafety => 'Safety';
+
+  @override
+  String backupPreviewSessions(int count) {
+    return 'Focus sessions: $count';
+  }
+
+  @override
+  String backupPreviewTasks(int count) {
+    return 'Tasks: $count';
+  }
+
+  @override
+  String backupPreviewSubjects(int count) {
+    return 'Subjects & tags: $count';
+  }
+
+  @override
+  String backupPreviewHabits(int count) {
+    return 'Habits: $count';
+  }
+
+  @override
+  String backupPreviewReminders(int count) {
+    return 'Reminders: $count';
+  }
+
+  @override
+  String backupPreviewGoals(int count) {
+    return 'Goals: $count';
+  }
+
+  @override
+  String get backupRestoreSafetyNote =>
+      'A safety copy of your current data will be saved in your backup folder first.';
+
+  @override
+  String get backupRestoreConfirm => 'Restore';
+
+  @override
+  String get backupErrorFolderNotSelected => 'Choose a backup folder first.';
+
+  @override
+  String get backupErrorFolderAccessLost =>
+      'The app can no longer access the backup folder. Choose it again.';
+
+  @override
+  String get backupErrorStorage =>
+      'Couldn\'t access storage. Please try again.';
+
+  @override
+  String get backupErrorInvalidFile =>
+      'This file is not a valid Mero Focus backup.';
+
+  @override
+  String get backupErrorNewerVersion =>
+      'This backup was made by a newer app version. Update the app, then try again.';
+
+  @override
+  String get backupErrorDamaged => 'The backup file is damaged or incomplete.';
+
+  @override
+  String get backupErrorRestoreFailed =>
+      'Couldn\'t restore this backup. Please try again.';
+
+  @override
+  String get backupErrorBackupFailed =>
+      'Couldn\'t save the backup. Check that the folder is available and has free space.';
 }
