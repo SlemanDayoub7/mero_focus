@@ -197,9 +197,13 @@ def normalise(x: np.ndarray, target_rms: float = 0.055) -> np.ndarray:
 
 
 def encode_mp3(x: np.ndarray, dest: Path) -> None:
-    channels = x.shape[0]
-    layout = "stereo" if channels == 2 else "mono"
-    bit_rate = 128_000 if channels == 2 else 96_000
+    # Ambience has no stereo image worth spending megabytes on: fold the mix
+    # to mono and encode at 64 kbps, roughly a quarter of the old 128 kbps
+    # stereo footprint, while staying a plain MP3 for Android MediaPlayer.
+    if x.ndim == 2 and x.shape[0] > 1:
+        x = x.mean(axis=0, keepdims=True)
+    layout = "mono"
+    bit_rate = 64_000
     dest.parent.mkdir(parents=True, exist_ok=True)
     with av.open(str(dest), mode="w", format="mp3") as container:
         stream = container.add_stream("libmp3lame", rate=RATE)
@@ -287,6 +291,9 @@ def main() -> int:
         x = x[:, start:]
         x = high_pass(x)
         x = fold_loop(x, s["seconds"])
+        # Ambience is bundled in mono; fold before normalising so the level
+        # targets the mono track directly instead of losing 3 dB on downmix.
+        x = x.mean(axis=0, keepdims=True)
         x = normalise(x)
         dest = OUT_DIR / f"{s['id']}.mp3"
         encode_mp3(x, dest)
@@ -305,6 +312,7 @@ def main() -> int:
     for sid, exponent, seconds in SYNTH:
         print(f"• {sid}: synthesising…", flush=True)
         x = synth(sid, exponent, seconds)
+        x = x.mean(axis=0, keepdims=True)
         x = normalise(x, 0.05)
         dest = OUT_DIR / f"{sid}.mp3"
         encode_mp3(x, dest)
