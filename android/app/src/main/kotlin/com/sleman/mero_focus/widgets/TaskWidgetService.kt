@@ -29,7 +29,8 @@ private class TaskRowsFactory(
 
     override fun getCount(): Int = rows.size
 
-    override fun getItemId(position: Int): Long = rows[position].id.toLong()
+    override fun getItemId(position: Int): Long =
+        rows[position].id.hashCode().toLong() and 0xFFFFFFFFL
 
     override fun getLoadingView(): RemoteViews? = null
 

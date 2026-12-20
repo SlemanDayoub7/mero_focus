@@ -7,5 +7,5 @@ class SaveCompletedSession {
 
   final FocusSessionRepository _repository;
 
-  Future<int> call(FocusSession session) => _repository.saveSession(session);
+  Future<String> call(FocusSession session) => _repository.saveSession(session);
 }

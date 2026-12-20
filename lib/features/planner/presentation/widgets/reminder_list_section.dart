@@ -19,7 +19,7 @@ class ReminderListSection extends StatelessWidget {
   });
 
   final List<Reminder> reminders;
-  final Map<int, String> subjectNames;
+  final Map<String, String> subjectNames;
   final void Function(Reminder reminder, bool enabled) onToggle;
   final ValueChanged<Reminder> onEdit;
   final Future<void> Function(Reminder reminder) onDelete;

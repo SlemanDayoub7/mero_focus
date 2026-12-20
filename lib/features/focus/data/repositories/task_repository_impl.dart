@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:mero_focus/core/database/app_database.dart' as db;
+import 'package:mero_focus/core/ids/record_ids.dart';
 
 import '../../domain/entities/task.dart';
 import '../../domain/entities/task_priority.dart';
@@ -21,10 +22,10 @@ class TaskRepositoryImpl implements TaskRepository {
   }
 
   @override
-  Future<int> addTask(Task task) {
-    return _database
-        .into(_database.tasks)
-        .insert(_toCompanion(task, includeId: false));
+  Future<String> addTask(Task task) async {
+    final id = task.id ?? newRecordId();
+    await _database.into(_database.tasks).insert(_toCompanion(task, id: id));
+    return id;
   }
 
   @override
@@ -37,21 +38,22 @@ class TaskRepositoryImpl implements TaskRepository {
   }
 
   @override
-  Future<void> removeTask(int id) async {
+  Future<void> removeTask(String id) async {
     await _database.transaction(() async {
       // Keep historical sessions but drop the dangling task reference.
       await (_database.update(_database.focusSessions)
             ..where((row) => row.taskId.equals(id)))
-          .write(const db.FocusSessionsCompanion(taskId: Value<int?>(null)));
+          .write(const db.FocusSessionsCompanion(taskId: Value<String?>(null)));
       await (_database.delete(
         _database.tasks,
       )..where((row) => row.id.equals(id))).go();
     });
   }
 
-  db.TasksCompanion _toCompanion(Task task, {bool includeId = true}) {
+  db.TasksCompanion _toCompanion(Task task, {String? id}) {
+    final effectiveId = id ?? task.id;
     return db.TasksCompanion(
-      id: includeId && task.id != null ? Value(task.id!) : const Value.absent(),
+      id: effectiveId != null ? Value(effectiveId) : const Value.absent(),
       title: Value(task.title),
       createdAt: Value(task.createdAt),
       subjectId: Value(task.subjectId),

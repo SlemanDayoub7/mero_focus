@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../core/ids/record_ids.dart';
 import '../../domain/entities/subtask.dart';
 
 /// The subtask picked for the current focus session (UI-only state).
@@ -57,21 +58,17 @@ class SubtasksNotifier extends Notifier<List<Subtask>> {
     );
   }
 
-  List<Subtask> forSubject(int subjectId) => <Subtask>[
+  List<Subtask> forSubject(String subjectId) => <Subtask>[
     for (final item in state)
       if (item.subjectId == subjectId) item,
   ];
 
-  Future<void> add(int subjectId, String rawName) async {
+  Future<void> add(String subjectId, String rawName) async {
     final name = rawName.trim();
     if (name.isEmpty) return;
     state = <Subtask>[
       ...state,
-      Subtask(
-        id: DateTime.now().microsecondsSinceEpoch.toString(),
-        subjectId: subjectId,
-        name: name,
-      ),
+      Subtask(id: newRecordId(), subjectId: subjectId, name: name),
     ];
     await _persist();
   }
@@ -129,7 +126,7 @@ class SubtaskLogNotifier extends Notifier<List<SubtaskLogEntry>> {
     } catch (_) {}
   }
 
-  Future<void> add(int sessionId, String subtaskId) async {
+  Future<void> add(String sessionId, String subtaskId) async {
     state = <SubtaskLogEntry>[
       ...state,
       SubtaskLogEntry(sessionId: sessionId, subtaskId: subtaskId),

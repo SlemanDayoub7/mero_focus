@@ -31,10 +31,7 @@ class ReminderSuggestions extends StatelessWidget {
             0,
             AppSpacing.sm,
           ),
-          child: Text(
-            l10n.reminderSuggestedTitle,
-            style: AppTypography.title,
-          ),
+          child: Text(l10n.reminderSuggestedTitle, style: AppTypography.title),
         ),
         Wrap(
           spacing: AppSpacing.touchTargetGap,
@@ -55,7 +52,7 @@ class ReminderSuggestions extends StatelessWidget {
                   ),
                   onPressed: () => onSelected(
                     Reminder(
-                      id: 0,
+                      id: '',
                       title: suggestion.title,
                       hour: suggestion.hour,
                       minute: suggestion.minute,

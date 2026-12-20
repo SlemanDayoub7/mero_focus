@@ -27,5 +27,5 @@ class FocusActions {
   Future<void> savePreferences(PlannerPreferences value) =>
       preferences.savePreferences(value);
 
-  Future<int> addTask(Task task) => tasks.addTask(task);
+  Future<String> addTask(Task task) => tasks.addTask(task);
 }

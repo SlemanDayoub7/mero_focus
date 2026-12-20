@@ -43,7 +43,7 @@ class RemindersBody extends ConsumerWidget {
     final subjects = subjectsAsync is AsyncData<List<Subject>>
         ? subjectsAsync.value
         : const <Subject>[];
-    final subjectNames = <int, String>{
+    final subjectNames = <String, String>{
       for (final subject in subjects)
         if (subject.id != null) subject.id!: subject.name,
     };

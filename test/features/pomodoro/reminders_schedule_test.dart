@@ -5,6 +5,14 @@ import 'package:mero_focus/features/planner/domain/entities/scheduled_item.dart'
 import 'package:mero_focus/features/planner/domain/reminders_schedule.dart';
 import 'package:mero_focus/features/planner/domain/upcoming_reminder.dart';
 
+const String _idA = '01950000-0000-7000-8000-000000000001';
+const String _idB = '01950000-0000-7000-8000-000000000002';
+const String _idC = '01950000-0000-7000-8000-000000000003';
+const String _idD = '01950000-0000-7000-8000-000000000004';
+
+int _base(String reminderId) =>
+    reminderNotificationBaseId(reminderId) * kSlotsPerReminder;
+
 const ReminderTexts _texts = ReminderTexts(
   defaultTitle: 'Time to focus',
   body: 'Tap to start',
@@ -36,12 +44,12 @@ void main() {
     test('schedules a single repeating notification today', () {
       final items = _build(
         reminders: const <Reminder>[
-          Reminder(id: 1, title: 'Revise', hour: 18, minute: 30),
+          Reminder(id: _idA, title: 'Revise', hour: 18, minute: 30),
         ],
       );
 
       expect(items, hasLength(1));
-      expect(items.single.id, 10);
+      expect(items.single.id, _base(_idA));
       expect(items.single.match, ReminderMatch.daily);
       expect(items.single.when, DateTime(2026, 12, 10, 18, 30));
     });
@@ -49,7 +57,7 @@ void main() {
     test('rolls to tomorrow when the time has passed', () {
       final items = _build(
         reminders: const <Reminder>[
-          Reminder(id: 3, title: 'Revise', hour: 8, minute: 0),
+          Reminder(id: _idC, title: 'Revise', hour: 8, minute: 0),
         ],
       );
 
@@ -59,7 +67,7 @@ void main() {
     test('uses the default title when the user left it empty', () {
       final items = _build(
         reminders: const <Reminder>[
-          Reminder(id: 1, title: '   ', hour: 20, minute: 0),
+          Reminder(id: _idA, title: '   ', hour: 20, minute: 0),
         ],
       );
 
@@ -72,7 +80,7 @@ void main() {
       final items = _build(
         reminders: const <Reminder>[
           Reminder(
-            id: 2,
+            id: _idB,
             title: 'Review',
             hour: 7,
             minute: 15,
@@ -83,7 +91,7 @@ void main() {
       );
 
       expect(items, hasLength(2));
-      expect(items.map((item) => item.id), <int>[20, 22]);
+      expect(items.map((item) => item.id), <int>[_base(_idB), _base(_idB) + 2]);
       expect(
         items.map((item) => item.match),
         everyElement(ReminderMatch.weekly),
@@ -98,7 +106,7 @@ void main() {
         // Thursday, and Thursday 8:00 is already behind us.
         reminders: const <Reminder>[
           Reminder(
-            id: 2,
+            id: _idB,
             title: 'Review',
             hour: 8,
             minute: 0,
@@ -115,7 +123,7 @@ void main() {
       final items = _build(
         reminders: const <Reminder>[
           Reminder(
-            id: 2,
+            id: _idB,
             title: 'Review',
             hour: 8,
             minute: 0,
@@ -134,7 +142,7 @@ void main() {
       final items = _build(
         reminders: <Reminder>[
           Reminder(
-            id: 4,
+            id: _idD,
             title: 'Exam',
             hour: 9,
             minute: 0,
@@ -144,7 +152,7 @@ void main() {
         ],
       );
 
-      expect(items.single.id, 49);
+      expect(items.single.id, _base(_idD) + 9);
       expect(items.single.match, ReminderMatch.once);
       expect(items.single.when, DateTime(2026, 12, 20, 9, 0));
     });
@@ -153,7 +161,7 @@ void main() {
       final items = _build(
         reminders: <Reminder>[
           Reminder(
-            id: 4,
+            id: _idD,
             title: 'Exam',
             hour: 9,
             minute: 0,
@@ -170,7 +178,13 @@ void main() {
   test('a disabled reminder is not scheduled', () {
     final items = _build(
       reminders: const <Reminder>[
-        Reminder(id: 1, title: 'Revise', hour: 18, minute: 0, enabled: false),
+        Reminder(
+          id: _idA,
+          title: 'Revise',
+          hour: 18,
+          minute: 0,
+          enabled: false,
+        ),
       ],
     );
 
@@ -204,15 +218,15 @@ void main() {
     final items = _build(
       reminders: const <Reminder>[
         Reminder(
-          id: 1,
+          id: _idA,
           title: 'A',
           hour: 8,
           minute: 0,
           repeat: ReminderRepeat.days,
           weekdays: <int>{1, 2, 3, 4, 5, 6, 7},
         ),
-        Reminder(id: 2, title: 'B', hour: 9, minute: 0),
-        Reminder(id: 3, title: 'C', hour: 10, minute: 0),
+        Reminder(id: _idB, title: 'B', hour: 9, minute: 0),
+        Reminder(id: _idC, title: 'C', hour: 10, minute: 0),
       ],
       smart: const SmartReminder(enabled: true),
     );
@@ -221,7 +235,12 @@ void main() {
     expect(ids.toSet(), hasLength(ids.length));
     // Reminder slots stay in the low range; snoozes and tests use ids near the
     // top of the 32-bit range so a resync never touches them.
-    expect(ids.every((id) => id < 1000), isTrue);
+    expect(ids.every((id) => id >= kSmartReminderId && id < 800000000), isTrue);
+    expect(reminderNotificationBaseId(_idA), reminderNotificationBaseId(_idA));
+    expect(
+      reminderNotificationBaseId(_idA),
+      isNot(reminderNotificationBaseId(_idB)),
+    );
   });
 
   group('upcoming reminder', () {
@@ -244,9 +263,14 @@ void main() {
     test('picks the earliest user reminder and cleans its title', () {
       final next = findUpcomingReminder(
         reminders: const <Reminder>[
-          Reminder(id: 1, title: 'Evening', hour: 20, minute: 0),
-          Reminder(id: 2, title: '  Revise\nchapter 3  ', hour: 18, minute: 30),
-          Reminder(id: 3, title: '', hour: 19, minute: 0),
+          Reminder(id: _idA, title: 'Evening', hour: 20, minute: 0),
+          Reminder(
+            id: _idB,
+            title: '  Revise\nchapter 3  ',
+            hour: 18,
+            minute: 30,
+          ),
+          Reminder(id: _idC, title: '', hour: 19, minute: 0),
         ],
         smart: off,
         studiedToday: false,
@@ -262,7 +286,7 @@ void main() {
     test('falls back to the default title for an empty reminder', () {
       final next = findUpcomingReminder(
         reminders: const <Reminder>[
-          Reminder(id: 1, title: '   ', hour: 18, minute: 0),
+          Reminder(id: _idA, title: '   ', hour: 18, minute: 0),
         ],
         smart: off,
         studiedToday: false,
@@ -277,7 +301,7 @@ void main() {
     test('smart reminder wins when it comes before a user reminder', () {
       final next = findUpcomingReminder(
         reminders: const <Reminder>[
-          Reminder(id: 1, title: 'Morning', hour: 8, minute: 0),
+          Reminder(id: _idA, title: 'Morning', hour: 8, minute: 0),
         ],
         smart: const SmartReminder(enabled: true, hour: 21, minute: 0),
         studiedToday: false,
@@ -308,7 +332,7 @@ void main() {
   group('payload', () {
     test('round-trips everything the snooze action needs', () {
       const original = ReminderPayload(
-        reminderId: 7,
+        reminderId: _idA,
         title: 'Revise chapter 3',
         body: 'Tap to start',
         channelName: 'Focus reminders',
@@ -319,7 +343,7 @@ void main() {
 
       final decoded = ReminderPayload.decode(original.encode());
       expect(decoded, isNotNull);
-      expect(decoded!.reminderId, 7);
+      expect(decoded!.reminderId, _idA);
       expect(decoded.title, 'Revise chapter 3');
       expect(decoded.body, 'Tap to start');
       expect(decoded.channelName, 'Focus reminders');
@@ -331,7 +355,7 @@ void main() {
     test('scheduled items carry both notification actions', () {
       final items = _build(
         reminders: const <Reminder>[
-          Reminder(id: 1, title: 'Revise', hour: 18, minute: 30),
+          Reminder(id: _idA, title: 'Revise', hour: 18, minute: 30),
         ],
       );
 
@@ -340,9 +364,10 @@ void main() {
       expect(payload?.startAction, 'Start now');
     });
 
-    test('still reads the older string payloads', () {
-      expect(ReminderPayload.decode('r:5')?.reminderId, 5);
-      expect(ReminderPayload.decode(ReminderPayload.smart)?.reminderId, 0);
+    test('still reads the smart marker and ignores old integer payloads', () {
+      expect(ReminderPayload.decode('r:5'), isNull);
+      expect(ReminderPayload.decode('{"r":5}'), isNull);
+      expect(ReminderPayload.decode(ReminderPayload.smart)?.reminderId, isNull);
     });
 
     test('ignores a payload that is not ours', () {

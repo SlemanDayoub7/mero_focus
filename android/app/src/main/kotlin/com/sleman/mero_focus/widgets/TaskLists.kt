@@ -4,7 +4,7 @@ import android.content.Context
 
 /** One task row as pushed by the app, ready for the collection widget. */
 data class TaskItem(
-    val id: Int,
+    val id: String,
     val title: String,
     val priority: Int,
     val estimate: Int,
@@ -23,8 +23,8 @@ object TaskLists {
         val array = WidgetData.array(context, WidgetData.TASKS_JSON)
         for (index in 0 until array.length()) {
             val entry = array.optJSONObject(index) ?: continue
-            val id = entry.optInt("id")
-            if (id == 0) continue
+                    val id = entry.optString("id")
+            if (id.isEmpty()) continue
             items += TaskItem(
                 id = id,
                 title = entry.optString("title"),

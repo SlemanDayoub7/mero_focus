@@ -2,11 +2,11 @@
 class Subject {
   const Subject({this.id, required this.name, required this.colorHex});
 
-  final int? id;
+  final String? id;
   final String name;
   final String colorHex;
 
-  Subject copyWith({int? id, String? name, String? colorHex}) {
+  Subject copyWith({String? id, String? name, String? colorHex}) {
     return Subject(
       id: id ?? this.id,
       name: name ?? this.name,

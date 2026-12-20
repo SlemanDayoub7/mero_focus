@@ -19,7 +19,7 @@ class TaskPickerSheet extends ConsumerWidget {
     final tomorrow = startOfDay(DateTime.now()).add(const Duration(days: 1));
     final tasksAsync = ref.watch(tasksProvider);
 
-    void select(int id) {
+    void select(String id) {
       ref.read(activeTaskIdProvider.notifier).select(id);
       Navigator.of(context).pop(id);
     }

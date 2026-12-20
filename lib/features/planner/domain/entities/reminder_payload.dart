@@ -8,7 +8,7 @@ import 'dart:convert';
 /// carried along to re-post the same nudge without the app's UI.
 class ReminderPayload {
   const ReminderPayload({
-    required this.reminderId,
+    this.reminderId,
     this.title = '',
     this.body = '',
     this.channelName = '',
@@ -17,8 +17,8 @@ class ReminderPayload {
     this.startAction = '',
   });
 
-  /// The saved reminder's id. `0` is the app's smart reminder.
-  final int reminderId;
+  /// The saved reminder's UUID. `null` is the app's smart reminder.
+  final String? reminderId;
   final String title;
   final String body;
 
@@ -44,22 +44,18 @@ class ReminderPayload {
     's': startAction,
   });
 
-  /// Reads the current JSON form, plus the older `r:<id>` / `smart` strings so
-  /// notifications scheduled by an earlier build still open the right thing.
+  /// Reads the JSON payload written by [encode]. The old `smart` marker has no
+  /// reminder id and still maps to the app's own reminder.
   static ReminderPayload? decode(String? raw) {
     if (raw == null || raw.isEmpty) return null;
-    if (raw == smart) return const ReminderPayload(reminderId: 0);
-    if (raw.startsWith('r:')) {
-      final id = int.tryParse(raw.substring(2));
-      return id == null ? null : ReminderPayload(reminderId: id);
-    }
+    if (raw == smart) return const ReminderPayload();
     try {
       final decoded = jsonDecode(raw);
-      if (decoded is Map) {
+      if (decoded is Map && decoded.containsKey('r')) {
         final id = decoded['r'];
-        if (id is int) {
+        if (id == null || id is String) {
           return ReminderPayload(
-            reminderId: id,
+            reminderId: id as String?,
             title: _text(decoded['t']),
             body: _text(decoded['b']),
             channelName: _text(decoded['n']),

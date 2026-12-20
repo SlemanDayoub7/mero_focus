@@ -21,7 +21,7 @@ class PlannerActions {
   final SubjectRepository subjects;
   final TaskRepository tasks;
 
-  Future<int> addSubject(String rawName, String colorHex) {
+  Future<String> addSubject(String rawName, String colorHex) {
     final name = rawName.trim();
     if (name.isEmpty) {
       return Future.error(
@@ -41,12 +41,12 @@ class PlannerActions {
     return subjects.updateSubject(subject.copyWith(name: name));
   }
 
-  Future<void> removeSubject(int id) => subjects.removeSubject(id);
+  Future<void> removeSubject(String id) => subjects.removeSubject(id);
 
   /// Tapping a subject adds ONE task for today, named after the subject.
   /// Tapping again on the same day reuses that task (re-opening it if it was
   /// completed). On another day the user must tap again to get a new task.
-  Future<int> taskForSubject(Subject subject) async {
+  Future<String> taskForSubject(Subject subject) async {
     final all = await tasks.watchTasks().first;
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
@@ -75,11 +75,11 @@ class PlannerActions {
     );
   }
 
-  Future<int> addTask(Task task) => tasks.addTask(task);
+  Future<String> addTask(Task task) => tasks.addTask(task);
 
   Future<void> updateTask(Task task) => tasks.updateTask(task);
 
-  Future<void> removeTask(int id) => tasks.removeTask(id);
+  Future<void> removeTask(String id) => tasks.removeTask(id);
 
   Future<void> setTaskDone(Task task, {required bool done}) {
     return tasks.updateTask(

@@ -19,8 +19,8 @@ import '../widgets/reminder_subject_dropdown.dart';
 import '../widgets/reminder_time_tile.dart';
 import '../widgets/reminder_title_field.dart';
 
-/// Create or edit a reminder. [initial] with id 0 is a new reminder, which
-/// is how the suggestions pre-fill the form.
+/// Create or edit a reminder. [initial] with an empty id is a new reminder,
+/// which is how the suggestions pre-fill the form.
 class ReminderEditSheet extends ConsumerStatefulWidget {
   const ReminderEditSheet({super.key, required this.initial});
 
@@ -41,7 +41,7 @@ class _ReminderEditSheetState extends ConsumerState<ReminderEditSheet> {
   late ReminderRepeat _repeat = widget.initial.repeat;
   late final Set<int> _days = <int>{...widget.initial.weekdays};
   late DateTime? _date = widget.initial.date;
-  late int? _subjectId = widget.initial.subjectId;
+  late String? _subjectId = widget.initial.subjectId;
   bool _saving = false;
 
   @override
@@ -144,7 +144,7 @@ class _ReminderEditSheetState extends ConsumerState<ReminderEditSheet> {
     final linked = subjects.any((subject) => subject.id == _subjectId)
         ? _subjectId
         : null;
-    final isNew = widget.initial.id <= 0;
+    final isNew = widget.initial.id.isEmpty;
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(

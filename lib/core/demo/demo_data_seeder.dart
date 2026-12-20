@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../database/app_database.dart';
 import '../di/core_providers.dart';
+import '../ids/record_ids.dart';
 
 /// One-shot sample data for screenshots and manual exploration.
 ///
@@ -82,21 +83,26 @@ class DemoDataSeeder {
 
     final anchor = now ?? DateTime.now();
     final random = math.Random(11);
-    final subjectIds = <int>[];
-    final taskIds = <List<int>>[];
+    final subjectIds = <String>[];
+    final taskIds = <List<String>>[];
     final subtasks = <Map<String, Object?>>[];
     final subtaskLogs = <Map<String, Object?>>[];
 
     await _db.transaction(() async {
       for (final subject in _subjects) {
-        final subjectId = await _db
+        final subjectId = newRecordId();
+        await _db
             .into(_db.tags)
             .insert(
-              TagsCompanion.insert(name: subject.name, colorHex: subject.color),
+              TagsCompanion.insert(
+                id: subjectId,
+                name: subject.name,
+                colorHex: subject.color,
+              ),
             );
         subjectIds.add(subjectId);
 
-        final ids = <int>[];
+        final ids = <String>[];
         for (var i = 0; i < subject.tasks.length; i++) {
           // Every task belongs to today's planner scope, with varied hours so
           // the list looks lived in rather than stamped at one moment.
@@ -107,37 +113,38 @@ class DemoDataSeeder {
             9 + i * 4,
           );
           final done = i == 2;
-          ids.add(
-            await _db
-                .into(_db.tasks)
-                .insert(
-                  TasksCompanion.insert(
-                    title: subject.tasks[i],
-                    subjectId: Value(subjectId),
-                    priority: Value(i == 0 ? 3 : 1 + i % 2),
-                    dueDate: Value(due),
-                    estimatedPomodoros: Value(2 + i % 3),
-                    done: Value(done),
-                    completedAt: Value<DateTime?>(
-                      done
-                          ? DateTime(
-                              anchor.year,
-                              anchor.month,
-                              anchor.day,
-                              10,
-                              15,
-                            )
-                          : null,
-                    ),
+          final taskId = newRecordId();
+          await _db
+              .into(_db.tasks)
+              .insert(
+                TasksCompanion.insert(
+                  id: taskId,
+                  title: subject.tasks[i],
+                  subjectId: Value(subjectId),
+                  priority: Value(i == 0 ? 3 : 1 + i % 2),
+                  dueDate: Value(due),
+                  estimatedPomodoros: Value(2 + i % 3),
+                  done: Value(done),
+                  completedAt: Value<DateTime?>(
+                    done
+                        ? DateTime(
+                            anchor.year,
+                            anchor.month,
+                            anchor.day,
+                            10,
+                            15,
+                          )
+                        : null,
                   ),
                 ),
-          );
+              );
+          ids.add(taskId);
         }
         taskIds.add(ids);
 
         for (var i = 0; i < subject.subtasks.length; i++) {
           subtasks.add(<String, Object?>{
-            'id': 'demo-$subjectId-${i + 1}',
+            'id': newRecordId(),
             'subjectId': subjectId,
             'name': subject.subtasks[i],
           });
@@ -180,10 +187,12 @@ class DemoDataSeeder {
           final end = cursor.add(Duration(minutes: actual));
           if (back == 0 && end.isAfter(anchor)) break;
 
-          final sessionId = await _db
+          final sessionId = newRecordId();
+          await _db
               .into(_db.focusSessions)
               .insert(
                 FocusSessionsCompanion.insert(
+                  id: sessionId,
                   startTime: cursor,
                   endTime: Value(end),
                   plannedDurationSeconds: planned * 60,
@@ -212,6 +221,7 @@ class DemoDataSeeder {
               .into(_db.focusSessions)
               .insert(
                 FocusSessionsCompanion.insert(
+                  id: newRecordId(),
                   startTime: end,
                   endTime: Value(breakEnd),
                   plannedDurationSeconds: 5 * 60,
@@ -225,10 +235,12 @@ class DemoDataSeeder {
       }
 
       for (var h = 0; h < 3; h++) {
-        final habitId = await _db
+        final habitId = newRecordId();
+        await _db
             .into(_db.habits)
             .insert(
               HabitsCompanion.insert(
+                id: habitId,
                 name: ['Read 20 minutes', 'Drink water', 'Daily review'][h],
                 icon: ['book', 'water', 'check'][h],
                 frequencyType: 0,
@@ -242,6 +254,7 @@ class DemoDataSeeder {
               .into(_db.habitLogs)
               .insert(
                 HabitLogsCompanion.insert(
+                  id: newRecordId(),
                   habitId: habitId,
                   date: date,
                   completed: done,
@@ -294,7 +307,7 @@ class DemoDataSeeder {
     ];
     final reminders = <Object?>[
       <String, Object?>{
-        'id': 1,
+        'id': newRecordId(),
         'title': 'Start the morning session',
         'hour': 8,
         'minute': 0,
@@ -305,7 +318,7 @@ class DemoDataSeeder {
         'enabled': true,
       },
       <String, Object?>{
-        'id': 2,
+        'id': newRecordId(),
         'title': 'Programming review',
         'hour': 19,
         'minute': 30,
@@ -316,7 +329,7 @@ class DemoDataSeeder {
         'enabled': true,
       },
       <String, Object?>{
-        'id': 3,
+        'id': newRecordId(),
         'title': 'Submit the physics exercise',
         'hour': 21,
         'minute': 0,
