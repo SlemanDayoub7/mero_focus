@@ -20,9 +20,6 @@ Future<void> bootstrap({
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Full-screen for the whole app: hide the status bar and navigation bar on
-  // mobile, restoring them only with a swipe from the edge (immersive sticky).
-  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
