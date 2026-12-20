@@ -22,7 +22,7 @@ class DoneTasksSection extends StatelessWidget {
 
   final List<Task> tasks;
   final List<Subject> subjects;
-  final Map<int, FocusTotal> totals;
+  final Map<String, FocusTotal> totals;
   final bool expanded;
   final VoidCallback onToggle;
 

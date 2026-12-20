@@ -2,10 +2,14 @@
 /// under "Maintenance". Stored locally; sessions are linked to it through the
 /// subtask log, never through the database schema.
 class Subtask {
-  const Subtask({required this.id, required this.subjectId, required this.name});
+  const Subtask({
+    required this.id,
+    required this.subjectId,
+    required this.name,
+  });
 
   final String id;
-  final int subjectId;
+  final String subjectId;
   final String name;
 
   Subtask copyWith({String? name}) =>
@@ -22,7 +26,7 @@ class Subtask {
     final id = source['id'];
     final subjectId = source['subjectId'];
     final name = source['name'];
-    if (id is! String || subjectId is! int || name is! String) return null;
+    if (id is! String || subjectId is! String || name is! String) return null;
     return Subtask(id: id, subjectId: subjectId, name: name);
   }
 }
@@ -31,7 +35,7 @@ class Subtask {
 class SubtaskLogEntry {
   const SubtaskLogEntry({required this.sessionId, required this.subtaskId});
 
-  final int sessionId;
+  final String sessionId;
   final String subtaskId;
 
   Map<String, Object?> toJson() => <String, Object?>{
@@ -43,7 +47,7 @@ class SubtaskLogEntry {
     if (source is! Map) return null;
     final sessionId = source['sessionId'];
     final subtaskId = source['subtaskId'];
-    if (sessionId is! int || subtaskId is! String) return null;
+    if (sessionId is! String || subtaskId is! String) return null;
     return SubtaskLogEntry(sessionId: sessionId, subtaskId: subtaskId);
   }
 }

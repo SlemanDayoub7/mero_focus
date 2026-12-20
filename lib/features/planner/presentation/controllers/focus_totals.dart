@@ -25,8 +25,8 @@ class FocusTotal {
 }
 
 /// Totals per task id, from focus sessions only (breaks are never stored).
-Map<int, FocusTotal> totalsByTask(List<FocusSession> sessions) {
-  final result = <int, FocusTotal>{};
+Map<String, FocusTotal> totalsByTask(List<FocusSession> sessions) {
+  final result = <String, FocusTotal>{};
   for (final session in sessions) {
     final taskId = session.taskId;
     if (session.sessionType != SessionType.work || taskId == null) continue;
@@ -37,12 +37,12 @@ Map<int, FocusTotal> totalsByTask(List<FocusSession> sessions) {
 
 /// Session ids that were spent on a subtask which no longer exists. Their
 /// time is dropped from the subject totals.
-Set<int> removedSubtaskSessionIds(
+Set<String> removedSubtaskSessionIds(
   List<SubtaskLogEntry> log,
   List<Subtask> subtasks,
 ) {
   final existing = <String>{for (final item in subtasks) item.id};
-  return <int>{
+  return <String>{
     for (final entry in log)
       if (!existing.contains(entry.subtaskId)) entry.sessionId,
   };
@@ -52,25 +52,25 @@ Set<int> removedSubtaskSessionIds(
 /// when the task was deleted, the subject-name label saved on the session is
 /// used instead, so history is kept. Sessions in [excludedSessionIds] (time
 /// of removed subtasks) are skipped.
-Map<int, FocusTotal> totalsBySubject(
+Map<String, FocusTotal> totalsBySubject(
   List<FocusSession> sessions,
   List<Task> tasks,
   List<Subject> subjects, {
-  Set<int> excludedSessionIds = const <int>{},
+  Set<String> excludedSessionIds = const <String>{},
 }) {
-  final subjectOfTask = <int, int>{};
+  final subjectOfTask = <String, String>{};
   for (final task in tasks) {
     final id = task.id;
     final subjectId = task.subjectId;
     if (id != null && subjectId != null) subjectOfTask[id] = subjectId;
   }
-  final subjectByName = <String, int>{};
+  final subjectByName = <String, String>{};
   for (final subject in subjects) {
     final id = subject.id;
     if (id != null) subjectByName[subject.name] = id;
   }
 
-  final result = <int, FocusTotal>{};
+  final result = <String, FocusTotal>{};
   for (final session in sessions) {
     if (session.sessionType != SessionType.work) continue;
     final sessionId = session.id;
@@ -92,7 +92,7 @@ Map<String, FocusTotal> totalsBySubtask(
   List<Subtask> subtasks,
 ) {
   final existing = <String>{for (final item in subtasks) item.id};
-  final subtaskOfSession = <int, String>{
+  final subtaskOfSession = <String, String>{
     for (final entry in log)
       if (existing.contains(entry.subtaskId)) entry.sessionId: entry.subtaskId,
   };
@@ -108,13 +108,13 @@ Map<String, FocusTotal> totalsBySubtask(
   return result;
 }
 
-final taskTotalsProvider = Provider<Map<int, FocusTotal>>((ref) {
+final taskTotalsProvider = Provider<Map<String, FocusTotal>>((ref) {
   final sessions = ref.watch(focusSessionsProvider);
   if (sessions is! AsyncData<List<FocusSession>>) return const {};
   return totalsByTask(sessions.value);
 });
 
-final subjectTotalsProvider = Provider<Map<int, FocusTotal>>((ref) {
+final subjectTotalsProvider = Provider<Map<String, FocusTotal>>((ref) {
   final sessions = ref.watch(focusSessionsProvider);
   final tasks = ref.watch(tasksProvider);
   final subjects = ref.watch(subjectsProvider);

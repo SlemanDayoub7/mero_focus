@@ -21,7 +21,7 @@ import '../controllers/reminders_provider.dart';
 /// Refreshes when reminders change, when a session is recorded (the smart
 /// reminder skips a day already studied), when notification permissions change,
 /// when the language changes (the notification texts are localized), and
-/// whenever the app comes back to the foreground — which also re-reads the
+/// whenever the app comes back to the foreground â€” which also re-reads the
 /// device time zone, so travelling or a daylight-saving switch moves every
 /// repeating "21:00" reminder to the new wall-clock time.
 class ReminderBridge extends ConsumerStatefulWidget {
@@ -133,9 +133,9 @@ class _ReminderBridgeState extends ConsumerState<ReminderBridge>
 
   Future<void> _open(String raw) async {
     final payload = ReminderPayload.decode(raw);
-    final reminderId = payload?.reminderId ?? 0;
+    final reminderId = payload?.reminderId;
     Subject? subject;
-    if (reminderId > 0) {
+    if (reminderId != null) {
       final subjectId = ref
           .read(remindersProvider)
           .where((reminder) => reminder.id == reminderId)

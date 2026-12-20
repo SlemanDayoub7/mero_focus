@@ -14,10 +14,10 @@ class Task {
     this.completedAt,
   });
 
-  final int? id;
+  final String? id;
   final String title;
   final DateTime createdAt;
-  final int? subjectId;
+  final String? subjectId;
   final TaskPriority priority;
   final DateTime? dueDate;
   final int estimatedPomodoros;
@@ -30,7 +30,7 @@ class Task {
 
   Task copyWith({
     String? title,
-    int? subjectId,
+    String? subjectId,
     bool clearSubject = false,
     TaskPriority? priority,
     DateTime? dueDate,

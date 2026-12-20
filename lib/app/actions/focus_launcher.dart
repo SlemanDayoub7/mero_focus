@@ -82,7 +82,7 @@ void showTimer(WidgetRef ref, NavigatorState navigator) {
 /// navigating. Call [showTimer] afterwards.
 Future<void> prepareFocusOnTask(
   WidgetRef ref,
-  int taskId, {
+  String taskId, {
   String? subtaskId,
 }) async {
   // Selecting a task clears the subtask, so the subtask is set afterwards.
@@ -106,7 +106,7 @@ Future<void> prepareFocusForSubject(
 Future<void> startFocusOnTask(
   BuildContext context,
   WidgetRef ref,
-  int taskId, {
+  String taskId, {
   String? subtaskId,
 }) async {
   if (!context.mounted) return;
@@ -159,10 +159,7 @@ Future<void> startFocusFromReminder(
 
 /// Widget entry point for the quick-add strip: shows the Tasks page and asks
 /// its add field to take focus once the page is mounted.
-Future<void> addTaskFromWidget(
-  BuildContext context,
-  WidgetRef ref,
-) async {
+Future<void> addTaskFromWidget(BuildContext context, WidgetRef ref) async {
   if (!context.mounted) return;
   showHomeTab(ref, Navigator.of(context), HomeTab.tasks);
   WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -176,7 +173,7 @@ Future<void> addTaskFromWidget(
 Future<void> completeTaskFromWidget(
   BuildContext context,
   WidgetRef ref,
-  int taskId,
+  String taskId,
 ) async {
   if (!context.mounted) return;
   await _withLoading(context, () async {
@@ -192,5 +189,3 @@ Future<void> completeTaskFromWidget(
   if (!context.mounted) return;
   showHomeTab(ref, Navigator.of(context), HomeTab.tasks);
 }
-
-

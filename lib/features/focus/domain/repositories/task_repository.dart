@@ -4,9 +4,9 @@ import '../entities/task.dart';
 abstract class TaskRepository {
   Stream<List<Task>> watchTasks();
 
-  Future<int> addTask(Task task);
+  Future<String> addTask(Task task);
 
   Future<void> updateTask(Task task);
 
-  Future<void> removeTask(int id);
+  Future<void> removeTask(String id);
 }

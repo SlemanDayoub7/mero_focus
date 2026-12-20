@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../core/ids/record_ids.dart';
 import '../../../focus/domain/analytics/pomodoro_stats.dart';
 import '../../../focus/domain/entities/focus_session.dart';
 import '../../../focus/domain/entities/session_type.dart';
@@ -51,15 +52,11 @@ class RemindersNotifier extends Notifier<List<Reminder>> {
     );
   }
 
-  /// Adds the reminder (id 0 = new) or replaces the one with the same id.
+  /// Adds the reminder (empty id = new) or replaces the one with the same id.
   Future<void> save(Reminder reminder) async {
     final next = <Reminder>[...state];
-    if (reminder.id <= 0) {
-      var maxId = 0;
-      for (final item in next) {
-        if (item.id > maxId) maxId = item.id;
-      }
-      next.add(reminder.copyWith(id: maxId + 1));
+    if (reminder.id.isEmpty) {
+      next.add(reminder.copyWith(id: newRecordId()));
     } else {
       final index = next.indexWhere((item) => item.id == reminder.id);
       if (index >= 0) {
@@ -72,7 +69,7 @@ class RemindersNotifier extends Notifier<List<Reminder>> {
     await _persist();
   }
 
-  Future<void> setEnabled(int id, {required bool enabled}) async {
+  Future<void> setEnabled(String id, {required bool enabled}) async {
     state = <Reminder>[
       for (final item in state)
         item.id == id ? item.copyWith(enabled: enabled) : item,
@@ -80,7 +77,7 @@ class RemindersNotifier extends Notifier<List<Reminder>> {
     await _persist();
   }
 
-  Future<void> remove(int id) async {
+  Future<void> remove(String id) async {
     state = <Reminder>[
       for (final item in state)
         if (item.id != id) item,

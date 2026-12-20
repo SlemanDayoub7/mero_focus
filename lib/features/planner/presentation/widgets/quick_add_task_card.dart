@@ -16,7 +16,7 @@ class QuickAddTaskCard extends StatelessWidget {
   });
 
   final FocusNode focusNode;
-  final Future<int> Function(String title) onCreate;
+  final Future<String> Function(String title) onCreate;
 
   @override
   Widget build(BuildContext context) {

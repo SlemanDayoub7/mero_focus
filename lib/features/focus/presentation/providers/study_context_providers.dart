@@ -30,17 +30,17 @@ final tasksProvider = StreamProvider<List<Task>>((ref) {
   return ref.watch(taskRepositoryProvider).watchTasks();
 });
 
-final activeTaskIdProvider = NotifierProvider<ActiveTaskIdNotifier, int?>(
+final activeTaskIdProvider = NotifierProvider<ActiveTaskIdNotifier, String?>(
   ActiveTaskIdNotifier.new,
 );
 
 /// The task selected for the current focus session (UI-only state).
-class ActiveTaskIdNotifier extends Notifier<int?> {
+class ActiveTaskIdNotifier extends Notifier<String?> {
   @override
-  int? build() => null;
+  String? build() => null;
 
   /// Picking another task also drops the subtask of the previous one.
-  void select(int? id) {
+  void select(String? id) {
     state = id;
     ref.read(activeSubtaskIdProvider.notifier).select(null);
   }

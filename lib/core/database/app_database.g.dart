@@ -10,16 +10,12 @@ class $TagsTable extends Tags with TableInfo<$TagsTable, Tag> {
   $TagsTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
-  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
     'id',
     aliasedName,
     false,
-    hasAutoIncrement: true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
   );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
   @override
@@ -57,6 +53,8 @@ class $TagsTable extends Tags with TableInfo<$TagsTable, Tag> {
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
     }
     if (data.containsKey('name')) {
       context.handle(
@@ -84,7 +82,7 @@ class $TagsTable extends Tags with TableInfo<$TagsTable, Tag> {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Tag(
       id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
+        DriftSqlType.string,
         data['${effectivePrefix}id'],
       )!,
       name: attachedDatabase.typeMapping.read(
@@ -105,14 +103,14 @@ class $TagsTable extends Tags with TableInfo<$TagsTable, Tag> {
 }
 
 class Tag extends DataClass implements Insertable<Tag> {
-  final int id;
+  final String id;
   final String name;
   final String colorHex;
   const Tag({required this.id, required this.name, required this.colorHex});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    map['id'] = Variable<int>(id);
+    map['id'] = Variable<String>(id);
     map['name'] = Variable<String>(name);
     map['color_hex'] = Variable<String>(colorHex);
     return map;
@@ -132,7 +130,7 @@ class Tag extends DataClass implements Insertable<Tag> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Tag(
-      id: serializer.fromJson<int>(json['id']),
+      id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       colorHex: serializer.fromJson<String>(json['colorHex']),
     );
@@ -141,13 +139,13 @@ class Tag extends DataClass implements Insertable<Tag> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
-      'id': serializer.toJson<int>(id),
+      'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
       'colorHex': serializer.toJson<String>(colorHex),
     };
   }
 
-  Tag copyWith({int? id, String? name, String? colorHex}) => Tag(
+  Tag copyWith({String? id, String? name, String? colorHex}) => Tag(
     id: id ?? this.id,
     name: name ?? this.name,
     colorHex: colorHex ?? this.colorHex,
@@ -182,41 +180,49 @@ class Tag extends DataClass implements Insertable<Tag> {
 }
 
 class TagsCompanion extends UpdateCompanion<Tag> {
-  final Value<int> id;
+  final Value<String> id;
   final Value<String> name;
   final Value<String> colorHex;
+  final Value<int> rowid;
   const TagsCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.colorHex = const Value.absent(),
+    this.rowid = const Value.absent(),
   });
   TagsCompanion.insert({
-    this.id = const Value.absent(),
+    required String id,
     required String name,
     required String colorHex,
-  }) : name = Value(name),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
        colorHex = Value(colorHex);
   static Insertable<Tag> custom({
-    Expression<int>? id,
+    Expression<String>? id,
     Expression<String>? name,
     Expression<String>? colorHex,
+    Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (name != null) 'name': name,
       if (colorHex != null) 'color_hex': colorHex,
+      if (rowid != null) 'rowid': rowid,
     });
   }
 
   TagsCompanion copyWith({
-    Value<int>? id,
+    Value<String>? id,
     Value<String>? name,
     Value<String>? colorHex,
+    Value<int>? rowid,
   }) {
     return TagsCompanion(
       id: id ?? this.id,
       name: name ?? this.name,
       colorHex: colorHex ?? this.colorHex,
+      rowid: rowid ?? this.rowid,
     );
   }
 
@@ -224,13 +230,16 @@ class TagsCompanion extends UpdateCompanion<Tag> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     if (id.present) {
-      map['id'] = Variable<int>(id.value);
+      map['id'] = Variable<String>(id.value);
     }
     if (name.present) {
       map['name'] = Variable<String>(name.value);
     }
     if (colorHex.present) {
       map['color_hex'] = Variable<String>(colorHex.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
     }
     return map;
   }
@@ -240,7 +249,8 @@ class TagsCompanion extends UpdateCompanion<Tag> {
     return (StringBuffer('TagsCompanion(')
           ..write('id: $id, ')
           ..write('name: $name, ')
-          ..write('colorHex: $colorHex')
+          ..write('colorHex: $colorHex, ')
+          ..write('rowid: $rowid')
           ..write(')'))
         .toString();
   }
@@ -253,16 +263,12 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
   $TasksTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
-  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
     'id',
     aliasedName,
     false,
-    hasAutoIncrement: true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
   );
   static const VerificationMeta _titleMeta = const VerificationMeta('title');
   @override
@@ -289,11 +295,11 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
     'subjectId',
   );
   @override
-  late final GeneratedColumn<int> subjectId = GeneratedColumn<int>(
+  late final GeneratedColumn<String> subjectId = GeneratedColumn<String>(
     'subject_id',
     aliasedName,
     true,
-    type: DriftSqlType.int,
+    type: DriftSqlType.string,
     requiredDuringInsert: false,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
       'REFERENCES tags (id)',
@@ -383,6 +389,8 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
     }
     if (data.containsKey('title')) {
       context.handle(
@@ -450,7 +458,7 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Task(
       id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
+        DriftSqlType.string,
         data['${effectivePrefix}id'],
       )!,
       title: attachedDatabase.typeMapping.read(
@@ -462,7 +470,7 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
         data['${effectivePrefix}created_at'],
       )!,
       subjectId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
+        DriftSqlType.string,
         data['${effectivePrefix}subject_id'],
       ),
       priority: attachedDatabase.typeMapping.read(
@@ -495,10 +503,10 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
 }
 
 class Task extends DataClass implements Insertable<Task> {
-  final int id;
+  final String id;
   final String title;
   final DateTime createdAt;
-  final int? subjectId;
+  final String? subjectId;
   final int priority;
   final DateTime? dueDate;
   final int estimatedPomodoros;
@@ -518,11 +526,11 @@ class Task extends DataClass implements Insertable<Task> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    map['id'] = Variable<int>(id);
+    map['id'] = Variable<String>(id);
     map['title'] = Variable<String>(title);
     map['created_at'] = Variable<DateTime>(createdAt);
     if (!nullToAbsent || subjectId != null) {
-      map['subject_id'] = Variable<int>(subjectId);
+      map['subject_id'] = Variable<String>(subjectId);
     }
     map['priority'] = Variable<int>(priority);
     if (!nullToAbsent || dueDate != null) {
@@ -562,10 +570,10 @@ class Task extends DataClass implements Insertable<Task> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Task(
-      id: serializer.fromJson<int>(json['id']),
+      id: serializer.fromJson<String>(json['id']),
       title: serializer.fromJson<String>(json['title']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
-      subjectId: serializer.fromJson<int?>(json['subjectId']),
+      subjectId: serializer.fromJson<String?>(json['subjectId']),
       priority: serializer.fromJson<int>(json['priority']),
       dueDate: serializer.fromJson<DateTime?>(json['dueDate']),
       estimatedPomodoros: serializer.fromJson<int>(json['estimatedPomodoros']),
@@ -577,10 +585,10 @@ class Task extends DataClass implements Insertable<Task> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
-      'id': serializer.toJson<int>(id),
+      'id': serializer.toJson<String>(id),
       'title': serializer.toJson<String>(title),
       'createdAt': serializer.toJson<DateTime>(createdAt),
-      'subjectId': serializer.toJson<int?>(subjectId),
+      'subjectId': serializer.toJson<String?>(subjectId),
       'priority': serializer.toJson<int>(priority),
       'dueDate': serializer.toJson<DateTime?>(dueDate),
       'estimatedPomodoros': serializer.toJson<int>(estimatedPomodoros),
@@ -590,10 +598,10 @@ class Task extends DataClass implements Insertable<Task> {
   }
 
   Task copyWith({
-    int? id,
+    String? id,
     String? title,
     DateTime? createdAt,
-    Value<int?> subjectId = const Value.absent(),
+    Value<String?> subjectId = const Value.absent(),
     int? priority,
     Value<DateTime?> dueDate = const Value.absent(),
     int? estimatedPomodoros,
@@ -672,15 +680,16 @@ class Task extends DataClass implements Insertable<Task> {
 }
 
 class TasksCompanion extends UpdateCompanion<Task> {
-  final Value<int> id;
+  final Value<String> id;
   final Value<String> title;
   final Value<DateTime> createdAt;
-  final Value<int?> subjectId;
+  final Value<String?> subjectId;
   final Value<int> priority;
   final Value<DateTime?> dueDate;
   final Value<int> estimatedPomodoros;
   final Value<bool> done;
   final Value<DateTime?> completedAt;
+  final Value<int> rowid;
   const TasksCompanion({
     this.id = const Value.absent(),
     this.title = const Value.absent(),
@@ -691,9 +700,10 @@ class TasksCompanion extends UpdateCompanion<Task> {
     this.estimatedPomodoros = const Value.absent(),
     this.done = const Value.absent(),
     this.completedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
   });
   TasksCompanion.insert({
-    this.id = const Value.absent(),
+    required String id,
     required String title,
     this.createdAt = const Value.absent(),
     this.subjectId = const Value.absent(),
@@ -702,17 +712,20 @@ class TasksCompanion extends UpdateCompanion<Task> {
     this.estimatedPomodoros = const Value.absent(),
     this.done = const Value.absent(),
     this.completedAt = const Value.absent(),
-  }) : title = Value(title);
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       title = Value(title);
   static Insertable<Task> custom({
-    Expression<int>? id,
+    Expression<String>? id,
     Expression<String>? title,
     Expression<DateTime>? createdAt,
-    Expression<int>? subjectId,
+    Expression<String>? subjectId,
     Expression<int>? priority,
     Expression<DateTime>? dueDate,
     Expression<int>? estimatedPomodoros,
     Expression<bool>? done,
     Expression<DateTime>? completedAt,
+    Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -724,19 +737,21 @@ class TasksCompanion extends UpdateCompanion<Task> {
       if (estimatedPomodoros != null) 'estimated_pomodoros': estimatedPomodoros,
       if (done != null) 'done': done,
       if (completedAt != null) 'completed_at': completedAt,
+      if (rowid != null) 'rowid': rowid,
     });
   }
 
   TasksCompanion copyWith({
-    Value<int>? id,
+    Value<String>? id,
     Value<String>? title,
     Value<DateTime>? createdAt,
-    Value<int?>? subjectId,
+    Value<String?>? subjectId,
     Value<int>? priority,
     Value<DateTime?>? dueDate,
     Value<int>? estimatedPomodoros,
     Value<bool>? done,
     Value<DateTime?>? completedAt,
+    Value<int>? rowid,
   }) {
     return TasksCompanion(
       id: id ?? this.id,
@@ -748,6 +763,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
       estimatedPomodoros: estimatedPomodoros ?? this.estimatedPomodoros,
       done: done ?? this.done,
       completedAt: completedAt ?? this.completedAt,
+      rowid: rowid ?? this.rowid,
     );
   }
 
@@ -755,7 +771,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     if (id.present) {
-      map['id'] = Variable<int>(id.value);
+      map['id'] = Variable<String>(id.value);
     }
     if (title.present) {
       map['title'] = Variable<String>(title.value);
@@ -764,7 +780,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
     if (subjectId.present) {
-      map['subject_id'] = Variable<int>(subjectId.value);
+      map['subject_id'] = Variable<String>(subjectId.value);
     }
     if (priority.present) {
       map['priority'] = Variable<int>(priority.value);
@@ -781,6 +797,9 @@ class TasksCompanion extends UpdateCompanion<Task> {
     if (completedAt.present) {
       map['completed_at'] = Variable<DateTime>(completedAt.value);
     }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
     return map;
   }
 
@@ -795,7 +814,8 @@ class TasksCompanion extends UpdateCompanion<Task> {
           ..write('dueDate: $dueDate, ')
           ..write('estimatedPomodoros: $estimatedPomodoros, ')
           ..write('done: $done, ')
-          ..write('completedAt: $completedAt')
+          ..write('completedAt: $completedAt, ')
+          ..write('rowid: $rowid')
           ..write(')'))
         .toString();
   }
@@ -809,16 +829,12 @@ class $FocusSessionsTable extends FocusSessions
   $FocusSessionsTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
-  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
     'id',
     aliasedName,
     false,
-    hasAutoIncrement: true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
   );
   static const VerificationMeta _startTimeMeta = const VerificationMeta(
     'startTime',
@@ -901,11 +917,11 @@ class $FocusSessionsTable extends FocusSessions
   );
   static const VerificationMeta _tagIdMeta = const VerificationMeta('tagId');
   @override
-  late final GeneratedColumn<int> tagId = GeneratedColumn<int>(
+  late final GeneratedColumn<String> tagId = GeneratedColumn<String>(
     'tag_id',
     aliasedName,
     true,
-    type: DriftSqlType.int,
+    type: DriftSqlType.string,
     requiredDuringInsert: false,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
       'REFERENCES tags (id)',
@@ -923,11 +939,11 @@ class $FocusSessionsTable extends FocusSessions
   );
   static const VerificationMeta _taskIdMeta = const VerificationMeta('taskId');
   @override
-  late final GeneratedColumn<int> taskId = GeneratedColumn<int>(
+  late final GeneratedColumn<String> taskId = GeneratedColumn<String>(
     'task_id',
     aliasedName,
     true,
-    type: DriftSqlType.int,
+    type: DriftSqlType.string,
     requiredDuringInsert: false,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
       'REFERENCES tasks (id)',
@@ -961,6 +977,8 @@ class $FocusSessionsTable extends FocusSessions
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
     }
     if (data.containsKey('start_time')) {
       context.handle(
@@ -1052,7 +1070,7 @@ class $FocusSessionsTable extends FocusSessions
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return FocusSession(
       id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
+        DriftSqlType.string,
         data['${effectivePrefix}id'],
       )!,
       startTime: attachedDatabase.typeMapping.read(
@@ -1084,7 +1102,7 @@ class $FocusSessionsTable extends FocusSessions
         data['${effectivePrefix}completion_percentage'],
       )!,
       tagId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
+        DriftSqlType.string,
         data['${effectivePrefix}tag_id'],
       ),
       label: attachedDatabase.typeMapping.read(
@@ -1092,7 +1110,7 @@ class $FocusSessionsTable extends FocusSessions
         data['${effectivePrefix}label'],
       )!,
       taskId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
+        DriftSqlType.string,
         data['${effectivePrefix}task_id'],
       ),
     );
@@ -1105,7 +1123,7 @@ class $FocusSessionsTable extends FocusSessions
 }
 
 class FocusSession extends DataClass implements Insertable<FocusSession> {
-  final int id;
+  final String id;
   final DateTime startTime;
   final DateTime? endTime;
   final int plannedDurationSeconds;
@@ -1113,12 +1131,12 @@ class FocusSession extends DataClass implements Insertable<FocusSession> {
   final int sessionType;
   final bool completed;
   final int completionPercentage;
-  final int? tagId;
+  final String? tagId;
 
   /// Snapshot of the subject/task shown with this session, so reports survive
   /// the deletion of the referenced records.
   final String label;
-  final int? taskId;
+  final String? taskId;
   const FocusSession({
     required this.id,
     required this.startTime,
@@ -1135,7 +1153,7 @@ class FocusSession extends DataClass implements Insertable<FocusSession> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    map['id'] = Variable<int>(id);
+    map['id'] = Variable<String>(id);
     map['start_time'] = Variable<DateTime>(startTime);
     if (!nullToAbsent || endTime != null) {
       map['end_time'] = Variable<DateTime>(endTime);
@@ -1146,11 +1164,11 @@ class FocusSession extends DataClass implements Insertable<FocusSession> {
     map['completed'] = Variable<bool>(completed);
     map['completion_percentage'] = Variable<int>(completionPercentage);
     if (!nullToAbsent || tagId != null) {
-      map['tag_id'] = Variable<int>(tagId);
+      map['tag_id'] = Variable<String>(tagId);
     }
     map['label'] = Variable<String>(label);
     if (!nullToAbsent || taskId != null) {
-      map['task_id'] = Variable<int>(taskId);
+      map['task_id'] = Variable<String>(taskId);
     }
     return map;
   }
@@ -1183,7 +1201,7 @@ class FocusSession extends DataClass implements Insertable<FocusSession> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return FocusSession(
-      id: serializer.fromJson<int>(json['id']),
+      id: serializer.fromJson<String>(json['id']),
       startTime: serializer.fromJson<DateTime>(json['startTime']),
       endTime: serializer.fromJson<DateTime?>(json['endTime']),
       plannedDurationSeconds: serializer.fromJson<int>(
@@ -1197,16 +1215,16 @@ class FocusSession extends DataClass implements Insertable<FocusSession> {
       completionPercentage: serializer.fromJson<int>(
         json['completionPercentage'],
       ),
-      tagId: serializer.fromJson<int?>(json['tagId']),
+      tagId: serializer.fromJson<String?>(json['tagId']),
       label: serializer.fromJson<String>(json['label']),
-      taskId: serializer.fromJson<int?>(json['taskId']),
+      taskId: serializer.fromJson<String?>(json['taskId']),
     );
   }
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
-      'id': serializer.toJson<int>(id),
+      'id': serializer.toJson<String>(id),
       'startTime': serializer.toJson<DateTime>(startTime),
       'endTime': serializer.toJson<DateTime?>(endTime),
       'plannedDurationSeconds': serializer.toJson<int>(plannedDurationSeconds),
@@ -1214,14 +1232,14 @@ class FocusSession extends DataClass implements Insertable<FocusSession> {
       'sessionType': serializer.toJson<int>(sessionType),
       'completed': serializer.toJson<bool>(completed),
       'completionPercentage': serializer.toJson<int>(completionPercentage),
-      'tagId': serializer.toJson<int?>(tagId),
+      'tagId': serializer.toJson<String?>(tagId),
       'label': serializer.toJson<String>(label),
-      'taskId': serializer.toJson<int?>(taskId),
+      'taskId': serializer.toJson<String?>(taskId),
     };
   }
 
   FocusSession copyWith({
-    int? id,
+    String? id,
     DateTime? startTime,
     Value<DateTime?> endTime = const Value.absent(),
     int? plannedDurationSeconds,
@@ -1229,9 +1247,9 @@ class FocusSession extends DataClass implements Insertable<FocusSession> {
     int? sessionType,
     bool? completed,
     int? completionPercentage,
-    Value<int?> tagId = const Value.absent(),
+    Value<String?> tagId = const Value.absent(),
     String? label,
-    Value<int?> taskId = const Value.absent(),
+    Value<String?> taskId = const Value.absent(),
   }) => FocusSession(
     id: id ?? this.id,
     startTime: startTime ?? this.startTime,
@@ -1320,7 +1338,7 @@ class FocusSession extends DataClass implements Insertable<FocusSession> {
 }
 
 class FocusSessionsCompanion extends UpdateCompanion<FocusSession> {
-  final Value<int> id;
+  final Value<String> id;
   final Value<DateTime> startTime;
   final Value<DateTime?> endTime;
   final Value<int> plannedDurationSeconds;
@@ -1328,9 +1346,10 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSession> {
   final Value<int> sessionType;
   final Value<bool> completed;
   final Value<int> completionPercentage;
-  final Value<int?> tagId;
+  final Value<String?> tagId;
   final Value<String> label;
-  final Value<int?> taskId;
+  final Value<String?> taskId;
+  final Value<int> rowid;
   const FocusSessionsCompanion({
     this.id = const Value.absent(),
     this.startTime = const Value.absent(),
@@ -1343,9 +1362,10 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSession> {
     this.tagId = const Value.absent(),
     this.label = const Value.absent(),
     this.taskId = const Value.absent(),
+    this.rowid = const Value.absent(),
   });
   FocusSessionsCompanion.insert({
-    this.id = const Value.absent(),
+    required String id,
     required DateTime startTime,
     this.endTime = const Value.absent(),
     required int plannedDurationSeconds,
@@ -1356,12 +1376,14 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSession> {
     this.tagId = const Value.absent(),
     this.label = const Value.absent(),
     this.taskId = const Value.absent(),
-  }) : startTime = Value(startTime),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       startTime = Value(startTime),
        plannedDurationSeconds = Value(plannedDurationSeconds),
        actualDurationSeconds = Value(actualDurationSeconds),
        sessionType = Value(sessionType);
   static Insertable<FocusSession> custom({
-    Expression<int>? id,
+    Expression<String>? id,
     Expression<DateTime>? startTime,
     Expression<DateTime>? endTime,
     Expression<int>? plannedDurationSeconds,
@@ -1369,9 +1391,10 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSession> {
     Expression<int>? sessionType,
     Expression<bool>? completed,
     Expression<int>? completionPercentage,
-    Expression<int>? tagId,
+    Expression<String>? tagId,
     Expression<String>? label,
-    Expression<int>? taskId,
+    Expression<String>? taskId,
+    Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1388,11 +1411,12 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSession> {
       if (tagId != null) 'tag_id': tagId,
       if (label != null) 'label': label,
       if (taskId != null) 'task_id': taskId,
+      if (rowid != null) 'rowid': rowid,
     });
   }
 
   FocusSessionsCompanion copyWith({
-    Value<int>? id,
+    Value<String>? id,
     Value<DateTime>? startTime,
     Value<DateTime?>? endTime,
     Value<int>? plannedDurationSeconds,
@@ -1400,9 +1424,10 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSession> {
     Value<int>? sessionType,
     Value<bool>? completed,
     Value<int>? completionPercentage,
-    Value<int?>? tagId,
+    Value<String?>? tagId,
     Value<String>? label,
-    Value<int?>? taskId,
+    Value<String?>? taskId,
+    Value<int>? rowid,
   }) {
     return FocusSessionsCompanion(
       id: id ?? this.id,
@@ -1418,6 +1443,7 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSession> {
       tagId: tagId ?? this.tagId,
       label: label ?? this.label,
       taskId: taskId ?? this.taskId,
+      rowid: rowid ?? this.rowid,
     );
   }
 
@@ -1425,7 +1451,7 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSession> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     if (id.present) {
-      map['id'] = Variable<int>(id.value);
+      map['id'] = Variable<String>(id.value);
     }
     if (startTime.present) {
       map['start_time'] = Variable<DateTime>(startTime.value);
@@ -1453,13 +1479,16 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSession> {
       map['completion_percentage'] = Variable<int>(completionPercentage.value);
     }
     if (tagId.present) {
-      map['tag_id'] = Variable<int>(tagId.value);
+      map['tag_id'] = Variable<String>(tagId.value);
     }
     if (label.present) {
       map['label'] = Variable<String>(label.value);
     }
     if (taskId.present) {
-      map['task_id'] = Variable<int>(taskId.value);
+      map['task_id'] = Variable<String>(taskId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
     }
     return map;
   }
@@ -1477,7 +1506,8 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSession> {
           ..write('completionPercentage: $completionPercentage, ')
           ..write('tagId: $tagId, ')
           ..write('label: $label, ')
-          ..write('taskId: $taskId')
+          ..write('taskId: $taskId, ')
+          ..write('rowid: $rowid')
           ..write(')'))
         .toString();
   }
@@ -1490,16 +1520,12 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
   $HabitsTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
-  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
     'id',
     aliasedName,
     false,
-    hasAutoIncrement: true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
   );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
   @override
@@ -1592,6 +1618,8 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
     }
     if (data.containsKey('name')) {
       context.handle(
@@ -1653,7 +1681,7 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Habit(
       id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
+        DriftSqlType.string,
         data['${effectivePrefix}id'],
       )!,
       name: attachedDatabase.typeMapping.read(
@@ -1690,7 +1718,7 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
 }
 
 class Habit extends DataClass implements Insertable<Habit> {
-  final int id;
+  final String id;
   final String name;
   final String icon;
   final int frequencyType;
@@ -1709,7 +1737,7 @@ class Habit extends DataClass implements Insertable<Habit> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    map['id'] = Variable<int>(id);
+    map['id'] = Variable<String>(id);
     map['name'] = Variable<String>(name);
     map['icon'] = Variable<String>(icon);
     map['frequency_type'] = Variable<int>(frequencyType);
@@ -1737,7 +1765,7 @@ class Habit extends DataClass implements Insertable<Habit> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Habit(
-      id: serializer.fromJson<int>(json['id']),
+      id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       icon: serializer.fromJson<String>(json['icon']),
       frequencyType: serializer.fromJson<int>(json['frequencyType']),
@@ -1750,7 +1778,7 @@ class Habit extends DataClass implements Insertable<Habit> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
-      'id': serializer.toJson<int>(id),
+      'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
       'icon': serializer.toJson<String>(icon),
       'frequencyType': serializer.toJson<int>(frequencyType),
@@ -1761,7 +1789,7 @@ class Habit extends DataClass implements Insertable<Habit> {
   }
 
   Habit copyWith({
-    int? id,
+    String? id,
     String? name,
     String? icon,
     int? frequencyType,
@@ -1831,13 +1859,14 @@ class Habit extends DataClass implements Insertable<Habit> {
 }
 
 class HabitsCompanion extends UpdateCompanion<Habit> {
-  final Value<int> id;
+  final Value<String> id;
   final Value<String> name;
   final Value<String> icon;
   final Value<int> frequencyType;
   final Value<String> frequencyConfig;
   final Value<DateTime> createdAt;
   final Value<bool> archived;
+  final Value<int> rowid;
   const HabitsCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -1846,27 +1875,31 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     this.frequencyConfig = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.archived = const Value.absent(),
+    this.rowid = const Value.absent(),
   });
   HabitsCompanion.insert({
-    this.id = const Value.absent(),
+    required String id,
     required String name,
     required String icon,
     required int frequencyType,
     required String frequencyConfig,
     this.createdAt = const Value.absent(),
     this.archived = const Value.absent(),
-  }) : name = Value(name),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
        icon = Value(icon),
        frequencyType = Value(frequencyType),
        frequencyConfig = Value(frequencyConfig);
   static Insertable<Habit> custom({
-    Expression<int>? id,
+    Expression<String>? id,
     Expression<String>? name,
     Expression<String>? icon,
     Expression<int>? frequencyType,
     Expression<String>? frequencyConfig,
     Expression<DateTime>? createdAt,
     Expression<bool>? archived,
+    Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1876,17 +1909,19 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
       if (frequencyConfig != null) 'frequency_config': frequencyConfig,
       if (createdAt != null) 'created_at': createdAt,
       if (archived != null) 'archived': archived,
+      if (rowid != null) 'rowid': rowid,
     });
   }
 
   HabitsCompanion copyWith({
-    Value<int>? id,
+    Value<String>? id,
     Value<String>? name,
     Value<String>? icon,
     Value<int>? frequencyType,
     Value<String>? frequencyConfig,
     Value<DateTime>? createdAt,
     Value<bool>? archived,
+    Value<int>? rowid,
   }) {
     return HabitsCompanion(
       id: id ?? this.id,
@@ -1896,6 +1931,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
       frequencyConfig: frequencyConfig ?? this.frequencyConfig,
       createdAt: createdAt ?? this.createdAt,
       archived: archived ?? this.archived,
+      rowid: rowid ?? this.rowid,
     );
   }
 
@@ -1903,7 +1939,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     if (id.present) {
-      map['id'] = Variable<int>(id.value);
+      map['id'] = Variable<String>(id.value);
     }
     if (name.present) {
       map['name'] = Variable<String>(name.value);
@@ -1923,6 +1959,9 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     if (archived.present) {
       map['archived'] = Variable<bool>(archived.value);
     }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
     return map;
   }
 
@@ -1935,7 +1974,8 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
           ..write('frequencyType: $frequencyType, ')
           ..write('frequencyConfig: $frequencyConfig, ')
           ..write('createdAt: $createdAt, ')
-          ..write('archived: $archived')
+          ..write('archived: $archived, ')
+          ..write('rowid: $rowid')
           ..write(')'))
         .toString();
   }
@@ -1949,26 +1989,22 @@ class $HabitLogsTable extends HabitLogs
   $HabitLogsTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
-  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
     'id',
     aliasedName,
     false,
-    hasAutoIncrement: true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
   );
   static const VerificationMeta _habitIdMeta = const VerificationMeta(
     'habitId',
   );
   @override
-  late final GeneratedColumn<int> habitId = GeneratedColumn<int>(
+  late final GeneratedColumn<String> habitId = GeneratedColumn<String>(
     'habit_id',
     aliasedName,
     false,
-    type: DriftSqlType.int,
+    type: DriftSqlType.string,
     requiredDuringInsert: true,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
       'REFERENCES habits (id)',
@@ -2022,6 +2058,8 @@ class $HabitLogsTable extends HabitLogs
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
     }
     if (data.containsKey('habit_id')) {
       context.handle(
@@ -2067,11 +2105,11 @@ class $HabitLogsTable extends HabitLogs
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return HabitLog(
       id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
+        DriftSqlType.string,
         data['${effectivePrefix}id'],
       )!,
       habitId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
+        DriftSqlType.string,
         data['${effectivePrefix}habit_id'],
       )!,
       date: attachedDatabase.typeMapping.read(
@@ -2096,8 +2134,8 @@ class $HabitLogsTable extends HabitLogs
 }
 
 class HabitLog extends DataClass implements Insertable<HabitLog> {
-  final int id;
-  final int habitId;
+  final String id;
+  final String habitId;
   final DateTime date;
   final bool completed;
   final double? value;
@@ -2111,8 +2149,8 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    map['id'] = Variable<int>(id);
-    map['habit_id'] = Variable<int>(habitId);
+    map['id'] = Variable<String>(id);
+    map['habit_id'] = Variable<String>(habitId);
     map['date'] = Variable<DateTime>(date);
     map['completed'] = Variable<bool>(completed);
     if (!nullToAbsent || value != null) {
@@ -2139,8 +2177,8 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return HabitLog(
-      id: serializer.fromJson<int>(json['id']),
-      habitId: serializer.fromJson<int>(json['habitId']),
+      id: serializer.fromJson<String>(json['id']),
+      habitId: serializer.fromJson<String>(json['habitId']),
       date: serializer.fromJson<DateTime>(json['date']),
       completed: serializer.fromJson<bool>(json['completed']),
       value: serializer.fromJson<double?>(json['value']),
@@ -2150,8 +2188,8 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
-      'id': serializer.toJson<int>(id),
-      'habitId': serializer.toJson<int>(habitId),
+      'id': serializer.toJson<String>(id),
+      'habitId': serializer.toJson<String>(habitId),
       'date': serializer.toJson<DateTime>(date),
       'completed': serializer.toJson<bool>(completed),
       'value': serializer.toJson<double?>(value),
@@ -2159,8 +2197,8 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
   }
 
   HabitLog copyWith({
-    int? id,
-    int? habitId,
+    String? id,
+    String? habitId,
     DateTime? date,
     bool? completed,
     Value<double?> value = const Value.absent(),
@@ -2207,33 +2245,38 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
 }
 
 class HabitLogsCompanion extends UpdateCompanion<HabitLog> {
-  final Value<int> id;
-  final Value<int> habitId;
+  final Value<String> id;
+  final Value<String> habitId;
   final Value<DateTime> date;
   final Value<bool> completed;
   final Value<double?> value;
+  final Value<int> rowid;
   const HabitLogsCompanion({
     this.id = const Value.absent(),
     this.habitId = const Value.absent(),
     this.date = const Value.absent(),
     this.completed = const Value.absent(),
     this.value = const Value.absent(),
+    this.rowid = const Value.absent(),
   });
   HabitLogsCompanion.insert({
-    this.id = const Value.absent(),
-    required int habitId,
+    required String id,
+    required String habitId,
     required DateTime date,
     required bool completed,
     this.value = const Value.absent(),
-  }) : habitId = Value(habitId),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       habitId = Value(habitId),
        date = Value(date),
        completed = Value(completed);
   static Insertable<HabitLog> custom({
-    Expression<int>? id,
-    Expression<int>? habitId,
+    Expression<String>? id,
+    Expression<String>? habitId,
     Expression<DateTime>? date,
     Expression<bool>? completed,
     Expression<double>? value,
+    Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -2241,15 +2284,17 @@ class HabitLogsCompanion extends UpdateCompanion<HabitLog> {
       if (date != null) 'date': date,
       if (completed != null) 'completed': completed,
       if (value != null) 'value': value,
+      if (rowid != null) 'rowid': rowid,
     });
   }
 
   HabitLogsCompanion copyWith({
-    Value<int>? id,
-    Value<int>? habitId,
+    Value<String>? id,
+    Value<String>? habitId,
     Value<DateTime>? date,
     Value<bool>? completed,
     Value<double?>? value,
+    Value<int>? rowid,
   }) {
     return HabitLogsCompanion(
       id: id ?? this.id,
@@ -2257,6 +2302,7 @@ class HabitLogsCompanion extends UpdateCompanion<HabitLog> {
       date: date ?? this.date,
       completed: completed ?? this.completed,
       value: value ?? this.value,
+      rowid: rowid ?? this.rowid,
     );
   }
 
@@ -2264,10 +2310,10 @@ class HabitLogsCompanion extends UpdateCompanion<HabitLog> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     if (id.present) {
-      map['id'] = Variable<int>(id.value);
+      map['id'] = Variable<String>(id.value);
     }
     if (habitId.present) {
-      map['habit_id'] = Variable<int>(habitId.value);
+      map['habit_id'] = Variable<String>(habitId.value);
     }
     if (date.present) {
       map['date'] = Variable<DateTime>(date.value);
@@ -2277,6 +2323,9 @@ class HabitLogsCompanion extends UpdateCompanion<HabitLog> {
     }
     if (value.present) {
       map['value'] = Variable<double>(value.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
     }
     return map;
   }
@@ -2288,7 +2337,8 @@ class HabitLogsCompanion extends UpdateCompanion<HabitLog> {
           ..write('habitId: $habitId, ')
           ..write('date: $date, ')
           ..write('completed: $completed, ')
-          ..write('value: $value')
+          ..write('value: $value, ')
+          ..write('rowid: $rowid')
           ..write(')'))
         .toString();
   }
@@ -3503,15 +3553,17 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
 typedef $$TagsTableCreateCompanionBuilder =
     TagsCompanion Function({
-      Value<int> id,
+      required String id,
       required String name,
       required String colorHex,
+      Value<int> rowid,
     });
 typedef $$TagsTableUpdateCompanionBuilder =
     TagsCompanion Function({
-      Value<int> id,
+      Value<String> id,
       Value<String> name,
       Value<String> colorHex,
+      Value<int> rowid,
     });
 
 final class $$TagsTableReferences
@@ -3529,7 +3581,7 @@ final class $$TagsTableReferences
     final manager = $$TasksTableTableManager(
       $_db,
       $_db.tasks,
-    ).filter((f) => f.subjectId.id.sqlEquals($_itemColumn<int>('id')!));
+    ).filter((f) => f.subjectId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_tasksRefsTable($_db));
     return ProcessedTableManager(
@@ -3547,7 +3599,7 @@ final class $$TagsTableReferences
     final manager = $$FocusSessionsTableTableManager(
       $_db,
       $_db.focusSessions,
-    ).filter((f) => f.tagId.id.sqlEquals($_itemColumn<int>('id')!));
+    ).filter((f) => f.tagId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_focusSessionsRefsTable($_db));
     return ProcessedTableManager(
@@ -3564,7 +3616,7 @@ class $$TagsTableFilterComposer extends Composer<_$AppDatabase, $TagsTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
+  ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
   );
@@ -3638,7 +3690,7 @@ class $$TagsTableOrderingComposer extends Composer<_$AppDatabase, $TagsTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
+  ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
   );
@@ -3663,7 +3715,7 @@ class $$TagsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
+  GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
   GeneratedColumn<String> get name =>
@@ -3751,17 +3803,28 @@ class $$TagsTableTableManager
               $$TagsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
-                Value<int> id = const Value.absent(),
+                Value<String> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String> colorHex = const Value.absent(),
-              }) => TagsCompanion(id: id, name: name, colorHex: colorHex),
+                Value<int> rowid = const Value.absent(),
+              }) => TagsCompanion(
+                id: id,
+                name: name,
+                colorHex: colorHex,
+                rowid: rowid,
+              ),
           createCompanionCallback:
               ({
-                Value<int> id = const Value.absent(),
+                required String id,
                 required String name,
                 required String colorHex,
-              }) =>
-                  TagsCompanion.insert(id: id, name: name, colorHex: colorHex),
+                Value<int> rowid = const Value.absent(),
+              }) => TagsCompanion.insert(
+                id: id,
+                name: name,
+                colorHex: colorHex,
+                rowid: rowid,
+              ),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) =>
@@ -3836,27 +3899,29 @@ typedef $$TagsTableProcessedTableManager =
     >;
 typedef $$TasksTableCreateCompanionBuilder =
     TasksCompanion Function({
-      Value<int> id,
+      required String id,
       required String title,
       Value<DateTime> createdAt,
-      Value<int?> subjectId,
+      Value<String?> subjectId,
       Value<int> priority,
       Value<DateTime?> dueDate,
       Value<int> estimatedPomodoros,
       Value<bool> done,
       Value<DateTime?> completedAt,
+      Value<int> rowid,
     });
 typedef $$TasksTableUpdateCompanionBuilder =
     TasksCompanion Function({
-      Value<int> id,
+      Value<String> id,
       Value<String> title,
       Value<DateTime> createdAt,
-      Value<int?> subjectId,
+      Value<String?> subjectId,
       Value<int> priority,
       Value<DateTime?> dueDate,
       Value<int> estimatedPomodoros,
       Value<bool> done,
       Value<DateTime?> completedAt,
+      Value<int> rowid,
     });
 
 final class $$TasksTableReferences
@@ -3867,7 +3932,7 @@ final class $$TasksTableReferences
       db.tags.createAlias('tasks__subject_id__tags__id');
 
   $$TagsTableProcessedTableManager? get subjectId {
-    final $_column = $_itemColumn<int>('subject_id');
+    final $_column = $_itemColumn<String>('subject_id');
     if ($_column == null) return null;
     final manager = $$TagsTableTableManager(
       $_db,
@@ -3890,7 +3955,7 @@ final class $$TasksTableReferences
     final manager = $$FocusSessionsTableTableManager(
       $_db,
       $_db.focusSessions,
-    ).filter((f) => f.taskId.id.sqlEquals($_itemColumn<int>('id')!));
+    ).filter((f) => f.taskId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_focusSessionsRefsTable($_db));
     return ProcessedTableManager(
@@ -3907,7 +3972,7 @@ class $$TasksTableFilterComposer extends Composer<_$AppDatabase, $TasksTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
+  ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
   );
@@ -4005,7 +4070,7 @@ class $$TasksTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
+  ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
   );
@@ -4078,7 +4143,7 @@ class $$TasksTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
+  GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
   GeneratedColumn<String> get title =>
@@ -4183,15 +4248,16 @@ class $$TasksTableTableManager
               $$TasksTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
-                Value<int> id = const Value.absent(),
+                Value<String> id = const Value.absent(),
                 Value<String> title = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
-                Value<int?> subjectId = const Value.absent(),
+                Value<String?> subjectId = const Value.absent(),
                 Value<int> priority = const Value.absent(),
                 Value<DateTime?> dueDate = const Value.absent(),
                 Value<int> estimatedPomodoros = const Value.absent(),
                 Value<bool> done = const Value.absent(),
                 Value<DateTime?> completedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
               }) => TasksCompanion(
                 id: id,
                 title: title,
@@ -4202,18 +4268,20 @@ class $$TasksTableTableManager
                 estimatedPomodoros: estimatedPomodoros,
                 done: done,
                 completedAt: completedAt,
+                rowid: rowid,
               ),
           createCompanionCallback:
               ({
-                Value<int> id = const Value.absent(),
+                required String id,
                 required String title,
                 Value<DateTime> createdAt = const Value.absent(),
-                Value<int?> subjectId = const Value.absent(),
+                Value<String?> subjectId = const Value.absent(),
                 Value<int> priority = const Value.absent(),
                 Value<DateTime?> dueDate = const Value.absent(),
                 Value<int> estimatedPomodoros = const Value.absent(),
                 Value<bool> done = const Value.absent(),
                 Value<DateTime?> completedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
               }) => TasksCompanion.insert(
                 id: id,
                 title: title,
@@ -4224,6 +4292,7 @@ class $$TasksTableTableManager
                 estimatedPomodoros: estimatedPomodoros,
                 done: done,
                 completedAt: completedAt,
+                rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -4317,7 +4386,7 @@ typedef $$TasksTableProcessedTableManager =
     >;
 typedef $$FocusSessionsTableCreateCompanionBuilder =
     FocusSessionsCompanion Function({
-      Value<int> id,
+      required String id,
       required DateTime startTime,
       Value<DateTime?> endTime,
       required int plannedDurationSeconds,
@@ -4325,13 +4394,14 @@ typedef $$FocusSessionsTableCreateCompanionBuilder =
       required int sessionType,
       Value<bool> completed,
       Value<int> completionPercentage,
-      Value<int?> tagId,
+      Value<String?> tagId,
       Value<String> label,
-      Value<int?> taskId,
+      Value<String?> taskId,
+      Value<int> rowid,
     });
 typedef $$FocusSessionsTableUpdateCompanionBuilder =
     FocusSessionsCompanion Function({
-      Value<int> id,
+      Value<String> id,
       Value<DateTime> startTime,
       Value<DateTime?> endTime,
       Value<int> plannedDurationSeconds,
@@ -4339,9 +4409,10 @@ typedef $$FocusSessionsTableUpdateCompanionBuilder =
       Value<int> sessionType,
       Value<bool> completed,
       Value<int> completionPercentage,
-      Value<int?> tagId,
+      Value<String?> tagId,
       Value<String> label,
-      Value<int?> taskId,
+      Value<String?> taskId,
+      Value<int> rowid,
     });
 
 final class $$FocusSessionsTableReferences
@@ -4356,7 +4427,7 @@ final class $$FocusSessionsTableReferences
       db.tags.createAlias('focus_sessions__tag_id__tags__id');
 
   $$TagsTableProcessedTableManager? get tagId {
-    final $_column = $_itemColumn<int>('tag_id');
+    final $_column = $_itemColumn<String>('tag_id');
     if ($_column == null) return null;
     final manager = $$TagsTableTableManager(
       $_db,
@@ -4373,7 +4444,7 @@ final class $$FocusSessionsTableReferences
       db.tasks.createAlias('focus_sessions__task_id__tasks__id');
 
   $$TasksTableProcessedTableManager? get taskId {
-    final $_column = $_itemColumn<int>('task_id');
+    final $_column = $_itemColumn<String>('task_id');
     if ($_column == null) return null;
     final manager = $$TasksTableTableManager(
       $_db,
@@ -4396,7 +4467,7 @@ class $$FocusSessionsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
+  ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
   );
@@ -4497,7 +4568,7 @@ class $$FocusSessionsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
+  ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
   );
@@ -4598,7 +4669,7 @@ class $$FocusSessionsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
+  GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
   GeneratedColumn<DateTime> get startTime =>
@@ -4708,7 +4779,7 @@ class $$FocusSessionsTableTableManager
               $$FocusSessionsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
-                Value<int> id = const Value.absent(),
+                Value<String> id = const Value.absent(),
                 Value<DateTime> startTime = const Value.absent(),
                 Value<DateTime?> endTime = const Value.absent(),
                 Value<int> plannedDurationSeconds = const Value.absent(),
@@ -4716,9 +4787,10 @@ class $$FocusSessionsTableTableManager
                 Value<int> sessionType = const Value.absent(),
                 Value<bool> completed = const Value.absent(),
                 Value<int> completionPercentage = const Value.absent(),
-                Value<int?> tagId = const Value.absent(),
+                Value<String?> tagId = const Value.absent(),
                 Value<String> label = const Value.absent(),
-                Value<int?> taskId = const Value.absent(),
+                Value<String?> taskId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
               }) => FocusSessionsCompanion(
                 id: id,
                 startTime: startTime,
@@ -4731,10 +4803,11 @@ class $$FocusSessionsTableTableManager
                 tagId: tagId,
                 label: label,
                 taskId: taskId,
+                rowid: rowid,
               ),
           createCompanionCallback:
               ({
-                Value<int> id = const Value.absent(),
+                required String id,
                 required DateTime startTime,
                 Value<DateTime?> endTime = const Value.absent(),
                 required int plannedDurationSeconds,
@@ -4742,9 +4815,10 @@ class $$FocusSessionsTableTableManager
                 required int sessionType,
                 Value<bool> completed = const Value.absent(),
                 Value<int> completionPercentage = const Value.absent(),
-                Value<int?> tagId = const Value.absent(),
+                Value<String?> tagId = const Value.absent(),
                 Value<String> label = const Value.absent(),
-                Value<int?> taskId = const Value.absent(),
+                Value<String?> taskId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
               }) => FocusSessionsCompanion.insert(
                 id: id,
                 startTime: startTime,
@@ -4757,6 +4831,7 @@ class $$FocusSessionsTableTableManager
                 tagId: tagId,
                 label: label,
                 taskId: taskId,
+                rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -4840,23 +4915,25 @@ typedef $$FocusSessionsTableProcessedTableManager =
     >;
 typedef $$HabitsTableCreateCompanionBuilder =
     HabitsCompanion Function({
-      Value<int> id,
+      required String id,
       required String name,
       required String icon,
       required int frequencyType,
       required String frequencyConfig,
       Value<DateTime> createdAt,
       Value<bool> archived,
+      Value<int> rowid,
     });
 typedef $$HabitsTableUpdateCompanionBuilder =
     HabitsCompanion Function({
-      Value<int> id,
+      Value<String> id,
       Value<String> name,
       Value<String> icon,
       Value<int> frequencyType,
       Value<String> frequencyConfig,
       Value<DateTime> createdAt,
       Value<bool> archived,
+      Value<int> rowid,
     });
 
 final class $$HabitsTableReferences
@@ -4873,7 +4950,7 @@ final class $$HabitsTableReferences
     final manager = $$HabitLogsTableTableManager(
       $_db,
       $_db.habitLogs,
-    ).filter((f) => f.habitId.id.sqlEquals($_itemColumn<int>('id')!));
+    ).filter((f) => f.habitId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_habitLogsRefsTable($_db));
     return ProcessedTableManager(
@@ -4891,7 +4968,7 @@ class $$HabitsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
+  ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
   );
@@ -4961,7 +5038,7 @@ class $$HabitsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
+  ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
   );
@@ -5006,7 +5083,7 @@ class $$HabitsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
+  GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
   GeneratedColumn<String> get name =>
@@ -5085,13 +5162,14 @@ class $$HabitsTableTableManager
               $$HabitsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
-                Value<int> id = const Value.absent(),
+                Value<String> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String> icon = const Value.absent(),
                 Value<int> frequencyType = const Value.absent(),
                 Value<String> frequencyConfig = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<bool> archived = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
               }) => HabitsCompanion(
                 id: id,
                 name: name,
@@ -5100,16 +5178,18 @@ class $$HabitsTableTableManager
                 frequencyConfig: frequencyConfig,
                 createdAt: createdAt,
                 archived: archived,
+                rowid: rowid,
               ),
           createCompanionCallback:
               ({
-                Value<int> id = const Value.absent(),
+                required String id,
                 required String name,
                 required String icon,
                 required int frequencyType,
                 required String frequencyConfig,
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<bool> archived = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
               }) => HabitsCompanion.insert(
                 id: id,
                 name: name,
@@ -5118,6 +5198,7 @@ class $$HabitsTableTableManager
                 frequencyConfig: frequencyConfig,
                 createdAt: createdAt,
                 archived: archived,
+                rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -5167,19 +5248,21 @@ typedef $$HabitsTableProcessedTableManager =
     >;
 typedef $$HabitLogsTableCreateCompanionBuilder =
     HabitLogsCompanion Function({
-      Value<int> id,
-      required int habitId,
+      required String id,
+      required String habitId,
       required DateTime date,
       required bool completed,
       Value<double?> value,
+      Value<int> rowid,
     });
 typedef $$HabitLogsTableUpdateCompanionBuilder =
     HabitLogsCompanion Function({
-      Value<int> id,
-      Value<int> habitId,
+      Value<String> id,
+      Value<String> habitId,
       Value<DateTime> date,
       Value<bool> completed,
       Value<double?> value,
+      Value<int> rowid,
     });
 
 final class $$HabitLogsTableReferences
@@ -5190,7 +5273,7 @@ final class $$HabitLogsTableReferences
       db.habits.createAlias('habit_logs__habit_id__habits__id');
 
   $$HabitsTableProcessedTableManager get habitId {
-    final $_column = $_itemColumn<int>('habit_id')!;
+    final $_column = $_itemColumn<String>('habit_id')!;
 
     final manager = $$HabitsTableTableManager(
       $_db,
@@ -5213,7 +5296,7 @@ class $$HabitLogsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
+  ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
   );
@@ -5266,7 +5349,7 @@ class $$HabitLogsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
+  ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
   );
@@ -5319,7 +5402,7 @@ class $$HabitLogsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
+  GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
   GeneratedColumn<DateTime> get date =>
@@ -5383,31 +5466,35 @@ class $$HabitLogsTableTableManager
               $$HabitLogsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
-                Value<int> id = const Value.absent(),
-                Value<int> habitId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> habitId = const Value.absent(),
                 Value<DateTime> date = const Value.absent(),
                 Value<bool> completed = const Value.absent(),
                 Value<double?> value = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
               }) => HabitLogsCompanion(
                 id: id,
                 habitId: habitId,
                 date: date,
                 completed: completed,
                 value: value,
+                rowid: rowid,
               ),
           createCompanionCallback:
               ({
-                Value<int> id = const Value.absent(),
-                required int habitId,
+                required String id,
+                required String habitId,
                 required DateTime date,
                 required bool completed,
                 Value<double?> value = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
               }) => HabitLogsCompanion.insert(
                 id: id,
                 habitId: habitId,
                 date: date,
                 completed: completed,
                 value: value,
+                rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
               .map(

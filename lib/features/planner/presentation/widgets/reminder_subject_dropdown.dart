@@ -13,25 +13,25 @@ class ReminderSubjectDropdown extends StatelessWidget {
   });
 
   final List<Subject> subjects;
-  final int? selectedId;
-  final ValueChanged<int?> onChanged;
+  final String? selectedId;
+  final ValueChanged<String?> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return DropdownButtonFormField<int?>(
+    return DropdownButtonFormField<String?>(
       initialValue: selectedId,
       decoration: InputDecoration(
         labelText: l10n.reminderLinkedTask,
         border: const OutlineInputBorder(),
       ),
       items: [
-        DropdownMenuItem<int?>(
+        DropdownMenuItem<String?>(
           value: null,
           child: Text(l10n.reminderNoLink),
         ),
         for (final subject in subjects)
-          DropdownMenuItem<int?>(
+          DropdownMenuItem<String?>(
             value: subject.id,
             child: Text(subject.name),
           ),

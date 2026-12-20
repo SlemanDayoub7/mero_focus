@@ -21,9 +21,9 @@ class AddTaskField extends StatefulWidget {
   });
 
   /// Persists the trimmed title and returns the new task id.
-  final Future<int> Function(String title) onCreate;
+  final Future<String> Function(String title) onCreate;
 
-  final ValueChanged<int>? onAdded;
+  final ValueChanged<String>? onAdded;
 
   /// Lets the planner focus the field from an empty-state action.
   final FocusNode? focusNode;

@@ -17,7 +17,7 @@ class TaskEntryList extends StatelessWidget {
 
   final List<Task> tasks;
   final List<Subject> subjects;
-  final Map<int, FocusTotal> totals;
+  final Map<String, FocusTotal> totals;
 
   @override
   Widget build(BuildContext context) {

@@ -4,9 +4,9 @@ import '../entities/subject.dart';
 abstract class SubjectRepository {
   Stream<List<Subject>> watchSubjects();
 
-  Future<int> addSubject(Subject subject);
+  Future<String> addSubject(Subject subject);
 
   Future<void> updateSubject(Subject subject);
 
-  Future<void> removeSubject(int id);
+  Future<void> removeSubject(String id);
 }

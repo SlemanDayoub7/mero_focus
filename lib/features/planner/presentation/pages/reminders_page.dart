@@ -133,7 +133,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
         icon: const Icon(Icons.add_alert_outlined),
         label: Text(l10n.reminderAdd),
         onPressed: () =>
-            _edit(const Reminder(id: 0, title: '', hour: 18, minute: 0)),
+            _edit(const Reminder(id: '', title: '', hour: 18, minute: 0)),
       ),
       body: RemindersBody(
         requesting: _requesting,

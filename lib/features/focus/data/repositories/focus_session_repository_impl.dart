@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:mero_focus/core/database/app_database.dart' as db;
+import 'package:mero_focus/core/ids/record_ids.dart';
 
 import '../../domain/entities/focus_session.dart';
 import '../../domain/entities/session_type.dart';
@@ -12,11 +13,13 @@ class FocusSessionRepositoryImpl implements FocusSessionRepository {
   final db.AppDatabase _database;
 
   @override
-  Future<int> saveSession(FocusSession session) {
-    return _database
+  Future<String> saveSession(FocusSession session) async {
+    final id = session.id ?? newRecordId();
+    await _database
         .into(_database.focusSessions)
         .insert(
           db.FocusSessionsCompanion.insert(
+            id: id,
             startTime: session.startTime,
             endTime: Value(session.endTime),
             plannedDurationSeconds: session.plannedDuration.inSeconds,
@@ -28,6 +31,7 @@ class FocusSessionRepositoryImpl implements FocusSessionRepository {
             taskId: Value(session.taskId),
           ),
         );
+    return id;
   }
 
   @override

@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/config/app_environment.dart';
 import 'core/database/app_database.dart';
+import 'core/database/prefs_id_migration.dart';
 import 'core/di/core_providers.dart';
 import 'core/observability/crash_reporter.dart';
 
@@ -30,6 +31,7 @@ Future<void> bootstrap({
 
   final preferences = await SharedPreferences.getInstance();
   final database = await openAppDatabase();
+  await migrateLegacyPreferenceIds(preferences);
   const crashReporter = NoOpCrashReporter();
 
   // Wire error handlers once. Activating a real CrashReporter later (ADR-0008)

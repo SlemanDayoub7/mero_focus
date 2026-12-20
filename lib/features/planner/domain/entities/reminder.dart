@@ -40,8 +40,8 @@ class Reminder {
     this.enabled = true,
   });
 
-  /// 0 means "not saved yet".
-  final int id;
+  /// Empty means "not saved yet"; saved reminders carry a UUID.
+  final String id;
   final String title;
   final int hour;
   final int minute;
@@ -52,18 +52,18 @@ class Reminder {
 
   /// The single day of a `once` reminder.
   final DateTime? date;
-  final int? subjectId;
+  final String? subjectId;
   final bool enabled;
 
   Reminder copyWith({
-    int? id,
+    String? id,
     String? title,
     int? hour,
     int? minute,
     ReminderRepeat? repeat,
     Set<int>? weekdays,
     DateTime? date,
-    int? subjectId,
+    String? subjectId,
     bool clearSubject = false,
     bool? enabled,
   }) {
@@ -169,7 +169,7 @@ class Reminder {
     final title = source['title'];
     final hour = source['hour'];
     final minute = source['minute'];
-    if (id is! int || title is! String || hour is! int || minute is! int) {
+    if (id is! String || title is! String || hour is! int || minute is! int) {
       return null;
     }
     final repeatName = source['repeat'];
@@ -192,7 +192,7 @@ class Reminder {
             }
           : const <int>{},
       date: rawDate is String ? DateTime.tryParse(rawDate) : null,
-      subjectId: subject is int ? subject : null,
+      subjectId: subject is String ? subject : null,
       enabled: source['enabled'] != false,
     );
   }

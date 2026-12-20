@@ -66,7 +66,10 @@ class _HomeWidgetBridgeState extends ConsumerState<HomeWidgetBridge>
     _supported = defaultTargetPlatform == TargetPlatform.android;
     if (!_supported) return;
     WidgetsBinding.instance.addObserver(this);
-    ref.listenManual(focusSessionsProvider, (_, _) => unawaited(_pushWidgets()));
+    ref.listenManual(
+      focusSessionsProvider,
+      (_, _) => unawaited(_pushWidgets()),
+    );
     ref.listenManual(
       plannerPreferencesProvider,
       (_, _) => unawaited(_pushWidgets()),
@@ -104,10 +107,9 @@ class _HomeWidgetBridgeState extends ConsumerState<HomeWidgetBridge>
             showHomeTab(ref, Navigator.of(context), HomeTab.tasks);
           }
         case 'task':
-          final id = int.tryParse(uri.pathSegments.firstOrNull ?? '');
-          if (id == null) return;
-          if (uri.pathSegments.length >= 2 &&
-              uri.pathSegments[1] == 'done') {
+          final id = uri.pathSegments.firstOrNull ?? '';
+          if (id.isEmpty) return;
+          if (uri.pathSegments.length >= 2 && uri.pathSegments[1] == 'done') {
             unawaited(completeTaskFromWidget(context, ref, id));
           } else if (uri.pathSegments.length >= 2 &&
               uri.pathSegments[1] == 'focus') {
@@ -159,7 +161,7 @@ class _HomeWidgetBridgeState extends ConsumerState<HomeWidgetBridge>
         .value
         ?.where((task) => !task.done && _isDueToday(task, now))
         .toList();
-    final completedByTask = <int, int>{};
+    final completedByTask = <String, int>{};
     for (final session in analytics.work) {
       if (!isSameDay(session.startTime, now)) continue;
       final taskId = session.taskId;
@@ -170,7 +172,7 @@ class _HomeWidgetBridgeState extends ConsumerState<HomeWidgetBridge>
     final tasksJson = jsonEncode(<Map<String, Object?>>[
       for (final task in todayTasks ?? const <Task>[])
         <String, Object?>{
-          'id': task.id,
+          'id': task.id ?? '',
           'title': task.title,
           'priority': task.priority.storageValue,
           'estimate': task.estimatedPomodoros,
@@ -189,22 +191,37 @@ class _HomeWidgetBridgeState extends ConsumerState<HomeWidgetBridge>
     try {
       await Future.wait(<Future<bool?>>[
         HomeWidget.saveWidgetData<int>(
-            _rtlKey, locale.languageCode == 'ar' ? 1 : 0),
+          _rtlKey,
+          locale.languageCode == 'ar' ? 1 : 0,
+        ),
         HomeWidget.saveWidgetData<String>(_tasksJsonKey, tasksJson),
-        HomeWidget.saveWidgetData<String>(_tasksTitleKey, l10n.widgetTasksLabel),
         HomeWidget.saveWidgetData<String>(
-            _tasksEmptyKey, l10n.widgetTasksEmpty),
+          _tasksTitleKey,
+          l10n.widgetTasksLabel,
+        ),
+        HomeWidget.saveWidgetData<String>(
+          _tasksEmptyKey,
+          l10n.widgetTasksEmpty,
+        ),
         HomeWidget.saveWidgetData<String>(_addHintKey, l10n.widgetAddTaskHint),
 
         HomeWidget.saveWidgetData<int>(_focusMinutesKey, todayMinutes),
         HomeWidget.saveWidgetData<String>(
-            _focusLabelKey, l10n.widgetFocusTodayLabel),
+          _focusLabelKey,
+          l10n.widgetFocusTodayLabel,
+        ),
         HomeWidget.saveWidgetData<int>(_streakDaysKey, streak.current),
-        HomeWidget.saveWidgetData<String>(_streakLabelKey, l10n.widgetStreakLabel),
+        HomeWidget.saveWidgetData<String>(
+          _streakLabelKey,
+          l10n.widgetStreakLabel,
+        ),
         HomeWidget.saveWidgetData<int>(_goalDaysKey, streak.goalCurrent),
         HomeWidget.saveWidgetData<String>(_goalLabelKey, l10n.widgetGoalLabel),
         HomeWidget.saveWidgetData<String>(_hourUnitKey, l10n.widgetHourUnit),
-        HomeWidget.saveWidgetData<String>(_minuteUnitKey, l10n.widgetMinuteUnit),
+        HomeWidget.saveWidgetData<String>(
+          _minuteUnitKey,
+          l10n.widgetMinuteUnit,
+        ),
       ]);
       await Future.wait(<Future<bool?>>[
         HomeWidget.updateWidget(qualifiedAndroidName: _taskProvider),
