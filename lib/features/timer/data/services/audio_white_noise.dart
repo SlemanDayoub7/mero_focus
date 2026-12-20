@@ -14,6 +14,7 @@ class AudioWhiteNoise implements WhiteNoisePort {
 
   @override
   Future<void> play(String soundId) async {
+    if (!AmbientSounds.enabled) return;
     final asset = AmbientSounds.assetFor(soundId);
     if (asset == null) return;
     if (_playingId == soundId) return;

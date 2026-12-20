@@ -93,20 +93,19 @@ Most competitors lock real analysis behind a subscription. Here it is part of th
 - Share-ready **story (9:16) and post (4:5) images** with your top tasks and stats, plus a **Hide task names** switch for privacy.
 - **CSV** export for spreadsheets.
 
-### 🔔 Reminders & ambience
+### 🔔 Reminders
 - One-off, daily or weekday reminders, optionally linked to a fixed task, with suggested focus sessions and a smart reminder that only nudges on days you haven't focused yet.
 - Repeating alarms are handed to Android itself, so they survive reboots, app updates and long stretches without opening the app; exact alarms fire to the minute when the system permission is granted.
 - A "Start now" action on reminder notifications that opens the app straight into a focus session (for the linked task, or a general one), and a "Remind me in 10 minutes" action; reminders live in their own tab in the bottom bar, and a test-notification button checks the channel.
 - Optional weekly report notification.
-- Ambient soundscape while you focus: white, brown and pink noise, rain, forest, sea, café and birds.
-- A separate timer-end chime.
+- A separate timer-end chime. The ambient soundscape is paused for now; its code and loops stay in the repo.
 
 ### 🎨 A calm, consistent identity
 - One deliberate look: dark, low-glare paper surfaces over a generated collage backdrop, with torn-paper progress marks and flat, zero-elevation cards.
 - A **single fixed salmon accent** — no colour picker — so the timer, planner and reports all read as the same app.
 - IBM Plex Sans + IBM Plex Sans Arabic typography, with a tightened, modern type scale.
 - Full **Arabic and English** localization, including RTL layout, switchable from Settings.
-- Settings also holds the focus-sound picker, background-permission controls and an About page with contact and legal links.
+- Settings also holds language, background-permission controls and an About page with contact and legal links.
 
 ---
 
@@ -132,7 +131,7 @@ lib/
     ├── home/              # tab shell and the deliberate exit flow
     ├── background_overlay/# foreground service + floating timer
     ├── integrations/      # home widget bridge and system surfaces
-    ├── settings/          # sound, language and app actions
+    ├── settings/          # language, background and app actions
     ├── capture/           # quick capture (in progress)
     └── review/            # spaced review (in progress)
 ```

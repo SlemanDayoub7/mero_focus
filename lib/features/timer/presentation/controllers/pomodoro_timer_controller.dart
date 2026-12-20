@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/constants/ambient_sounds.dart';
 import '../../../focus/domain/entities/focus_session.dart';
 import '../../../focus/domain/entities/planner_preferences.dart';
 import '../../../focus/domain/entities/session_type.dart';
@@ -194,7 +195,7 @@ class PomodoroTimerController extends Notifier<TimerSnapshot> {
   }
 
   void _syncAmbience() {
-    final soundId = _config().whiteNoiseSoundId;
+    final soundId = AmbientSounds.enabled ? _config().whiteNoiseSoundId : null;
     final port = ref.read(whiteNoisePortProvider);
     if (state.isRunning && soundId != null) {
       unawaited(port.play(soundId));
