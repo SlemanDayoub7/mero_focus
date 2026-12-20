@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -18,6 +19,14 @@ Future<void> bootstrap({
   required Widget app,
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Full-screen for the whole app: hide the status bar and navigation bar on
+  // mobile, restoring them only with a swipe from the edge (immersive sticky).
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
   if (environment.verboseLogging) {
     debugPrint('[${environment.name}] starting Mero Focus');
   }
