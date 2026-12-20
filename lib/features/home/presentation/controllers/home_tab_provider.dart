@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Top-level tabs of the home shell, in the order of the bottom bar.
-enum HomeTab { timer, tasks, reports, settings }
+enum HomeTab { timer, tasks, reminders, reports, settings }
 
 /// Which tab the shell shows.
 ///

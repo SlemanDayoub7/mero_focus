@@ -7,16 +7,14 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../core/widgets/collage/paper_surface.dart';
 import '../../domain/entities/overlay_timer_data.dart';
 
-/// Floating overlay content: a small cut-paper chip with the time, its phase,
-/// a progress mark and an obvious way out.
+/// Floating timer chip: phase, linked task, the countdown and a progress mark.
 ///
 /// This isolate runs without the app Theme, so every colour comes from
 /// [AppColors] and every size from the shared spacing/typography scales. The
-/// window itself is transparent; only the paper chip paints, so the timer
-/// reads as a printed scrap over any app.
+/// window itself is transparent; only the solid, lightly frosted card paints,
+/// so the chip reads as a premium panel over any app.
 class TimerOverlayView extends StatefulWidget {
   const TimerOverlayView({super.key});
 
@@ -48,113 +46,138 @@ class _TimerOverlayViewState extends State<TimerOverlayView> {
     final l10n = context.l10n;
     final data = _data;
     final progress = data?.progress ?? 0;
+    final taskTitle = data?.taskTitle.trim() ?? '';
 
     // A floating chip has a fixed size, so the user's text scale is clamped
-    // instead of letting the digits push the card out of its window.
+    // instead of letting long text push the card out of its window.
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.15,
       child: Material(
         type: MaterialType.transparency,
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.sm - 2),
-          child: PaperPatch(
-            color: AppColors.card,
-            shadowColor: AppColors.paperShade,
-            shadowOffset: AppSpacing.paperShadow,
-            edge: 2.6,
-            padding: const EdgeInsetsDirectional.only(
-              start: AppSpacing.md - 4,
-              end: AppSpacing.xs,
-              top: AppSpacing.sm,
-              bottom: AppSpacing.sm,
+          child: Container(
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: <Color>[
+                  AppColors.elevated.withValues(alpha: 0.94),
+                  AppColors.card.withValues(alpha: 0.88),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+              border: Border.all(
+                color: AppColors.outline.withValues(alpha: 0.45),
+                width: 1,
+              ),
             ),
-            seed: 11,
             child: SizedBox.expand(
               child: InkWell(
                 onTap: () => FlutterOverlayWindow.openApp(),
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 44),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            data?.phaseLabel ?? l10n.statusLoading,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTypography.label.copyWith(
-                              color: AppColors.inkMuted,
-                              fontSize: 11,
-                              letterSpacing: 0.2,
-                            ),
-                          ),
-                          const SizedBox(height: 1),
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: AlignmentDirectional.centerStart,
-                            child: Text(
-                              data?.formattedTime ?? '--:--',
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                          start: AppSpacing.md - 4,
+                          end: AppSpacing.xs,
+                          top: AppSpacing.xs,
+                          bottom: AppSpacing.xs,
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Text(
+                              data?.phaseLabel ?? l10n.statusLoading,
                               maxLines: 1,
-                              style: AppTypography.heading.copyWith(
-                                fontSize: 30,
-                                color: AppColors.paper,
-                                height: 1.1,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTypography.label.copyWith(
+                                color: AppColors.inkMuted,
+                                fontSize: 11,
+                                letterSpacing: 0.2,
                               ),
                             ),
-                          ),
-                          const SizedBox(height: 3),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  l10n.overlayOpenLabel,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: AppTypography.label.copyWith(
-                                    color: AppColors.inkFaint,
-                                    fontSize: 9,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: AppSpacing.sm),
-                              SizedBox(
-                                width: 48,
-                                height: 3,
-                                child: Align(
-                                  alignment: AlignmentDirectional.centerStart,
-                                  widthFactor: progress,
-                                  child: Container(color: AppColors.paper),
+                            if (taskTitle.isNotEmpty) ...<Widget>[
+                              const SizedBox(height: 2),
+                              Text(
+                                taskTitle,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTypography.bodyStrong.copyWith(
+                                  color: AppColors.ink,
+                                  fontSize: 13,
                                 ),
                               ),
                             ],
-                          ),
-                        ],
+                            const SizedBox(height: 3),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerStart,
+                              child: Text(
+                                data?.formattedTime ?? '--:--',
+                                maxLines: 1,
+                                style: AppTypography.heading.copyWith(
+                                  fontSize: 30,
+                                  color: AppColors.paper,
+                                  height: 1.1,
+                                  fontFeatures: const <FontFeature>[
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: Text(
+                                    l10n.overlayOpenLabel,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppTypography.label.copyWith(
+                                      color: AppColors.inkMuted,
+                                      fontSize: 9,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: AppSpacing.sm),
+                                SizedBox(
+                                  width: 48,
+                                  height: 3,
+                                  child: Align(
+                                    alignment: AlignmentDirectional.centerStart,
+                                    widthFactor: progress,
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: AppColors.paper,
+                                        borderRadius: BorderRadius.circular(2),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                    PositionedDirectional(
-                      top: 0,
-                      end: 0,
-                      bottom: 0,
-                      child: SizedBox(
-                        width: AppSpacing.minTouchTarget,
-                        height: AppSpacing.minTouchTarget,
-                        child: IconButton(
-                          tooltip: l10n.overlayCloseTooltip,
-                          icon: const Icon(Icons.close, size: 16),
-                          color: AppColors.inkMuted,
-                          padding: EdgeInsets.zero,
-                          constraints: const BoxConstraints.tightFor(
-                            width: AppSpacing.minTouchTarget,
-                            height: AppSpacing.minTouchTarget,
-                          ),
-                          onPressed: () => FlutterOverlayWindow.closeOverlay(),
+                    SizedBox(
+                      width: AppSpacing.minTouchTarget,
+                      height: AppSpacing.minTouchTarget,
+                      child: IconButton(
+                        tooltip: l10n.overlayCloseTooltip,
+                        icon: const Icon(Icons.close, size: 16),
+                        color: AppColors.inkMuted,
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints.tightFor(
+                          width: AppSpacing.minTouchTarget,
+                          height: AppSpacing.minTouchTarget,
                         ),
+                        onPressed: () => FlutterOverlayWindow.closeOverlay(),
                       ),
                     ),
                   ],

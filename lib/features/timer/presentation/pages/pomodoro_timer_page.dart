@@ -19,7 +19,6 @@ import '../widgets/compact_timer_controls.dart';
 import '../widgets/pomodoro_timer_display.dart';
 import '../widgets/timer_background.dart';
 import '../widgets/timer_header.dart';
-import '../widgets/timer_more_sheet.dart';
 import '../widgets/timer_secondary_actions.dart';
 import '../widgets/timer_theme.dart';
 import 'timer_fullscreen_page.dart';
@@ -56,14 +55,6 @@ class PomodoroTimerPage extends ConsumerWidget {
       context: context,
       isScrollControlled: true,
       builder: (_) => const TimerTheme(child: TimerStyleSheet()),
-    );
-  }
-
-  /// Secondary, non-focus controls live here so the timer bar stays calm.
-  void _openMore(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      builder: (_) => const TimerMoreSheet(),
     );
   }
 
@@ -170,8 +161,6 @@ class PomodoroTimerPage extends ConsumerWidget {
                               onFullscreen: () =>
                                   unawaited(_openFullscreen(context)),
                               onSettings: () => _openSettings(context),
-
-                              onMore: () => _openMore(context),
                             ),
                             const SizedBox(height: AppSpacing.sm),
                           ],

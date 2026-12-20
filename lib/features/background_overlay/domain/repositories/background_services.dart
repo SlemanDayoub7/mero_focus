@@ -13,6 +13,7 @@ abstract class ForegroundTimerService {
   Future<bool> start({
     required String notificationTitle,
     required String notificationText,
+    required Map<String, String> notificationData,
     String? toggleActionLabel,
     String? stopActionLabel,
   });
@@ -21,6 +22,7 @@ abstract class ForegroundTimerService {
   Future<bool> update({
     required String notificationTitle,
     required String notificationText,
+    required Map<String, String> notificationData,
     String? toggleActionLabel,
     String? stopActionLabel,
   });

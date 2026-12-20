@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -47,6 +46,65 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get english => 'الإنجليزية';
+
+  @override
+  String get settingsLanguageHint => 'اختر لغة التطبيق';
+
+  @override
+  String get settingsPreferencesSection => 'التفضيلات';
+
+  @override
+  String get settingsAboutSection => 'حول التطبيق';
+
+  @override
+  String get settingsAboutBody =>
+      'رفيق هادئ للتركيز يعمل بدون إنترنت. جلساتك وملاحظاتك تبقى على هذا الجهاز.';
+
+  @override
+  String get settingsVersionLabel => 'الإصدار';
+
+  @override
+  String get settingsDeveloperLabel => 'المطوّر';
+
+  @override
+  String get settingsDeveloperName => 'Sleman Dayoub · سليمان ديوب';
+
+  @override
+  String get settingsAboutMore => 'المزيد عن ميرو فوكس';
+
+  @override
+  String get aboutTitle => 'عن ميرو فوكس';
+
+  @override
+  String get aboutDeveloperBody =>
+      'أعمل على تطوير تطبيقات موبايل يستمتع الناس باستخدامها يوميًا، من الفكرة حتى الإطلاق. أُركّز على وضوح التجربة وسرعتها، وعلى التفاصيل التي تجعل الاستخدام سلسًا ومريحًا. كما أبني تطبيقات موثوقة تعمل دون اتصال وتُبقي بيانات المستخدم على جهازه، وميرو فوكس أحد هذه المشاريع.';
+
+  @override
+  String get aboutLoveTitle => 'لماذا صنعت ميرو فوكس؟';
+
+  @override
+  String get aboutLoveMessage =>
+      'صنعت ميرو فوكس لأنني أردت أداة تركيز بسيطة وهادئة، بعيدة عن التعقيد والضوضاء. إذا ساعدك ولو بقليل في يومك، فقد حقق هدفه. شكرًا لأنك جرّبته. 🤍';
+
+  @override
+  String get aboutContactTitle => 'تواصل معي';
+
+  @override
+  String get aboutContactBody =>
+      'لديك اقتراح أو لاحظت شيئًا في ميرو فوكس؟ يسعدني سماع ملاحظاتك.';
+
+  @override
+  String get aboutReportIssueTitle => 'أرسل ملاحظة';
+
+  @override
+  String get aboutReportIssueHint => 'عبر GitHub Issues';
+
+  @override
+  String get aboutLinkedInTitle => 'تواصل عبر LinkedIn';
+
+  @override
+  String get aboutLinkOpenFailed =>
+      'تعذّر فتح الرابط. تأكد من وجود متصفح وحاول مرة أخرى.';
 
   @override
   String get pomodoroWork => 'تركيز';
@@ -106,24 +164,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backgroundPermissionsIntro =>
-      'حافظ على تشغيل المؤقت وظهوره بعد مغادرة التطبيق.';
+      'خياران بسيطان يحافظان على عمل المؤقت بعد مغادرتك التطبيق.';
 
   @override
   String get overlayPermissionTitle => 'المؤقت العائم';
 
   @override
   String get overlayPermissionBody =>
-      'عند خروجك من التطبيق خلال جلسة تركيز يبقى مؤقت صغير على الشاشة. انقر عليه لتعود فورًا إلى ميرو فوكس، أو أغلقه ليبتعد عن طريقك حتى الخروج التالي. تفعيله يطلب إذن «العرض فوق التطبيقات الأخرى».';
+      'يُبقي مؤقّتًا صغيرًا ظاهرًا فوق التطبيقات الأخرى أثناء الجلسة، ويحتاج إلى إذن «العرض فوق التطبيقات الأخرى».';
 
   @override
   String get overlayPermissionAction => 'منح إذن النافذة العائمة';
+
+  @override
+  String get overlayPermissionPromptTitle => 'تفعيل المؤقت العائم؟';
+
+  @override
+  String get overlayPermissionPromptBody =>
+      'اعرض مؤقتًا صغيرًا فوق التطبيقات الأخرى أثناء غيابك، لتعود بنقرة واحدة. يمكنك تغيير ذلك في أي وقت من الإعدادات.';
+
+  @override
+  String get overlayPermissionPromptOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get overlayPermissionPromptLater => 'ليس الآن';
 
   @override
   String get batteryExemptionTitle => 'تحسين البطارية';
 
   @override
   String get batteryExemptionBody =>
-      'بعض الأجهزة توقف مؤقتات الخلفية لتوفير الطاقة. استثنِ ميرو فوكس حتى لا تنقطع جلستك.';
+      'قد توقف بعض الأجهزة المؤقّت في الخلفية لتوفير الطاقة. استثنِ ميرو فوكس حتى تستمر جلستك.';
 
   @override
   String get batteryExemptionAction => 'استثناء من التحسين';
@@ -399,7 +470,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get timerExitFullscreen => 'إنهاء ملء الشاشة';
 
   @override
-  String get settingsSoundSection => 'الأصوات';
+  String get settingsSoundSection => 'الصوت';
 
   @override
   String get soundNone => 'بدون صوت';
@@ -455,10 +526,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get examRemove => 'حذف';
 
   @override
-  String get examPlanTitle => 'خطة دراسة سريعة';
+  String get examPlanTitle => 'خطة تركيز سريعة';
 
   @override
-  String get examPlanIntro => 'إذا درست هذا القدر كل يوم حتى الامتحان:';
+  String get examPlanIntro => 'إذا ركّزت هذا القدر كل يوم حتى الامتحان:';
 
   @override
   String examPlanPerDay(int hours) {
@@ -467,15 +538,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String examPlanTotal(int total) {
-    return 'ستكون قد درست $total ساعة حتى الامتحان';
+    return 'ستكون قد ركّزت $total ساعة حتى الامتحان';
   }
 
   @override
   String get examPlanNoDays => 'اختر تاريخ امتحان قادم لعرض الخطة.';
 
   @override
-  String get examPlanMotivation =>
-      'ادرس وركّز واستمر — كل جلسة تقرّبك من هدفك.';
+  String get examPlanMotivation => 'ركّز واستمر — كل جلسة تقرّبك من هدفك.';
 
   @override
   String get goalsAdd => 'أضف هدفاً';
@@ -540,7 +610,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get remindersEmpty =>
-      'لا توجد تذكيرات بعد. أضف تذكيراً حتى لا تفوّت دراستك.';
+      'لا توجد تذكيرات بعد. أضف تذكيراً حتى لا تفوّت جلسة تركيز.';
 
   @override
   String get reminderAdd => 'إضافة تذكير';
@@ -555,7 +625,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reminderTitleHint => 'مثلاً: مراجعة الفصل الثالث';
 
   @override
-  String get reminderDefaultTitle => 'حان وقت الدراسة';
+  String get reminderDefaultTitle => 'حان وقت التركيز';
 
   @override
   String get reminderTime => 'الوقت';
@@ -593,7 +663,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reminderSuggestedTitle => 'اقتراحات';
 
   @override
-  String get reminderSuggestMorning => 'جلسة دراسة صباحية';
+  String get reminderSuggestMorning => 'جلسة تركيز صباحية';
 
   @override
   String get reminderSuggestEvening => 'مراجعة مسائية';
@@ -606,13 +676,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reminderSmartSubtitle =>
-      'يذكّرك فقط في الأيام التي لم تدرس فيها بعد';
+      'يذكّرك فقط في الأيام التي لم تركز فيها بعد';
 
   @override
   String get reminderSmartTitle => 'حافظ على استمراريتك';
 
   @override
-  String get reminderSmartBody => 'لم تدرس اليوم بعد — ابدأ جلسة الآن.';
+  String get reminderSmartBody => 'لم تركز اليوم بعد — ابدأ جلسة الآن.';
 
   @override
   String get reminderNotificationsOff =>
@@ -622,10 +692,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reminderAllow => 'السماح';
 
   @override
-  String get reminderChannelName => 'تذكيرات الدراسة';
+  String get reminderChannelName => 'تذكيرات التركيز';
 
   @override
-  String get reminderChannelDescription => 'تذكيرات لبدء الدراسة';
+  String get reminderChannelDescription => 'تذكيرات لبدء التركيز';
 
   @override
   String get reminderActionSnooze => 'ذكّرني بعد 10 دقائق';
@@ -965,6 +1035,178 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportsLongestStreakDays => 'أطول سلسلة (يوم)';
+
+  @override
+  String get widgetStreakCurrentLabel => 'الحالية';
+
+  @override
+  String get widgetStreakLongestLabel => 'الأطول';
+
+  @override
+  String get widgetStreakGoalLabel => 'الهدف';
+
+  @override
+  String get widgetStartFocus => 'ابدأ التركيز';
+
+  @override
+  String get widgetTodayLabel => 'تركيز اليوم';
+
+  @override
+  String widgetTodayGoalOf(int minutes) {
+    return 'من $minutes دقيقة';
+  }
+
+  @override
+  String widgetTodayPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String widgetTodayRemaining(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'متبقٍ $minutes دقيقة',
+      many: 'متبقٍ $minutes دقيقة',
+      few: 'متبقٍ $minutes دقائق',
+      two: 'متبقٍ دقيقتان',
+      one: 'متبقٍ دقيقة واحدة',
+      zero: 'اكتمل هدف اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get widgetTodayGoalReached => 'أكملت هدف اليوم';
+
+  @override
+  String get widgetNextReminderLabel => 'التذكير القادم';
+
+  @override
+  String get widgetNextReminderEmpty => 'لا توجد تذكيرات قادمة';
+
+  @override
+  String get widgetNextReminderEmptyHint => 'اضغط لإضافة تذكير';
+
+  @override
+  String get widgetTasksLabel => 'مهام اليوم';
+
+  @override
+  String widgetTasksRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'متبقٍ $count مهمة',
+      many: 'متبقٍ $count مهمة',
+      few: 'متبقٍ $count مهام',
+      two: 'مهمتان',
+      one: 'مهمة واحدة',
+      zero: 'لا مهام',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get widgetTasksEmpty => 'لا توجد مهام اليوم';
+
+  @override
+  String get widgetTasksEmptyHint => 'أضف أول مهمة من الزر +';
+
+  @override
+  String get widgetAddTaskHint => 'أضف مهمة جديدة…';
+
+  @override
+  String get widgetTimerPlay => 'تشغيل';
+
+  @override
+  String get widgetTimerPause => 'إيقاف مؤقت';
+
+  @override
+  String get widgetTimerStop => 'إيقاف';
+
+  @override
+  String get widgetTimerSkip => 'تخطي';
+
+  @override
+  String get widgetTimerIdle => 'ابدأ جلسة';
+
+  @override
+  String get widgetTimerContinue => 'متابعة';
+
+  @override
+  String get widgetTimerStartBreak => 'بدء الاستراحة';
+
+  @override
+  String get widgetTimerFinishBreak => 'إنهاء الاستراحة';
+
+  @override
+  String get widgetListSelectorTitle => 'اختر القائمة';
+
+  @override
+  String get widgetCancel => 'إلغاء';
+
+  @override
+  String get widgetListToday => 'اليوم';
+
+  @override
+  String get widgetListTomorrow => 'الغد';
+
+  @override
+  String get widgetListUpcoming => 'القادمة';
+
+  @override
+  String get widgetListSomeday => 'يوم ما';
+
+  @override
+  String get widgetListOverdue => 'المتأخرة';
+
+  @override
+  String get widgetListThisWeek => 'هذا الأسبوع';
+
+  @override
+  String get widgetListLast7Days => 'آخر ٧ أيام';
+
+  @override
+  String get widgetListAll => 'كل المهام';
+
+  @override
+  String get widgetListHigh => 'أولوية عالية';
+
+  @override
+  String get widgetListMedium => 'أولوية متوسطة';
+
+  @override
+  String get widgetListLow => 'أولوية منخفضة';
+
+  @override
+  String get widgetFocusTodayLabel => 'وقت التركيز اليوم';
+
+  @override
+  String get widgetStreakLabel => 'السلسلة';
+
+  @override
+  String get widgetGoalLabel => 'تحقيق الهدف';
+
+  @override
+  String get widgetTodayDetailLabel => 'اليوم';
+
+  @override
+  String get widgetWeekLabel => 'هذا الأسبوع';
+
+  @override
+  String get widgetMonthLabel => 'هذا الشهر';
+
+  @override
+  String get widgetNoData => 'لا توجد بيانات';
+
+  @override
+  String get widgetNoTaskSpecified => 'بدون مهمة';
+
+  @override
+  String get widgetHourUnit => 'س';
+
+  @override
+  String get widgetMinuteUnit => 'د';
 
   @override
   String get reportsCalendar => 'التقويم';
@@ -1670,4 +1912,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String timerNotificationEndsAt(String time) {
     return 'ينتهي عند $time';
   }
+
+  @override
+  String get aboutDeveloperRole =>
+      'مهندس برمجيات ومطوّر تطبيقات موبايل (Android وFlutter)';
+
+  @override
+  String get languageArabicNative => 'العربية';
+
+  @override
+  String get languageEnglishNative => 'English';
+
+  @override
+  String get demoDataSection => 'البيانات النموذجية';
+
+  @override
+  String get demoDataGenerate => 'توليد بيانات نموذجية';
+
+  @override
+  String get demoDataSubtitle => 'يملأ كل الأقسام بمحتوى نموذجي';
+
+  @override
+  String get demoDataDone => 'البيانات النموذجية جاهزة';
+
+  @override
+  String get demoDataAlready => 'البيانات النموذجية مولّدة بالفعل';
 }

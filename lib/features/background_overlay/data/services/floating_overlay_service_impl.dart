@@ -19,8 +19,8 @@ import '../../domain/repositories/background_services.dart';
 class FloatingOverlayServiceImpl implements FloatingOverlayService {
   FloatingOverlayServiceImpl();
 
-  // Compact chip: phase, time, progress and a full-size close target.
-  static const int overlayHeight = 112;
+  // Compact chip: phase, task name, time, progress and a full-size close target.
+  static const int overlayHeight = 116;
   static const int overlayWidth = 220;
   static const Duration _grace = Duration(seconds: 4);
 

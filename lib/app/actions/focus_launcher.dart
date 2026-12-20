@@ -5,11 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/focus/domain/entities/session_type.dart';
 import '../../features/focus/domain/entities/subject.dart';
+import '../../features/focus/domain/entities/task.dart';
 import '../../features/focus/presentation/providers/focus_providers.dart';
 import '../../features/focus/presentation/providers/study_context_providers.dart';
 import '../../features/focus/presentation/providers/subtasks_provider.dart';
 import '../../features/home/presentation/controllers/home_tab_provider.dart';
 import '../../features/planner/presentation/controllers/planner_actions.dart';
+import '../../features/planner/presentation/controllers/planner_providers.dart';
 import '../../features/timer/domain/entities/timer_snapshot.dart';
 import '../../features/timer/presentation/controllers/pomodoro_timer_controller.dart';
 
@@ -63,14 +65,17 @@ Future<T> _withLoading<T>(
   }
 }
 
+/// Shows [tab] in the home shell, closing any route opened above it so the
+/// selected tab is actually visible.
+void showHomeTab(WidgetRef ref, NavigatorState navigator, HomeTab tab) {
+  ref.read(homeTabProvider.notifier).select(tab);
+  if (navigator.canPop()) navigator.popUntil((route) => route.isFirst);
+}
+
 /// Shows the timer by switching the shell to its Timer tab instead of pushing
 /// a second Pomodoro screen on top of the app.
-///
-/// Any route opened above the shell (a subject page, a sheet) is closed on the
-/// way, so the tab is actually visible when it is selected.
 void showTimer(WidgetRef ref, NavigatorState navigator) {
-  ref.read(homeTabProvider.notifier).select(HomeTab.timer);
-  if (navigator.canPop()) navigator.popUntil((route) => route.isFirst);
+  showHomeTab(ref, navigator, HomeTab.timer);
 }
 
 /// Selects the task (and optional subtask) and starts the timer, without
@@ -129,18 +134,6 @@ Future<void> startFocusForSubject(
   showTimer(ref, Navigator.of(context));
 }
 
-/// Entry point for the Android home-screen Pomodoro widget: starts the timer
-/// right away and switches the shell to the Timer tab.
-Future<void> startPomodoroFromWidget(
-  BuildContext context,
-  WidgetRef ref,
-) async {
-  if (!context.mounted) return;
-  await _withLoading(context, () => _beginFocus(ref));
-  if (!context.mounted) return;
-  showTimer(ref, Navigator.of(context));
-}
-
 /// Entry point for a tapped reminder notification. With a linked fixed task
 /// it starts today's task for it; otherwise a general session. If a session
 /// is already running it only shows the timer, so nothing gets re-attributed.
@@ -163,3 +156,41 @@ Future<void> startFocusFromReminder(
   if (!context.mounted) return;
   showTimer(ref, Navigator.of(context));
 }
+
+/// Widget entry point for the quick-add strip: shows the Tasks page and asks
+/// its add field to take focus once the page is mounted.
+Future<void> addTaskFromWidget(
+  BuildContext context,
+  WidgetRef ref,
+) async {
+  if (!context.mounted) return;
+  showHomeTab(ref, Navigator.of(context), HomeTab.tasks);
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (context.mounted) {
+      ref.read(taskAddFocusRequestProvider.notifier).request();
+    }
+  });
+}
+
+/// Completes a task straight from a widget row, then shows the updated list.
+Future<void> completeTaskFromWidget(
+  BuildContext context,
+  WidgetRef ref,
+  int taskId,
+) async {
+  if (!context.mounted) return;
+  await _withLoading(context, () async {
+    final List<Task> tasks =
+        ref.read(tasksProvider).value ?? await ref.read(tasksProvider.future);
+    for (final task in tasks) {
+      if (task.id == taskId) {
+        await ref.read(plannerActionsProvider).setTaskDone(task, done: true);
+        return;
+      }
+    }
+  });
+  if (!context.mounted) return;
+  showHomeTab(ref, Navigator.of(context), HomeTab.tasks);
+}
+
+

@@ -1,10 +1,15 @@
 package com.sleman.miro_focus
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    @Suppress("DEPRECATION")
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
@@ -20,6 +25,56 @@ class MainActivity : FlutterActivity() {
                 "moveToBackground" -> {
                     moveTaskToBack(true)
                     result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        }
+
+        // Installed version for the About card. Kept native so the app does not
+        // depend on a plugin whose Kotlin build cache breaks when the Pub cache
+        // and the project sit on different Windows drives.
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "mero_focus/app_info"
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "getAppInfo" -> {
+                    val packageInfo = packageManager.getPackageInfo(packageName, 0)
+                    val build = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        packageInfo.longVersionCode.toString()
+                    } else {
+                        packageInfo.versionCode.toString()
+                    }
+                    result.success(
+                        mapOf(
+                            "version" to (packageInfo.versionName ?: ""),
+                            "build" to build
+                        )
+                    )
+                }
+                else -> result.notImplemented()
+            }
+        }
+
+        // External links from the About page open in the user's browser.
+        // Dart builds the https URLs; native only handles the intent.
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "mero_focus/external_links"
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "openUrl" -> {
+                    val url = call.argument<String>("url")
+                    if (url.isNullOrBlank()) {
+                        result.success(false)
+                        return@setMethodCallHandler
+                    }
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                        result.success(true)
+                    } catch (e: ActivityNotFoundException) {
+                        result.success(false)
+                    }
                 }
                 else -> result.notImplemented()
             }

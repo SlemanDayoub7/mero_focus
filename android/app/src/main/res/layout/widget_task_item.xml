@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_item_base_view"
+    android:layout_width="match_parent"
+    android:layout_height="54dp"
+    android:layoutDirection="locale">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/widget_task_row" />
+
+    <LinearLayout
+        android:id="@+id/content_base_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignStart="@+id/widget_task_name"
+        android:layout_alignEnd="@+id/widget_task_name"
+        android:orientation="horizontal" />
+
+    <ImageButton
+        android:id="@+id/complete_btn"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="8dp"
+        android:background="@null"
+        android:contentDescription="@string/widget_tasks_done_a11y"
+        android:src="@drawable/ic_widget_check_medium" />
+
+    <ImageButton
+        android:id="@+id/play_btn"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:layout_marginEnd="8dp"
+        android:background="@null"
+        android:contentDescription="@string/widget_tasks_focus_a11y"
+        android:src="@drawable/ic_widget_row_play" />
+
+    <TextView
+        android:id="@+id/widget_task_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_toStartOf="@+id/play_btn"
+        android:layout_toEndOf="@+id/complete_btn"
+        android:ellipsize="end"
+        android:fontFamily="@font/ibm_plex_sans_arabic_medium"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="@string/widget_tasks_row_title_fallback"
+        android:textColor="#FFF3F0EA"
+        android:textSize="13sp" />
+
+    <RelativeLayout
+        android:id="@+id/task_item_pomodoro"
+        android:layout_width="110dp"
+        android:layout_height="12dp"
+        android:layout_below="@+id/widget_task_name"
+        android:layout_marginTop="2dp"
+        android:layout_toEndOf="@+id/complete_btn">
+
+        <ImageButton
+            android:id="@+id/pomodoro_1"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_alignParentStart="true"
+            android:background="@null"
+            android:contentDescription="@null"
+            android:src="@drawable/widget_dot_done"
+            android:visibility="invisible" />
+
+        <ImageButton
+            android:id="@+id/pomodoro_2"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_marginStart="2dp"
+            android:layout_toEndOf="@+id/pomodoro_1"
+            android:background="@null"
+            android:contentDescription="@null"
+            android:src="@drawable/widget_dot_done"
+            android:visibility="invisible" />
+
+        <ImageButton
+            android:id="@+id/pomodoro_3"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_marginStart="2dp"
+            android:layout_toEndOf="@+id/pomodoro_2"
+            android:background="@null"
+            android:contentDescription="@null"
+            android:src="@drawable/widget_dot_done"
+            android:visibility="invisible" />
+
+        <ImageButton
+            android:id="@+id/pomodoro_4"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_marginStart="2dp"
+            android:layout_toEndOf="@+id/pomodoro_3"
+            android:background="@null"
+            android:contentDescription="@null"
+            android:src="@drawable/widget_dot_done"
+            android:visibility="invisible" />
+
+        <ImageButton
+            android:id="@+id/pomodoro_5"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_marginStart="2dp"
+            android:layout_toEndOf="@+id/pomodoro_4"
+            android:background="@null"
+            android:contentDescription="@null"
+            android:src="@drawable/widget_dot_done"
+            android:visibility="invisible" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/task_item_pomodoro_6"
+        android:layout_width="110dp"
+        android:layout_height="15dp"
+        android:layout_below="@+id/widget_task_name"
+        android:layout_marginTop="2dp"
+        android:layout_toEndOf="@+id/complete_btn"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/pomodoro_6"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:src="@drawable/widget_dot_done" />
+
+        <TextView
+            android:id="@+id/pomodoro_num"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="3dp"
+            android:layout_toEndOf="@+id/pomodoro_6"
+            android:fontFamily="@font/ibm_plex_sans_arabic_medium"
+            android:includeFontPadding="false"
+            android:text="0"
+            android:textColor="#FFFF9E8D"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/pomodoro_separator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="1dp"
+            android:layout_toEndOf="@+id/pomodoro_num"
+            android:text="/"
+            android:textColor="#FFA29C93"
+            android:textSize="12sp" />
+
+        <ImageView
+            android:id="@+id/pomodoro_image_estimated"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="2dp"
+            android:layout_toEndOf="@+id/pomodoro_separator"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:src="@drawable/widget_dot_todo" />
+
+        <TextView
+            android:id="@+id/pomodoro_estimated_num"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="3dp"
+            android:layout_toEndOf="@+id/pomodoro_image_estimated"
+            android:fontFamily="@font/ibm_plex_sans_arabic_medium"
+            android:includeFontPadding="false"
+            android:text="0"
+            android:textColor="#FFA29C93"
+            android:textSize="12sp" />
+    </RelativeLayout>
+</RelativeLayout>

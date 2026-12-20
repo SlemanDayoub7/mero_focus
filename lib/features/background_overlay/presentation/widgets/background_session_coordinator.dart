@@ -4,16 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/di/core_providers.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../focus/domain/entities/planner_preferences.dart';
 import '../../../focus/domain/entities/session_type.dart';
 import '../../../focus/presentation/providers/focus_providers.dart';
-import '../../../integrations/home_widget/presentation/widgets/home_widget_bridge.dart';
+import '../../../focus/presentation/providers/study_context_providers.dart';
 import '../../../timer/domain/entities/timer_config.dart';
+import '../../../timer/domain/entities/timer_snapshot.dart';
 import '../../../timer/presentation/controllers/pomodoro_timer_controller.dart';
 import '../../data/services/foreground_task_callback.dart';
 import '../../domain/entities/overlay_timer_data.dart';
+import '../../domain/entities/timer_notification_data.dart';
 import '../controllers/background_session_controller.dart';
+import 'overlay_permission_dialog.dart';
 
 /// Observes app lifecycle and timer state, then drives the background session
 /// controller. It contains no platform calls and is therefore easy to reason
@@ -35,8 +39,13 @@ class BackgroundSessionCoordinator extends ConsumerStatefulWidget {
 class _BackgroundSessionCoordinatorState
     extends ConsumerState<BackgroundSessionCoordinator>
     with WidgetsBindingObserver {
+  /// Persisted so the overlay permission is requested only on the very first
+  /// timer start; later access lives in Settings.
+  static const String _overlayPromptedKey = 'overlay_permission_prompted';
+
   bool _appInBackground = false;
   bool _firstSyncScheduled = false;
+  bool _overlayPromptOpen = false;
 
   /// Kept as a field: the plugin stores the tear-off, and removing the exact
   /// same object on dispose is what keeps hot reload from stacking handlers.
@@ -76,7 +85,8 @@ class _BackgroundSessionCoordinatorState
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState lifecycle) {
-    final backgrounded = lifecycle == AppLifecycleState.paused ||
+    final backgrounded =
+        lifecycle == AppLifecycleState.paused ||
         lifecycle == AppLifecycleState.hidden ||
         lifecycle == AppLifecycleState.detached;
     // The overlay is closed by the sync below as soon as the app is no longer
@@ -90,14 +100,55 @@ class _BackgroundSessionCoordinatorState
   @override
   Widget build(BuildContext context) {
     ref.watch(pomodoroTimerProvider);
-    ref.listen(pomodoroTimerProvider, (_, _) => _sync());
+    ref.listen(pomodoroTimerProvider, _onTimerChanged);
+    // A task picked mid-session must reach the floating chip too.
+    ref.listen(activeTaskProvider, (_, _) => _sync());
 
     if (!_firstSyncScheduled) {
       _firstSyncScheduled = true;
       WidgetsBinding.instance.addPostFrameCallback((_) => _sync());
     }
 
-    return HomeWidgetBridge(child: widget.child);
+    return widget.child;
+  }
+
+  void _onTimerChanged(TimerSnapshot? previous, TimerSnapshot next) {
+    _sync();
+    if (next.isRunning && previous?.isRunning != true) {
+      unawaited(_requestOverlayOnFirstStart());
+    }
+  }
+
+  /// Asks for "draw over other apps" only when the timer first starts — never
+  /// while the app is merely opened or idling. A short dialog explains why
+  /// before the system settings screen appears. The prompt itself is recorded
+  /// as shown, so it never interrupts a later session; the Settings tab stays
+  /// the place to enable the permission if it was skipped or revoked.
+  Future<void> _requestOverlayOnFirstStart() async {
+    if (_overlayPromptOpen) return;
+    _overlayPromptOpen = true;
+    try {
+      final prefs = ref.read(sharedPreferencesProvider);
+      if (prefs.getBool(_overlayPromptedKey) ?? false) return;
+      final overlay = ref.read(floatingOverlayServiceProvider);
+      if (await overlay.isPermissionGranted()) {
+        await prefs.setBool(_overlayPromptedKey, true);
+        return;
+      }
+      if (!mounted) return;
+
+      final openSettings = await showOverlayPermissionPrompt(context);
+      // Asked once: declining keeps the Settings tab as the way back in.
+      await prefs.setBool(_overlayPromptedKey, true);
+      if (!openSettings || !mounted) return;
+      await ref
+          .read(backgroundSessionProvider.notifier)
+          .requestOverlayPermission();
+    } catch (_) {
+      // A missing activity or plugin must never stop the timer from starting.
+    } finally {
+      _overlayPromptOpen = false;
+    }
   }
 
   void _sync() {
@@ -119,38 +170,51 @@ class _BackgroundSessionCoordinatorState
       totalSeconds: config.durationFor(snapshot.phase).inSeconds,
       phaseLabel: phaseLabel,
       timeLabel: l10n.overlayTimeLabel,
+      taskTitle: ref.read(activeTaskProvider)?.title ?? '',
     );
 
     final roundLabel = l10n.timerRound(snapshot.completedRounds + 1);
     final paused = snapshot.isPaused;
     final statusLabel = paused ? l10n.timerNotificationPaused : phaseLabel;
-    final endsAt = _clock(
-      DateTime.now().add(snapshot.remaining),
-    );
-    // The custom notification view gives the live time its own coloured pill,
-    // so the title is just the digits. The text is up to two lines: the phase
-    // (or paused) and the round with its finish time. Paused drops the finish
-    // time because it is no longer true.
+    final endsAt = _clock(DateTime.now().add(snapshot.remaining));
+    final endsAtLabel =
+        paused ? '' : l10n.timerNotificationEndsAt(endsAt);
+    // The title stays the bare live time for the stock notification fallback;
+    // the custom view renders the ring, task, status, round and finish time
+    // from this structured map instead of parsing display text.
     final notificationTitle = overlayData.formattedTime;
     final notificationText = paused
         ? '$statusLabel\n$roundLabel'
-        : '$statusLabel\n$roundLabel  ·  ${l10n.timerNotificationEndsAt(endsAt)}';
+        : '$statusLabel\n$roundLabel  ·  $endsAtLabel';
+    final notificationData = TimerNotificationData(
+      timeLabel: overlayData.formattedTime,
+      taskTitle: overlayData.taskTitle,
+      statusLabel: statusLabel,
+      roundLabel: roundLabel,
+      endsAtLabel: endsAtLabel,
+      progress: overlayData.progress,
+      isBreak: snapshot.phase != SessionType.work,
+      isPaused: paused,
+    );
 
     // Strict mode refuses to pause a focus session, so the button is not
     // offered there — a disabled-looking action is worse than none.
     final strict = prefs is AsyncData<PlannerPreferences>
         ? prefs.value.strictMode
         : false;
-    final canToggle = snapshot.isPaused ||
-        (snapshot.isRunning &&
-            !(strict && snapshot.phase == SessionType.work));
+    final canToggle =
+        snapshot.isPaused ||
+        (snapshot.isRunning && !(strict && snapshot.phase == SessionType.work));
 
     unawaited(
-      ref.read(backgroundSessionProvider.notifier).sync(
+      ref
+          .read(backgroundSessionProvider.notifier)
+          .sync(
             timerRunning: snapshot.isRunning || snapshot.isPaused,
             appInBackground: _appInBackground,
             notificationTitle: notificationTitle,
             notificationText: notificationText,
+            notificationData: notificationData.toExtras(),
             channelName: l10n.timerChannelName,
             channelDescription: l10n.timerChannelDescription,
             toggleActionLabel: canToggle

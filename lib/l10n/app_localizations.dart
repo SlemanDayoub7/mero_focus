@@ -176,6 +176,114 @@ abstract class AppLocalizations {
   /// **'English'**
   String get english;
 
+  /// No description provided for @settingsLanguageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the language of the app'**
+  String get settingsLanguageHint;
+
+  /// No description provided for @settingsPreferencesSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get settingsPreferencesSection;
+
+  /// No description provided for @settingsAboutSection.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAboutSection;
+
+  /// No description provided for @settingsAboutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A calm focus companion that works offline. Your sessions and notes stay on this device.'**
+  String get settingsAboutBody;
+
+  /// No description provided for @settingsVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get settingsVersionLabel;
+
+  /// No description provided for @settingsDeveloperLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer'**
+  String get settingsDeveloperLabel;
+
+  /// No description provided for @settingsDeveloperName.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleman Dayoub · سليمان ديوب'**
+  String get settingsDeveloperName;
+
+  /// No description provided for @settingsAboutMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More about Mero Focus'**
+  String get settingsAboutMore;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About Mero Focus'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutDeveloperBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Builds mobile apps people genuinely enjoy using every day, from idea to release. Focuses on clear UX, fast performance, and practical details that make apps feel smooth, not tiring. Cares about reliable, offline-first products that keep user data on-device, and Mero Focus is one of his projects in that spirit.'**
+  String get aboutDeveloperBody;
+
+  /// No description provided for @aboutLoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why I built Mero Focus'**
+  String get aboutLoveTitle;
+
+  /// No description provided for @aboutLoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'I built Mero Focus because I wanted a calm, simple focus tool without the clutter and noise. If it helps your day even a little, it has done its job. Thanks for giving it a try. 🤍'**
+  String get aboutLoveMessage;
+
+  /// No description provided for @aboutContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get in touch'**
+  String get aboutContactTitle;
+
+  /// No description provided for @aboutContactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a suggestion or noticed something in Mero Focus? I’d love to hear from you.'**
+  String get aboutContactBody;
+
+  /// No description provided for @aboutReportIssueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get aboutReportIssueTitle;
+
+  /// No description provided for @aboutReportIssueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On GitHub Issues'**
+  String get aboutReportIssueHint;
+
+  /// No description provided for @aboutLinkedInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect on LinkedIn'**
+  String get aboutLinkedInTitle;
+
+  /// No description provided for @aboutLinkOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link. Make sure a browser is available and try again.'**
+  String get aboutLinkOpenFailed;
+
   /// No description provided for @pomodoroWork.
   ///
   /// In en, this message translates to:
@@ -287,7 +395,7 @@ abstract class AppLocalizations {
   /// No description provided for @backgroundPermissionsIntro.
   ///
   /// In en, this message translates to:
-  /// **'Keep your timer running and visible after you leave the app.'**
+  /// **'Two simple options keep your timer reliable after you leave the app.'**
   String get backgroundPermissionsIntro;
 
   /// No description provided for @overlayPermissionTitle.
@@ -299,7 +407,7 @@ abstract class AppLocalizations {
   /// No description provided for @overlayPermissionBody.
   ///
   /// In en, this message translates to:
-  /// **'Leave the app during a focus session and a small timer stays on screen. Tap it to come straight back to Mero Focus, or close it to keep it out of the way until the next time you leave. Turning it on asks for the \"draw over other apps\" permission.'**
+  /// **'Shows a small timer over other apps during a session. Needs the \"draw over other apps\" permission.'**
   String get overlayPermissionBody;
 
   /// No description provided for @overlayPermissionAction.
@@ -307,6 +415,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Grant overlay permission'**
   String get overlayPermissionAction;
+
+  /// No description provided for @overlayPermissionPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable floating timer?'**
+  String get overlayPermissionPromptTitle;
+
+  /// No description provided for @overlayPermissionPromptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a small timer over other apps while you\'re away, so you can return with one tap. You can change this anytime in Settings.'**
+  String get overlayPermissionPromptBody;
+
+  /// No description provided for @overlayPermissionPromptOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get overlayPermissionPromptOpenSettings;
+
+  /// No description provided for @overlayPermissionPromptLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get overlayPermissionPromptLater;
 
   /// No description provided for @batteryExemptionTitle.
   ///
@@ -317,7 +449,7 @@ abstract class AppLocalizations {
   /// No description provided for @batteryExemptionBody.
   ///
   /// In en, this message translates to:
-  /// **'Some devices stop background timers to save power. Exempt Mero Focus so your session is not interrupted.'**
+  /// **'Some phones pause background timers to save power. Exempt Mero Focus so your session keeps running.'**
   String get batteryExemptionBody;
 
   /// No description provided for @batteryExemptionAction.
@@ -833,7 +965,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsSoundSection.
   ///
   /// In en, this message translates to:
-  /// **'Sounds'**
+  /// **'Sound'**
   String get settingsSoundSection;
 
   /// No description provided for @soundNone.
@@ -941,13 +1073,13 @@ abstract class AppLocalizations {
   /// No description provided for @examPlanTitle.
   ///
   /// In en, this message translates to:
-  /// **'Quick study plan'**
+  /// **'Quick focus plan'**
   String get examPlanTitle;
 
   /// No description provided for @examPlanIntro.
   ///
   /// In en, this message translates to:
-  /// **'If you study this much every day until the exam:'**
+  /// **'If you focus this much every day until the exam:'**
   String get examPlanIntro;
 
   /// No description provided for @examPlanPerDay.
@@ -959,7 +1091,7 @@ abstract class AppLocalizations {
   /// No description provided for @examPlanTotal.
   ///
   /// In en, this message translates to:
-  /// **'You will have studied {total} hours by the exam'**
+  /// **'You will have focused for {total} hours by the exam'**
   String examPlanTotal(int total);
 
   /// No description provided for @examPlanNoDays.
@@ -971,7 +1103,7 @@ abstract class AppLocalizations {
   /// No description provided for @examPlanMotivation.
   ///
   /// In en, this message translates to:
-  /// **'Study, focus and stay consistent — every session brings you closer to your goal.'**
+  /// **'Focus and stay consistent — every session brings you closer to your goal.'**
   String get examPlanMotivation;
 
   /// No description provided for @goalsAdd.
@@ -1091,7 +1223,7 @@ abstract class AppLocalizations {
   /// No description provided for @remindersEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No reminders yet. Add one so you never skip studying.'**
+  /// **'No reminders yet. Add one so you never skip a focus session.'**
   String get remindersEmpty;
 
   /// No description provided for @reminderAdd.
@@ -1121,7 +1253,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderDefaultTitle.
   ///
   /// In en, this message translates to:
-  /// **'Time to study'**
+  /// **'Time to focus'**
   String get reminderDefaultTitle;
 
   /// No description provided for @reminderTime.
@@ -1193,7 +1325,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderSuggestMorning.
   ///
   /// In en, this message translates to:
-  /// **'Morning study session'**
+  /// **'Morning focus session'**
   String get reminderSuggestMorning;
 
   /// No description provided for @reminderSuggestEvening.
@@ -1217,7 +1349,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderSmartSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Reminds you only on days you haven\'t studied yet'**
+  /// **'Reminds you only on days you haven\'t focused yet'**
   String get reminderSmartSubtitle;
 
   /// No description provided for @reminderSmartTitle.
@@ -1229,7 +1361,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderSmartBody.
   ///
   /// In en, this message translates to:
-  /// **'You haven\'t studied today — start a session now.'**
+  /// **'You haven\'t focused today — start a session now.'**
   String get reminderSmartBody;
 
   /// No description provided for @reminderNotificationsOff.
@@ -1247,13 +1379,13 @@ abstract class AppLocalizations {
   /// No description provided for @reminderChannelName.
   ///
   /// In en, this message translates to:
-  /// **'Study reminders'**
+  /// **'Focus reminders'**
   String get reminderChannelName;
 
   /// No description provided for @reminderChannelDescription.
   ///
   /// In en, this message translates to:
-  /// **'Reminders to start studying'**
+  /// **'Reminders to start focusing'**
   String get reminderChannelDescription;
 
   /// No description provided for @reminderActionSnooze.
@@ -1843,6 +1975,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Longest streak (days)'**
   String get reportsLongestStreakDays;
+
+  /// No description provided for @widgetStreakCurrentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get widgetStreakCurrentLabel;
+
+  /// No description provided for @widgetStreakLongestLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest'**
+  String get widgetStreakLongestLabel;
+
+  /// No description provided for @widgetStreakGoalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get widgetStreakGoalLabel;
+
+  /// No description provided for @widgetStartFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focus'**
+  String get widgetStartFocus;
+
+  /// No description provided for @widgetTodayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s focus'**
+  String get widgetTodayLabel;
+
+  /// No description provided for @widgetTodayGoalOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {minutes} min'**
+  String widgetTodayGoalOf(int minutes);
+
+  /// No description provided for @widgetTodayPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String widgetTodayPercent(int percent);
+
+  /// No description provided for @widgetTodayRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min to go'**
+  String widgetTodayRemaining(int minutes);
+
+  /// No description provided for @widgetTodayGoalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal reached'**
+  String get widgetTodayGoalReached;
+
+  /// No description provided for @widgetNextReminderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next reminder'**
+  String get widgetNextReminderLabel;
+
+  /// No description provided for @widgetNextReminderEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming reminders'**
+  String get widgetNextReminderEmpty;
+
+  /// No description provided for @widgetNextReminderEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add a reminder'**
+  String get widgetNextReminderEmptyHint;
+
+  /// No description provided for @widgetTasksLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s tasks'**
+  String get widgetTasksLabel;
+
+  /// No description provided for @widgetTasksRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No tasks} =1{1 task left} other{{count} tasks left}}'**
+  String widgetTasksRemaining(int count);
+
+  /// No description provided for @widgetTasksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks for today'**
+  String get widgetTasksEmpty;
+
+  /// No description provided for @widgetTasksEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first task with +'**
+  String get widgetTasksEmptyHint;
+
+  /// No description provided for @widgetAddTaskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a new task…'**
+  String get widgetAddTaskHint;
+
+  /// No description provided for @widgetTimerPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get widgetTimerPlay;
+
+  /// No description provided for @widgetTimerPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get widgetTimerPause;
+
+  /// No description provided for @widgetTimerStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get widgetTimerStop;
+
+  /// No description provided for @widgetTimerSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get widgetTimerSkip;
+
+  /// No description provided for @widgetTimerIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a session'**
+  String get widgetTimerIdle;
+
+  /// No description provided for @widgetTimerContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get widgetTimerContinue;
+
+  /// No description provided for @widgetTimerStartBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Start break'**
+  String get widgetTimerStartBreak;
+
+  /// No description provided for @widgetTimerFinishBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish break'**
+  String get widgetTimerFinishBreak;
+
+  /// No description provided for @widgetListSelectorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose list'**
+  String get widgetListSelectorTitle;
+
+  /// No description provided for @widgetCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get widgetCancel;
+
+  /// No description provided for @widgetListToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get widgetListToday;
+
+  /// No description provided for @widgetListTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get widgetListTomorrow;
+
+  /// No description provided for @widgetListUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get widgetListUpcoming;
+
+  /// No description provided for @widgetListSomeday.
+  ///
+  /// In en, this message translates to:
+  /// **'Someday'**
+  String get widgetListSomeday;
+
+  /// No description provided for @widgetListOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get widgetListOverdue;
+
+  /// No description provided for @widgetListThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get widgetListThisWeek;
+
+  /// No description provided for @widgetListLast7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get widgetListLast7Days;
+
+  /// No description provided for @widgetListAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All tasks'**
+  String get widgetListAll;
+
+  /// No description provided for @widgetListHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High priority'**
+  String get widgetListHigh;
+
+  /// No description provided for @widgetListMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium priority'**
+  String get widgetListMedium;
+
+  /// No description provided for @widgetListLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low priority'**
+  String get widgetListLow;
+
+  /// No description provided for @widgetFocusTodayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time today'**
+  String get widgetFocusTodayLabel;
+
+  /// No description provided for @widgetStreakLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get widgetStreakLabel;
+
+  /// No description provided for @widgetGoalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal days'**
+  String get widgetGoalLabel;
+
+  /// No description provided for @widgetTodayDetailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get widgetTodayDetailLabel;
+
+  /// No description provided for @widgetWeekLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get widgetWeekLabel;
+
+  /// No description provided for @widgetMonthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get widgetMonthLabel;
+
+  /// No description provided for @widgetNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data available'**
+  String get widgetNoData;
+
+  /// No description provided for @widgetNoTaskSpecified.
+  ///
+  /// In en, this message translates to:
+  /// **'No task specified'**
+  String get widgetNoTaskSpecified;
+
+  /// No description provided for @widgetHourUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'h'**
+  String get widgetHourUnit;
+
+  /// No description provided for @widgetMinuteUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'m'**
+  String get widgetMinuteUnit;
 
   /// No description provided for @reportsCalendar.
   ///
@@ -2904,6 +3324,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ends at {time}'**
   String timerNotificationEndsAt(String time);
+
+  /// No description provided for @aboutDeveloperRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Software Engineer & Mobile App Developer (Android & Flutter)'**
+  String get aboutDeveloperRole;
+
+  /// No description provided for @languageArabicNative.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get languageArabicNative;
+
+  /// No description provided for @languageEnglishNative.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglishNative;
+
+  /// No description provided for @demoDataSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample data'**
+  String get demoDataSection;
+
+  /// No description provided for @demoDataGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate sample data'**
+  String get demoDataGenerate;
+
+  /// No description provided for @demoDataSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fills every section with sample content'**
+  String get demoDataSubtitle;
+
+  /// No description provided for @demoDataDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample data is ready'**
+  String get demoDataDone;
+
+  /// No description provided for @demoDataAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample data was already generated'**
+  String get demoDataAlready;
 }
 
 class _AppLocalizationsDelegate

@@ -11,7 +11,6 @@ import '../../../../core/widgets/popup_menu_row.dart';
 import '../../../focus/domain/entities/task_sort.dart';
 import '../../domain/entities/task_scope.dart';
 import '../controllers/planner_providers.dart';
-import 'reminders_page.dart';
 import 'tasks_body.dart';
 
 enum _TasksMenu { subjects, done, reports }
@@ -68,19 +67,14 @@ class _TasksPageState extends ConsumerState<TasksPage> {
     final l10n = context.l10n;
     final sort = ref.watch(taskSortProvider);
 
+    ref.listen(taskAddFocusRequestProvider, (previous, next) {
+      if (previous != null && next != previous) _focusAddField();
+    });
+
     return AppScaffold(
       appBar: AppAppBar(
         title: l10n.tasks,
         actions: [
-          IconButton(
-            tooltip: l10n.reminders,
-            icon: const Icon(Icons.notifications_active_outlined),
-            onPressed: () => unawaited(
-              Navigator.of(context).push<void>(
-                MaterialPageRoute<void>(builder: (_) => const RemindersPage()),
-              ),
-            ),
-          ),
           PopupMenuButton<TaskSort>(
             tooltip: l10n.tasksSort,
             icon: const Icon(Icons.sort),

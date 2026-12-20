@@ -1,27 +1,26 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:home_widget/home_widget.dart';
 
 import '../../../../../app/actions/focus_launcher.dart';
-import '../../../../../core/l10n/l10n_context.dart';
-import '../../../../focus/domain/entities/planner_preferences.dart';
-import '../../../../focus/domain/entities/session_type.dart';
+import '../../../../../core/di/core_providers.dart';
+import '../../../../../l10n/app_localizations.dart';
+import '../../../../focus/domain/analytics/focus_analytics.dart';
+import '../../../../focus/domain/analytics/pomodoro_stats.dart';
 import '../../../../focus/domain/entities/task.dart';
 import '../../../../focus/presentation/providers/focus_providers.dart';
 import '../../../../focus/presentation/providers/study_context_providers.dart';
 import '../../../../home/presentation/controllers/home_tab_provider.dart';
-import '../../../../timer/domain/entities/timer_config.dart';
-import '../../../../timer/domain/entities/timer_snapshot.dart';
-import '../../../../timer/presentation/controllers/pomodoro_timer_controller.dart';
 
-/// Connects the Android home-screen widgets to the rest of the app.
+/// Connects the two home-screen tiles to the app.
 ///
-/// Taps arrive as `merofocus://<target>/...` addresses; the widget data is
-/// pushed back through `home_widget` so the tiles can show the live countdown
-/// and today's open task count. Everything is a no-op off Android.
+/// Taps arrive as `merofocus://<target>/...` addresses and are handled by the
+/// shared focus actions. Fresh values are pushed whenever sessions, tasks,
+/// planner preferences or the app language change, and on resume.
 class HomeWidgetBridge extends ConsumerStatefulWidget {
   const HomeWidgetBridge({super.key, required this.child});
 
@@ -31,34 +30,54 @@ class HomeWidgetBridge extends ConsumerStatefulWidget {
   ConsumerState<HomeWidgetBridge> createState() => _HomeWidgetBridgeState();
 }
 
-class _HomeWidgetBridgeState extends ConsumerState<HomeWidgetBridge> {
-  static const _pomodoroProvider =
-      'com.sleman.miro_focus.widgets.PomodoroWidgetProvider';
-  static const _tasksProvider =
-      'com.sleman.miro_focus.widgets.HabitsWidgetProvider';
-  static const _pushInterval = Duration(seconds: 15);
+class _HomeWidgetBridgeState extends ConsumerState<HomeWidgetBridge>
+    with WidgetsBindingObserver {
+  static const _taskProvider =
+      'com.sleman.miro_focus.widgets.TaskWidgetProvider';
+  static const _summaryProvider =
+      'com.sleman.miro_focus.widgets.FocusSummaryWidgetProvider';
 
-  static const _timeKey = 'pomodoro_widget_time';
-  static const _phaseKey = 'pomodoro_widget_phase';
-  static const _progressKey = 'pomodoro_widget_progress';
-  static const _tasksCountKey = 'tasks_widget_count';
-  static const _tasksProgressKey = 'tasks_widget_progress';
+  static const _rtlKey = 'widget_is_rtl';
+
+  // Today's tasks tile.
+  static const _tasksJsonKey = 'widget_tasks_json';
+  static const _tasksTitleKey = 'widget_tasks_title';
+  static const _tasksEmptyKey = 'widget_tasks_empty_title';
+  static const _addHintKey = 'widget_add_task_hint';
+
+  // Focus summary tile.
+  static const _focusMinutesKey = 'widget_focus_today_minutes';
+  static const _focusLabelKey = 'widget_focus_today_label';
+  static const _streakDaysKey = 'widget_streak_days';
+  static const _streakLabelKey = 'widget_streak_label';
+  static const _goalDaysKey = 'widget_goal_days';
+  static const _goalLabelKey = 'widget_goal_label';
+  static const _hourUnitKey = 'widget_hour_unit';
+  static const _minuteUnitKey = 'widget_minute_unit';
 
   StreamSubscription<Uri?>? _subscription;
-  DateTime? _lastTimerPush;
   bool _supported = false;
+  bool _pushing = false;
+  bool _pushAgain = false;
 
   @override
   void initState() {
     super.initState();
     _supported = defaultTargetPlatform == TargetPlatform.android;
     if (!_supported) return;
-    unawaited(_listen());
-    ref.listen(pomodoroTimerProvider, _onTimerChanged);
-    ref.listen(plannerPreferencesProvider, (_, _) {
-      unawaited(_pushTimer(ref.read(pomodoroTimerProvider)));
+    WidgetsBinding.instance.addObserver(this);
+    ref.listenManual(focusSessionsProvider, (_, _) => unawaited(_pushWidgets()));
+    ref.listenManual(
+      plannerPreferencesProvider,
+      (_, _) => unawaited(_pushWidgets()),
+    );
+    ref.listenManual(tasksProvider, (_, _) => unawaited(_pushWidgets()));
+    ref.listenManual(localeProvider, (_, _) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => unawaited(_pushWidgets()),
+      );
     });
-    ref.listen(tasksProvider, (_, _) => unawaited(_pushTasks()));
+    unawaited(_listen());
   }
 
   Future<void> _listen() async {
@@ -67,10 +86,7 @@ class _HomeWidgetBridgeState extends ConsumerState<HomeWidgetBridge> {
       _handle(initial);
       if (!mounted) return;
       _subscription = HomeWidget.widgetClicked.listen(_handle);
-      await Future.wait(<Future<void>>[
-        _pushTimer(ref.read(pomodoroTimerProvider)),
-        _pushTasks(),
-      ]);
+      await _pushWidgets();
     } catch (_) {
       // Plugin unavailable (tests / unsupported platform): ignore.
     }
@@ -81,100 +97,138 @@ class _HomeWidgetBridgeState extends ConsumerState<HomeWidgetBridge> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       switch (uri.host) {
-        case 'pomodoro':
-          if (uri.path == '/start') {
-            unawaited(startPomodoroFromWidget(context, ref));
-          }
         case 'tasks':
-          ref.read(homeTabProvider.notifier).select(HomeTab.tasks);
+          if (uri.path == '/add') {
+            unawaited(addTaskFromWidget(context, ref));
+          } else {
+            showHomeTab(ref, Navigator.of(context), HomeTab.tasks);
+          }
+        case 'task':
+          final id = int.tryParse(uri.pathSegments.firstOrNull ?? '');
+          if (id == null) return;
+          if (uri.pathSegments.length >= 2 &&
+              uri.pathSegments[1] == 'done') {
+            unawaited(completeTaskFromWidget(context, ref, id));
+          } else if (uri.pathSegments.length >= 2 &&
+              uri.pathSegments[1] == 'focus') {
+            unawaited(startFocusOnTask(context, ref, id));
+          } else {
+            showHomeTab(ref, Navigator.of(context), HomeTab.tasks);
+          }
+        case 'reports':
+          showHomeTab(ref, Navigator.of(context), HomeTab.reports);
       }
     });
   }
 
-  void _onTimerChanged(TimerSnapshot? previous, TimerSnapshot next) {
-    final changed = previous == null ||
-        previous.phase != next.phase ||
-        previous.status != next.status;
-    final now = DateTime.now();
-    if (!changed &&
-        _lastTimerPush != null &&
-        now.difference(_lastTimerPush!) < _pushInterval) {
+  Future<void> _pushWidgets() async {
+    if (!_supported || !mounted) return;
+    if (_pushing) {
+      _pushAgain = true;
       return;
     }
-    unawaited(_pushTimer(next));
+    _pushing = true;
+    try {
+      do {
+        _pushAgain = false;
+        await _pushWidgetsOnce();
+      } while (_pushAgain && mounted);
+    } finally {
+      _pushing = false;
+    }
   }
 
-  Future<void> _pushTimer(TimerSnapshot snapshot) async {
+  Future<void> _pushWidgetsOnce() async {
     if (!_supported || !mounted) return;
-    final prefs = ref.read(plannerPreferencesProvider);
-    final config = prefs is AsyncData<PlannerPreferences>
-        ? TimerConfig.fromPreferences(prefs.value)
-        : const TimerConfig();
-    final total = config.durationFor(snapshot.phase).inSeconds;
-    final remaining = snapshot.remaining.inSeconds;
-    final progress = total <= 0 ? 0 : (remaining / total * 100).round();
-    final phaseLabel = switch (snapshot.phase) {
-      SessionType.work => context.l10n.pomodoroWork,
-      SessionType.shortBreak => context.l10n.pomodoroShortBreak,
-      SessionType.longBreak => context.l10n.pomodoroLongBreak,
-    };
+    final sessions = ref.read(focusSessionsProvider).value;
+    final preferences = ref.read(plannerPreferencesProvider).value;
+    if (sessions == null || preferences == null) return;
+
+    final now = DateTime.now();
+    final locale = ref.read(localeProvider);
+    final l10n = lookupAppLocalizations(locale);
+    final analytics = FocusAnalytics(
+      sessions,
+      dailyGoalMinutes: preferences.dailyGoalMinutes,
+      now: now,
+    );
+
+    // Only open tasks due today are shown in the widget.
+    final todayTasks = ref
+        .read(tasksProvider)
+        .value
+        ?.where((task) => !task.done && _isDueToday(task, now))
+        .toList();
+    final completedByTask = <int, int>{};
+    for (final session in analytics.work) {
+      if (!isSameDay(session.startTime, now)) continue;
+      final taskId = session.taskId;
+      if (taskId == null) continue;
+      completedByTask[taskId] = (completedByTask[taskId] ?? 0) + 1;
+    }
+
+    final tasksJson = jsonEncode(<Map<String, Object?>>[
+      for (final task in todayTasks ?? const <Task>[])
+        <String, Object?>{
+          'id': task.id,
+          'title': task.title,
+          'priority': task.priority.storageValue,
+          'estimate': task.estimatedPomodoros,
+          'completed': task.id == null ? 0 : completedByTask[task.id] ?? 0,
+        },
+    ]);
+
+    final todayMinutes = analytics.stats
+        .totalDuration(
+          DateTime(now.year, now.month, now.day),
+          DateTime(now.year, now.month, now.day + 1),
+        )
+        .inMinutes;
+    final streak = analytics.streaks();
 
     try {
       await Future.wait(<Future<bool?>>[
-        HomeWidget.saveWidgetData<String>(_timeKey, _format(remaining)),
-        HomeWidget.saveWidgetData<String>(_phaseKey, phaseLabel),
         HomeWidget.saveWidgetData<int>(
-          _progressKey,
-          progress.clamp(0, 100),
-        ),
+            _rtlKey, locale.languageCode == 'ar' ? 1 : 0),
+        HomeWidget.saveWidgetData<String>(_tasksJsonKey, tasksJson),
+        HomeWidget.saveWidgetData<String>(_tasksTitleKey, l10n.widgetTasksLabel),
+        HomeWidget.saveWidgetData<String>(
+            _tasksEmptyKey, l10n.widgetTasksEmpty),
+        HomeWidget.saveWidgetData<String>(_addHintKey, l10n.widgetAddTaskHint),
+
+        HomeWidget.saveWidgetData<int>(_focusMinutesKey, todayMinutes),
+        HomeWidget.saveWidgetData<String>(
+            _focusLabelKey, l10n.widgetFocusTodayLabel),
+        HomeWidget.saveWidgetData<int>(_streakDaysKey, streak.current),
+        HomeWidget.saveWidgetData<String>(_streakLabelKey, l10n.widgetStreakLabel),
+        HomeWidget.saveWidgetData<int>(_goalDaysKey, streak.goalCurrent),
+        HomeWidget.saveWidgetData<String>(_goalLabelKey, l10n.widgetGoalLabel),
+        HomeWidget.saveWidgetData<String>(_hourUnitKey, l10n.widgetHourUnit),
+        HomeWidget.saveWidgetData<String>(_minuteUnitKey, l10n.widgetMinuteUnit),
       ]);
-      await HomeWidget.updateWidget(qualifiedAndroidName: _pomodoroProvider);
-      _lastTimerPush = DateTime.now();
+      await Future.wait(<Future<bool?>>[
+        HomeWidget.updateWidget(qualifiedAndroidName: _taskProvider),
+        HomeWidget.updateWidget(qualifiedAndroidName: _summaryProvider),
+      ]);
     } catch (_) {
       // A widget may not be placed yet; the next push will update it.
     }
   }
 
-  Future<void> _pushTasks() async {
-    if (!_supported || !mounted) return;
-    final asyncTasks = ref.read(tasksProvider);
-    if (asyncTasks is! AsyncData<List<Task>>) return;
-    final today = DateTime.now();
-    final tasks = asyncTasks.value;
-    final open = tasks
-        .where((task) => !task.done && _sameDay(task.effectiveDue, today))
-        .length;
-    final done = tasks.isEmpty
-        ? 0
-        : ((tasks.length - open) / tasks.length * 100).round();
-
-    try {
-      await Future.wait(<Future<bool?>>[
-        HomeWidget.saveWidgetData<String>(_tasksCountKey, '$open'),
-        HomeWidget.saveWidgetData<int>(_tasksProgressKey, done.clamp(0, 100)),
-      ]);
-      await HomeWidget.updateWidget(qualifiedAndroidName: _tasksProvider);
-    } catch (_) {
-      // Same as above: no placed widget is not an error worth surfacing.
-    }
+  static bool _isDueToday(Task task, DateTime now) {
+    final due = task.dueDate;
+    if (due == null) return false;
+    return due.year == now.year && due.month == now.month && due.day == now.day;
   }
 
-  String _format(int seconds) {
-    final clamped = seconds < 0 ? 0 : seconds;
-    final hours = clamped ~/ 3600;
-    final minutes = (clamped % 3600) ~/ 60;
-    final rest = clamped % 60;
-    String two(int value) => value.toString().padLeft(2, '0');
-    return hours > 0
-        ? '$hours:${two(minutes)}:${two(rest)}'
-        : '${two(minutes)}:${two(rest)}';
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(_pushWidgets());
   }
-
-  bool _sameDay(DateTime a, DateTime b) =>
-      a.year == b.year && a.month == b.month && a.day == b.day;
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     unawaited(_subscription?.cancel());
     super.dispose();
   }

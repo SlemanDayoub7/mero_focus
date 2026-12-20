@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_pomodoro_label">Mero Pomodoro</string>
-    <string name="widget_pomodoro_title">Pomodoro</string>
-    <string name="widget_pomodoro_subtitle">Tap to start</string>
-    <string name="widget_pomodoro_phase_default">Focus</string>
-    <string name="widget_pomodoro_description">Open Mero Focus and start the Pomodoro timer</string>
-    <string name="widget_pomodoro_a11y">Mero Focus timer. Tap to open the app, or the strip to start a session.</string>
-    <string name="widget_tasks_label">Mero Tasks</string>
-    <string name="widget_tasks_title">Tasks</string>
-    <string name="widget_tasks_subtitle">Tap to open</string>
-    <string name="widget_tasks_today">Open today</string>
-    <string name="widget_tasks_description">Open Mero Focus on the tasks screen</string>
-    <string name="widget_tasks_a11y">Mero Focus tasks. Tap to open the app.</string>
+    <string name="widget_tasks_label">Today\'s tasks</string>
+    <string name="widget_tasks_description">Today\'s tasks with focus and completion</string>
+    <string name="widget_tasks_a11y">Today\'s tasks. Tap the name to open it, the check to finish it, or play to focus on it.</string>
+    <string name="widget_tasks_add_a11y">Add a task</string>
+    <string name="widget_tasks_done_a11y">Finish task</string>
+    <string name="widget_tasks_focus_a11y">Focus on task</string>
+    <string name="widget_tasks_row_title_fallback">Task</string>
+    <string name="widget_tasks_empty">No tasks for today</string>
+    <string name="widget_tasks_empty_hint">Add your first task with +</string>
+    <string name="widget_add_task_hint">Add a new task…</string>
+
+    <string name="widget_focus_today_label">Focus time today</string>
+    <string name="widget_focus_summary_label">Focus summary</string>
+    <string name="widget_focus_summary_description">Today\'s focus, streak and goal days</string>
+    <string name="widget_focus_summary_a11y">Focus summary. Tap to open reports.</string>
+    <string name="widget_streak_label">Streak</string>
+    <string name="widget_goal_label">Goal days</string>
 </resources>

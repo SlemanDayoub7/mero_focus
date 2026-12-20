@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -47,6 +46,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get english => 'English';
+
+  @override
+  String get settingsLanguageHint => 'Choose the language of the app';
+
+  @override
+  String get settingsPreferencesSection => 'Preferences';
+
+  @override
+  String get settingsAboutSection => 'About';
+
+  @override
+  String get settingsAboutBody =>
+      'A calm focus companion that works offline. Your sessions and notes stay on this device.';
+
+  @override
+  String get settingsVersionLabel => 'Version';
+
+  @override
+  String get settingsDeveloperLabel => 'Developer';
+
+  @override
+  String get settingsDeveloperName => 'Sleman Dayoub · سليمان ديوب';
+
+  @override
+  String get settingsAboutMore => 'More about Mero Focus';
+
+  @override
+  String get aboutTitle => 'About Mero Focus';
+
+  @override
+  String get aboutDeveloperBody =>
+      'Builds mobile apps people genuinely enjoy using every day, from idea to release. Focuses on clear UX, fast performance, and practical details that make apps feel smooth, not tiring. Cares about reliable, offline-first products that keep user data on-device, and Mero Focus is one of his projects in that spirit.';
+
+  @override
+  String get aboutLoveTitle => 'Why I built Mero Focus';
+
+  @override
+  String get aboutLoveMessage =>
+      'I built Mero Focus because I wanted a calm, simple focus tool without the clutter and noise. If it helps your day even a little, it has done its job. Thanks for giving it a try. 🤍';
+
+  @override
+  String get aboutContactTitle => 'Get in touch';
+
+  @override
+  String get aboutContactBody =>
+      'Have a suggestion or noticed something in Mero Focus? I’d love to hear from you.';
+
+  @override
+  String get aboutReportIssueTitle => 'Send feedback';
+
+  @override
+  String get aboutReportIssueHint => 'On GitHub Issues';
+
+  @override
+  String get aboutLinkedInTitle => 'Connect on LinkedIn';
+
+  @override
+  String get aboutLinkOpenFailed =>
+      'Couldn\'t open the link. Make sure a browser is available and try again.';
 
   @override
   String get pomodoroWork => 'Focus';
@@ -106,24 +164,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backgroundPermissionsIntro =>
-      'Keep your timer running and visible after you leave the app.';
+      'Two simple options keep your timer reliable after you leave the app.';
 
   @override
   String get overlayPermissionTitle => 'Floating timer';
 
   @override
   String get overlayPermissionBody =>
-      'Leave the app during a focus session and a small timer stays on screen. Tap it to come straight back to Mero Focus, or close it to keep it out of the way until the next time you leave. Turning it on asks for the \"draw over other apps\" permission.';
+      'Shows a small timer over other apps during a session. Needs the \"draw over other apps\" permission.';
 
   @override
   String get overlayPermissionAction => 'Grant overlay permission';
+
+  @override
+  String get overlayPermissionPromptTitle => 'Enable floating timer?';
+
+  @override
+  String get overlayPermissionPromptBody =>
+      'Show a small timer over other apps while you\'re away, so you can return with one tap. You can change this anytime in Settings.';
+
+  @override
+  String get overlayPermissionPromptOpenSettings => 'Open settings';
+
+  @override
+  String get overlayPermissionPromptLater => 'Not now';
 
   @override
   String get batteryExemptionTitle => 'Battery optimization';
 
   @override
   String get batteryExemptionBody =>
-      'Some devices stop background timers to save power. Exempt Mero Focus so your session is not interrupted.';
+      'Some phones pause background timers to save power. Exempt Mero Focus so your session keeps running.';
 
   @override
   String get batteryExemptionAction => 'Exempt from optimization';
@@ -399,7 +470,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get timerExitFullscreen => 'Exit full screen';
 
   @override
-  String get settingsSoundSection => 'Sounds';
+  String get settingsSoundSection => 'Sound';
 
   @override
   String get soundNone => 'No sound';
@@ -455,11 +526,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get examRemove => 'Remove';
 
   @override
-  String get examPlanTitle => 'Quick study plan';
+  String get examPlanTitle => 'Quick focus plan';
 
   @override
   String get examPlanIntro =>
-      'If you study this much every day until the exam:';
+      'If you focus this much every day until the exam:';
 
   @override
   String examPlanPerDay(int hours) {
@@ -468,7 +539,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String examPlanTotal(int total) {
-    return 'You will have studied $total hours by the exam';
+    return 'You will have focused for $total hours by the exam';
   }
 
   @override
@@ -476,7 +547,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get examPlanMotivation =>
-      'Study, focus and stay consistent — every session brings you closer to your goal.';
+      'Focus and stay consistent — every session brings you closer to your goal.';
 
   @override
   String get goalsAdd => 'Add a goal';
@@ -541,7 +612,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remindersEmpty =>
-      'No reminders yet. Add one so you never skip studying.';
+      'No reminders yet. Add one so you never skip a focus session.';
 
   @override
   String get reminderAdd => 'Add reminder';
@@ -556,7 +627,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderTitleHint => 'e.g. Revise chapter 3';
 
   @override
-  String get reminderDefaultTitle => 'Time to study';
+  String get reminderDefaultTitle => 'Time to focus';
 
   @override
   String get reminderTime => 'Time';
@@ -594,7 +665,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderSuggestedTitle => 'Suggestions';
 
   @override
-  String get reminderSuggestMorning => 'Morning study session';
+  String get reminderSuggestMorning => 'Morning focus session';
 
   @override
   String get reminderSuggestEvening => 'Evening review';
@@ -607,14 +678,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderSmartSubtitle =>
-      'Reminds you only on days you haven\'t studied yet';
+      'Reminds you only on days you haven\'t focused yet';
 
   @override
   String get reminderSmartTitle => 'Keep your streak going';
 
   @override
   String get reminderSmartBody =>
-      'You haven\'t studied today — start a session now.';
+      'You haven\'t focused today — start a session now.';
 
   @override
   String get reminderNotificationsOff =>
@@ -624,10 +695,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderAllow => 'Allow';
 
   @override
-  String get reminderChannelName => 'Study reminders';
+  String get reminderChannelName => 'Focus reminders';
 
   @override
-  String get reminderChannelDescription => 'Reminders to start studying';
+  String get reminderChannelDescription => 'Reminders to start focusing';
 
   @override
   String get reminderActionSnooze => 'Remind me in 10 minutes';
@@ -964,6 +1035,165 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsLongestStreakDays => 'Longest streak (days)';
+
+  @override
+  String get widgetStreakCurrentLabel => 'Current';
+
+  @override
+  String get widgetStreakLongestLabel => 'Longest';
+
+  @override
+  String get widgetStreakGoalLabel => 'Goal';
+
+  @override
+  String get widgetStartFocus => 'Start focus';
+
+  @override
+  String get widgetTodayLabel => 'Today\'s focus';
+
+  @override
+  String widgetTodayGoalOf(int minutes) {
+    return 'of $minutes min';
+  }
+
+  @override
+  String widgetTodayPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String widgetTodayRemaining(int minutes) {
+    return '$minutes min to go';
+  }
+
+  @override
+  String get widgetTodayGoalReached => 'Daily goal reached';
+
+  @override
+  String get widgetNextReminderLabel => 'Next reminder';
+
+  @override
+  String get widgetNextReminderEmpty => 'No upcoming reminders';
+
+  @override
+  String get widgetNextReminderEmptyHint => 'Tap to add a reminder';
+
+  @override
+  String get widgetTasksLabel => 'Today\'s tasks';
+
+  @override
+  String widgetTasksRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks left',
+      one: '1 task left',
+      zero: 'No tasks',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get widgetTasksEmpty => 'No tasks for today';
+
+  @override
+  String get widgetTasksEmptyHint => 'Add your first task with +';
+
+  @override
+  String get widgetAddTaskHint => 'Add a new task…';
+
+  @override
+  String get widgetTimerPlay => 'Play';
+
+  @override
+  String get widgetTimerPause => 'Pause';
+
+  @override
+  String get widgetTimerStop => 'Stop';
+
+  @override
+  String get widgetTimerSkip => 'Skip';
+
+  @override
+  String get widgetTimerIdle => 'Start a session';
+
+  @override
+  String get widgetTimerContinue => 'Continue';
+
+  @override
+  String get widgetTimerStartBreak => 'Start break';
+
+  @override
+  String get widgetTimerFinishBreak => 'Finish break';
+
+  @override
+  String get widgetListSelectorTitle => 'Choose list';
+
+  @override
+  String get widgetCancel => 'Cancel';
+
+  @override
+  String get widgetListToday => 'Today';
+
+  @override
+  String get widgetListTomorrow => 'Tomorrow';
+
+  @override
+  String get widgetListUpcoming => 'Upcoming';
+
+  @override
+  String get widgetListSomeday => 'Someday';
+
+  @override
+  String get widgetListOverdue => 'Overdue';
+
+  @override
+  String get widgetListThisWeek => 'This week';
+
+  @override
+  String get widgetListLast7Days => 'Last 7 days';
+
+  @override
+  String get widgetListAll => 'All tasks';
+
+  @override
+  String get widgetListHigh => 'High priority';
+
+  @override
+  String get widgetListMedium => 'Medium priority';
+
+  @override
+  String get widgetListLow => 'Low priority';
+
+  @override
+  String get widgetFocusTodayLabel => 'Focus time today';
+
+  @override
+  String get widgetStreakLabel => 'Streak';
+
+  @override
+  String get widgetGoalLabel => 'Goal days';
+
+  @override
+  String get widgetTodayDetailLabel => 'Today';
+
+  @override
+  String get widgetWeekLabel => 'This week';
+
+  @override
+  String get widgetMonthLabel => 'This month';
+
+  @override
+  String get widgetNoData => 'No data available';
+
+  @override
+  String get widgetNoTaskSpecified => 'No task specified';
+
+  @override
+  String get widgetHourUnit => 'h';
+
+  @override
+  String get widgetMinuteUnit => 'm';
 
   @override
   String get reportsCalendar => 'Calendar';
@@ -1656,4 +1886,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String timerNotificationEndsAt(String time) {
     return 'Ends at $time';
   }
+
+  @override
+  String get aboutDeveloperRole =>
+      'Software Engineer & Mobile App Developer (Android & Flutter)';
+
+  @override
+  String get languageArabicNative => 'العربية';
+
+  @override
+  String get languageEnglishNative => 'English';
+
+  @override
+  String get demoDataSection => 'Sample data';
+
+  @override
+  String get demoDataGenerate => 'Generate sample data';
+
+  @override
+  String get demoDataSubtitle => 'Fills every section with sample content';
+
+  @override
+  String get demoDataDone => 'Sample data is ready';
+
+  @override
+  String get demoDataAlready => 'Sample data was already generated';
 }

@@ -30,7 +30,7 @@ Future<void> reminderNotificationTapBackground(
   if (payload != null) await ReminderNotificationService.snooze(payload);
 }
 
-/// Local (offline) notifications for study reminders. Every call swallows
+/// Local (offline) notifications for focus reminders. Every call swallows
 /// platform errors: a missing permission or plugin must never crash the app.
 class ReminderNotificationService {
   final FlutterLocalNotificationsPlugin _plugin =

@@ -12,3 +12,17 @@ class TaskSortNotifier extends Notifier<TaskSort> {
 
   void select(TaskSort sort) => state = sort;
 }
+
+/// Incremented when a home-screen widget asks the Tasks page to focus its quick
+/// add field. The page listens and moves focus once it is mounted.
+final taskAddFocusRequestProvider = NotifierProvider<
+  TaskAddFocusRequestNotifier,
+  int
+>(TaskAddFocusRequestNotifier.new);
+
+class TaskAddFocusRequestNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void request() => state++;
+}

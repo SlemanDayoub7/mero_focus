@@ -38,7 +38,7 @@ Widget _shell({
 
 void main() {
   test('every mark is path data that fits its 24 x 24 box', () {
-    expect(PaperNavMark.values, hasLength(4));
+    expect(PaperNavMark.values, hasLength(5));
 
     for (final mark in PaperNavMark.values) {
       expect(mark.paths, isNotEmpty, reason: '$mark has no ink');
@@ -58,16 +58,27 @@ void main() {
       expect(top, inInclusiveRange(-0.5, 24.5), reason: '$mark');
       expect(right, inInclusiveRange(-0.5, 24.5), reason: '$mark');
       expect(bottom, inInclusiveRange(-0.5, 24.5), reason: '$mark');
-      expect(right - left, greaterThanOrEqualTo(15), reason: '$mark is too small');
-      expect(bottom - top, greaterThanOrEqualTo(14), reason: '$mark is too small');
+      expect(
+        right - left,
+        greaterThanOrEqualTo(15),
+        reason: '$mark is too small',
+      );
+      expect(
+        bottom - top,
+        greaterThanOrEqualTo(14),
+        reason: '$mark is too small',
+      );
     }
   });
 
-  test('the marks are the four tabs of the shell', () {
-    expect(
-      PaperNavMark.values,
-      [PaperNavMark.timer, PaperNavMark.tasks, PaperNavMark.reports, PaperNavMark.settings],
-    );
+  test('the marks are the five tabs of the shell', () {
+    expect(PaperNavMark.values, [
+      PaperNavMark.timer,
+      PaperNavMark.tasks,
+      PaperNavMark.reminders,
+      PaperNavMark.reports,
+      PaperNavMark.settings,
+    ]);
   });
 
   testWidgets('the strip covers the gesture inset', (tester) async {
@@ -79,8 +90,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the selected tab is announced and one patch is pressed',
-      (tester) async {
+  testWidgets('the selected tab is announced and one patch is pressed', (
+    tester,
+  ) async {
     final taps = <int>[];
     await tester.pumpWidget(_shell(selected: 0, onSelected: taps.add));
     // Disposed at the end of the body: the framework's end-of-test check runs
@@ -121,8 +133,9 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('selecting another tab lays the patch down in that slot',
-      (tester) async {
+  testWidgets('selecting another tab lays the patch down in that slot', (
+    tester,
+  ) async {
     await tester.pumpWidget(_shell(selected: 0, reduced: true));
     await tester.pump();
 

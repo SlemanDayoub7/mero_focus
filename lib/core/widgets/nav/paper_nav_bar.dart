@@ -35,7 +35,7 @@ class PaperNavBar extends StatelessWidget {
 
   /// Each patch is pressed slightly off-square, the same way every time, so a
   /// tab never changes its tilt while you are on it.
-  static const List<double> _tilt = <double>[-1.6, 1.2, -1.2, 1.5];
+  static const List<double> _tilt = <double>[-1.6, 1.2, -1.2, 1.5, -0.9];
 
   @override
   Widget build(BuildContext context) {
@@ -48,9 +48,7 @@ class PaperNavBar extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          const IgnorePointer(
-            child: CustomPaint(painter: TornStripPainter()),
-          ),
+          const IgnorePointer(child: CustomPaint(painter: TornStripPainter())),
           Positioned(
             top: 0,
             left: 0,

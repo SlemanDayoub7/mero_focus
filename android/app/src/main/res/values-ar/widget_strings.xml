@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_pomodoro_label">بومودورو ميرو</string>
-    <string name="widget_pomodoro_title">بومودورو</string>
-    <string name="widget_pomodoro_subtitle">اضغط للبدء</string>
-    <string name="widget_pomodoro_phase_default">تركيز</string>
-    <string name="widget_pomodoro_description">يفتح ميرو فوكس ويبدأ مؤقت البومودورو مباشرة</string>
-    <string name="widget_pomodoro_a11y">مؤقت ميرو فوكس. اضغط لفتح التطبيق، أو اضغط الشريط لبدء جلسة.</string>
-    <string name="widget_tasks_label">مهام ميرو</string>
-    <string name="widget_tasks_title">المهام</string>
-    <string name="widget_tasks_subtitle">اضغط للفتح</string>
-    <string name="widget_tasks_today">مهام اليوم المفتوحة</string>
-    <string name="widget_tasks_description">يفتح ميرو فوكس على شاشة المهام</string>
-    <string name="widget_tasks_a11y">مهام ميرو فوكس. اضغط لفتح التطبيق.</string>
+    <string name="widget_tasks_label">مهام اليوم</string>
+    <string name="widget_tasks_description">مهام اليوم مع التركيز والإنهاء</string>
+    <string name="widget_tasks_a11y">مهام اليوم. اضغط الاسم لفتحه، أو الصح لإنهائه، أو تشغيل للتركيز عليه.</string>
+    <string name="widget_tasks_add_a11y">إضافة مهمة</string>
+    <string name="widget_tasks_done_a11y">إنهاء المهمة</string>
+    <string name="widget_tasks_focus_a11y">التركيز على المهمة</string>
+    <string name="widget_tasks_row_title_fallback">مهمة</string>
+    <string name="widget_tasks_empty">لا توجد مهام اليوم</string>
+    <string name="widget_tasks_empty_hint">أضف أول مهمة من الزر +</string>
+    <string name="widget_add_task_hint">أضف مهمة جديدة…</string>
+
+    <string name="widget_focus_today_label">وقت التركيز اليوم</string>
+    <string name="widget_focus_summary_label">ملخص التركيز</string>
+    <string name="widget_focus_summary_description">تركيز اليوم والسلسلة وأيام الهدف</string>
+    <string name="widget_focus_summary_a11y">ملخص التركيز. اضغط لفتح التقارير.</string>
+    <string name="widget_streak_label">السلسلة</string>
+    <string name="widget_goal_label">تحقيق الهدف</string>
 </resources>

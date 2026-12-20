@@ -3,14 +3,15 @@ import 'package:mero_focus/features/planner/domain/entities/reminder.dart';
 import 'package:mero_focus/features/planner/domain/entities/reminder_payload.dart';
 import 'package:mero_focus/features/planner/domain/entities/scheduled_item.dart';
 import 'package:mero_focus/features/planner/domain/reminders_schedule.dart';
+import 'package:mero_focus/features/planner/domain/upcoming_reminder.dart';
 
 const ReminderTexts _texts = ReminderTexts(
-  defaultTitle: 'Time to study',
+  defaultTitle: 'Time to focus',
   body: 'Tap to start',
   smartTitle: 'Keep your streak going',
-  smartBody: 'You have not studied today',
-  channelName: 'Study reminders',
-  channelDescription: 'Reminders to start studying',
+  smartBody: 'You have not focused today',
+  channelName: 'Focus reminders',
+  channelDescription: 'Reminders to start focusing',
   snoozeAction: 'Remind me in 10 minutes',
   startAction: 'Start now',
 );
@@ -62,7 +63,7 @@ void main() {
         ],
       );
 
-      expect(items.single.title, 'Time to study');
+      expect(items.single.title, 'Time to focus');
     });
   });
 
@@ -181,7 +182,7 @@ void main() {
       expect(_build(smart: const SmartReminder(hour: 21)), isEmpty);
     });
 
-    test('fires today when nothing has been studied', () {
+    test('fires today when nothing has been focused yet', () {
       final items = _build(smart: const SmartReminder(enabled: true));
 
       expect(items.single.id, kSmartReminderId);
@@ -189,7 +190,7 @@ void main() {
       expect(items.single.when, DateTime(2026, 12, 10, 21, 0));
     });
 
-    test('skips a day that was already studied', () {
+    test('skips a day that already had a focus session', () {
       final items = _build(
         smart: const SmartReminder(enabled: true),
         studiedToday: true,
@@ -223,14 +224,95 @@ void main() {
     expect(ids.every((id) => id < 1000), isTrue);
   });
 
+  group('upcoming reminder', () {
+    const SmartReminder off = SmartReminder();
+
+    test('returns null when nothing is scheduled', () {
+      expect(
+        findUpcomingReminder(
+          reminders: const <Reminder>[],
+          smart: off,
+          studiedToday: false,
+          now: DateTime(2026, 12, 10, 9),
+          defaultTitle: 'Time to focus',
+          smartTitle: 'Keep your streak going',
+        ),
+        isNull,
+      );
+    });
+
+    test('picks the earliest user reminder and cleans its title', () {
+      final next = findUpcomingReminder(
+        reminders: const <Reminder>[
+          Reminder(id: 1, title: 'Evening', hour: 20, minute: 0),
+          Reminder(id: 2, title: '  Revise\nchapter 3  ', hour: 18, minute: 30),
+          Reminder(id: 3, title: '', hour: 19, minute: 0),
+        ],
+        smart: off,
+        studiedToday: false,
+        now: DateTime(2026, 12, 10, 9),
+        defaultTitle: 'Time to focus',
+        smartTitle: 'Keep your streak going',
+      );
+
+      expect(next?.when, DateTime(2026, 12, 10, 18, 30));
+      expect(next?.title, 'Revise chapter 3');
+    });
+
+    test('falls back to the default title for an empty reminder', () {
+      final next = findUpcomingReminder(
+        reminders: const <Reminder>[
+          Reminder(id: 1, title: '   ', hour: 18, minute: 0),
+        ],
+        smart: off,
+        studiedToday: false,
+        now: DateTime(2026, 12, 10, 9),
+        defaultTitle: 'Time to focus',
+        smartTitle: 'Keep your streak going',
+      );
+
+      expect(next?.title, 'Time to focus');
+    });
+
+    test('smart reminder wins when it comes before a user reminder', () {
+      final next = findUpcomingReminder(
+        reminders: const <Reminder>[
+          Reminder(id: 1, title: 'Morning', hour: 8, minute: 0),
+        ],
+        smart: const SmartReminder(enabled: true, hour: 21, minute: 0),
+        studiedToday: false,
+        now: DateTime(2026, 12, 10, 20),
+        defaultTitle: 'Time to focus',
+        smartTitle: 'Keep your streak going',
+      );
+
+      expect(next?.when, DateTime(2026, 12, 10, 21));
+      expect(next?.title, 'Keep your streak going');
+    });
+
+    test('smart reminder rolls to tomorrow once today is studied', () {
+      final next = findUpcomingReminder(
+        reminders: const <Reminder>[],
+        smart: const SmartReminder(enabled: true, hour: 21, minute: 0),
+        studiedToday: true,
+        now: DateTime(2026, 12, 10, 20),
+        defaultTitle: 'Time to focus',
+        smartTitle: 'Keep your streak going',
+      );
+
+      expect(next?.when, DateTime(2026, 12, 11, 21));
+      expect(next?.title, 'Keep your streak going');
+    });
+  });
+
   group('payload', () {
     test('round-trips everything the snooze action needs', () {
       const original = ReminderPayload(
         reminderId: 7,
         title: 'Revise chapter 3',
         body: 'Tap to start',
-        channelName: 'Study reminders',
-        channelDescription: 'Reminders to start studying',
+        channelName: 'Focus reminders',
+        channelDescription: 'Reminders to start focusing',
         snoozeAction: 'Remind me in 10 minutes',
         startAction: 'Start now',
       );
@@ -240,8 +322,8 @@ void main() {
       expect(decoded!.reminderId, 7);
       expect(decoded.title, 'Revise chapter 3');
       expect(decoded.body, 'Tap to start');
-      expect(decoded.channelName, 'Study reminders');
-      expect(decoded.channelDescription, 'Reminders to start studying');
+      expect(decoded.channelName, 'Focus reminders');
+      expect(decoded.channelDescription, 'Reminders to start focusing');
       expect(decoded.snoozeAction, 'Remind me in 10 minutes');
       expect(decoded.startAction, 'Start now');
     });

@@ -46,5 +46,6 @@ abstract final class SubjectPalette {
   static String toHex(Color color) =>
       color.toARGB32().toRadixString(16).padLeft(8, '0');
 
-  static Color fromHex(String hex) => Color(int.parse(hex, radix: 16));
+  static Color fromHex(String hex) =>
+      Color(int.parse(hex.replaceFirst('#', ''), radix: 16));
 }

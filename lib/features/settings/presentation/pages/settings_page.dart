@@ -4,20 +4,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/ambient_sounds.dart';
+import '../../../../core/demo/demo_data_seeder.dart';
 import '../../../../core/di/core_providers.dart';
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_app_bar.dart';
 import '../../../../core/widgets/app_scaffold.dart';
 import '../../../../core/widgets/app_text.dart';
-import '../../../../core/widgets/collage/paper_surface.dart';
+import '../../../background_overlay/presentation/widgets/background_permissions_section.dart';
 import '../../../focus/presentation/providers/focus_providers.dart';
 import '../controllers/settings_actions.dart';
 import '../formatting/sound_labels.dart';
-import '../widgets/choice_row.dart';
+import '../widgets/about_section.dart';
 import '../widgets/chooser_choice.dart';
 import '../widgets/chooser_sheet.dart';
 import '../widgets/chooser_tile.dart';
+import '../widgets/demo_data_section.dart';
+import '../widgets/language_toggle.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key, this.applySafeArea = true});
@@ -30,6 +34,7 @@ class SettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final currentLocale = ref.watch(localeProvider);
+    final isDev = ref.watch(appEnvironmentProvider).isDev;
     final prefs = ref.watch(plannerPreferencesProvider).value;
 
     Future<void> runAction(Future<void> Function() action) async {
@@ -48,13 +53,42 @@ class SettingsPage extends ConsumerWidget {
       await ref.read(settingsActionsProvider).selectSound(prefs, id);
     }
 
+    Future<void> generateDemoData() async {
+      final generated = await ref.read(demoDataSeederProvider).seed();
+      if (!context.mounted) return;
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(
+            generated ? l10n.demoDataDone : l10n.demoDataAlready,
+          ),
+        ),
+      );
+    }
+
     return AppScaffold(
       applySafeArea: applySafeArea,
       appBar: AppAppBar(title: l10n.settings),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.md),
         children: [
-          AppText(l10n.settingsSoundSection, variant: AppTextVariant.title),
+          AboutSection(onOpenAbout: () => AppRouter.toAbout(context)),
+          const SizedBox(height: AppSpacing.xl),
+
+          AppText(l10n.settingsPreferencesSection, variant: AppTextVariant.title),
+          const SizedBox(height: AppSpacing.sm),
+          LanguageToggle(
+            icon: Icons.translate,
+            label: l10n.languageSection,
+            arabicLabel: l10n.languageArabicNative,
+            englishLabel: l10n.languageEnglishNative,
+            isArabic: currentLocale.languageCode == 'ar',
+            onSelectArabic: () => unawaited(
+              ref.read(localeProvider.notifier).setLocale(const Locale('ar')),
+            ),
+            onSelectEnglish: () => unawaited(
+              ref.read(localeProvider.notifier).setLocale(const Locale('en')),
+            ),
+          ),
           const SizedBox(height: AppSpacing.sm),
           ChooserTile(
             icon: Icons.graphic_eq_outlined,
@@ -80,35 +114,17 @@ class SettingsPage extends ConsumerWidget {
               ],
             ),
           ),
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
-            child: PaperDivider(),
-          ),
+          const SizedBox(height: AppSpacing.xl),
 
-          AppText(l10n.languageSection, variant: AppTextVariant.title),
+          AppText(l10n.backgroundPermissions, variant: AppTextVariant.title),
           const SizedBox(height: AppSpacing.sm),
-          RadioGroup<Locale>(
-            groupValue: currentLocale,
-            onChanged: (locale) {
-              if (locale != null) {
-                ref.read(localeProvider.notifier).setLocale(locale);
-              }
-            },
-            child: Column(
-              children: [
-                ChoiceRow<Locale>(
-                  label: l10n.arabic,
-                  value: const Locale('ar'),
-                  selected: currentLocale.languageCode == 'ar',
-                ),
-                ChoiceRow<Locale>(
-                  label: l10n.english,
-                  value: const Locale('en'),
-                  selected: currentLocale.languageCode == 'en',
-                ),
-              ],
+          const BackgroundPermissionsSection(),
+          if (isDev) ...[
+            const SizedBox(height: AppSpacing.xl),
+            DemoDataSection(
+              onGenerate: () => unawaited(runAction(generateDemoData)),
             ),
-          ),
+          ],
         ],
       ),
     );
