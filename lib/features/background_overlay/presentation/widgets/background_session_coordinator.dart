@@ -15,6 +15,7 @@ import '../../../timer/domain/entities/timer_snapshot.dart';
 import '../../../timer/presentation/controllers/pomodoro_timer_controller.dart';
 import '../../data/services/foreground_task_callback.dart';
 import '../../domain/entities/overlay_timer_data.dart';
+import '../../domain/entities/timer_notification_data.dart';
 import '../controllers/background_session_controller.dart';
 import 'overlay_permission_dialog.dart';
 
@@ -176,14 +177,25 @@ class _BackgroundSessionCoordinatorState
     final paused = snapshot.isPaused;
     final statusLabel = paused ? l10n.timerNotificationPaused : phaseLabel;
     final endsAt = _clock(DateTime.now().add(snapshot.remaining));
-    // The custom notification view gives the live time its own coloured pill,
-    // so the title is just the digits. The text is up to two lines: the phase
-    // (or paused) and the round with its finish time. Paused drops the finish
-    // time because it is no longer true.
+    final endsAtLabel =
+        paused ? '' : l10n.timerNotificationEndsAt(endsAt);
+    // The title stays the bare live time for the stock notification fallback;
+    // the custom view renders the ring, task, status, round and finish time
+    // from this structured map instead of parsing display text.
     final notificationTitle = overlayData.formattedTime;
     final notificationText = paused
         ? '$statusLabel\n$roundLabel'
-        : '$statusLabel\n$roundLabel  ·  ${l10n.timerNotificationEndsAt(endsAt)}';
+        : '$statusLabel\n$roundLabel  ·  $endsAtLabel';
+    final notificationData = TimerNotificationData(
+      timeLabel: overlayData.formattedTime,
+      taskTitle: overlayData.taskTitle,
+      statusLabel: statusLabel,
+      roundLabel: roundLabel,
+      endsAtLabel: endsAtLabel,
+      progress: overlayData.progress,
+      isBreak: snapshot.phase != SessionType.work,
+      isPaused: paused,
+    );
 
     // Strict mode refuses to pause a focus session, so the button is not
     // offered there — a disabled-looking action is worse than none.
@@ -202,6 +214,7 @@ class _BackgroundSessionCoordinatorState
             appInBackground: _appInBackground,
             notificationTitle: notificationTitle,
             notificationText: notificationText,
+            notificationData: notificationData.toExtras(),
             channelName: l10n.timerChannelName,
             channelDescription: l10n.timerChannelDescription,
             toggleActionLabel: canToggle

@@ -4,8 +4,11 @@ import android.annotation.SuppressLint
 import android.app.*
 import android.content.*
 import android.content.pm.PackageManager
-import android.content.res.Configuration
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.RectF
 import android.net.wifi.WifiManager
 import android.os.*
 import android.text.Spannable
@@ -35,6 +38,15 @@ import kotlinx.coroutines.flow.update
 class ForegroundService : Service() {
     companion object {
         private val TAG = ForegroundService::class.java.simpleName
+
+        private val COLOR_TRACK = 0xFF312F2B.toInt()
+        private val COLOR_PAPER = 0xFFF3F0EA.toInt()
+        private val COLOR_MUTED = 0xFFA29C93.toInt()
+        private val COLOR_INK = 0xFF121211.toInt()
+        private val COLOR_FOCUS = 0xFFFF9E8D.toInt()
+        private val COLOR_BREAK = 0xFF3BDB9A.toInt()
+        private const val RING_SIZE_DP = 108f
+        private const val RING_STROKE_DP = 7.5f
 
         private const val ACTION_NOTIFICATION_PRESSED = "onNotificationPressed"
         private const val ACTION_NOTIFICATION_DISMISSED = "onNotificationDismissed"
@@ -380,23 +392,24 @@ class ForegroundService : Service() {
                 builder.setColor(iconBackgroundColor)
             }
             // Mero Focus patch: when the app ships `mero_timer_notification`,
-            // paint the timer as a coloured time pill with two supporting
-            // lines instead of the plain platform title/text pair. Falls back
-            // silently to the stock layout for every other app.
-            buildCustomContentView()?.let { contentView ->
-                builder.setCustomContentView(contentView)
-                builder.setCustomBigContentView(contentView)
+            // paint the timer as a dark card with a progress ring, the live
+            // time at its centre and in-layout action pills. Falls back
+            // silently to the stock content and actions for every other app.
+            val customContentView = buildCustomContentView()
+            if (customContentView != null) {
+                builder.setCustomContentView(customContentView)
+                builder.setCustomBigContentView(customContentView)
+            } else {
+                val actions = buildNotificationActions(currButtons, needsRebuildButtons)
+                for (action in actions) {
+                    builder.addAction(action)
+                }
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 builder.setDeleteIntent(deleteIntent)
-            }
-
-            val actions = buildNotificationActions(currButtons, needsRebuildButtons)
-            for (action in actions) {
-                builder.addAction(action)
             }
 
             return builder.build()
@@ -433,45 +446,155 @@ class ForegroundService : Service() {
 
     /**
      * Mero Focus patch: builds the branded content view when the host app
-     * provides the `mero_timer_notification` layout. The notification title is
-     * the live time and the text carries up to two lines (phase/round and the
-     * finish time), so the time can sit inside a coloured pill.
+     * provides the `mero_timer_notification` layout. The live time sits at
+     * the centre of a progress ring whose arc and status accent follow the
+     * current phase; task name, phase, round, finish time and action pills
+     * are all painted inside the same dark card.
      */
     private fun buildCustomContentView(): RemoteViews? {
         val res = resources
-        val layoutId = res.getIdentifier("mero_timer_notification", "layout", packageName)
+        val data = notificationContent.data
+        val fallbackLines = notificationContent.text.split("\n", limit = 2)
+        val time = data["time"]?.takeIf { it.isNotBlank() } ?: notificationContent.title
+        val task = data["task"].orEmpty()
+        val status = data["status"]?.takeIf { it.isNotBlank() }
+            ?: fallbackLines.getOrElse(0) { "" }
+        val round = data["round"].orEmpty()
+        val endsAt = data["endsAt"].orEmpty()
+        val progress = (data["progress"]?.toIntOrNull() ?: 0).coerceIn(0, 1000)
+        val isBreak = data["accent"] == "break"
+        val accent = if (isBreak) COLOR_BREAK else COLOR_FOCUS
+
+        val buttons = notificationContent.buttons
+        val copy = listOf(task, status, round, endsAt).joinToString(" ") +
+            buttons.joinToString(" ") { it.text }
+        val isRtl = copy.any { it in '\u0600'..'\u06FF' }
+
+        val layoutName = if (isRtl) "mero_timer_notification_rtl" else "mero_timer_notification"
+        val layoutId = res.getIdentifier(layoutName, "layout", packageName)
         val rootId = res.getIdentifier("mero_timer_root", "id", packageName)
-        val badgeId = res.getIdentifier("mero_timer_badge", "id", packageName)
-        val lineId = res.getIdentifier("mero_timer_line", "id", packageName)
-        val metaId = res.getIdentifier("mero_timer_meta", "id", packageName)
-        if (layoutId == 0 || rootId == 0 || badgeId == 0 || lineId == 0 || metaId == 0) {
+        val rowId = res.getIdentifier("mero_timer_row", "id", packageName)
+        val ringId = res.getIdentifier("mero_timer_ring", "id", packageName)
+        val timeId = res.getIdentifier("mero_timer_time", "id", packageName)
+        val taskId = res.getIdentifier("mero_timer_task", "id", packageName)
+        val dotId = res.getIdentifier("mero_timer_dot", "id", packageName)
+        val statusId = res.getIdentifier("mero_timer_status", "id", packageName)
+        val roundId = res.getIdentifier("mero_timer_round", "id", packageName)
+        val endsAtId = res.getIdentifier("mero_timer_ends_at", "id", packageName)
+        val toggleId = res.getIdentifier("mero_timer_toggle", "id", packageName)
+        val stopId = res.getIdentifier("mero_timer_stop", "id", packageName)
+        val viewIds = listOf(rootId, rowId, ringId, timeId, taskId, dotId, statusId, roundId, endsAtId, toggleId, stopId)
+        if (layoutId == 0 || viewIds.any { it == 0 }) {
             return null
         }
 
-        val title = notificationContent.title
-        val text = notificationContent.text
-        val parts = text.split("\n", limit = 2)
-        val line = parts.getOrElse(0) { "" }
-        val meta = parts.getOrElse(1) { "" }
-        val isRtl = (title + text).any { it in '\u0600'..'\u06FF' }
-        val night = (res.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-            Configuration.UI_MODE_NIGHT_YES
+        val buttonFocusBg = res.getIdentifier("mero_timer_button_focus", "drawable", packageName)
+        val buttonBreakBg = res.getIdentifier("mero_timer_button_break", "drawable", packageName)
+        val buttonSecondaryBg = res.getIdentifier("mero_timer_button_secondary", "drawable", packageName)
+        val dotFocus = res.getIdentifier("mero_timer_dot_focus", "drawable", packageName)
+        val dotBreak = res.getIdentifier("mero_timer_dot_break", "drawable", packageName)
+        if (listOf(buttonFocusBg, buttonBreakBg, buttonSecondaryBg, dotFocus, dotBreak).any { it == 0 }) {
+            return null
+        }
+
+        val toggleButton = if (buttons.size >= 2) buttons[0] else null
+        val stopButton = buttons.lastOrNull()
+        val dotRes = if (isBreak) dotBreak else dotFocus
+        val toggleBgRes = if (isBreak) buttonBreakBg else buttonFocusBg
+        val density = res.displayMetrics.density
+        val ringBitmap = buildRingBitmap(
+            sizePx = (RING_SIZE_DP * density).toInt(),
+            strokePx = RING_STROKE_DP * density,
+            progress = progress,
+            accent = accent,
+            densityDpi = res.displayMetrics.densityDpi,
+        )
 
         return RemoteViews(packageName, layoutId).apply {
-            setTextViewText(badgeId, title)
-            setTextViewText(lineId, line)
-            setTextViewText(metaId, meta)
-            setViewVisibility(metaId, if (meta.isBlank()) View.GONE else View.VISIBLE)
+            setImageViewBitmap(ringId, ringBitmap)
+            setTextViewText(timeId, time)
+            setTextViewText(taskId, task)
+            setViewVisibility(taskId, if (task.isBlank()) View.GONE else View.VISIBLE)
+            setTextViewText(statusId, status)
+            setTextViewText(roundId, if (round.isBlank()) "" else "·  $round")
+            setViewVisibility(roundId, if (round.isBlank()) View.GONE else View.VISIBLE)
+            setTextViewText(endsAtId, endsAt)
+            setViewVisibility(endsAtId, if (endsAt.isBlank()) View.GONE else View.VISIBLE)
+
             setInt(
-                rootId,
+                rowId,
                 "setLayoutDirection",
                 if (isRtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR,
             )
             // The time itself stays left-to-right in both languages.
-            setInt(badgeId, "setLayoutDirection", View.LAYOUT_DIRECTION_LTR)
-            setTextColor(lineId, if (night) 0xFFF4EFE7.toInt() else 0xFF121211.toInt())
-            setTextColor(metaId, if (night) 0xFFA29C93.toInt() else 0xFF7A756D.toInt())
+            setInt(timeId, "setLayoutDirection", View.LAYOUT_DIRECTION_LTR)
+            setTextColor(timeId, COLOR_PAPER)
+            setTextColor(taskId, COLOR_PAPER)
+            setTextColor(statusId, accent)
+            setTextColor(roundId, COLOR_MUTED)
+            setTextColor(endsAtId, COLOR_MUTED)
+            setInt(dotId, "setBackgroundResource", dotRes)
+
+            if (toggleButton != null) {
+                setViewVisibility(toggleId, View.VISIBLE)
+                setTextViewText(toggleId, toggleButton.text)
+                setTextColor(toggleId, COLOR_INK)
+                setInt(toggleId, "setBackgroundResource", toggleBgRes)
+                setOnClickPendingIntent(toggleId, getActionPendingIntent(1, toggleButton.id))
+            } else {
+                setViewVisibility(toggleId, View.GONE)
+            }
+
+            if (stopButton != null) {
+                setViewVisibility(stopId, View.VISIBLE)
+                setTextViewText(stopId, stopButton.text)
+                setTextColor(stopId, COLOR_PAPER)
+                setInt(stopId, "setBackgroundResource", buttonSecondaryBg)
+                setOnClickPendingIntent(stopId, getActionPendingIntent(2, stopButton.id))
+            } else {
+                setViewVisibility(stopId, View.GONE)
+            }
         }
+    }
+
+    private fun buildRingBitmap(
+        sizePx: Int,
+        strokePx: Float,
+        progress: Int,
+        accent: Int,
+        densityDpi: Int,
+    ): Bitmap {
+        val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
+        bitmap.density = densityDpi
+        val canvas = Canvas(bitmap)
+        val halfStroke = strokePx / 2f
+        val bounds = RectF(halfStroke, halfStroke, sizePx - halfStroke, sizePx - halfStroke)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = strokePx
+            strokeCap = Paint.Cap.ROUND
+        }
+
+        paint.color = COLOR_TRACK
+        canvas.drawArc(bounds, 0f, 360f, false, paint)
+        if (progress > 0) {
+            paint.color = accent
+            canvas.drawArc(bounds, -90f, 360f * progress / 1000f, false, paint)
+        }
+        return bitmap
+    }
+
+    private fun getActionPendingIntent(requestCode: Int, id: String): PendingIntent {
+        val intent = Intent(ACTION_NOTIFICATION_BUTTON_PRESSED).apply {
+            setPackage(packageName)
+            putExtra(INTENT_DATA_NAME, id)
+        }
+
+        var flags = PendingIntent.FLAG_UPDATE_CURRENT
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            flags = flags or PendingIntent.FLAG_IMMUTABLE
+        }
+        return PendingIntent.getBroadcast(this, requestCode, intent, flags)
     }
 
     private fun updateNotification() {

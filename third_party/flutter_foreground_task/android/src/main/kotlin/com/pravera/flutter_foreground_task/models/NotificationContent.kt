@@ -8,17 +8,43 @@ import org.json.JSONObject
 data class NotificationContent(
         val title: String,
         val text: String,
+        val data: Map<String, String>,
         val icon: NotificationIcon?,
         val buttons: List<NotificationButton>,
         val initialRoute: String?
 ) {
     companion object {
+        private fun stringMapToJsonString(map: Map<*, *>?): String? {
+            if (map == null) return null
+            val json = JSONObject()
+            for ((key, value) in map) {
+                if (key is String && value is String) {
+                    json.put(key, value)
+                }
+            }
+            return json.toString()
+        }
+
+        private fun stringMapFromJsonString(jsonString: String?): Map<String, String> {
+            val result = mutableMapOf<String, String>()
+            if (jsonString == null) return result
+            val json = JSONObject(jsonString)
+            val keys = json.keys()
+            while (keys.hasNext()) {
+                val key = keys.next()
+                result[key] = json.optString(key, "")
+            }
+            return result
+        }
+
         fun getData(context: Context): NotificationContent {
             val prefs = context.getSharedPreferences(
                 PrefsKey.NOTIFICATION_OPTIONS_PREFS, Context.MODE_PRIVATE)
 
             val title = prefs.getString(PrefsKey.NOTIFICATION_CONTENT_TITLE, null) ?: ""
             val text = prefs.getString(PrefsKey.NOTIFICATION_CONTENT_TEXT, null) ?: ""
+            val data = stringMapFromJsonString(
+                prefs.getString(PrefsKey.NOTIFICATION_CONTENT_DATA, null))
 
             val iconJsonString = prefs.getString(PrefsKey.NOTIFICATION_CONTENT_ICON, null)
             var icon: NotificationIcon? = null
@@ -41,6 +67,7 @@ data class NotificationContent(
             return NotificationContent(
                 title = title,
                 text = text,
+                data = data,
                 icon = icon,
                 buttons = buttons,
                 initialRoute = initialRoute
@@ -53,6 +80,8 @@ data class NotificationContent(
 
             val title = map?.get(PrefsKey.NOTIFICATION_CONTENT_TITLE) as? String ?: ""
             val text = map?.get(PrefsKey.NOTIFICATION_CONTENT_TEXT) as? String ?: ""
+            val dataJsonString = stringMapToJsonString(
+                map?.get(PrefsKey.NOTIFICATION_CONTENT_DATA) as? Map<*, *>)
 
             val iconJson = map?.get(PrefsKey.NOTIFICATION_CONTENT_ICON) as? Map<*, *>
             var iconJsonString: String? = null
@@ -71,6 +100,7 @@ data class NotificationContent(
             with(prefs.edit()) {
                 putString(PrefsKey.NOTIFICATION_CONTENT_TITLE, title)
                 putString(PrefsKey.NOTIFICATION_CONTENT_TEXT, text)
+                putString(PrefsKey.NOTIFICATION_CONTENT_DATA, dataJsonString)
                 putString(PrefsKey.NOTIFICATION_CONTENT_ICON, iconJsonString)
                 putString(PrefsKey.NOTIFICATION_CONTENT_BUTTONS, buttonsJsonString)
                 putString(PrefsKey.NOTIFICATION_INITIAL_ROUTE, initialRoute)
@@ -84,6 +114,8 @@ data class NotificationContent(
 
             val title = map?.get(PrefsKey.NOTIFICATION_CONTENT_TITLE) as? String
             val text = map?.get(PrefsKey.NOTIFICATION_CONTENT_TEXT) as? String
+            val dataJsonString = stringMapToJsonString(
+                map?.get(PrefsKey.NOTIFICATION_CONTENT_DATA) as? Map<*, *>)
 
             val iconJson = map?.get(PrefsKey.NOTIFICATION_CONTENT_ICON) as? Map<*, *>
             var iconJsonString: String? = null
@@ -102,6 +134,7 @@ data class NotificationContent(
             with(prefs.edit()) {
                 title?.let { putString(PrefsKey.NOTIFICATION_CONTENT_TITLE, it) }
                 text?.let { putString(PrefsKey.NOTIFICATION_CONTENT_TEXT, it) }
+                dataJsonString?.let { putString(PrefsKey.NOTIFICATION_CONTENT_DATA, it) }
                 iconJsonString?.let { putString(PrefsKey.NOTIFICATION_CONTENT_ICON, it) }
                 buttonsJsonString?.let { putString(PrefsKey.NOTIFICATION_CONTENT_BUTTONS, it) }
                 initialRoute?.let { putString(PrefsKey.NOTIFICATION_INITIAL_ROUTE, it) }

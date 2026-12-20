@@ -93,6 +93,7 @@ class ForegroundTimerServiceImpl implements ForegroundTimerService {
   Future<bool> start({
     required String notificationTitle,
     required String notificationText,
+    required Map<String, String> notificationData,
     String? toggleActionLabel,
     String? stopActionLabel,
   }) async {
@@ -103,6 +104,7 @@ class ForegroundTimerServiceImpl implements ForegroundTimerService {
       serviceTypes: const [ForegroundServiceTypes.specialUse],
       notificationTitle: notificationTitle,
       notificationText: notificationText,
+      notificationData: notificationData,
       // The mark is white-on-transparent, so Android can tint it in the status
       // bar instead of drawing the whole launcher icon as a white square. The
       // background colour is the notification accent (app name, action text).
@@ -124,12 +126,14 @@ class ForegroundTimerServiceImpl implements ForegroundTimerService {
   Future<bool> update({
     required String notificationTitle,
     required String notificationText,
+    required Map<String, String> notificationData,
     String? toggleActionLabel,
     String? stopActionLabel,
   }) async {
     final result = await FlutterForegroundTask.updateService(
       notificationTitle: notificationTitle,
       notificationText: notificationText,
+      notificationData: notificationData,
       notificationButtons: _buttons(
         toggleActionLabel: toggleActionLabel,
         stopActionLabel: stopActionLabel,
@@ -139,8 +143,8 @@ class ForegroundTimerServiceImpl implements ForegroundTimerService {
   }
 
   /// Pause/resume is a single button whose label follows the state; ending the
-  /// session is always available beside it. Colours come from the brand paper
-  /// so the actions read as part of the app instead of the platform default.
+  /// session is always available beside it. The accent fill keeps near-black
+  /// text while the end action stays on the neutral raised surface.
   List<NotificationButton>? _buttons({
     String? toggleActionLabel,
     String? stopActionLabel,
@@ -152,13 +156,13 @@ class ForegroundTimerServiceImpl implements ForegroundTimerService {
         NotificationButton(
           id: toggleActionId,
           text: toggle,
-          textColor: AppColors.paper,
+          textColor: AppColors.onAccent,
         ),
       if (stop.isNotEmpty)
         NotificationButton(
           id: stopActionId,
           text: stop,
-          textColor: AppColors.inkMuted,
+          textColor: AppColors.ink,
         ),
     ];
     return buttons.isEmpty ? null : buttons;

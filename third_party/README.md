@@ -33,20 +33,26 @@ Dart baseline (see `pubspec.yaml`).
 
 `android/.../service/ForegroundService.kt`
 
+- `startService` / `updateService` accept an optional `notificationData` string
+  map and store it with the notification content. The running-timer layout uses
+  it for the live time, task, status, round, finish time, ring progress (0..1000)
+  and phase accent without parsing display text.
 - `createNotification()` attaches a custom `RemoteViews` content view when the
   host app provides `res/layout/mero_timer_notification.xml` (looked up by
-  resource name, so every other app keeps the stock layout). The live time is
-  painted inside the salmon pill from `drawable/mero_timer_badge_bg.xml`; the
-  two supporting lines come from the notification text (split on `\n`).
-- Layout direction follows the script of the text (Arabic → RTL), and the body
-  colours adapt to light/dark mode. The time pill always stays LTR.
+  resource name, so every other app keeps the stock layout). The card uses the
+  app's dark surface, a progress ring around the time, task/status/round/end
+  metadata and in-layout action pills wired to the notification-button
+  broadcast. Stock actions are only added when the custom view is absent.
+- Layout direction follows the script of the copy (Arabic → RTL), while the time
+  stays LTR. The ring bitmap is rendered per update to match the current
+  phase's accent and remaining progress.
 - `createNotificationChannel()` now creates the channel even when it exists,
   and `updateNotification()` calls it whenever the channel name or description
   changed. Android keeps the user's own channel settings but replaces the
   labels, so switching the app language also renames the channel in the
   system's notification settings while a session is running.
 
-The layout, drawable and fonts live in `android/app/src/main/res/` of the app,
+The layout, drawables and fonts live in `android/app/src/main/res/` of the app,
 not in this package, so the design stays with the rest of the identity.
 
 ## Updating

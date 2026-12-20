@@ -78,6 +78,7 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
     required bool appInBackground,
     required String notificationTitle,
     required String notificationText,
+    required Map<String, String> notificationData,
     required String channelName,
     required String channelDescription,
     String? toggleActionLabel,
@@ -91,6 +92,7 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
         appInBackground: appInBackground,
         notificationTitle: notificationTitle,
         notificationText: notificationText,
+        notificationData: notificationData,
         channelName: channelName,
         channelDescription: channelDescription,
         toggleActionLabel: toggleActionLabel,
@@ -107,6 +109,7 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
     required bool appInBackground,
     required String notificationTitle,
     required String notificationText,
+    required Map<String, String> notificationData,
     required String channelName,
     required String channelDescription,
     String? toggleActionLabel,
@@ -133,6 +136,7 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
         if (!await foreground.start(
           notificationTitle: notificationTitle,
           notificationText: notificationText,
+          notificationData: notificationData,
           toggleActionLabel: toggleActionLabel,
           stopActionLabel: stopActionLabel,
         )) {
@@ -145,6 +149,7 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
         await foreground.update(
           notificationTitle: notificationTitle,
           notificationText: notificationText,
+          notificationData: notificationData,
           toggleActionLabel: toggleActionLabel,
           stopActionLabel: stopActionLabel,
         );

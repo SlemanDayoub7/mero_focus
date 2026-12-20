@@ -155,6 +155,7 @@ class _FakeForegroundTimerService implements ForegroundTimerService {
   Future<bool> start({
     required String notificationTitle,
     required String notificationText,
+    required Map<String, String> notificationData,
     String? toggleActionLabel,
     String? stopActionLabel,
   }) async => true;
@@ -163,6 +164,7 @@ class _FakeForegroundTimerService implements ForegroundTimerService {
   Future<bool> update({
     required String notificationTitle,
     required String notificationText,
+    required Map<String, String> notificationData,
     String? toggleActionLabel,
     String? stopActionLabel,
   }) async => true;
