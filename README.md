@@ -170,7 +170,7 @@ The project targets Flutter 3.41 / Dart 3.11, whose SDK pins `meta 1.17.0` and n
 - `riverpod_lint` / `custom_lint` are not installed because they require a newer analyzer.
 - `build_runner`, `drift` and `drift_dev` are pinned to compatible versions.
 - `permission_handler` stays on 12.0.3 (the AGP-8 compatible line).
-- The publishable Android flavor is named **`prod`**, because AGP forbids a product flavor named `release`; its application id is still `com.sleman.miro_focus`.
+- The publishable Android flavor is named **`prod`**, because AGP forbids a product flavor named `release`; its application id is still `com.sleman.mero_focus`.
 
 These constraints will be revisited once the SDK moves to Dart 3.12+.
 

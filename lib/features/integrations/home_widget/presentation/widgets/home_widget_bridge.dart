@@ -33,9 +33,9 @@ class HomeWidgetBridge extends ConsumerStatefulWidget {
 class _HomeWidgetBridgeState extends ConsumerState<HomeWidgetBridge>
     with WidgetsBindingObserver {
   static const _taskProvider =
-      'com.sleman.miro_focus.widgets.TaskWidgetProvider';
+      'com.sleman.mero_focus.widgets.TaskWidgetProvider';
   static const _summaryProvider =
-      'com.sleman.miro_focus.widgets.FocusSummaryWidgetProvider';
+      'com.sleman.mero_focus.widgets.FocusSummaryWidgetProvider';
 
   static const _rtlKey = 'widget_is_rtl';
 

@@ -1,4 +1,4 @@
-package com.sleman.miro_focus.widgets
+package com.sleman.mero_focus.widgets
 
 import android.appwidget.AppWidgetManager
 import android.content.Context
