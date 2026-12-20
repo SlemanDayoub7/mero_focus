@@ -1,14 +1,18 @@
 import 'entities/reminder.dart';
 import 'entities/reminder_payload.dart';
 import 'entities/scheduled_item.dart';
+import 'smart_reminder_state.dart';
 
 /// Notification ids of one reminder: `baseId * slotsPerReminder + slot`.
-/// Weekdays use slots 0-6 and a one-off uses slot 9. The app's own smart
-/// reminder reuses id 0, so user reminders start at 1.
+/// Weekdays use slots 0-6 and a one-off uses slot 9. Smart reminders occupy
+/// ids 0-3, so user reminders start at 1 (their first id is 10).
 const int kSlotsPerReminder = 10;
 
-/// The smart reminder's notification id.
+/// The streak smart reminder's notification id, kept at 0 for compatibility.
 const int kSmartReminderId = 0;
+
+/// Stable notification id of each smart reminder kind.
+int smartReminderNotificationId(SmartReminderKind kind) => kind.index;
 
 /// Keeps derived ids in the low range, well below snoozed copies (900M), so a
 /// normal resync never cancels a snooze the user asked for.
@@ -34,8 +38,8 @@ int reminderNotificationBaseId(String reminderId) {
 /// re-scheduling a rolling window that silently expires after a month.
 List<ScheduledItem> buildScheduledItems({
   required List<Reminder> reminders,
-  required SmartReminder smart,
-  required bool studiedToday,
+  required SmartReminderSettings smart,
+  required SmartReminderState state,
   required DateTime now,
   required ReminderTexts texts,
 }) {
@@ -69,18 +73,21 @@ List<ScheduledItem> buildScheduledItems({
     }
   }
 
-  final smartTime = smart.nextTime(now, studiedToday: studiedToday);
-  if (smartTime != null) {
+  for (final rule in smart.rules) {
+    final when = rule.nextTime(now, skipToday: state.skipToday(rule.kind));
+    if (when == null) continue;
+    final title = texts.smartTitle(rule.kind);
+    final body = texts.smartBody(rule.kind);
     items.add(
       ScheduledItem(
-        id: kSmartReminderId,
-        title: texts.smartTitle,
-        body: texts.smartBody,
-        when: smartTime,
+        id: smartReminderNotificationId(rule.kind),
+        title: title,
+        body: body,
+        when: when,
         match: ReminderMatch.daily,
         payload: ReminderPayload(
-          title: texts.smartTitle,
-          body: texts.smartBody,
+          title: title,
+          body: body,
           channelName: texts.channelName,
           channelDescription: texts.channelDescription,
           snoozeAction: texts.snoozeAction,

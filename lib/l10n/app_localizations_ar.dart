@@ -672,17 +672,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reminderSuggestPlan => 'خطط لمهام الغد';
 
   @override
-  String get reminderSmartSwitch => 'التذكير الذكي';
-
-  @override
-  String get reminderSmartSubtitle =>
-      'يذكّرك فقط في الأيام التي لم تركز فيها بعد';
+  String get reminderSmartSection => 'تذكيرات ذكية';
 
   @override
   String get reminderSmartTitle => 'حافظ على استمراريتك';
 
   @override
+  String get reminderSmartSubtitle => 'فقط في الأيام التي لم تركز فيها بعد';
+
+  @override
   String get reminderSmartBody => 'لم تركز اليوم بعد — ابدأ جلسة الآن.';
+
+  @override
+  String get reminderSmartDailyGoalTitle => 'أكمل هدفك اليومي';
+
+  @override
+  String get reminderSmartDailyGoalSubtitle =>
+      'عندما يبقى هدف التركيز اليومي دون إنجاز';
+
+  @override
+  String get reminderSmartDailyGoalBody =>
+      'لم تصل إلى هدف التركيز اليومي بعد — أكمل جلسة الآن.';
+
+  @override
+  String get reminderSmartDueTasksTitle => 'مهام مستحقة اليوم';
+
+  @override
+  String get reminderSmartDueTasksSubtitle =>
+      'المهام غير المنجزة المستحقة اليوم أو قبلها';
+
+  @override
+  String get reminderSmartDueTasksBody =>
+      'لا تزال لديك مهام مستحقة لم تنجزها — ابدأ بواحدة الآن.';
+
+  @override
+  String get reminderSmartGoalTitle => 'موعد هدفك يقترب';
+
+  @override
+  String get reminderSmartGoalSubtitle =>
+      'عندما يقترب موعد أحد أهدافك الدراسية خلال 3 أيام';
+
+  @override
+  String get reminderSmartGoalBody =>
+      'موعد أحد أهدافك الدراسية يقترب — خصص وقتاً له اليوم.';
 
   @override
   String get reminderNotificationsOff =>
@@ -702,13 +734,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reminderActionStart => 'ابدأ الآن';
-
-  @override
-  String get reminderTest => 'إرسال إشعار تجريبي';
-
-  @override
-  String get reminderTestSent =>
-      'تم إرسال إشعار تجريبي. إن لم يظهر شيء، تحقق من إعدادات إشعارات التطبيق.';
 
   @override
   String get reminderExactAlarmsOff => 'المنبهات الدقيقة متوقفة';
@@ -1937,21 +1962,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageEnglishNative => 'English';
-
-  @override
-  String get demoDataSection => 'البيانات النموذجية';
-
-  @override
-  String get demoDataGenerate => 'توليد بيانات نموذجية';
-
-  @override
-  String get demoDataSubtitle => 'يملأ كل الأقسام بمحتوى نموذجي';
-
-  @override
-  String get demoDataDone => 'البيانات النموذجية جاهزة';
-
-  @override
-  String get demoDataAlready => 'البيانات النموذجية مولّدة بالفعل';
 
   @override
   String get settingsBackupSection => 'النسخ الاحتياطي والاستعادة';

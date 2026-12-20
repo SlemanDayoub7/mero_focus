@@ -201,21 +201,56 @@ class Reminder {
 /// The last id slot of a reminder, kept apart from the weekday slots.
 const int _kOnceSlot = 9;
 
-/// The app's own reminder: nudges the student only on days they have not
-/// studied yet.
-///
-/// It is a single daily repeating notification. When today already counts as
-/// studied, the repeat is re-armed from tomorrow, which skips today's nudge
-/// without giving up the following days.
-class SmartReminder {
-  const SmartReminder({this.enabled = false, this.hour = 21, this.minute = 0});
+/// The built-in smart reminders.
+enum SmartReminderKind { streak, dailyGoal, dueTasks, goalDeadline }
 
+/// One smart reminder rule: whether it is on and at what time it fires.
+///
+/// A smart reminder is a daily repeating notification whose condition decides
+/// whether today's nudge is skipped. When the condition already holds (or does
+/// not apply today), the repeat is re-armed from tomorrow, without giving up
+/// the following days.
+class SmartReminder {
+  const SmartReminder({
+    required this.kind,
+    this.enabled = true,
+    required this.hour,
+    required this.minute,
+  });
+
+  final SmartReminderKind kind;
   final bool enabled;
   final int hour;
   final int minute;
 
+  /// Defaults for every kind, all enabled out of the box.
+  static const Map<SmartReminderKind, SmartReminder> defaults =
+      <SmartReminderKind, SmartReminder>{
+        SmartReminderKind.streak: SmartReminder(
+          kind: SmartReminderKind.streak,
+          hour: 21,
+          minute: 0,
+        ),
+        SmartReminderKind.dailyGoal: SmartReminder(
+          kind: SmartReminderKind.dailyGoal,
+          hour: 19,
+          minute: 30,
+        ),
+        SmartReminderKind.dueTasks: SmartReminder(
+          kind: SmartReminderKind.dueTasks,
+          hour: 16,
+          minute: 0,
+        ),
+        SmartReminderKind.goalDeadline: SmartReminder(
+          kind: SmartReminderKind.goalDeadline,
+          hour: 9,
+          minute: 0,
+        ),
+      };
+
   SmartReminder copyWith({bool? enabled, int? hour, int? minute}) {
     return SmartReminder(
+      kind: kind,
       enabled: enabled ?? this.enabled,
       hour: hour ?? this.hour,
       minute: minute ?? this.minute,
@@ -223,10 +258,13 @@ class SmartReminder {
   }
 
   /// The first time the repeat should fire, or null when it is switched off.
-  DateTime? nextTime(DateTime now, {required bool studiedToday}) {
+  ///
+  /// [skipToday] suppresses today's nudge while keeping the daily repeat alive
+  /// from tomorrow.
+  DateTime? nextTime(DateTime now, {required bool skipToday}) {
     if (!enabled) return null;
     final today = DateTime(now.year, now.month, now.day, hour, minute);
-    if (studiedToday || !today.isAfter(now.add(const Duration(seconds: 5)))) {
+    if (skipToday || !today.isAfter(now.add(const Duration(seconds: 5)))) {
       return DateTime(now.year, now.month, now.day + 1, hour, minute);
     }
     return today;
@@ -238,14 +276,90 @@ class SmartReminder {
     'minute': minute,
   };
 
-  static SmartReminder fromJson(Object? source) {
-    if (source is! Map) return const SmartReminder();
+  static SmartReminder fromJson(SmartReminderKind kind, Object? source) {
+    final fallback = defaults[kind]!;
+    if (source is! Map) return fallback;
     final hour = source['hour'];
     final minute = source['minute'];
     return SmartReminder(
-      enabled: source['enabled'] == true,
-      hour: hour is int ? hour : 21,
-      minute: minute is int ? minute : 0,
+      kind: kind,
+      // New kinds default to enabled; an explicitly saved `false` is kept.
+      enabled: source['enabled'] != false,
+      hour: hour is int ? hour : fallback.hour,
+      minute: minute is int ? minute : fallback.minute,
+    );
+  }
+}
+
+/// The complete smart-reminder configuration, saved as one JSON object.
+///
+/// Missing kinds fall back to their enabled defaults, so adding a new smart
+/// reminder later also switches it on for existing installs. The older
+/// single-reminder format is read as the streak rule.
+class SmartReminderSettings {
+  SmartReminderSettings._(this._rules);
+
+  factory SmartReminderSettings.defaults() {
+    return SmartReminderSettings._(
+      Map<SmartReminderKind, SmartReminder>.unmodifiable(
+        SmartReminder.defaults,
+      ),
+    );
+  }
+
+  final Map<SmartReminderKind, SmartReminder> _rules;
+
+  /// Rules in a stable order for the UI and the scheduler.
+  List<SmartReminder> get rules => <SmartReminder>[
+    for (final kind in SmartReminderKind.values) rule(kind),
+  ];
+
+  SmartReminder rule(SmartReminderKind kind) =>
+      _rules[kind] ?? SmartReminder.defaults[kind]!;
+
+  bool get anyEnabled => rules.any((rule) => rule.enabled);
+
+  SmartReminderSettings update(SmartReminderKind kind, SmartReminder value) {
+    final normalized = value.kind == kind
+        ? value
+        : SmartReminder(
+            kind: kind,
+            enabled: value.enabled,
+            hour: value.hour,
+            minute: value.minute,
+          );
+    return SmartReminderSettings._(
+      Map<SmartReminderKind, SmartReminder>.unmodifiable(
+        <SmartReminderKind, SmartReminder>{..._rules, kind: normalized},
+      ),
+    );
+  }
+
+  Map<String, Object?> toJson() => <String, Object?>{
+    'version': 2,
+    'rules': <String, Object?>{
+      for (final rule in rules) rule.kind.name: rule.toJson(),
+    },
+  };
+
+  static SmartReminderSettings fromJson(Object? source) {
+    if (source is! Map) return SmartReminderSettings.defaults();
+    final rawRules = source['rules'];
+    if (rawRules is Map) {
+      return SmartReminderSettings._(
+        Map<SmartReminderKind, SmartReminder>.unmodifiable(
+          <SmartReminderKind, SmartReminder>{
+            for (final kind in SmartReminderKind.values)
+              kind: SmartReminder.fromJson(kind, rawRules[kind.name]),
+          },
+        ),
+      );
+    }
+    // Older versions stored one smart reminder: it becomes the streak rule
+    // while the newly added rules start with their enabled defaults.
+    return SmartReminderSettings.defaults().update(
+      SmartReminderKind.streak,
+      SmartReminder.fromJson(SmartReminderKind.streak, source),
     );
   }
 }

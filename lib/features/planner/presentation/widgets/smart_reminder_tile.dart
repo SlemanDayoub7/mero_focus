@@ -6,19 +6,85 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/reminder.dart';
 
-/// The smart reminder: one switch, plus its time when it is on.
+/// The built-in smart reminders: one switch and optional time per rule.
 ///
-/// It fires only on days nothing has been focused on, so the copy explains what
-/// the switch does rather than offering a schedule.
-class SmartReminderTile extends StatelessWidget {
-  const SmartReminderTile({
+/// Each rule watches a condition from the student's own data and only nudges
+/// when that condition calls for it, so the copy explains what it checks
+/// rather than offering a schedule.
+class SmartRemindersSection extends StatelessWidget {
+  const SmartRemindersSection({
     super.key,
-    required this.smart,
+    required this.settings,
     required this.saving,
     required this.onChanged,
   });
 
-  final SmartReminder smart;
+  final SmartReminderSettings settings;
+  final bool saving;
+  final ValueChanged<SmartReminderSettings> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            0,
+            AppSpacing.lg,
+            0,
+            AppSpacing.sm,
+          ),
+          child: Text(l10n.reminderSmartSection, style: AppTypography.title),
+        ),
+        for (final rule in settings.rules)
+          SmartReminderTile(
+            reminder: rule,
+            icon: switch (rule.kind) {
+              SmartReminderKind.streak => Icons.auto_awesome,
+              SmartReminderKind.dailyGoal => Icons.flag_outlined,
+              SmartReminderKind.dueTasks => Icons.assignment_late_outlined,
+              SmartReminderKind.goalDeadline => Icons.hourglass_bottom,
+            },
+            title: switch (rule.kind) {
+              SmartReminderKind.streak => l10n.reminderSmartTitle,
+              SmartReminderKind.dailyGoal => l10n.reminderSmartDailyGoalTitle,
+              SmartReminderKind.dueTasks => l10n.reminderSmartDueTasksTitle,
+              SmartReminderKind.goalDeadline => l10n.reminderSmartGoalTitle,
+            },
+            subtitle: switch (rule.kind) {
+              SmartReminderKind.streak => l10n.reminderSmartSubtitle,
+              SmartReminderKind.dailyGoal =>
+                l10n.reminderSmartDailyGoalSubtitle,
+              SmartReminderKind.dueTasks => l10n.reminderSmartDueTasksSubtitle,
+              SmartReminderKind.goalDeadline => l10n.reminderSmartGoalSubtitle,
+            },
+            saving: saving,
+            onChanged: (value) => onChanged(settings.update(rule.kind, value)),
+          ),
+      ],
+    );
+  }
+}
+
+/// One smart reminder row, with its time row when it is enabled.
+class SmartReminderTile extends StatelessWidget {
+  const SmartReminderTile({
+    super.key,
+    required this.reminder,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.saving,
+    required this.onChanged,
+  });
+
+  final SmartReminder reminder;
+  final IconData icon;
+  final String title;
+  final String subtitle;
   final bool saving;
   final ValueChanged<SmartReminder> onChanged;
 
@@ -26,6 +92,7 @@ class SmartReminderTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = context.colors;
+    final time = TimeOfDay(hour: reminder.hour, minute: reminder.minute);
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -37,18 +104,15 @@ class SmartReminderTile extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
             child: Row(
               children: [
-                Icon(Icons.auto_awesome, color: colors.primary),
+                Icon(icon, color: colors.primary),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Text(title, style: AppTypography.bodyStrong),
                       Text(
-                        l10n.reminderSmartSwitch,
-                        style: AppTypography.bodyStrong,
-                      ),
-                      Text(
-                        l10n.reminderSmartSubtitle,
+                        subtitle,
                         style: AppTypography.caption.copyWith(
                           color: colors.onSurfaceVariant,
                         ),
@@ -64,48 +128,44 @@ class SmartReminderTile extends StatelessWidget {
                   ),
                 ),
                 Semantics(
-                  label: l10n.reminderSmartSwitch,
-                  value: smart.enabled
+                  label: title,
+                  value: reminder.enabled
                       ? l10n.statusEnabled
                       : l10n.statusDisabled,
                   child: Switch(
-                    value: smart.enabled,
+                    value: reminder.enabled,
                     onChanged: saving
                         ? null
-                        : (value) => onChanged(smart.copyWith(enabled: value)),
+                        : (value) =>
+                              onChanged(reminder.copyWith(enabled: value)),
                   ),
                 ),
               ],
             ),
           ),
-          if (smart.enabled)
+          if (reminder.enabled)
             Semantics(
               button: true,
-              label:
-                  '${l10n.reminderTime}, '
-                  '${TimeOfDay(hour: smart.hour, minute: smart.minute).format(context)}',
+              label: '${l10n.reminderTime}, ${time.format(context)}',
               child: ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(Icons.access_time, color: colors.primary),
                 title: Text(l10n.reminderTime, style: AppTypography.body),
                 trailing: Text(
-                  TimeOfDay(
-                    hour: smart.hour,
-                    minute: smart.minute,
-                  ).format(context),
+                  time.format(context),
                   style: AppTypography.label,
                 ),
                 onTap: () async {
                   final picked = await showTimePicker(
                     context: context,
-                    initialTime: TimeOfDay(
-                      hour: smart.hour,
-                      minute: smart.minute,
-                    ),
+                    initialTime: time,
                   );
                   if (picked != null) {
                     onChanged(
-                      smart.copyWith(hour: picked.hour, minute: picked.minute),
+                      reminder.copyWith(
+                        hour: picked.hour,
+                        minute: picked.minute,
+                      ),
                     );
                   }
                 },

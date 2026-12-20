@@ -5,12 +5,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/ids/record_ids.dart';
-import '../../../focus/domain/analytics/pomodoro_stats.dart';
 import '../../../focus/domain/entities/focus_session.dart';
-import '../../../focus/domain/entities/session_type.dart';
+import '../../../focus/domain/entities/planner_preferences.dart';
+import '../../../focus/domain/entities/task.dart';
 import '../../../focus/presentation/providers/focus_providers.dart';
+import '../../../focus/presentation/providers/study_context_providers.dart';
 import '../../data/services/reminder_notification_service.dart';
 import '../../domain/entities/reminder.dart';
+import '../../domain/smart_reminder_state.dart';
+import 'goals_provider.dart';
 
 final remindersProvider = NotifierProvider<RemindersNotifier, List<Reminder>>(
   RemindersNotifier.new,
@@ -87,20 +90,20 @@ class RemindersNotifier extends Notifier<List<Reminder>> {
 }
 
 final smartReminderProvider =
-    NotifierProvider<SmartReminderNotifier, SmartReminder>(
+    NotifierProvider<SmartReminderNotifier, SmartReminderSettings>(
       SmartReminderNotifier.new,
     );
 
-class SmartReminderNotifier extends Notifier<SmartReminder> {
+class SmartReminderNotifier extends Notifier<SmartReminderSettings> {
   static const String _key = 'smart_reminder_json';
   bool _disposed = false;
 
   @override
-  SmartReminder build() {
+  SmartReminderSettings build() {
     _disposed = false;
     ref.onDispose(() => _disposed = true);
     unawaited(_load());
-    return const SmartReminder();
+    return SmartReminderSettings.defaults();
   }
 
   Future<void> _load() async {
@@ -109,26 +112,34 @@ class SmartReminderNotifier extends Notifier<SmartReminder> {
       if (_disposed) return;
       final raw = prefs.getString(_key);
       if (raw == null) return;
-      state = SmartReminder.fromJson(jsonDecode(raw));
+      state = SmartReminderSettings.fromJson(jsonDecode(raw));
     } catch (_) {}
   }
 
-  Future<void> update(SmartReminder value) async {
+  Future<void> update(SmartReminderSettings value) async {
     state = value;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_key, jsonEncode(value.toJson()));
   }
 }
 
-/// True once a focus session has been recorded today.
-final studiedTodayProvider = Provider<bool>((ref) {
-  final sessions = ref.watch(focusSessionsProvider);
-  if (sessions is! AsyncData<List<FocusSession>>) return false;
-  final now = DateTime.now();
-  return sessions.value.any(
-    (session) =>
-        session.sessionType == SessionType.work &&
-        isSameDay(session.startTime, now),
+/// Today's conditions for the smart reminders.
+final smartReminderStateProvider = Provider<SmartReminderState>((ref) {
+  final sessionsAsync = ref.watch(focusSessionsProvider);
+  final tasksAsync = ref.watch(tasksProvider);
+  final prefsAsync = ref.watch(plannerPreferencesProvider);
+  return buildSmartReminderState(
+    sessions: sessionsAsync is AsyncData<List<FocusSession>>
+        ? sessionsAsync.value
+        : const <FocusSession>[],
+    tasks: tasksAsync is AsyncData<List<Task>>
+        ? tasksAsync.value
+        : const <Task>[],
+    goals: ref.watch(goalsProvider),
+    dailyGoalMinutes: prefsAsync is AsyncData<PlannerPreferences>
+        ? prefsAsync.value.dailyGoalMinutes
+        : kDefaultDailyGoalMinutes,
+    now: DateTime.now(),
   );
 });
 

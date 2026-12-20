@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  flutter_local_notifications resolves these drawables by name at runtime with
+  Resources.getIdentifier(). The resource shrinker cannot see those string
+  references and strips them from release builds, which makes every reminder
+  fail to schedule with invalid_large_icon. Keep them explicitly.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_notification,@drawable/ic_notification_large" />

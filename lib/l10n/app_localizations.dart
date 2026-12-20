@@ -1340,17 +1340,11 @@ abstract class AppLocalizations {
   /// **'Plan tomorrow\'s tasks'**
   String get reminderSuggestPlan;
 
-  /// No description provided for @reminderSmartSwitch.
+  /// No description provided for @reminderSmartSection.
   ///
   /// In en, this message translates to:
-  /// **'Smart reminder'**
-  String get reminderSmartSwitch;
-
-  /// No description provided for @reminderSmartSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Reminds you only on days you haven\'t focused yet'**
-  String get reminderSmartSubtitle;
+  /// **'Smart reminders'**
+  String get reminderSmartSection;
 
   /// No description provided for @reminderSmartTitle.
   ///
@@ -1358,11 +1352,71 @@ abstract class AppLocalizations {
   /// **'Keep your streak going'**
   String get reminderSmartTitle;
 
+  /// No description provided for @reminderSmartSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on days you haven\'t focused yet'**
+  String get reminderSmartSubtitle;
+
   /// No description provided for @reminderSmartBody.
   ///
   /// In en, this message translates to:
   /// **'You haven\'t focused today — start a session now.'**
   String get reminderSmartBody;
+
+  /// No description provided for @reminderSmartDailyGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish today\'s goal'**
+  String get reminderSmartDailyGoalTitle;
+
+  /// No description provided for @reminderSmartDailyGoalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When today\'s focus goal is still open'**
+  String get reminderSmartDailyGoalSubtitle;
+
+  /// No description provided for @reminderSmartDailyGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t reached today\'s focus goal yet — keep going.'**
+  String get reminderSmartDailyGoalBody;
+
+  /// No description provided for @reminderSmartDueTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks due today'**
+  String get reminderSmartDueTasksTitle;
+
+  /// No description provided for @reminderSmartDueTasksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished tasks due today or earlier'**
+  String get reminderSmartDueTasksSubtitle;
+
+  /// No description provided for @reminderSmartDueTasksBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You still have tasks due today — start with one now.'**
+  String get reminderSmartDueTasksBody;
+
+  /// No description provided for @reminderSmartGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal deadline is close'**
+  String get reminderSmartGoalTitle;
+
+  /// No description provided for @reminderSmartGoalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When a study goal is due within 3 days'**
+  String get reminderSmartGoalSubtitle;
+
+  /// No description provided for @reminderSmartGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A study goal deadline is coming up — focus on it today.'**
+  String get reminderSmartGoalBody;
 
   /// No description provided for @reminderNotificationsOff.
   ///
@@ -1399,18 +1453,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start now'**
   String get reminderActionStart;
-
-  /// No description provided for @reminderTest.
-  ///
-  /// In en, this message translates to:
-  /// **'Test notification'**
-  String get reminderTest;
-
-  /// No description provided for @reminderTestSent.
-  ///
-  /// In en, this message translates to:
-  /// **'A test notification was sent. If nothing appears, check the app\'s notification settings.'**
-  String get reminderTestSent;
 
   /// No description provided for @reminderExactAlarmsOff.
   ///
@@ -3372,36 +3414,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English'**
   String get languageEnglishNative;
-
-  /// No description provided for @demoDataSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Sample data'**
-  String get demoDataSection;
-
-  /// No description provided for @demoDataGenerate.
-  ///
-  /// In en, this message translates to:
-  /// **'Generate sample data'**
-  String get demoDataGenerate;
-
-  /// No description provided for @demoDataSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Fills every section with sample content'**
-  String get demoDataSubtitle;
-
-  /// No description provided for @demoDataDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Sample data is ready'**
-  String get demoDataDone;
-
-  /// No description provided for @demoDataAlready.
-  ///
-  /// In en, this message translates to:
-  /// **'Sample data was already generated'**
-  String get demoDataAlready;
 
   /// No description provided for @settingsBackupSection.
   ///

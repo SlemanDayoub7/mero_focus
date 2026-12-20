@@ -30,8 +30,14 @@ class ReminderTexts {
   const ReminderTexts({
     required this.defaultTitle,
     required this.body,
-    required this.smartTitle,
-    required this.smartBody,
+    required this.streakTitle,
+    required this.streakBody,
+    required this.dailyGoalTitle,
+    required this.dailyGoalBody,
+    required this.dueTasksTitle,
+    required this.dueTasksBody,
+    required this.goalDeadlineTitle,
+    required this.goalDeadlineBody,
     required this.channelName,
     required this.channelDescription,
     required this.snoozeAction,
@@ -40,8 +46,14 @@ class ReminderTexts {
 
   final String defaultTitle;
   final String body;
-  final String smartTitle;
-  final String smartBody;
+  final String streakTitle;
+  final String streakBody;
+  final String dailyGoalTitle;
+  final String dailyGoalBody;
+  final String dueTasksTitle;
+  final String dueTasksBody;
+  final String goalDeadlineTitle;
+  final String goalDeadlineBody;
   final String channelName;
   final String channelDescription;
 
@@ -50,4 +62,20 @@ class ReminderTexts {
 
   /// Label of the notification button that starts a focus session right away.
   final String startAction;
+
+  /// Localized notification title for [kind].
+  String smartTitle(SmartReminderKind kind) => switch (kind) {
+    SmartReminderKind.streak => streakTitle,
+    SmartReminderKind.dailyGoal => dailyGoalTitle,
+    SmartReminderKind.dueTasks => dueTasksTitle,
+    SmartReminderKind.goalDeadline => goalDeadlineTitle,
+  };
+
+  /// Localized notification body for [kind].
+  String smartBody(SmartReminderKind kind) => switch (kind) {
+    SmartReminderKind.streak => streakBody,
+    SmartReminderKind.dailyGoal => dailyGoalBody,
+    SmartReminderKind.dueTasks => dueTasksBody,
+    SmartReminderKind.goalDeadline => goalDeadlineBody,
+  };
 }

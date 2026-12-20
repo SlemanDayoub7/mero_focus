@@ -13,7 +13,7 @@ import '../../domain/entities/task_scope.dart';
 import '../controllers/planner_providers.dart';
 import 'tasks_body.dart';
 
-enum _TasksMenu { subjects, done, reports }
+enum _TasksMenu { subjects, done }
 
 /// The planner: scope selector, day overview, quick add, fixed tasks and the
 /// list of tasks. The whole screen scrolls as one column; only the app bar
@@ -57,8 +57,6 @@ class _TasksPageState extends ConsumerState<TasksPage> {
         unawaited(AppRouter.toSubjects(context));
       case _TasksMenu.done:
         unawaited(AppRouter.toDoneTasks(context));
-      case _TasksMenu.reports:
-        unawaited(AppRouter.toReports(context));
     }
   }
 
@@ -114,13 +112,6 @@ class _TasksPageState extends ConsumerState<TasksPage> {
                 child: PopupMenuRow(
                   icon: Icons.done_all,
                   label: l10n.tasksDone,
-                ),
-              ),
-              PopupMenuItem(
-                value: _TasksMenu.reports,
-                child: PopupMenuRow(
-                  icon: Icons.bar_chart_outlined,
-                  label: l10n.reports,
                 ),
               ),
             ],

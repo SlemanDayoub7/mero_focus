@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mero_focus/features/planner/domain/entities/reminder.dart';
 import 'package:mero_focus/features/planner/domain/entities/reminder_payload.dart';
 import 'package:mero_focus/features/planner/domain/entities/scheduled_item.dart';
 import 'package:mero_focus/features/planner/domain/reminders_schedule.dart';
+import 'package:mero_focus/features/planner/domain/smart_reminder_state.dart';
 import 'package:mero_focus/features/planner/domain/upcoming_reminder.dart';
 
 const String _idA = '01950000-0000-7000-8000-000000000001';
@@ -16,24 +19,57 @@ int _base(String reminderId) =>
 const ReminderTexts _texts = ReminderTexts(
   defaultTitle: 'Time to focus',
   body: 'Tap to start',
-  smartTitle: 'Keep your streak going',
-  smartBody: 'You have not focused today',
+  streakTitle: 'Keep your streak going',
+  streakBody: 'You have not focused today',
+  dailyGoalTitle: "Finish today's goal",
+  dailyGoalBody: 'Your daily goal is still open',
+  dueTasksTitle: 'Tasks due today',
+  dueTasksBody: 'You still have tasks due today',
+  goalDeadlineTitle: 'Goal deadline is close',
+  goalDeadlineBody: 'A study goal deadline is coming up',
   channelName: 'Focus reminders',
   channelDescription: 'Reminders to start focusing',
   snoozeAction: 'Remind me in 10 minutes',
   startAction: 'Start now',
 );
 
+const Map<SmartReminderKind, String> _smartTitles = <SmartReminderKind, String>{
+  SmartReminderKind.streak: 'Keep your streak going',
+  SmartReminderKind.dailyGoal: "Finish today's goal",
+  SmartReminderKind.dueTasks: 'Tasks due today',
+  SmartReminderKind.goalDeadline: 'Goal deadline is close',
+};
+
+/// All rules switched off, for tests that only care about user reminders.
+SmartReminderSettings _off() {
+  var settings = SmartReminderSettings.defaults();
+  for (final kind in SmartReminderKind.values) {
+    settings = settings.update(
+      kind,
+      settings.rule(kind).copyWith(enabled: false),
+    );
+  }
+  return settings;
+}
+
+/// Only [kind] switched on with its default time.
+SmartReminderSettings _only(SmartReminderKind kind) {
+  return _off().update(
+    kind,
+    SmartReminder.defaults[kind]!.copyWith(enabled: true),
+  );
+}
+
 List<ScheduledItem> _build({
   List<Reminder> reminders = const <Reminder>[],
-  SmartReminder smart = const SmartReminder(),
-  bool studiedToday = false,
+  SmartReminderSettings? smart,
+  SmartReminderState state = const SmartReminderState(),
   DateTime? now,
 }) {
   return buildScheduledItems(
     reminders: reminders,
-    smart: smart,
-    studiedToday: studiedToday,
+    smart: smart ?? _off(),
+    state: state,
     now: now ?? DateTime(2026, 12, 10, 9), // Thursday.
     texts: _texts,
   );
@@ -192,25 +228,203 @@ void main() {
   });
 
   group('smart reminder', () {
-    test('stays silent while switched off', () {
-      expect(_build(smart: const SmartReminder(hour: 21)), isEmpty);
+    test('defaults enable every rule', () {
+      final settings = SmartReminderSettings.defaults();
+
+      expect(settings.rules, hasLength(SmartReminderKind.values.length));
+      expect(settings.rules.every((rule) => rule.enabled), isTrue);
+      expect(settings.rule(SmartReminderKind.streak).hour, 21);
+      expect(settings.rule(SmartReminderKind.dailyGoal).hour, 19);
+      expect(settings.rule(SmartReminderKind.dailyGoal).minute, 30);
+      expect(settings.rule(SmartReminderKind.dueTasks).hour, 16);
+      expect(settings.rule(SmartReminderKind.goalDeadline).hour, 9);
     });
 
-    test('fires today when nothing has been focused yet', () {
-      final items = _build(smart: const SmartReminder(enabled: true));
-
-      expect(items.single.id, kSmartReminderId);
-      expect(items.single.match, ReminderMatch.daily);
-      expect(items.single.when, DateTime(2026, 12, 10, 21, 0));
-    });
-
-    test('skips a day that already had a focus session', () {
-      final items = _build(
-        smart: const SmartReminder(enabled: true),
-        studiedToday: true,
+    test('a disabled rule stays silent', () {
+      final smart = _only(SmartReminderKind.streak).update(
+        SmartReminderKind.streak,
+        SmartReminder.defaults[SmartReminderKind.streak]!.copyWith(
+          enabled: false,
+        ),
       );
 
-      expect(items.single.when, DateTime(2026, 12, 11, 21, 0));
+      expect(_build(smart: smart), isEmpty);
+    });
+
+    test('each active rule fires today with its own id and texts', () {
+      final cases =
+          <
+            ({
+              SmartReminderKind kind,
+              SmartReminderState state,
+              DateTime now,
+              DateTime expected,
+              String title,
+              String body,
+            })
+          >[
+            (
+              kind: SmartReminderKind.streak,
+              state: const SmartReminderState(),
+              now: DateTime(2026, 12, 10, 9),
+              expected: DateTime(2026, 12, 10, 21),
+              title: _texts.streakTitle,
+              body: _texts.streakBody,
+            ),
+            (
+              kind: SmartReminderKind.dailyGoal,
+              state: const SmartReminderState(),
+              now: DateTime(2026, 12, 10, 9),
+              expected: DateTime(2026, 12, 10, 19, 30),
+              title: _texts.dailyGoalTitle,
+              body: _texts.dailyGoalBody,
+            ),
+            (
+              kind: SmartReminderKind.dueTasks,
+              state: const SmartReminderState(hasDueTasks: true),
+              now: DateTime(2026, 12, 10, 9),
+              expected: DateTime(2026, 12, 10, 16),
+              title: _texts.dueTasksTitle,
+              body: _texts.dueTasksBody,
+            ),
+            (
+              kind: SmartReminderKind.goalDeadline,
+              state: const SmartReminderState(hasGoalSoon: true),
+              now: DateTime(2026, 12, 10, 8),
+              expected: DateTime(2026, 12, 10, 9),
+              title: _texts.goalDeadlineTitle,
+              body: _texts.goalDeadlineBody,
+            ),
+          ];
+
+      for (final item in cases) {
+        final items = _build(
+          smart: _only(item.kind),
+          state: item.state,
+          now: item.now,
+        );
+        expect(items, hasLength(1), reason: item.kind.name);
+        expect(items.single.id, smartReminderNotificationId(item.kind));
+        expect(items.single.match, ReminderMatch.daily);
+        expect(items.single.when, item.expected);
+        expect(items.single.title, item.title);
+        expect(items.single.body, item.body);
+      }
+    });
+
+    test('skips today when the condition is satisfied or does not apply', () {
+      expect(
+        _build(
+          smart: _only(SmartReminderKind.streak),
+          state: const SmartReminderState(studiedToday: true),
+        ).single.when,
+        DateTime(2026, 12, 11, 21),
+      );
+      expect(
+        _build(
+          smart: _only(SmartReminderKind.dailyGoal),
+          state: const SmartReminderState(dailyGoalReached: true),
+        ).single.when,
+        DateTime(2026, 12, 11, 19, 30),
+      );
+      expect(
+        _build(
+          smart: _only(SmartReminderKind.dueTasks),
+          state: const SmartReminderState(hasDueTasks: false),
+        ).single.when,
+        DateTime(2026, 12, 11, 16),
+      );
+      expect(
+        _build(
+          smart: _only(SmartReminderKind.goalDeadline),
+          state: const SmartReminderState(hasGoalSoon: false),
+          now: DateTime(2026, 12, 10, 8),
+        ).single.when,
+        DateTime(2026, 12, 11, 9),
+      );
+    });
+
+    test('all enabled rules schedule four notifications with distinct ids', () {
+      final items = _build(
+        smart: SmartReminderSettings.defaults(),
+        state: const SmartReminderState(hasDueTasks: true, hasGoalSoon: true),
+        now: DateTime(2026, 12, 10, 8),
+      );
+
+      expect(items, hasLength(SmartReminderKind.values.length));
+      expect(items.map((item) => item.id).toSet(), <int>{0, 1, 2, 3});
+      expect(items.map((item) => item.id).toSet(), hasLength(items.length));
+    });
+  });
+
+  group('smart reminder settings storage', () {
+    test('round-trips edited rules through JSON', () {
+      final edited = SmartReminderSettings.defaults()
+          .update(
+            SmartReminderKind.streak,
+            SmartReminder.defaults[SmartReminderKind.streak]!.copyWith(
+              enabled: false,
+            ),
+          )
+          .update(
+            SmartReminderKind.dailyGoal,
+            SmartReminder.defaults[SmartReminderKind.dailyGoal]!.copyWith(
+              hour: 18,
+              minute: 15,
+            ),
+          );
+
+      final loaded = SmartReminderSettings.fromJson(
+        jsonDecode(jsonEncode(edited.toJson())),
+      );
+
+      for (final kind in SmartReminderKind.values) {
+        expect(loaded.rule(kind).enabled, edited.rule(kind).enabled);
+        expect(loaded.rule(kind).hour, edited.rule(kind).hour);
+        expect(loaded.rule(kind).minute, edited.rule(kind).minute);
+      }
+      expect(loaded.rule(SmartReminderKind.streak).enabled, isFalse);
+      expect(loaded.rule(SmartReminderKind.dailyGoal).hour, 18);
+      expect(loaded.rule(SmartReminderKind.dailyGoal).minute, 15);
+    });
+
+    test('reads the legacy single reminder as the streak rule', () {
+      final loaded = SmartReminderSettings.fromJson(<String, Object?>{
+        'enabled': false,
+        'hour': 20,
+        'minute': 15,
+      });
+
+      expect(loaded.rule(SmartReminderKind.streak).enabled, isFalse);
+      expect(loaded.rule(SmartReminderKind.streak).hour, 20);
+      expect(loaded.rule(SmartReminderKind.streak).minute, 15);
+      for (final kind in SmartReminderKind.values) {
+        if (kind == SmartReminderKind.streak) continue;
+        expect(loaded.rule(kind).enabled, isTrue, reason: kind.name);
+        expect(
+          loaded.rule(kind).hour,
+          SmartReminder.defaults[kind]!.hour,
+          reason: kind.name,
+        );
+      }
+    });
+
+    test('falls back to enabled defaults for missing data', () {
+      final loaded = SmartReminderSettings.fromJson(null);
+
+      for (final kind in SmartReminderKind.values) {
+        expect(loaded.rule(kind).enabled, isTrue, reason: kind.name);
+        expect(
+          loaded.rule(kind).hour,
+          SmartReminder.defaults[kind]!.hour,
+          reason: kind.name,
+        );
+        expect(
+          loaded.rule(kind).minute,
+          SmartReminder.defaults[kind]!.minute,
+          reason: kind.name,
+        );
+      }
     });
   });
 
@@ -228,11 +442,14 @@ void main() {
         Reminder(id: _idB, title: 'B', hour: 9, minute: 0),
         Reminder(id: _idC, title: 'C', hour: 10, minute: 0),
       ],
-      smart: const SmartReminder(enabled: true),
+      smart: SmartReminderSettings.defaults(),
+      state: const SmartReminderState(hasDueTasks: true, hasGoalSoon: true),
+      now: DateTime(2026, 12, 10, 8),
     );
 
     final ids = items.map((item) => item.id).toList();
     expect(ids.toSet(), hasLength(ids.length));
+    expect(ids.where((id) => id < kSlotsPerReminder), <int>[0, 1, 2, 3]);
     // Reminder slots stay in the low range; snoozes and tests use ids near the
     // top of the 32-bit range so a resync never touches them.
     expect(ids.every((id) => id >= kSmartReminderId && id < 800000000), isTrue);
@@ -244,17 +461,17 @@ void main() {
   });
 
   group('upcoming reminder', () {
-    const SmartReminder off = SmartReminder();
+    final off = _off();
 
     test('returns null when nothing is scheduled', () {
       expect(
         findUpcomingReminder(
           reminders: const <Reminder>[],
           smart: off,
-          studiedToday: false,
+          state: const SmartReminderState(),
           now: DateTime(2026, 12, 10, 9),
           defaultTitle: 'Time to focus',
-          smartTitle: 'Keep your streak going',
+          smartTitles: _smartTitles,
         ),
         isNull,
       );
@@ -273,10 +490,10 @@ void main() {
           Reminder(id: _idC, title: '', hour: 19, minute: 0),
         ],
         smart: off,
-        studiedToday: false,
+        state: const SmartReminderState(),
         now: DateTime(2026, 12, 10, 9),
         defaultTitle: 'Time to focus',
-        smartTitle: 'Keep your streak going',
+        smartTitles: _smartTitles,
       );
 
       expect(next?.when, DateTime(2026, 12, 10, 18, 30));
@@ -289,10 +506,10 @@ void main() {
           Reminder(id: _idA, title: '   ', hour: 18, minute: 0),
         ],
         smart: off,
-        studiedToday: false,
+        state: const SmartReminderState(),
         now: DateTime(2026, 12, 10, 9),
         defaultTitle: 'Time to focus',
-        smartTitle: 'Keep your streak going',
+        smartTitles: _smartTitles,
       );
 
       expect(next?.title, 'Time to focus');
@@ -303,11 +520,11 @@ void main() {
         reminders: const <Reminder>[
           Reminder(id: _idA, title: 'Morning', hour: 8, minute: 0),
         ],
-        smart: const SmartReminder(enabled: true, hour: 21, minute: 0),
-        studiedToday: false,
+        smart: _only(SmartReminderKind.streak),
+        state: const SmartReminderState(),
         now: DateTime(2026, 12, 10, 20),
         defaultTitle: 'Time to focus',
-        smartTitle: 'Keep your streak going',
+        smartTitles: _smartTitles,
       );
 
       expect(next?.when, DateTime(2026, 12, 10, 21));
@@ -317,11 +534,11 @@ void main() {
     test('smart reminder rolls to tomorrow once today is studied', () {
       final next = findUpcomingReminder(
         reminders: const <Reminder>[],
-        smart: const SmartReminder(enabled: true, hour: 21, minute: 0),
-        studiedToday: true,
+        smart: _only(SmartReminderKind.streak),
+        state: const SmartReminderState(studiedToday: true),
         now: DateTime(2026, 12, 10, 20),
         defaultTitle: 'Time to focus',
-        smartTitle: 'Keep your streak going',
+        smartTitles: _smartTitles,
       );
 
       expect(next?.when, DateTime(2026, 12, 11, 21));

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -187,7 +188,8 @@ class ReminderNotificationService {
         );
         try {
           await _schedule(item, details, mode);
-        } catch (_) {
+        } catch (error) {
+          debugPrint('Reminder ${item.id} exact schedule failed: $error');
           // The exact-alarm permission can be revoked between the check above
           // and this call. One late reminder is better than losing every other
           // notification, so retry this one without exactness.
@@ -197,10 +199,14 @@ class ReminderNotificationService {
               details,
               AndroidScheduleMode.inexactAllowWhileIdle,
             );
-          } catch (_) {}
+          } catch (error) {
+            debugPrint('Reminder ${item.id} schedule failed: $error');
+          }
         }
       }
-    } catch (_) {}
+    } catch (error) {
+      debugPrint('Reminder sync failed: $error');
+    }
   }
 
   Future<void> _schedule(
@@ -218,40 +224,6 @@ class ReminderNotificationService {
       matchDateTimeComponents: reminderComponents(item.match),
       payload: item.payload,
     );
-  }
-
-  /// Posts a notification a few seconds from now, so the user can confirm the
-  /// permission and channel actually work. Returns false only when the platform
-  /// rejected the call outright.
-  Future<bool> showTest({
-    required String title,
-    required String body,
-    required String channelName,
-    required String channelDescription,
-  }) async {
-    try {
-      await init();
-      await createReminderChannel(
-        _android,
-        name: channelName,
-        description: channelDescription,
-      );
-      await _plugin.show(
-        kSnoozeIdBase - 1,
-        title,
-        body,
-        reminderDetails(
-          channelName: channelName,
-          channelDescription: channelDescription,
-          snoozeAction: '',
-          startAction: '',
-          bigText: body,
-        ),
-      );
-      return true;
-    } catch (_) {
-      return false;
-    }
   }
 
   /// Re-posts [payload] after [kSnoozeDelay]. Runs from the action isolate.
