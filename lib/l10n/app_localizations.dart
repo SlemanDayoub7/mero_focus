@@ -3346,13 +3346,13 @@ abstract class AppLocalizations {
   /// No description provided for @demoDataSection.
   ///
   /// In en, this message translates to:
-  /// **'Demo data'**
+  /// **'Sample data'**
   String get demoDataSection;
 
   /// No description provided for @demoDataGenerate.
   ///
   /// In en, this message translates to:
-  /// **'Generate demo data'**
+  /// **'Generate sample data'**
   String get demoDataGenerate;
 
   /// No description provided for @demoDataSubtitle.
@@ -3364,13 +3364,13 @@ abstract class AppLocalizations {
   /// No description provided for @demoDataDone.
   ///
   /// In en, this message translates to:
-  /// **'Demo data is ready'**
+  /// **'Sample data is ready'**
   String get demoDataDone;
 
   /// No description provided for @demoDataAlready.
   ///
   /// In en, this message translates to:
-  /// **'Demo data was already generated'**
+  /// **'Sample data was already generated'**
   String get demoDataAlready;
 }
 

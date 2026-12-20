@@ -176,13 +176,13 @@ void main() {
   ) async {
     await _pumpSettings(tester);
 
-    expect(find.text('Generate demo data'), findsNothing);
+    expect(find.text('Generate sample data'), findsNothing);
   });
 
   testWidgets('demo data action is available in dev builds', (tester) async {
     await _pumpSettings(tester, environment: AppEnvironment.dev);
 
-    expect(find.text('Generate demo data'), findsOneWidget);
+    expect(find.text('Generate sample data'), findsOneWidget);
     expect(find.text('Fills every section with sample content'), findsOneWidget);
   });
 }

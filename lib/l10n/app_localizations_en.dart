@@ -1898,17 +1898,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageEnglishNative => 'English';
 
   @override
-  String get demoDataSection => 'Demo data';
+  String get demoDataSection => 'Sample data';
 
   @override
-  String get demoDataGenerate => 'Generate demo data';
+  String get demoDataGenerate => 'Generate sample data';
 
   @override
   String get demoDataSubtitle => 'Fills every section with sample content';
 
   @override
-  String get demoDataDone => 'Demo data is ready';
+  String get demoDataDone => 'Sample data is ready';
 
   @override
-  String get demoDataAlready => 'Demo data was already generated';
+  String get demoDataAlready => 'Sample data was already generated';
 }

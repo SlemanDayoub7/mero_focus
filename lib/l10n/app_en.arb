@@ -1468,9 +1468,9 @@
   "aboutDeveloperRole": "Software Engineer & Mobile App Developer (Android & Flutter)",
   "languageArabicNative": "العربية",
   "languageEnglishNative": "English",
-  "demoDataSection": "Demo data",
-  "demoDataGenerate": "Generate demo data",
+  "demoDataSection": "Sample data",
+  "demoDataGenerate": "Generate sample data",
   "demoDataSubtitle": "Fills every section with sample content",
-  "demoDataDone": "Demo data is ready",
-  "demoDataAlready": "Demo data was already generated"
+  "demoDataDone": "Sample data is ready",
+  "demoDataAlready": "Sample data was already generated"
 }

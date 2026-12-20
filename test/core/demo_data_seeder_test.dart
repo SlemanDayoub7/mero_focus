@@ -20,7 +20,19 @@ void main() {
 
     expect(await db.select(db.tags).get(), hasLength(5));
     expect(await db.select(db.tasks).get(), hasLength(15));
-    expect((await db.select(db.focusSessions).get()).length, greaterThan(20));
+    final sessions = await db.select(db.focusSessions).get();
+    expect(sessions.length, greaterThan(20));
+    expect(
+      sessions.where(
+        (session) =>
+            session.sessionType == 0 &&
+            session.startTime.year == now.year &&
+            session.startTime.month == now.month &&
+            session.startTime.day == now.day,
+      ),
+      isNotEmpty,
+      reason: 'today must have focus time even when the seed day is Friday',
+    );
     expect(await db.select(db.habits).get(), hasLength(3));
     expect(await db.select(db.habitLogs).get(), hasLength(90));
 

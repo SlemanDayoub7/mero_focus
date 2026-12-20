@@ -1468,9 +1468,9 @@
   "aboutDeveloperRole": "مهندس برمجيات ومطوّر تطبيقات موبايل (Android وFlutter)",
   "languageArabicNative": "العربية",
   "languageEnglishNative": "English",
-  "demoDataSection": "البيانات التجريبية",
-  "demoDataGenerate": "توليد بيانات تجريبية",
-  "demoDataSubtitle": "يملأ كل الأقسام بمحتوى تجريبي",
-  "demoDataDone": "البيانات التجريبية جاهزة",
-  "demoDataAlready": "البيانات التجريبية مولّدة بالفعل"
+  "demoDataSection": "البيانات النموذجية",
+  "demoDataGenerate": "توليد بيانات نموذجية",
+  "demoDataSubtitle": "يملأ كل الأقسام بمحتوى نموذجي",
+  "demoDataDone": "البيانات النموذجية جاهزة",
+  "demoDataAlready": "البيانات النموذجية مولّدة بالفعل"
 }

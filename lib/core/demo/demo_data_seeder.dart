@@ -30,34 +30,34 @@ class _Subject {
 
 const _subjects = <_Subject>[
   _Subject(
-    'رياضيات',
-    '#FF9E8D',
-    ['مراجعة التفاضل', 'تمارين المتكامل', 'اختبار تجريبي'],
-    ['النظريات', 'التطبيقات'],
+    'Mathematics',
+    '#FFFF9E8D',
+    ['Calculus review', 'Integration practice', 'Mock exam'],
+    ['Theory', 'Applications'],
   ),
   _Subject(
-    'برمجة',
-    '#3BDB9A',
-    ['مشروع Flutter', 'مراجعة Dart', 'حل تحدي خوارزمية'],
-    ['التصميم', 'الكتابة', 'الاختبار'],
+    'Programming',
+    '#FF3BDB9A',
+    ['Flutter project', 'Dart review', 'Algorithm challenge'],
+    ['Design', 'Writing', 'Testing'],
   ),
   _Subject(
-    'فيزياء',
-    '#F6AA28',
-    ['قوانين الحركة', 'مسائل الطاقة', 'مختبر الكهرباء'],
-    ['المفاهيم', 'المسائل'],
+    'Physics',
+    '#FFF6AA28',
+    ['Motion laws', 'Energy problems', 'Electricity lab'],
+    ['Concepts', 'Problems'],
   ),
   _Subject(
-    'لغة إنجليزية',
-    '#A29C93',
-    ['مفردات الوحدة الرابعة', 'استماع وقراءة', 'كتابة فقرة'],
-    ['مفردات', 'نحو'],
+    'English',
+    '#FFA29C93',
+    ['Unit 4 vocabulary', 'Listening and reading', 'Paragraph writing'],
+    ['Vocabulary', 'Grammar'],
   ),
   _Subject(
-    'قراءة',
-    '#7A756D',
-    ['إنهاء الفصل الثالث', 'تلخيص المقال', 'مراجعة الملاحظات'],
-    ['القراءة', 'التلخيص'],
+    'Reading',
+    '#FF7A756D',
+    ['Finish chapter 3', 'Article summary', 'Notes review'],
+    ['Reading', 'Summary'],
   ),
 ];
 
@@ -89,9 +89,11 @@ class DemoDataSeeder {
 
     await _db.transaction(() async {
       for (final subject in _subjects) {
-        final subjectId = await _db.into(_db.tags).insert(
-          TagsCompanion.insert(name: subject.name, colorHex: subject.color),
-        );
+        final subjectId = await _db
+            .into(_db.tags)
+            .insert(
+              TagsCompanion.insert(name: subject.name, colorHex: subject.color),
+            );
         subjectIds.add(subjectId);
 
         final ids = <int>[];
@@ -106,21 +108,29 @@ class DemoDataSeeder {
           );
           final done = i == 2;
           ids.add(
-            await _db.into(_db.tasks).insert(
-              TasksCompanion.insert(
-                title: subject.tasks[i],
-                subjectId: Value(subjectId),
-                priority: Value(i == 0 ? 3 : 1 + i % 2),
-                dueDate: Value(due),
-                estimatedPomodoros: Value(2 + i % 3),
-                done: Value(done),
-                completedAt: Value<DateTime?>(
-                  done
-                      ? DateTime(anchor.year, anchor.month, anchor.day, 10, 15)
-                      : null,
+            await _db
+                .into(_db.tasks)
+                .insert(
+                  TasksCompanion.insert(
+                    title: subject.tasks[i],
+                    subjectId: Value(subjectId),
+                    priority: Value(i == 0 ? 3 : 1 + i % 2),
+                    dueDate: Value(due),
+                    estimatedPomodoros: Value(2 + i % 3),
+                    done: Value(done),
+                    completedAt: Value<DateTime?>(
+                      done
+                          ? DateTime(
+                              anchor.year,
+                              anchor.month,
+                              anchor.day,
+                              10,
+                              15,
+                            )
+                          : null,
+                    ),
+                  ),
                 ),
-              ),
-            ),
           );
         }
         taskIds.add(ids);
@@ -137,23 +147,28 @@ class DemoDataSeeder {
       final today = DateTime(anchor.year, anchor.month, anchor.day);
       for (var back = 45; back >= 0; back--) {
         final day = DateTime(today.year, today.month, today.day - back);
-        if (day.weekday == DateTime.friday && random.nextDouble() < 0.6) {
+        // Fridays are lighter in the older history, but today must always
+        // have sessions so the planner never shows a misleading 00:00.
+        if (back > 0 &&
+            day.weekday == DateTime.friday &&
+            random.nextDouble() < 0.6) {
           continue;
         }
 
-        var cursor = DateTime(
-          day.year,
-          day.month,
-          day.day,
-          8 + random.nextInt(3),
-        );
-        final count = 1 + random.nextInt(4);
+        final startHour = back == 0
+            ? math.max(0, anchor.hour - 4)
+            : 8 + random.nextInt(3);
+        var cursor = DateTime(day.year, day.month, day.day, startHour);
+        final count = back == 0 ? 3 : 1 + random.nextInt(4);
         for (var i = 0; i < count; i++) {
           if (back == 0 && cursor.hour >= anchor.hour) break;
           final subjectIndex = random.nextInt(subjectIds.length);
           final subject = _subjects[subjectIndex];
           final subjectId = subjectIds[subjectIndex];
-          final taskId = taskIds[subjectIndex][random.nextInt(taskIds[subjectIndex].length)];
+          final taskId =
+              taskIds[subjectIndex][random.nextInt(
+                taskIds[subjectIndex].length,
+              )];
           final planned = random.nextBool() ? 25 : 50;
           final completed = random.nextDouble() > 0.15;
           final actual = completed
@@ -165,20 +180,22 @@ class DemoDataSeeder {
           final end = cursor.add(Duration(minutes: actual));
           if (back == 0 && end.isAfter(anchor)) break;
 
-          final sessionId = await _db.into(_db.focusSessions).insert(
-            FocusSessionsCompanion.insert(
-              startTime: cursor,
-              endTime: Value(end),
-              plannedDurationSeconds: planned * 60,
-              actualDurationSeconds: actual * 60,
-              sessionType: 0,
-              completed: Value(completed),
-              completionPercentage: Value((actual * 100 / planned).round()),
-              tagId: Value(subjectId),
-              label: Value(subject.name),
-              taskId: Value(taskId),
-            ),
-          );
+          final sessionId = await _db
+              .into(_db.focusSessions)
+              .insert(
+                FocusSessionsCompanion.insert(
+                  startTime: cursor,
+                  endTime: Value(end),
+                  plannedDurationSeconds: planned * 60,
+                  actualDurationSeconds: actual * 60,
+                  sessionType: 0,
+                  completed: Value(completed),
+                  completionPercentage: Value((actual * 100 / planned).round()),
+                  tagId: Value(subjectId),
+                  label: Value(subject.name),
+                  taskId: Value(taskId),
+                ),
+              );
 
           if (random.nextDouble() < 0.7) {
             final subtask = subtasks.firstWhere(
@@ -191,40 +208,46 @@ class DemoDataSeeder {
           }
 
           final breakEnd = end.add(const Duration(minutes: 5));
-          await _db.into(_db.focusSessions).insert(
-            FocusSessionsCompanion.insert(
-              startTime: end,
-              endTime: Value(breakEnd),
-              plannedDurationSeconds: 5 * 60,
-              actualDurationSeconds: 5 * 60,
-              sessionType: 1,
-              label: const Value(''),
-            ),
-          );
+          await _db
+              .into(_db.focusSessions)
+              .insert(
+                FocusSessionsCompanion.insert(
+                  startTime: end,
+                  endTime: Value(breakEnd),
+                  plannedDurationSeconds: 5 * 60,
+                  actualDurationSeconds: 5 * 60,
+                  sessionType: 1,
+                  label: const Value(''),
+                ),
+              );
           cursor = breakEnd.add(Duration(minutes: 5 + random.nextInt(25)));
         }
       }
 
       for (var h = 0; h < 3; h++) {
-        final habitId = await _db.into(_db.habits).insert(
-          HabitsCompanion.insert(
-            name: ['قراءة ٢٠ دقيقة', 'شرب الماء', 'مراجعة اليوم'][h],
-            icon: ['book', 'water', 'check'][h],
-            frequencyType: 0,
-            frequencyConfig: '{"days":[]}',
-          ),
-        );
+        final habitId = await _db
+            .into(_db.habits)
+            .insert(
+              HabitsCompanion.insert(
+                name: ['Read 20 minutes', 'Drink water', 'Daily review'][h],
+                icon: ['book', 'water', 'check'][h],
+                frequencyType: 0,
+                frequencyConfig: '{"days":[]}',
+              ),
+            );
         for (var back = 29; back >= 0; back--) {
           final date = DateTime(today.year, today.month, today.day - back);
           final done = random.nextDouble() > 0.3;
-          await _db.into(_db.habitLogs).insert(
-            HabitLogsCompanion.insert(
-              habitId: habitId,
-              date: date,
-              completed: done,
-              value: Value(done ? 1.0 : 0.0),
-            ),
-          );
+          await _db
+              .into(_db.habitLogs)
+              .insert(
+                HabitLogsCompanion.insert(
+                  habitId: habitId,
+                  date: date,
+                  completed: done,
+                  value: Value(done ? 1.0 : 0.0),
+                ),
+              );
         }
       }
 
@@ -240,39 +263,39 @@ class DemoDataSeeder {
         studentPromptSeen: Value(true),
         backgroundId: Value('default'),
       );
-      final existing = await (_db.select(_db.appSettings)
-            ..where((row) => row.id.equals(0)))
-          .getSingleOrNull();
+      final existing = await (_db.select(
+        _db.appSettings,
+      )..where((row) => row.id.equals(0))).getSingleOrNull();
       if (existing == null) {
         await _db.into(_db.appSettings).insert(settings);
       } else {
-        await (_db.update(_db.appSettings)
-              ..where((row) => row.id.equals(0)))
-            .write(settings);
+        await (_db.update(
+          _db.appSettings,
+        )..where((row) => row.id.equals(0))).write(settings);
       }
     });
 
     final goals = <Object?>[
       <String, Object?>{
         'id': 'demo-goal-1',
-        'name': 'اجتياز اختبار الرياضيات',
+        'name': 'Pass the math exam',
         'date': anchor.add(const Duration(days: 12)).toIso8601String(),
       },
       <String, Object?>{
         'id': 'demo-goal-2',
-        'name': 'إنهاء مشروع البرمجة',
+        'name': 'Finish the programming project',
         'date': anchor.add(const Duration(days: 25)).toIso8601String(),
       },
       <String, Object?>{
         'id': 'demo-goal-3',
-        'name': 'قراءة كتاب كامل',
+        'name': 'Read a full book',
         'date': null,
       },
     ];
     final reminders = <Object?>[
       <String, Object?>{
         'id': 1,
-        'title': 'ابدأ جلسة الصباح',
+        'title': 'Start the morning session',
         'hour': 8,
         'minute': 0,
         'repeat': 'daily',
@@ -283,7 +306,7 @@ class DemoDataSeeder {
       },
       <String, Object?>{
         'id': 2,
-        'title': 'مراجعة البرمجة',
+        'title': 'Programming review',
         'hour': 19,
         'minute': 30,
         'repeat': 'days',
@@ -294,7 +317,7 @@ class DemoDataSeeder {
       },
       <String, Object?>{
         'id': 3,
-        'title': 'تسليم تمرين الفيزياء',
+        'title': 'Submit the physics exercise',
         'hour': 21,
         'minute': 0,
         'repeat': 'once',
