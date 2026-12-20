@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -63,7 +62,6 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final demoOn = ref.watch(demoDataProvider);
     return DefaultTabController(
       length: 4,
       child: Scaffold(
@@ -96,20 +94,6 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
               onPressed: _openShare,
               icon: const Icon(Icons.ios_share),
             ),
-            if (kDebugMode)
-              PopupMenuButton<String>(
-                tooltip: l10n.actionMore,
-                icon: const Icon(Icons.more_vert),
-                onSelected: (_) => ref.read(demoDataProvider.notifier).toggle(),
-                itemBuilder: (_) => [
-                  PopupMenuItem(
-                    value: 'demo',
-                    child: Text(
-                      demoOn ? 'Demo data: turn off' : 'Demo data: turn on',
-                    ),
-                  ),
-                ],
-              ),
           ],
           bottom: TabBar(
             indicatorColor: context.rc.accent,

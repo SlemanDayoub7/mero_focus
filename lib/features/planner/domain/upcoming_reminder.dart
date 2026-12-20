@@ -1,4 +1,5 @@
 import 'entities/reminder.dart';
+import 'smart_reminder_state.dart';
 
 /// A reminder that is due next: when it fires and the title to show.
 class UpcomingReminder {
@@ -9,17 +10,17 @@ class UpcomingReminder {
 }
 
 /// Pure: picks the next upcoming notification across the user's reminders and
-/// the smart reminder, or null when nothing is scheduled.
+/// the enabled smart reminders, or null when nothing is scheduled.
 ///
-/// [defaultTitle] replaces an empty reminder title and [smartTitle] labels the
-/// smart reminder; both come from the active localization.
+/// [defaultTitle] replaces an empty reminder title and [smartTitles] labels the
+/// smart reminders; both come from the active localization.
 UpcomingReminder? findUpcomingReminder({
   required List<Reminder> reminders,
-  required SmartReminder smart,
-  required bool studiedToday,
+  required SmartReminderSettings smart,
+  required SmartReminderState state,
   required DateTime now,
   required String defaultTitle,
-  required String smartTitle,
+  required Map<SmartReminderKind, String> smartTitles,
 }) {
   UpcomingReminder? next;
   for (final reminder in reminders) {
@@ -31,9 +32,15 @@ UpcomingReminder? findUpcomingReminder({
       }
     }
   }
-  final smartTime = smart.nextTime(now, studiedToday: studiedToday);
-  if (smartTime != null && (next == null || smartTime.isBefore(next.when))) {
-    next = UpcomingReminder(when: smartTime, title: smartTitle);
+  for (final rule in smart.rules) {
+    final smartTime = rule.nextTime(now, skipToday: state.skipToday(rule.kind));
+    if (smartTime == null) continue;
+    if (next == null || smartTime.isBefore(next.when)) {
+      next = UpcomingReminder(
+        when: smartTime,
+        title: smartTitles[rule.kind] ?? defaultTitle,
+      );
+    }
   }
   return next;
 }

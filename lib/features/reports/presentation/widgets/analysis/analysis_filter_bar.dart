@@ -63,7 +63,10 @@ class AnalysisFilterBar extends StatelessWidget {
                 value: labels.contains(label) ? label : null,
                 dropdownColor: context.rc.cardElevated,
                 iconEnabledColor: context.rc.textMuted,
-                style: AppTypography.body.copyWith(color: context.rc.text),
+                style: AppTypography.body.copyWith(
+                  color: context.rc.text,
+                  fontFamily: AppTypography.familyOf(context),
+                ),
                 items: [
                   DropdownMenuItem<String?>(
                     value: null,

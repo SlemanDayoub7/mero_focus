@@ -17,8 +17,9 @@ const String kReminderIcon = 'ic_notification';
 
 /// The app tile beside the reminder text: the only place the brand can
 /// appear in a system notification.
+const String kReminderLargeIconName = 'ic_notification_large';
 const AndroidBitmap<Object> kReminderLargeIcon = DrawableResourceAndroidBitmap(
-  'ic_notification_large',
+  kReminderLargeIconName,
 );
 
 /// Registers (or updates) the reminder channel. Platform errors are ignored:
@@ -41,8 +42,7 @@ Future<void> createReminderChannel(
 }
 
 /// "Start now" is the primary action and opens the app; "remind me later"
-/// runs in the background isolate and re-posts the notification. Both are
-/// dropped for the test notification, which only checks the channel.
+/// runs in the background isolate and re-posts the notification.
 List<AndroidNotificationAction>? reminderActions({
   required String snooze,
   required String start,
@@ -64,7 +64,7 @@ List<AndroidNotificationAction>? reminderActions({
   return actions.isEmpty ? null : actions;
 }
 
-/// Details for a scheduled reminder or the permission test notification.
+/// Details for a scheduled reminder or a snoozed copy.
 NotificationDetails reminderDetails({
   required String channelName,
   required String channelDescription,

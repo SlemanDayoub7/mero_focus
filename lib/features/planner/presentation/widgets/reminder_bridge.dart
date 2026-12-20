@@ -18,12 +18,12 @@ import '../controllers/reminders_provider.dart';
 /// Keeps the scheduled notifications in step with the saved reminders and
 /// turns a tapped notification into "open the app and start focusing".
 ///
-/// Refreshes when reminders change, when a session is recorded (the smart
-/// reminder skips a day already studied), when notification permissions change,
-/// when the language changes (the notification texts are localized), and
-/// whenever the app comes back to the foreground â€” which also re-reads the
-/// device time zone, so travelling or a daylight-saving switch moves every
-/// repeating "21:00" reminder to the new wall-clock time.
+/// Refreshes when reminders change, when a session is recorded or a task/goal
+/// updates (the smart reminders watch those conditions), when notification
+/// permissions change, when the language changes (the notification texts are
+/// localized), and whenever the app comes back to the foreground — which also
+/// re-reads the device time zone, so travelling or a daylight-saving switch
+/// moves every repeating "21:00" reminder to the new wall-clock time.
 class ReminderBridge extends ConsumerStatefulWidget {
   const ReminderBridge({super.key, required this.child});
 
@@ -70,7 +70,7 @@ class _ReminderBridgeState extends ConsumerState<ReminderBridge>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      ref.invalidate(studiedTodayProvider);
+      ref.invalidate(smartReminderStateProvider);
       ref.invalidate(reminderPermissionsProvider);
       unawaited(_sync());
     }
@@ -104,8 +104,14 @@ class _ReminderBridgeState extends ConsumerState<ReminderBridge>
     final texts = ReminderTexts(
       defaultTitle: l10n.reminderDefaultTitle,
       body: l10n.reminderBody,
-      smartTitle: l10n.reminderSmartTitle,
-      smartBody: l10n.reminderSmartBody,
+      streakTitle: l10n.reminderSmartTitle,
+      streakBody: l10n.reminderSmartBody,
+      dailyGoalTitle: l10n.reminderSmartDailyGoalTitle,
+      dailyGoalBody: l10n.reminderSmartDailyGoalBody,
+      dueTasksTitle: l10n.reminderSmartDueTasksTitle,
+      dueTasksBody: l10n.reminderSmartDueTasksBody,
+      goalDeadlineTitle: l10n.reminderSmartGoalTitle,
+      goalDeadlineBody: l10n.reminderSmartGoalBody,
       channelName: l10n.reminderChannelName,
       channelDescription: l10n.reminderChannelDescription,
       snoozeAction: l10n.reminderActionSnooze,
@@ -114,7 +120,7 @@ class _ReminderBridgeState extends ConsumerState<ReminderBridge>
     final items = buildScheduledItems(
       reminders: ref.read(remindersProvider),
       smart: ref.read(smartReminderProvider),
-      studiedToday: ref.read(studiedTodayProvider),
+      state: ref.read(smartReminderStateProvider),
       now: DateTime.now(),
       texts: texts,
     );
@@ -157,7 +163,7 @@ class _ReminderBridgeState extends ConsumerState<ReminderBridge>
   Widget build(BuildContext context) {
     ref.listen(remindersProvider, (_, _) => unawaited(_sync()));
     ref.listen(smartReminderProvider, (_, _) => unawaited(_sync()));
-    ref.listen(studiedTodayProvider, (_, _) => unawaited(_sync()));
+    ref.listen(smartReminderStateProvider, (_, _) => unawaited(_sync()));
     ref.listen(reminderPermissionsProvider, (_, _) => unawaited(_sync()));
     ref.listen(
       localeProvider,

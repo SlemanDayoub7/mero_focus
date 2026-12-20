@@ -12,7 +12,7 @@ import '../widgets/reminder_suggestions.dart';
 import '../widgets/smart_reminder_tile.dart';
 
 /// The scrolling content of the reminders screen: permission banner, smart
-/// reminder, suggestions and the user's list in time order.
+/// reminders, suggestions and the user's list in time order.
 class RemindersBody extends ConsumerWidget {
   const RemindersBody({
     super.key,
@@ -35,7 +35,7 @@ class RemindersBody extends ConsumerWidget {
   final ValueChanged<Reminder> onEdit;
   final void Function(Reminder reminder, bool enabled) onToggle;
   final Future<void> Function(Reminder reminder) onDelete;
-  final ValueChanged<SmartReminder> onSmartChanged;
+  final ValueChanged<SmartReminderSettings> onSmartChanged;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -68,8 +68,8 @@ class RemindersBody extends ConsumerWidget {
           onRequestExactAlarms: onRequestExactAlarms,
           onRetry: () => ref.invalidate(reminderPermissionsProvider),
         ),
-        SmartReminderTile(
-          smart: ref.watch(smartReminderProvider),
+        SmartRemindersSection(
+          settings: ref.watch(smartReminderProvider),
           saving: savingSmart,
           onChanged: onSmartChanged,
         ),

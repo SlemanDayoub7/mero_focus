@@ -674,18 +674,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderSuggestPlan => 'Plan tomorrow\'s tasks';
 
   @override
-  String get reminderSmartSwitch => 'Smart reminder';
-
-  @override
-  String get reminderSmartSubtitle =>
-      'Reminds you only on days you haven\'t focused yet';
+  String get reminderSmartSection => 'Smart reminders';
 
   @override
   String get reminderSmartTitle => 'Keep your streak going';
 
   @override
+  String get reminderSmartSubtitle => 'Only on days you haven\'t focused yet';
+
+  @override
   String get reminderSmartBody =>
       'You haven\'t focused today — start a session now.';
+
+  @override
+  String get reminderSmartDailyGoalTitle => 'Finish today\'s goal';
+
+  @override
+  String get reminderSmartDailyGoalSubtitle =>
+      'When today\'s focus goal is still open';
+
+  @override
+  String get reminderSmartDailyGoalBody =>
+      'You haven\'t reached today\'s focus goal yet — keep going.';
+
+  @override
+  String get reminderSmartDueTasksTitle => 'Tasks due today';
+
+  @override
+  String get reminderSmartDueTasksSubtitle =>
+      'Unfinished tasks due today or earlier';
+
+  @override
+  String get reminderSmartDueTasksBody =>
+      'You still have tasks due today — start with one now.';
+
+  @override
+  String get reminderSmartGoalTitle => 'Goal deadline is close';
+
+  @override
+  String get reminderSmartGoalSubtitle =>
+      'When a study goal is due within 3 days';
+
+  @override
+  String get reminderSmartGoalBody =>
+      'A study goal deadline is coming up — focus on it today.';
 
   @override
   String get reminderNotificationsOff =>
@@ -705,13 +737,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderActionStart => 'Start now';
-
-  @override
-  String get reminderTest => 'Test notification';
-
-  @override
-  String get reminderTestSent =>
-      'A test notification was sent. If nothing appears, check the app\'s notification settings.';
 
   @override
   String get reminderExactAlarmsOff => 'Exact alarms are off';
@@ -1911,21 +1936,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageEnglishNative => 'English';
-
-  @override
-  String get demoDataSection => 'Sample data';
-
-  @override
-  String get demoDataGenerate => 'Generate sample data';
-
-  @override
-  String get demoDataSubtitle => 'Fills every section with sample content';
-
-  @override
-  String get demoDataDone => 'Sample data is ready';
-
-  @override
-  String get demoDataAlready => 'Sample data was already generated';
 
   @override
   String get settingsBackupSection => 'Backup & restore';

@@ -13,9 +13,9 @@ import '../sheets/reminder_edit_sheet.dart';
 import '../widgets/confirm_delete_dialog.dart';
 import 'reminders_body.dart';
 
-/// Focus reminders: the user's own, plus ready-made suggestions and a smart
-/// reminder that only fires on days nothing has been focused on. Everything is
-/// stored and scheduled locally, so it works offline.
+/// Focus reminders: the user's own, ready-made suggestions and smart
+/// reminders that watch the student's data. Everything is stored and scheduled
+/// locally, so it works offline.
 class RemindersPage extends ConsumerStatefulWidget {
   const RemindersPage({super.key});
 
@@ -62,30 +62,12 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     setState(() => _requesting = false);
   }
 
-  Future<void> _sendTest() async {
-    final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
-    final sent = await ref
-        .read(reminderServiceProvider)
-        .showTest(
-          title: l10n.reminderDefaultTitle,
-          body: l10n.reminderBody,
-          channelName: l10n.reminderChannelName,
-          channelDescription: l10n.reminderChannelDescription,
-        );
-    ref.invalidate(reminderPermissionsProvider);
-    if (!mounted) return;
-    messenger.showSnackBar(
-      SnackBar(content: Text(sent ? l10n.reminderTestSent : l10n.errorGeneric)),
-    );
-  }
-
-  Future<void> _updateSmart(SmartReminder value) async {
+  Future<void> _updateSmart(SmartReminderSettings value) async {
     if (_savingSmart) return;
     setState(() => _savingSmart = true);
     try {
       await ref.read(smartReminderProvider.notifier).update(value);
-      if (value.enabled) {
+      if (value.anyEnabled) {
         final service = ref.read(reminderServiceProvider);
         if (!await service.notificationsEnabled()) {
           await _requestPermission();
@@ -119,16 +101,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     final l10n = context.l10n;
 
     return AppScaffold(
-      appBar: AppAppBar(
-        title: l10n.reminders,
-        actions: [
-          IconButton(
-            tooltip: l10n.reminderTest,
-            icon: const Icon(Icons.notifications_active_outlined),
-            onPressed: () => unawaited(_sendTest()),
-          ),
-        ],
-      ),
+      appBar: AppAppBar(title: l10n.reminders),
       floatingActionButton: FloatingActionButton.extended(
         icon: const Icon(Icons.add_alert_outlined),
         label: Text(l10n.reminderAdd),

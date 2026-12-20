@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mero_focus/core/config/app_environment.dart';
 import 'package:mero_focus/core/database/app_database.dart';
-import 'package:mero_focus/core/demo/demo_data_seeder.dart';
 import 'package:mero_focus/core/di/core_providers.dart';
 import 'package:mero_focus/core/routing/app_router.dart';
 import 'package:mero_focus/core/theme/app_theme.dart';
@@ -70,9 +69,6 @@ Future<void> _pumpSettings(
     ProviderScope(
       overrides: [
         appEnvironmentProvider.overrideWithValue(environment),
-        demoDataSeederProvider.overrideWithValue(
-          DemoDataSeeder(database: database, preferences: prefs),
-        ),
         sharedPreferencesProvider.overrideWithValue(prefs),
         appDatabaseProvider.overrideWithValue(database),
         plannerPreferencesProvider.overrideWithValue(
@@ -170,18 +166,20 @@ void main() {
     expect(find.text('الخلفية والنافذة العائمة'), findsOneWidget);
   });
 
-  testWidgets('demo data action is hidden in release builds', (
-    tester,
-  ) async {
+  testWidgets('sample data is not offered in release builds', (tester) async {
     await _pumpSettings(tester);
 
     expect(find.text('Generate sample data'), findsNothing);
+    expect(find.text('Sample data'), findsNothing);
   });
 
-  testWidgets('demo data action is available in dev builds', (tester) async {
+  testWidgets('sample data is not offered in dev builds either', (
+    tester,
+  ) async {
     await _pumpSettings(tester, environment: AppEnvironment.dev);
 
-    expect(find.text('Generate sample data'), findsOneWidget);
-    expect(find.text('Fills every section with sample content'), findsOneWidget);
+    expect(find.text('Generate sample data'), findsNothing);
+    expect(find.text('Sample data'), findsNothing);
+    expect(find.text('Fills every section with sample content'), findsNothing);
   });
 }
