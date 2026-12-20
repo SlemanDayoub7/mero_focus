@@ -10,6 +10,14 @@ const _externalChannel = MethodChannel('mero_focus/external_links');
 const _infoChannel = MethodChannel('mero_focus/app_info');
 const _issuesUrl = 'https://github.com/SlemanDayoub7/mero_focus/issues';
 const _linkedinUrl = 'https://www.linkedin.com/in/sleman-dayoub-6b95a6284/';
+const _privacyUrlEn =
+    'https://slemandayoub7.github.io/mero_focus_site/en/privacy.html';
+const _termsUrlEn =
+    'https://slemandayoub7.github.io/mero_focus_site/en/terms.html';
+const _privacyUrlAr =
+    'https://slemandayoub7.github.io/mero_focus_site/privacy.html';
+const _termsUrlAr =
+    'https://slemandayoub7.github.io/mero_focus_site/terms.html';
 const _developerName = 'Sleman Dayoub · سليمان ديوب';
 
 void main() {
@@ -83,12 +91,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(calls, hasLength(1));
     expect(calls.single.method, 'openUrl');
-    expect((calls.single.arguments as Map<Object?, Object?>)['url'], _issuesUrl);
+    expect(
+      (calls.single.arguments as Map<Object?, Object?>)['url'],
+      _issuesUrl,
+    );
 
     await tester.tap(find.text('Connect on LinkedIn'));
     await tester.pumpAndSettle();
     expect(calls, hasLength(2));
-    expect((calls.last.arguments as Map<Object?, Object?>)['url'], _linkedinUrl);
+    expect(
+      (calls.last.arguments as Map<Object?, Object?>)['url'],
+      _linkedinUrl,
+    );
   });
 
   testWidgets('a failed link open shows a message', (tester) async {
@@ -106,6 +120,44 @@ void main() {
     );
   });
 
+  testWidgets('legal links open the matching English site pages', (
+    tester,
+  ) async {
+    await pumpAbout(tester);
+
+    expect(find.text('Privacy & terms'), findsOneWidget);
+
+    await tester.tap(find.text('Privacy policy'));
+    await tester.pumpAndSettle();
+    expect(calls, hasLength(1));
+    expect(
+      (calls.single.arguments as Map<Object?, Object?>)['url'],
+      _privacyUrlEn,
+    );
+
+    await tester.tap(find.text('Terms of use'));
+    await tester.pumpAndSettle();
+    expect(calls, hasLength(2));
+    expect((calls.last.arguments as Map<Object?, Object?>)['url'], _termsUrlEn);
+  });
+
+  testWidgets('Arabic legal links open the Arabic site pages', (tester) async {
+    await pumpAbout(tester, locale: const Locale('ar'));
+
+    await tester.tap(find.text('سياسة الخصوصية'));
+    await tester.pumpAndSettle();
+    expect(calls, hasLength(1));
+    expect(
+      (calls.single.arguments as Map<Object?, Object?>)['url'],
+      _privacyUrlAr,
+    );
+
+    await tester.tap(find.text('شروط الاستخدام'));
+    await tester.pumpAndSettle();
+    expect(calls, hasLength(2));
+    expect((calls.last.arguments as Map<Object?, Object?>)['url'], _termsUrlAr);
+  });
+
   testWidgets('Arabic about page shows the localized contact copy', (
     tester,
   ) async {
@@ -116,6 +168,9 @@ void main() {
     expect(find.text('أرسل ملاحظة'), findsOneWidget);
     expect(find.text('عبر GitHub Issues'), findsOneWidget);
     expect(find.text('تواصل عبر LinkedIn'), findsOneWidget);
+    expect(find.text('الخصوصية والشروط'), findsOneWidget);
+    expect(find.text('سياسة الخصوصية'), findsOneWidget);
+    expect(find.text('شروط الاستخدام'), findsOneWidget);
     expect(find.text(_developerName), findsWidgets);
   });
 }
