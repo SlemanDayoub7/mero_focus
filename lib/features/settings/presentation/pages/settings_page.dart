@@ -17,6 +17,7 @@ import '../../../focus/presentation/providers/focus_providers.dart';
 import '../controllers/settings_actions.dart';
 import '../formatting/sound_labels.dart';
 import '../widgets/about_section.dart';
+import '../widgets/backup_section.dart';
 import '../widgets/chooser_choice.dart';
 import '../widgets/chooser_sheet.dart';
 import '../widgets/chooser_tile.dart';
@@ -58,9 +59,7 @@ class SettingsPage extends ConsumerWidget {
       if (!context.mounted) return;
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(
-          content: Text(
-            generated ? l10n.demoDataDone : l10n.demoDataAlready,
-          ),
+          content: Text(generated ? l10n.demoDataDone : l10n.demoDataAlready),
         ),
       );
     }
@@ -74,7 +73,10 @@ class SettingsPage extends ConsumerWidget {
           AboutSection(onOpenAbout: () => AppRouter.toAbout(context)),
           const SizedBox(height: AppSpacing.xl),
 
-          AppText(l10n.settingsPreferencesSection, variant: AppTextVariant.title),
+          AppText(
+            l10n.settingsPreferencesSection,
+            variant: AppTextVariant.title,
+          ),
           const SizedBox(height: AppSpacing.sm),
           LanguageToggle(
             icon: Icons.translate,
@@ -116,6 +118,11 @@ class SettingsPage extends ConsumerWidget {
               ),
             ),
           ],
+          const SizedBox(height: AppSpacing.xl),
+
+          AppText(l10n.settingsBackupSection, variant: AppTextVariant.title),
+          const SizedBox(height: AppSpacing.sm),
+          const BackupSection(),
           const SizedBox(height: AppSpacing.xl),
 
           AppText(l10n.backgroundPermissions, variant: AppTextVariant.title),

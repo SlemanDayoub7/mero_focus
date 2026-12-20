@@ -9,9 +9,16 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var backupStorageChannel: BackupStorageChannel? = null
+
     @Suppress("DEPRECATION")
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+
+        backupStorageChannel = BackupStorageChannel(
+            this,
+            flutterEngine.dartExecutor.binaryMessenger
+        )
 
         // The app's exit flow lives in Dart; this channel only performs the one
         // action Dart cannot express: send the task to the background without
@@ -79,5 +86,17 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        backupStorageChannel?.onActivityResult(requestCode, resultCode, data)
+    }
+
+    override fun onDestroy() {
+        backupStorageChannel?.dispose()
+        backupStorageChannel = null
+        super.onDestroy()
     }
 }

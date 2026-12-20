@@ -1482,5 +1482,113 @@
   "demoDataGenerate": "Generate sample data",
   "demoDataSubtitle": "Fills every section with sample content",
   "demoDataDone": "Sample data is ready",
-  "demoDataAlready": "Sample data was already generated"
+  "demoDataAlready": "Sample data was already generated",
+  "settingsBackupSection": "Backup & restore",
+  "settingsBackupIntro": "Keep a copy of your data in a folder you choose. The app saves automatic backups after changes and keeps the latest 3.",
+  "backupFolderNone": "No folder selected",
+  "backupFolderNeedsAccess": "Access to the folder was lost. Choose it again.",
+  "backupFolderTapHint": "Tap to choose a folder",
+  "backupFolderChangeHint": "Tap to change the folder",
+  "backupLastBackupAt": "Last backup: {time}",
+  "@backupLastBackupAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "backupNeverBackedUp": "No backup saved yet",
+  "backupNow": "Back up now",
+  "backupNowInProgress": "Saving backup…",
+  "backupRestore": "Restore backup",
+  "backupRestoreInProgress": "Restoring…",
+  "backupSaved": "Backup saved",
+  "backupRestoreSuccess": "Backup restored",
+  "backupRestoreTitle": "Restore this backup?",
+  "backupRestoreBody": "This replaces your current data with the contents of this backup.",
+  "backupPreviewCreated": "Created: {time}",
+  "@backupPreviewCreated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "backupPreviewKind": "Type: {kind}",
+  "@backupPreviewKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "backupPreviewAppVersion": "App version: {version}",
+  "@backupPreviewAppVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "backupKindManual": "Manual",
+  "backupKindAutomatic": "Automatic",
+  "backupKindSafety": "Safety",
+  "backupPreviewSessions": "Focus sessions: {count}",
+  "@backupPreviewSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPreviewTasks": "Tasks: {count}",
+  "@backupPreviewTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPreviewSubjects": "Subjects & tags: {count}",
+  "@backupPreviewSubjects": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPreviewHabits": "Habits: {count}",
+  "@backupPreviewHabits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPreviewReminders": "Reminders: {count}",
+  "@backupPreviewReminders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPreviewGoals": "Goals: {count}",
+  "@backupPreviewGoals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreSafetyNote": "A safety copy of your current data will be saved in your backup folder first.",
+  "backupRestoreConfirm": "Restore",
+  "backupErrorFolderNotSelected": "Choose a backup folder first.",
+  "backupErrorFolderAccessLost": "The app can no longer access the backup folder. Choose it again.",
+  "backupErrorStorage": "Couldn't access storage. Please try again.",
+  "backupErrorInvalidFile": "This file is not a valid Mero Focus backup.",
+  "backupErrorNewerVersion": "This backup was made by a newer app version. Update the app, then try again.",
+  "backupErrorDamaged": "The backup file is damaged or incomplete.",
+  "backupErrorRestoreFailed": "Couldn't restore this backup. Please try again.",
+  "backupErrorBackupFailed": "Couldn't save the backup. Check that the folder is available and has free space."
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'app/backup_coordinator.dart';
 import 'core/di/core_providers.dart';
 import 'core/l10n/l10n_context.dart';
 import 'core/routing/app_router.dart';
@@ -30,9 +31,11 @@ class MeroFocusApp extends ConsumerWidget {
       darkTheme: AppTheme.darkFor(fontFamily: fontFamily),
       themeMode: ThemeMode.dark,
       routes: AppRouter.routes,
-      home: const ReminderBridge(
-        child: HomeWidgetBridge(
-          child: BackgroundSessionCoordinator(child: HomeShellPage()),
+      home: const BackupCoordinator(
+        child: ReminderBridge(
+          child: HomeWidgetBridge(
+            child: BackgroundSessionCoordinator(child: HomeShellPage()),
+          ),
         ),
       ),
     );
