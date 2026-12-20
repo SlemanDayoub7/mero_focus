@@ -393,7 +393,12 @@ class BackupStorageChannel(
         ioExecutor.execute {
             try {
                 val value = block()
-                mainHandler.post { result.success(value) }
+                // Methods that return Kotlin Unit (writeFile, deleteFile) must
+                // report null: the engine cannot encode kotlin.Unit and throws
+                // inside the reply callback, crashing the app after the work
+                // has already succeeded.
+                val payload = if (value is Unit) null else value
+                mainHandler.post { result.success(payload) }
             } catch (e: StorageException) {
                 mainHandler.post { result.error(e.code, e.message, null) }
             } catch (e: SecurityException) {
