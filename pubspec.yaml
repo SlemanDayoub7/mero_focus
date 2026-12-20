@@ -107,4 +107,7 @@ flutter:
     - assets/images/app_icon.png
     - assets/images/collage/grain.png
     - assets/translations/
-    - assets/sounds/
+    # Ambience is paused for now: only the timer-end chime ships. The loops
+    # stay in assets/sounds (and tool/sounds/build_sounds.py) for when the
+    # feature returns.
+    - assets/sounds/timer_end.wav

@@ -130,7 +130,7 @@ void main() {
     expect(find.text('Grant overlay permission'), findsNothing);
   });
 
-  testWidgets('language toggle switches locale and sound opens chooser', (
+  testWidgets('language switches locale and paused sound picker hides', (
     tester,
   ) async {
     await _pumpSettings(tester);
@@ -138,6 +138,7 @@ void main() {
     expect(find.text('Language'), findsOneWidget);
     expect(find.text('العربية'), findsOneWidget);
     expect(find.text('English'), findsOneWidget);
+    expect(find.text('Sound'), findsNothing);
 
     await tester.tap(find.text('العربية'));
     await tester.pumpAndSettle();
@@ -145,10 +146,7 @@ void main() {
     // Native labels stay readable and in the same order in Arabic.
     expect(find.text('العربية'), findsOneWidget);
     expect(find.text('English'), findsOneWidget);
-
-    await tester.tap(find.text('الصوت'));
-    await tester.pumpAndSettle();
-    expect(find.widgetWithText(ListTile, 'بدون صوت'), findsOneWidget);
+    expect(find.text('الصوت'), findsNothing);
   });
 
   testWidgets('Arabic layout fits a narrow phone without overflow', (
@@ -162,7 +160,7 @@ void main() {
 
     expect(find.text('التفضيلات'), findsOneWidget);
     expect(find.text('اللغة'), findsOneWidget);
-    expect(find.text('الصوت'), findsOneWidget);
+    expect(find.text('الصوت'), findsNothing);
     expect(find.text(_developerName), findsOneWidget);
 
     await tester.drag(find.byType(ListView), const Offset(0, -500));

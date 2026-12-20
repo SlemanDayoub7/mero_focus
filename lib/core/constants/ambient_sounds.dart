@@ -1,5 +1,9 @@
 /// Ids stored in preferences for the bundled ambience loops.
 abstract final class AmbientSounds {
+  /// Ambience is paused for the current release. Flip this to bring the
+  /// soundscape, its Settings picker and its bundled loops back.
+  static bool get enabled => false;
+
   static const String white = 'white_noise';
   static const String pink = 'pink_noise';
   static const String brown = 'brown_noise';

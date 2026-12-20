@@ -89,31 +89,33 @@ class SettingsPage extends ConsumerWidget {
               ref.read(localeProvider.notifier).setLocale(const Locale('en')),
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
-          ChooserTile(
-            icon: Icons.graphic_eq_outlined,
-            label: l10n.settingsSoundSection,
-            value: soundLabel(context, prefs?.whiteNoiseSoundId),
-            onTap: () => showChooserSheet(
-              context: context,
-              title: l10n.settingsSoundSection,
-              choices: [
-                ChooserChoice(
-                  label: l10n.soundNone,
-                  selected: prefs?.whiteNoiseSoundId == null,
-                  onSelected: () =>
-                      unawaited(runAction(() => selectSound(null))),
-                ),
-                for (final id in AmbientSounds.all)
+          if (AmbientSounds.enabled) ...[
+            const SizedBox(height: AppSpacing.sm),
+            ChooserTile(
+              icon: Icons.graphic_eq_outlined,
+              label: l10n.settingsSoundSection,
+              value: soundLabel(context, prefs?.whiteNoiseSoundId),
+              onTap: () => showChooserSheet(
+                context: context,
+                title: l10n.settingsSoundSection,
+                choices: [
                   ChooserChoice(
-                    label: soundLabel(context, id),
-                    selected: prefs?.whiteNoiseSoundId == id,
+                    label: l10n.soundNone,
+                    selected: prefs?.whiteNoiseSoundId == null,
                     onSelected: () =>
-                        unawaited(runAction(() => selectSound(id))),
+                        unawaited(runAction(() => selectSound(null))),
                   ),
-              ],
+                  for (final id in AmbientSounds.all)
+                    ChooserChoice(
+                      label: soundLabel(context, id),
+                      selected: prefs?.whiteNoiseSoundId == id,
+                      onSelected: () =>
+                          unawaited(runAction(() => selectSound(id))),
+                    ),
+                ],
+              ),
             ),
-          ),
+          ],
           const SizedBox(height: AppSpacing.xl),
 
           AppText(l10n.backgroundPermissions, variant: AppTextVariant.title),
