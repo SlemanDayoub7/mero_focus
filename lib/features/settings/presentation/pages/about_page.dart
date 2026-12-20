@@ -13,6 +13,12 @@ import '../widgets/version_label.dart';
 
 const _githubIssuesUrl = 'https://github.com/SlemanDayoub7/mero_focus/issues';
 const _linkedinUrl = 'https://www.linkedin.com/in/sleman-dayoub-6b95a6284/';
+const _siteBaseUrl = 'https://slemandayoub7.github.io/mero_focus_site';
+
+String _legalUrl(Locale locale, String page) {
+  final languagePath = locale.languageCode == 'ar' ? '' : 'en/';
+  return '$_siteBaseUrl/$languagePath$page.html';
+}
 
 /// Who makes the app, where to reach them, and the note that closes it.
 class AboutPage extends StatelessWidget {
@@ -21,9 +27,9 @@ class AboutPage extends StatelessWidget {
   Future<void> _openLink(BuildContext context, String url) async {
     final opened = await const ExternalLinks().open(Uri.parse(url));
     if (opened || !context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(context.l10n.aboutLinkOpenFailed)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(context.l10n.aboutLinkOpenFailed)));
   }
 
   @override
@@ -121,6 +127,28 @@ class AboutPage extends StatelessWidget {
             onTap: () => _openLink(context, _linkedinUrl),
           ),
           const SizedBox(height: AppSpacing.lg),
+          AppText(l10n.aboutLegalTitle, variant: AppTextVariant.title),
+          const SizedBox(height: AppSpacing.sm),
+          _AboutLinkCard(
+            icon: Icons.privacy_tip_outlined,
+            title: l10n.aboutPrivacyTitle,
+            hint: l10n.aboutPrivacyHint,
+            onTap: () => _openLink(
+              context,
+              _legalUrl(Localizations.localeOf(context), 'privacy'),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          _AboutLinkCard(
+            icon: Icons.description_outlined,
+            title: l10n.aboutTermsTitle,
+            hint: l10n.aboutTermsHint,
+            onTap: () => _openLink(
+              context,
+              _legalUrl(Localizations.localeOf(context), 'terms'),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
           AppText(l10n.aboutLoveTitle, variant: AppTextVariant.title),
           const SizedBox(height: AppSpacing.sm),
           AppCard(
@@ -182,11 +210,7 @@ class _AboutLinkCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
-          const Icon(
-            Icons.open_in_new,
-            size: 18,
-            color: AppColors.inkMuted,
-          ),
+          const Icon(Icons.open_in_new, size: 18, color: AppColors.inkMuted),
         ],
       ),
     );

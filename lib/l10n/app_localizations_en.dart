@@ -1892,6 +1892,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'Software Engineer & Mobile App Developer (Android & Flutter)';
 
   @override
+  String get aboutLegalTitle => 'Privacy & terms';
+
+  @override
+  String get aboutPrivacyTitle => 'Privacy policy';
+
+  @override
+  String get aboutPrivacyHint => 'How your data stays on your device';
+
+  @override
+  String get aboutTermsTitle => 'Terms of use';
+
+  @override
+  String get aboutTermsHint => 'The rules for using Mero Focus';
+
+  @override
   String get languageArabicNative => 'العربية';
 
   @override

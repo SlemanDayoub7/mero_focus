@@ -1918,6 +1918,21 @@ class AppLocalizationsAr extends AppLocalizations {
       'مهندس برمجيات ومطوّر تطبيقات موبايل (Android وFlutter)';
 
   @override
+  String get aboutLegalTitle => 'الخصوصية والشروط';
+
+  @override
+  String get aboutPrivacyTitle => 'سياسة الخصوصية';
+
+  @override
+  String get aboutPrivacyHint => 'كيف تبقى بياناتك على جهازك';
+
+  @override
+  String get aboutTermsTitle => 'شروط الاستخدام';
+
+  @override
+  String get aboutTermsHint => 'قواعد استخدام التطبيق';
+
+  @override
   String get languageArabicNative => 'العربية';
 
   @override

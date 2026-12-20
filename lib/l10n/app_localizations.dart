@@ -3331,6 +3331,36 @@ abstract class AppLocalizations {
   /// **'Software Engineer & Mobile App Developer (Android & Flutter)'**
   String get aboutDeveloperRole;
 
+  /// No description provided for @aboutLegalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & terms'**
+  String get aboutLegalTitle;
+
+  /// No description provided for @aboutPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get aboutPrivacyTitle;
+
+  /// No description provided for @aboutPrivacyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How your data stays on your device'**
+  String get aboutPrivacyHint;
+
+  /// No description provided for @aboutTermsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get aboutTermsTitle;
+
+  /// No description provided for @aboutTermsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The rules for using Mero Focus'**
+  String get aboutTermsHint;
+
   /// No description provided for @languageArabicNative.
   ///
   /// In en, this message translates to:

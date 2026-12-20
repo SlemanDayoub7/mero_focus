@@ -106,7 +106,7 @@ Most competitors lock real analysis behind a subscription. Here it is part of th
 - A **single fixed salmon accent** — no colour picker — so the timer, planner and reports all read as the same app.
 - IBM Plex Sans + IBM Plex Sans Arabic typography, with a tightened, modern type scale.
 - Full **Arabic and English** localization, including RTL layout, switchable from Settings.
-- Settings also holds the focus-sound picker, background-permission controls and an About page with contact links.
+- Settings also holds the focus-sound picker, background-permission controls and an About page with contact and legal links.
 
 ---
 
