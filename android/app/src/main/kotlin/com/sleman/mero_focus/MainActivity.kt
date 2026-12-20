@@ -1,4 +1,4 @@
-package com.sleman.miro_focus
+package com.sleman.mero_focus
 
 import android.content.ActivityNotFoundException
 import android.content.Intent

@@ -97,7 +97,7 @@
         <!-- Home-screen widgets. The Flutter bridge pushes their values; the
              native receivers only render them. -->
         <receiver
-            android:name="com.sleman.miro_focus.widgets.TaskWidgetProvider"
+            android:name="com.sleman.mero_focus.widgets.TaskWidgetProvider"
             android:exported="true"
             android:label="@string/widget_tasks_label">
             <intent-filter>
@@ -109,7 +109,7 @@
         </receiver>
 
         <receiver
-            android:name="com.sleman.miro_focus.widgets.FocusSummaryWidgetProvider"
+            android:name="com.sleman.mero_focus.widgets.FocusSummaryWidgetProvider"
             android:exported="true"
             android:label="@string/widget_focus_summary_label">
             <intent-filter>
@@ -121,7 +121,7 @@
         </receiver>
 
         <service
-            android:name="com.sleman.miro_focus.widgets.TaskWidgetService"
+            android:name="com.sleman.mero_focus.widgets.TaskWidgetService"
             android:exported="false"
             android:permission="android.permission.BIND_REMOTEVIEWS" />
 
