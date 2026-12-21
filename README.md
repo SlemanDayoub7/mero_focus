@@ -94,18 +94,27 @@ Most competitors lock real analysis behind a subscription. Here it is part of th
 - **CSV** export for spreadsheets.
 
 ### 🔔 Reminders
-- One-off, daily or weekday reminders, optionally linked to a fixed task, with suggested focus sessions and a smart reminder that only nudges on days you haven't focused yet.
+- One-off, daily or weekday reminders, optionally linked to a fixed task, with suggested focus sessions.
+- Four smart reminders, enabled by default and individually switchable with their own time: keep your streak, finish today's focus goal, clear tasks due today, and catch a study-goal deadline that is close.
 - Repeating alarms are handed to Android itself, so they survive reboots, app updates and long stretches without opening the app; exact alarms fire to the minute when the system permission is granted.
-- A "Start now" action on reminder notifications that opens the app straight into a focus session (for the linked task, or a general one), and a "Remind me in 10 minutes" action; reminders live in their own tab in the bottom bar, and a test-notification button checks the channel.
+- A "Start now" action on reminder notifications that opens the app straight into a focus session (for the linked task, or a general one), and a "Remind me in 10 minutes" action; reminders live in their own tab in the bottom bar.
 - Optional weekly report notification.
 - A separate timer-end chime. The ambient soundscape is paused for now; its code and loops stay in the repo.
+
+### 💾 Backup & restore — your data, your folder
+- Pick any folder through Android's Storage Access Framework; Mero Focus keeps the permission and writes gzipped JSON snapshots there, on-device.
+- Automatic backups run after data changes and keep the latest three, alongside manual backups you trigger from Settings and safety copies taken before every restore.
+- Files are named `mero_focus_<manual|automatic|safety>_<UTC timestamp>.json.gz`, so they can be copied to a drive, kept in the cloud or carried to a new phone by hand.
+- Restoring starts with a preview of the chosen file — date, kind, app version, sessions, tasks, subjects, habits, reminders and goals — then replaces the database and preferences together and reloads reminders and widgets.
+- Restore always works from a file you pick, so it also covers an uninstall or a new device, with or without a backup folder configured.
+- No account, no cloud and no network: the backup belongs entirely to the folder you choose.
 
 ### 🎨 A calm, consistent identity
 - One deliberate look: dark, low-glare paper surfaces over a generated collage backdrop, with torn-paper progress marks and flat, zero-elevation cards.
 - A **single fixed salmon accent** — no colour picker — so the timer, planner and reports all read as the same app.
 - IBM Plex Sans + IBM Plex Sans Arabic typography, with a tightened, modern type scale.
 - Full **Arabic and English** localization, including RTL layout, switchable from Settings.
-- Settings also holds language, background-permission controls and an About page with contact and legal links.
+- Settings also holds language, backup & restore, background-permission controls and an About page with contact and legal links.
 
 ---
 
@@ -118,7 +127,7 @@ The project is deliberately structured to stay maintainable as features grow.
 ```
 lib/
 ├── app/                   # app-level actions that stitch features together
-├── core/                  # theme, routing, DI, database, platform, widgets
+├── core/                  # theme, routing, DI, database, backup, platform, widgets
 ├── l10n/                  # generated ARB localizations
 └── features/
     ├── focus/             # shared focus core: sessions, analytics, tasks
@@ -156,6 +165,7 @@ composition root) and vendor and generated code untouched.
 | **State** | `flutter_riverpod` 3 with hand-written providers | Testable DI and easy overrides without codegen constraints |
 | **Persistence** | Drift 2.34 on SQLite | Typed queries, migrations and reactive streams |
 | **Local settings** | `shared_preferences` | Small, fast key-value state; Hive only inside the capture/review scaffolds |
+| **Backup** | Gzipped JSON snapshots via Android's Storage Access Framework | A user-owned offline copy with no account or cloud dependency |
 | **Navigation** | Small explicit router on Navigator 1.0 | No route strings scattered through widgets |
 | **Localization** | Flutter `gen-l10n` + ARB files | Type-safe strings and first-class RTL |
 | **Theme** | Token-based paper palette, spacing and type scale | One source of truth; the app ships a single dark identity |
@@ -220,7 +230,7 @@ flutter run --flavor dev -t lib/main_dev.dart
 
 - **Capture → Review**: quick capture of notes/questions and spaced-repetition review (screens are scaffolded).
 - **App locking**: block distracting apps during a focus session.
-- **Local backup/restore**, then optional cloud sync and Google sign-in.
+- **Optional cloud sync and Google sign-in** on top of the local backup/restore that already ships.
 - **Leaderboards**: daily, weekly and monthly boards — optional, with no account required to use the app and no task names shown on a leaderboard.
 
 ---
