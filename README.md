@@ -239,6 +239,10 @@ flutter run --flavor dev -t lib/main_dev.dart
 
 Contributions, issues and feature requests are welcome. Open an issue first for larger changes, keep commits focused, and make sure `flutter analyze` and `flutter test` are clean.
 
+## 📄 License
+
+Mero Focus is released under the [MIT License](LICENSE).
+
 ## 👨‍💻 Developer
 
 - **Sleman Dayoub**
