@@ -35,6 +35,5 @@ class KeepAliveTaskHandler extends TaskHandler {
 /// Ids exported for the controller's callback.
 abstract final class ForegroundNotificationAction {
   static const String toggle = ForegroundTimerServiceImpl.toggleActionId;
-  static const String stop = ForegroundTimerServiceImpl.stopActionId;
   static const String key = KeepAliveTaskHandler._actionKey;
 }

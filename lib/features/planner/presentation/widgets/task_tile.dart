@@ -59,9 +59,9 @@ class TaskTile extends StatelessWidget {
         l10n.taskPomodorosCount(task.estimatedPomodoros),
       if (task.dueDate != null)
         '${task.dueDate!.year}/${task.dueDate!.month}/${task.dueDate!.day}',
-    ].join(' Â· ');
+    ].join(' · ');
     final focusStats =
-        '${total.time.label(l10n)} Â· ${l10n.subjectSessionsDone(total.sessions)}';
+        '${total.time.label(l10n)} · ${l10n.subjectSessionsDone(total.sessions)}';
 
     return AppCard(
       onTap: onEdit,

@@ -35,17 +35,18 @@ Dart baseline (see `pubspec.yaml`).
 
 - `startService` / `updateService` accept an optional `notificationData` string
   map and store it with the notification content. The running-timer layout uses
-  it for the live time, task, status, round, finish time, ring progress (0..1000)
-  and phase accent without parsing display text.
+  it for the live time, task, status, round, finish time, phase accent and
+  paused flag without parsing display text.
 - `createNotification()` attaches a custom `RemoteViews` content view when the
   host app provides `res/layout/mero_timer_notification.xml` (looked up by
-  resource name, so every other app keeps the stock layout). The card uses the
-  app's dark surface, a progress ring around the time, task/status/round/end
-  metadata and in-layout action pills wired to the notification-button
-  broadcast. Stock actions are only added when the custom view is absent.
+  resource name, so every other app keeps the stock layout). The compact card
+  shows the live time as the hero, a phase/round line, a task or finish-time
+  line and an icon-only pause/resume button wired to the notification-button
+  broadcast, with the localized button label kept as the content description.
+  Focus uses the salmon paper accent; breaks use the cream paper accent.
+  Stock actions are only added when the custom view is absent.
 - Layout direction follows the script of the copy (Arabic → RTL), while the time
-  stays LTR. The ring bitmap is rendered per update to match the current
-  phase's accent and remaining progress.
+  stays LTR.
 - `createNotificationChannel()` now creates the channel even when it exists,
   and `updateNotification()` calls it whenever the channel name or description
   changed. Android keeps the user's own channel settings but replaces the

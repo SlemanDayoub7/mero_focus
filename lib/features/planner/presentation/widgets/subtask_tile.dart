@@ -4,6 +4,7 @@ import '../../../../core/formatting/duration_labels.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../focus/domain/entities/subtask.dart';
 import '../controllers/focus_totals.dart';
+import 'focus_start_button.dart';
 
 enum _SubtaskMenu { rename, delete }
 
@@ -40,11 +41,7 @@ class SubtaskTile extends StatelessWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          IconButton.filledTonal(
-            tooltip: l10n.taskStartFocus,
-            icon: const Icon(Icons.play_arrow),
-            onPressed: onStart,
-          ),
+          FocusStartButton(tooltip: l10n.taskStartFocus, onPressed: onStart),
           PopupMenuButton<_SubtaskMenu>(
             tooltip: l10n.actionMore,
             onSelected: (value) => switch (value) {
