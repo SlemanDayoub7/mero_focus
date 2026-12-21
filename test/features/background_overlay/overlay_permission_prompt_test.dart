@@ -157,7 +157,6 @@ class _FakeForegroundTimerService implements ForegroundTimerService {
     required String notificationText,
     required Map<String, String> notificationData,
     String? toggleActionLabel,
-    String? stopActionLabel,
   }) async => true;
 
   @override
@@ -166,7 +165,6 @@ class _FakeForegroundTimerService implements ForegroundTimerService {
     required String notificationText,
     required Map<String, String> notificationData,
     String? toggleActionLabel,
-    String? stopActionLabel,
   }) async => true;
 
   @override

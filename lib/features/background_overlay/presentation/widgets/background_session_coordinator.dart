@@ -65,21 +65,18 @@ class _BackgroundSessionCoordinatorState
     super.dispose();
   }
 
-  /// Pause / resume / end, sent by the notification's action buttons.
+  /// Pause / resume, sent by the notification's action button.
   void _onTaskData(Object data) {
     if (data is! Map) return;
     final action = data[ForegroundNotificationAction.key];
     final timer = ref.read(pomodoroTimerProvider.notifier);
     final snapshot = ref.read(pomodoroTimerProvider);
-    switch (action) {
-      case ForegroundNotificationAction.toggle:
-        if (snapshot.isRunning) {
-          timer.pause();
-        } else if (snapshot.isPaused) {
-          timer.start();
-        }
-      case ForegroundNotificationAction.stop:
-        timer.stop();
+    if (action == ForegroundNotificationAction.toggle) {
+      if (snapshot.isRunning) {
+        timer.pause();
+      } else if (snapshot.isPaused) {
+        timer.start();
+      }
     }
   }
 
@@ -220,7 +217,6 @@ class _BackgroundSessionCoordinatorState
             toggleActionLabel: canToggle
                 ? (paused ? l10n.timerStart : l10n.timerPause)
                 : null,
-            stopActionLabel: l10n.timerStop,
             overlayData: overlayData,
           ),
     );

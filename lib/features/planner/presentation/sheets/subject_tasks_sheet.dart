@@ -170,6 +170,11 @@ class _SubjectTasksSheetState extends ConsumerState<SubjectTasksSheet> {
                 IconButton.filled(
                   tooltip: l10n.actionAdd,
                   icon: const Icon(Icons.add),
+                  // The global icon-button theme paints icons with ink; a
+                  // filled accent action carries on-primary (near-black).
+                  style: IconButton.styleFrom(
+                    foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                  ),
                   onPressed: () => unawaited(_addSubtask()),
                 ),
               ],

@@ -15,7 +15,6 @@ abstract class ForegroundTimerService {
     required String notificationText,
     required Map<String, String> notificationData,
     String? toggleActionLabel,
-    String? stopActionLabel,
   });
 
   /// Refreshes the ongoing notification (used to show the live time).
@@ -24,7 +23,6 @@ abstract class ForegroundTimerService {
     required String notificationText,
     required Map<String, String> notificationData,
     String? toggleActionLabel,
-    String? stopActionLabel,
   });
 
   Future<bool> stop();

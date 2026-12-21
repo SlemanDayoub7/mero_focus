@@ -82,7 +82,6 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
     required String channelName,
     required String channelDescription,
     String? toggleActionLabel,
-    String? stopActionLabel,
     required OverlayTimerData overlayData,
   }) {
     final previous = _inFlight ?? Future<void>.value();
@@ -96,7 +95,6 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
         channelName: channelName,
         channelDescription: channelDescription,
         toggleActionLabel: toggleActionLabel,
-        stopActionLabel: stopActionLabel,
         overlayData: overlayData,
       ),
     );
@@ -113,7 +111,6 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
     required String channelName,
     required String channelDescription,
     String? toggleActionLabel,
-    String? stopActionLabel,
     required OverlayTimerData overlayData,
   }) async {
     final foreground = ref.read(foregroundTimerServiceProvider);
@@ -138,7 +135,6 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
           notificationText: notificationText,
           notificationData: notificationData,
           toggleActionLabel: toggleActionLabel,
-          stopActionLabel: stopActionLabel,
         )) {
           state = state.copyWith(lastError: 'foreground_start_failed');
           return;
@@ -151,7 +147,6 @@ class BackgroundSessionController extends Notifier<BackgroundSessionState> {
           notificationText: notificationText,
           notificationData: notificationData,
           toggleActionLabel: toggleActionLabel,
-          stopActionLabel: stopActionLabel,
         );
       } else if (state.serviceRunning) {
         await foreground.stop();

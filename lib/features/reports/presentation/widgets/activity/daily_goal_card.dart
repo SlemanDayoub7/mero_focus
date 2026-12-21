@@ -45,8 +45,8 @@ class DailyGoalCard extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(
-            width: 84,
-            height: 84,
+            width: 96,
+            height: 96,
             child: Stack(
               alignment: Alignment.center,
               children: [
@@ -64,7 +64,10 @@ class DailyGoalCard extends StatelessWidget {
                 ),
                 PaperText(
                   '${(progress * 100).round()}%',
-                  style: AppTypography.title.copyWith(color: context.rc.text),
+                  style: AppTypography.title.copyWith(
+                    fontSize: 16,
+                    color: context.rc.text,
+                  ),
                   shade: AppColors.underPrint(context.rc.accent, 0.55),
                   shadowOffset: const Offset(0, 1.5),
                 ),

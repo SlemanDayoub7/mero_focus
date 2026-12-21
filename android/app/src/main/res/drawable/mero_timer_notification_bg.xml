@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The dark field behind the running-timer notification. -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <solid android:color="#1C1B19" />
-</shape>
+<!-- Mero Focus: the running-timer notification card: a plain charcoal field
+     with a hairline border and a small corner radius. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="10dp" />
+            <gradient
+                android:angle="315"
+                android:centerColor="#312F2D"
+                android:endColor="#2A2927"
+                android:startColor="#383633"
+                android:type="linear" />
+            <stroke
+                android:width="1dp"
+                android:color="#4A4742" />
+        </shape>
+    </item>
+</layer-list>

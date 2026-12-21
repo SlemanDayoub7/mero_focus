@@ -105,6 +105,11 @@ class _AddTaskFieldState extends State<AddTaskField> {
           child: IconButton.filled(
             tooltip: l10n.actionAdd,
             icon: const Icon(Icons.add),
+            // The global icon-button theme paints icons with ink; a filled
+            // accent action carries on-primary (near-black) instead.
+            style: IconButton.styleFrom(
+              foregroundColor: context.colors.onPrimary,
+            ),
             onPressed: _adding ? null : () => unawaited(_add()),
           ),
         ),

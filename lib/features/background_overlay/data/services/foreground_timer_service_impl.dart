@@ -20,7 +20,6 @@ class ForegroundTimerServiceImpl implements ForegroundTimerService {
 
   /// Button ids understood by [foregroundTaskCallback].
   static const String toggleActionId = 'timer_toggle';
-  static const String stopActionId = 'timer_stop';
 
   bool _initialized = false;
 
@@ -95,7 +94,6 @@ class ForegroundTimerServiceImpl implements ForegroundTimerService {
     required String notificationText,
     required Map<String, String> notificationData,
     String? toggleActionLabel,
-    String? stopActionLabel,
   }) async {
     await initialize();
     if (await isRunning) return true;
@@ -107,15 +105,12 @@ class ForegroundTimerServiceImpl implements ForegroundTimerService {
       notificationData: notificationData,
       // The mark is white-on-transparent, so Android can tint it in the status
       // bar instead of drawing the whole launcher icon as a white square. The
-      // background colour is the notification accent (app name, action text).
+      // background colour is the notification accent (app name).
       notificationIcon: const NotificationIcon(
         metaDataName: 'com.pravera.flutter_foreground_task.notification_icon',
         backgroundColor: AppColors.paper,
       ),
-      notificationButtons: _buttons(
-        toggleActionLabel: toggleActionLabel,
-        stopActionLabel: stopActionLabel,
-      ),
+      notificationButtons: _buttons(toggleActionLabel: toggleActionLabel),
       notificationInitialRoute: '/',
       callback: foregroundTaskCallback,
     );
@@ -128,44 +123,28 @@ class ForegroundTimerServiceImpl implements ForegroundTimerService {
     required String notificationText,
     required Map<String, String> notificationData,
     String? toggleActionLabel,
-    String? stopActionLabel,
   }) async {
     final result = await FlutterForegroundTask.updateService(
       notificationTitle: notificationTitle,
       notificationText: notificationText,
       notificationData: notificationData,
-      notificationButtons: _buttons(
-        toggleActionLabel: toggleActionLabel,
-        stopActionLabel: stopActionLabel,
-      ),
+      notificationButtons: _buttons(toggleActionLabel: toggleActionLabel),
     );
     return result is ServiceRequestSuccess;
   }
 
-  /// Pause/resume is a single button whose label follows the state; ending the
-  /// session is always available beside it. The accent fill keeps near-black
-  /// text while the end action stays on the neutral raised surface.
-  List<NotificationButton>? _buttons({
-    String? toggleActionLabel,
-    String? stopActionLabel,
-  }) {
+  /// Pause/resume is the single notification button. Its label follows the
+  /// state and the accent fill keeps near-black text on the dark card.
+  List<NotificationButton>? _buttons({String? toggleActionLabel}) {
     final toggle = toggleActionLabel?.trim() ?? '';
-    final stop = stopActionLabel?.trim() ?? '';
-    final buttons = <NotificationButton>[
-      if (toggle.isNotEmpty)
-        NotificationButton(
-          id: toggleActionId,
-          text: toggle,
-          textColor: AppColors.onAccent,
-        ),
-      if (stop.isNotEmpty)
-        NotificationButton(
-          id: stopActionId,
-          text: stop,
-          textColor: AppColors.ink,
-        ),
+    if (toggle.isEmpty) return null;
+    return <NotificationButton>[
+      NotificationButton(
+        id: toggleActionId,
+        text: toggle,
+        textColor: AppColors.onAccent,
+      ),
     ];
-    return buttons.isEmpty ? null : buttons;
   }
 
   @override

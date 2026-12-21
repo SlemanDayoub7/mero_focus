@@ -15,8 +15,8 @@ class TasksProgressRing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 78,
-      height: 78,
+      width: 90,
+      height: 90,
       child: Stack(
         alignment: Alignment.center,
         children: [
@@ -38,7 +38,10 @@ class TasksProgressRing extends StatelessWidget {
               fit: BoxFit.scaleDown,
               child: PaperText(
                 '${(progress * 100).round()}%',
-                style: AppTypography.title.copyWith(color: AppColors.ink),
+                style: AppTypography.title.copyWith(
+                  fontSize: 16,
+                  color: AppColors.ink,
+                ),
                 shade: AppColors.underPrint(
                   Theme.of(context).colorScheme.primary,
                   0.55,
