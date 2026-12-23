@@ -10,14 +10,10 @@ const _externalChannel = MethodChannel('mero_focus/external_links');
 const _infoChannel = MethodChannel('mero_focus/app_info');
 const _issuesUrl = 'https://github.com/SlemanDayoub7/mero_focus/issues';
 const _linkedinUrl = 'https://www.linkedin.com/in/sleman-dayoub-6b95a6284/';
-const _privacyUrlEn =
-    'https://slemandayoub7.github.io/mero_focus_site/en/privacy.html';
-const _termsUrlEn =
-    'https://slemandayoub7.github.io/mero_focus_site/en/terms.html';
-const _privacyUrlAr =
-    'https://slemandayoub7.github.io/mero_focus_site/privacy.html';
-const _termsUrlAr =
-    'https://slemandayoub7.github.io/mero_focus_site/terms.html';
+const _privacyUrlEn = 'https://merofocussite.vercel.app/en/privacy.html';
+const _termsUrlEn = 'https://merofocussite.vercel.app/en/terms.html';
+const _privacyUrlAr = 'https://merofocussite.vercel.app/privacy.html';
+const _termsUrlAr = 'https://merofocussite.vercel.app/terms.html';
 const _developerName = 'Sleman Dayoub · سليمان ديوب';
 
 void main() {

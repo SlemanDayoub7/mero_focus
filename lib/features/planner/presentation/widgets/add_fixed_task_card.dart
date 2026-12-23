@@ -4,9 +4,9 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 
-/// Trailing card of the subjects strip that opens the subject editor.
-class AddSubjectCard extends StatelessWidget {
-  const AddSubjectCard({super.key, required this.label, required this.onTap});
+/// Trailing card of the fixed-tasks strip that opens the fixed-task editor.
+class AddFixedTaskCard extends StatelessWidget {
+  const AddFixedTaskCard({super.key, required this.label, required this.onTap});
 
   final String label;
   final VoidCallback onTap;

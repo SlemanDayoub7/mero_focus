@@ -1,6 +1,5 @@
 import '../../../focus/domain/analytics/pomodoro_stats.dart';
 import '../../../focus/domain/entities/stat_range.dart';
-import '../../../focus/domain/entities/subject.dart';
 import '../../../focus/domain/entities/task.dart';
 import '../../../focus/domain/entities/task_sort.dart';
 import '../entities/task_scope.dart';
@@ -19,24 +18,12 @@ import '../entities/task_scope.dart';
   };
 }
 
-/// True for a task created by tapping a subject (same name, same subject).
-bool isSubjectDailyTask(Task task, List<Subject> subjects) {
-  final subjectId = task.subjectId;
-  if (subjectId == null) return false;
-  for (final subject in subjects) {
-    if (subject.id == subjectId) return subject.name == task.title;
-  }
-  return false;
-}
-
 /// Pending tasks that belong to [scope].
 ///
-/// A subject's daily task only belongs to the day it was added; a stale one
-/// must not pile up in later days.
+/// Today also includes overdue tasks, so nothing unfinished is hidden.
 List<Task> pendingTasksInScope(
   List<Task> tasks,
   TaskScope scope,
-  List<Subject> subjects,
   DateTime now,
 ) {
   final window = scopeWindow(scope, now);
@@ -44,9 +31,6 @@ List<Task> pendingTasksInScope(
     if (task.done) return false;
     final due = task.effectiveDue;
     if (scope == TaskScope.today) {
-      if (isSubjectDailyTask(task, subjects)) {
-        return !due.isBefore(window.from) && due.isBefore(window.to);
-      }
       return due.isBefore(window.to);
     }
     return !due.isBefore(window.from) && due.isBefore(window.to);
@@ -70,27 +54,15 @@ List<Task> completedTasksInScope(
       )
       .toList();
   done.sort(
-    (a, b) => (b.completedAt ?? b.createdAt).compareTo(
-      a.completedAt ?? a.createdAt,
-    ),
+    (a, b) =>
+        (b.completedAt ?? b.createdAt).compareTo(a.completedAt ?? a.createdAt),
   );
   return done;
 }
 
-String subjectNameFor(Task task, List<Subject> subjects) {
-  for (final subject in subjects) {
-    if (subject.id == task.subjectId) return subject.name;
-  }
-  return '';
-}
-
 /// Dart's sort is not guaranteed stable, so every comparison falls back to
 /// due date and creation time to keep the order deterministic.
-List<Task> sortTasks(
-  List<Task> source,
-  List<Subject> subjects,
-  TaskSort sort,
-) {
+List<Task> sortTasks(List<Task> source, TaskSort sort) {
   int tieBreak(Task a, Task b) {
     final byDue = a.effectiveDue.compareTo(b.effectiveDue);
     return byDue != 0 ? byDue : a.createdAt.compareTo(b.createdAt);
@@ -100,11 +72,9 @@ List<Task> sortTasks(
   switch (sort) {
     case TaskSort.project:
       result.sort((a, b) {
-        final bySubject = subjectNameFor(
-          a,
-          subjects,
-        ).compareTo(subjectNameFor(b, subjects));
-        return bySubject != 0 ? bySubject : tieBreak(a, b);
+        if (a.isFixed != b.isFixed) return a.isFixed ? -1 : 1;
+        final byTitle = a.title.toLowerCase().compareTo(b.title.toLowerCase());
+        return byTitle != 0 ? byTitle : tieBreak(a, b);
       });
     case TaskSort.dueDate:
       result.sort(tieBreak);

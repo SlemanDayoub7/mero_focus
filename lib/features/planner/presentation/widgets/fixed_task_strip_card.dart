@@ -3,28 +3,26 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../focus/domain/entities/subject.dart';
-import '../theme/subject_palette.dart';
+import '../../../focus/domain/entities/task.dart';
 
-/// One fixed task in the horizontal strip: a solid raised card with the
-/// subject colour reduced to a dot.
-class SubjectStripCard extends StatelessWidget {
-  const SubjectStripCard({
+/// One fixed task in the horizontal quick-access strip.
+class FixedTaskStripCard extends StatelessWidget {
+  const FixedTaskStripCard({
     super.key,
-    required this.subject,
+    required this.task,
     required this.subtitle,
     required this.onTap,
     required this.onLongPress,
   });
 
-  final Subject subject;
+  final Task task;
   final String subtitle;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
 
   @override
   Widget build(BuildContext context) {
-    final color = SubjectPalette.fromHex(subject.colorHex);
+    final accent = Theme.of(context).colorScheme.primary;
 
     return SizedBox(
       width: 150,
@@ -54,19 +52,22 @@ class SubjectStripCard extends StatelessWidget {
                       width: 8,
                       height: 8,
                       decoration: BoxDecoration(
-                        color: color,
+                        color: accent,
                         shape: BoxShape.circle,
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(
-                        subject.name,
+                        task.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTypography.caption.copyWith(
                           color: AppColors.ink,
                           fontWeight: FontWeight.w700,
+                          decoration: task.done
+                              ? TextDecoration.lineThrough
+                              : null,
                         ),
                       ),
                     ),

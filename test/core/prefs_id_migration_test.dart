@@ -9,7 +9,7 @@ void main() {
   test('rewrites integer references in stored JSON lists once', () async {
     SharedPreferences.setMockInitialValues(<String, Object>{
       'subtasks_json': jsonEncode(<Object?>[
-        <String, Object?>{'id': 'sub-1', 'subjectId': 1, 'name': 'Theory'},
+        <String, Object?>{'id': 'sub-1', 'taskId': 'task-1', 'name': 'Theory'},
       ]),
       'subtask_log_json': jsonEncode(<Object?>[
         <String, Object?>{'sessionId': 9, 'subtaskId': 'sub-1'},
@@ -23,7 +23,7 @@ void main() {
           'repeat': 'daily',
           'weekdays': <int>[],
           'date': null,
-          'subjectId': 1,
+          'taskId': 'task-1',
           'enabled': true,
         },
       ]),
@@ -36,7 +36,7 @@ void main() {
     await migrateLegacyPreferenceIds(prefs);
 
     final subtasks = jsonDecode(prefs.getString('subtasks_json')!) as List;
-    expect((subtasks.single as Map)['subjectId'], legacyRecordId('tags', 1));
+    expect((subtasks.single as Map)['taskId'], 'task-1');
     expect((subtasks.single as Map)['name'], 'Theory');
 
     final log = jsonDecode(prefs.getString('subtask_log_json')!) as List;
@@ -48,7 +48,7 @@ void main() {
     final reminders = jsonDecode(prefs.getString('reminders_json')!) as List;
     final reminder = reminders.single as Map;
     expect(reminder['id'], legacyRecordId('reminders', 2));
-    expect(reminder['subjectId'], legacyRecordId('tags', 1));
+    expect(reminder['taskId'], 'task-1');
     expect(reminder['title'], 'Review');
 
     final goals = jsonDecode(prefs.getString('study_goals_json')!) as List;
@@ -57,17 +57,16 @@ void main() {
 
     // Already migrated: the stored lists are left untouched on later starts.
     await prefs.setString(
-      'subtasks_json',
+      'subtask_log_json',
       jsonEncode(<Object?>[
-        <String, Object?>{
-          'id': 'sub-2',
-          'subjectId': legacyRecordId('tags', 1),
-          'name': 'Changed',
-        },
+        <String, Object?>{'sessionId': legacyRecordId('focus_sessions', 9)},
       ]),
     );
     await migrateLegacyPreferenceIds(prefs);
-    final updated = jsonDecode(prefs.getString('subtasks_json')!) as List;
-    expect((updated.single as Map)['name'], 'Changed');
+    final updated = jsonDecode(prefs.getString('subtask_log_json')!) as List;
+    expect(
+      (updated.single as Map)['sessionId'],
+      legacyRecordId('focus_sessions', 9),
+    );
   });
 }

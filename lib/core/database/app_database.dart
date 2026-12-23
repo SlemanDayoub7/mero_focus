@@ -31,7 +31,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Current SQLite schema version; backups record this so a restore never
   /// feeds newer rows to an older app.
-  static const int currentSchemaVersion = 3;
+  static const int currentSchemaVersion = 4;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -55,6 +55,10 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 3) {
         await _migrateToStableIds(m);
+      } else if (from < 4) {
+        // Older databases created the tasks table before fixed tasks existed.
+        // A v2 -> v4 upgrade already recreates the table with the new column.
+        await m.addColumn(tasks, tasks.isFixed);
       }
     },
   );
@@ -111,14 +115,15 @@ class AppDatabase extends _$AppDatabase {
     for (final row in oldTasks) {
       final data = row.data;
       await database.customStatement(
-        'INSERT INTO tasks (id, title, created_at, subject_id, priority, '
-        'due_date, estimated_pomodoros, done, completed_at) '
-        'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        'INSERT INTO tasks (id, title, created_at, subject_id, is_fixed, '
+        'priority, due_date, estimated_pomodoros, done, completed_at) '
+        'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
         [
           mappedId('tasks', data['id']),
           data['title'],
           data['created_at'],
           mappedId('tags', data['subject_id']),
+          0,
           data['priority'],
           data['due_date'],
           data['estimated_pomodoros'],

@@ -369,7 +369,7 @@ class _RestorePreviewDialog extends StatelessWidget {
               variant: AppTextVariant.caption,
             ),
             AppText(
-              l10n.backupPreviewSubjects(preview.subjects),
+              l10n.backupPreviewSubjects(preview.fixedTasks),
               variant: AppTextVariant.caption,
             ),
             AppText(

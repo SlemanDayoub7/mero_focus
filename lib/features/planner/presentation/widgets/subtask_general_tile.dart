@@ -6,8 +6,8 @@ import 'focus_start_button.dart';
 
 /// The "general" row of a fixed task: focus time that is not attached to any
 /// subtask, plus the play button that starts a session on the task itself.
-class SubjectGeneralTile extends StatelessWidget {
-  const SubjectGeneralTile({
+class SubtaskGeneralTile extends StatelessWidget {
+  const SubtaskGeneralTile({
     super.key,
     required this.elapsed,
     required this.onStart,

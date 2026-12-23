@@ -85,10 +85,10 @@ Future<void> _seedDatabase(
     <Object?>['tag-1', tagName, '#FFFF9E8D'],
   );
   await db.customStatement(
-    'INSERT INTO tasks (id, title, created_at, subject_id, priority, '
+    'INSERT INTO tasks (id, title, created_at, subject_id, is_fixed, priority, '
     'due_date, estimated_pomodoros, done, completed_at) '
-    'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-    <Object?>['task-1', 'Review', 1000, 'tag-1', 2, 2000, 3, 0, null],
+    'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    <Object?>['task-1', 'Review', 1000, 'tag-1', 1, 2, 2000, 3, 0, null],
   );
   await db.customStatement(
     'INSERT INTO habits (id, name, icon, frequency_type, frequency_config, '
@@ -420,7 +420,7 @@ void main() {
     expect(selected!.fileName, manual.fileName);
     expect(selected.preview.sessions, 1);
     expect(selected.preview.tasks, 1);
-    expect(selected.preview.subjects, 1);
+    expect(selected.preview.fixedTasks, 1);
     expect(selected.preview.habits, 1);
     expect(selected.preview.reminders, 1);
 

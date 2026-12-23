@@ -46,7 +46,10 @@ class Tasks extends Table {
   TextColumn get id => text()();
   TextColumn get title => text()();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  /// Legacy column kept only so old databases and backups stay readable.
   TextColumn get subjectId => text().nullable().references(Tags, #id)();
+  BoolColumn get isFixed => boolean().withDefault(const Constant(false))();
   IntColumn get priority => integer().withDefault(const Constant(1))();
   DateTimeColumn get dueDate => dateTime().nullable()();
   IntColumn get estimatedPomodoros =>

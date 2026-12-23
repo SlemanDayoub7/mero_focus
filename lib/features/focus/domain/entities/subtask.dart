@@ -1,33 +1,45 @@
-/// An optional part of a fixed task (subject), e.g. "Practical" or "Theory"
-/// under "Maintenance". Stored locally; sessions are linked to it through the
-/// subtask log, never through the database schema.
+/// A part of a task, e.g. "Practical" or "Theory" under "Maintenance".
+/// Stored locally; sessions are linked to it through the subtask log, never
+/// through the database schema.
 class Subtask {
   const Subtask({
     required this.id,
-    required this.subjectId,
+    required this.taskId,
     required this.name,
+    this.done = false,
   });
 
   final String id;
-  final String subjectId;
+  final String taskId;
   final String name;
+  final bool done;
 
-  Subtask copyWith({String? name}) =>
-      Subtask(id: id, subjectId: subjectId, name: name ?? this.name);
+  Subtask copyWith({String? name, bool? done}) => Subtask(
+    id: id,
+    taskId: taskId,
+    name: name ?? this.name,
+    done: done ?? this.done,
+  );
 
   Map<String, Object?> toJson() => <String, Object?>{
     'id': id,
-    'subjectId': subjectId,
+    'taskId': taskId,
     'name': name,
+    'done': done,
   };
 
   static Subtask? fromJson(Object? source) {
     if (source is! Map) return null;
     final id = source['id'];
-    final subjectId = source['subjectId'];
+    final taskId = source['taskId'];
     final name = source['name'];
-    if (id is! String || subjectId is! String || name is! String) return null;
-    return Subtask(id: id, subjectId: subjectId, name: name);
+    if (id is! String || taskId is! String || name is! String) return null;
+    return Subtask(
+      id: id,
+      taskId: taskId,
+      name: name,
+      done: source['done'] == true,
+    );
   }
 }
 

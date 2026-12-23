@@ -183,7 +183,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Restore this backup?'), findsOneWidget);
-    expect(find.text('Subjects & tags: 1'), findsOneWidget);
+    expect(find.text('Fixed tasks: 0'), findsOneWidget);
     expect(
       find.textContaining('A safety copy of your current data'),
       findsOneWidget,

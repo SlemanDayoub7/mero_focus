@@ -1,27 +1,16 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_text.dart';
-import 'focus_start_button.dart';
 
-/// Footer row of a task card: timer icon, the focus figures, and an optional
-/// play button that starts a session on the task.
+/// Thin stats line of a task card: timer icon and the focus figures.
 class TaskFocusRow extends StatelessWidget {
-  const TaskFocusRow({
-    super.key,
-    required this.stats,
-    required this.startTooltip,
-    this.onStart,
-  });
+  const TaskFocusRow({super.key, required this.stats});
 
   final String stats;
-  final String startTooltip;
-  final VoidCallback? onStart;
 
   @override
   Widget build(BuildContext context) {
-    final onStart = this.onStart;
     return Row(
       children: [
         const Icon(Icons.timer_outlined, size: 15, color: AppColors.inkMuted),
@@ -35,10 +24,6 @@ class TaskFocusRow extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
         ),
-        if (onStart != null) ...[
-          const SizedBox(width: AppSpacing.sm),
-          FocusStartButton(tooltip: startTooltip, onPressed: onStart),
-        ],
       ],
     );
   }

@@ -13,12 +13,6 @@ const String _migrationKey = 'storage.uuid_ids_v1';
 Future<void> migrateLegacyPreferenceIds(SharedPreferences prefs) async {
   if (prefs.getBool(_migrationKey) ?? false) return;
 
-  await _remapList(prefs, 'subtasks_json', (item) {
-    final subjectId = item['subjectId'];
-    if (subjectId is int) {
-      item['subjectId'] = legacyRecordId('tags', subjectId);
-    }
-  });
   await _remapList(prefs, 'subtask_log_json', (item) {
     final sessionId = item['sessionId'];
     if (sessionId is int) {
@@ -28,10 +22,6 @@ Future<void> migrateLegacyPreferenceIds(SharedPreferences prefs) async {
   await _remapList(prefs, 'reminders_json', (item) {
     final id = item['id'];
     if (id is int) item['id'] = legacyRecordId('reminders', id);
-    final subjectId = item['subjectId'];
-    if (subjectId is int) {
-      item['subjectId'] = legacyRecordId('tags', subjectId);
-    }
   });
 
   await prefs.setBool(_migrationKey, true);

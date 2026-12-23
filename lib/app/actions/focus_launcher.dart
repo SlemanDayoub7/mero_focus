@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/focus/domain/entities/session_type.dart';
-import '../../features/focus/domain/entities/subject.dart';
 import '../../features/focus/domain/entities/task.dart';
 import '../../features/focus/presentation/providers/focus_providers.dart';
 import '../../features/focus/presentation/providers/study_context_providers.dart';
@@ -85,20 +84,31 @@ Future<void> prepareFocusOnTask(
   String taskId, {
   String? subtaskId,
 }) async {
+  // Starting a completed task or subtask reopens it, so it returns to the
+  // active task list instead of staying in the completed group.
+  Task? task;
+  for (final item in ref.read(tasksProvider).value ?? const <Task>[]) {
+    if (item.id == taskId) {
+      task = item;
+      break;
+    }
+  }
+  if (task != null && task.done) {
+    await ref.read(plannerActionsProvider).setTaskDone(task, done: false);
+  }
+  if (subtaskId != null) {
+    for (final item in ref.read(subtasksProvider)) {
+      if (item.id == subtaskId && item.taskId == taskId && item.done) {
+        await ref.read(subtasksProvider.notifier).setDone(item.id, done: false);
+        break;
+      }
+    }
+  }
+
   // Selecting a task clears the subtask, so the subtask is set afterwards.
   ref.read(activeTaskIdProvider.notifier).select(taskId);
   ref.read(activeSubtaskIdProvider.notifier).select(subtaskId);
   await _beginFocus(ref);
-}
-
-/// Adds (or reuses) today's task for [subject], then prepares focus on it.
-Future<void> prepareFocusForSubject(
-  WidgetRef ref,
-  Subject subject, {
-  String? subtaskId,
-}) async {
-  final taskId = await ref.read(plannerActionsProvider).taskForSubject(subject);
-  await prepareFocusOnTask(ref, taskId, subtaskId: subtaskId);
 }
 
 /// Selects [taskId] as the current task, starts the timer immediately and
@@ -118,36 +128,20 @@ Future<void> startFocusOnTask(
   showTimer(ref, Navigator.of(context));
 }
 
-/// Tapping a fixed task adds (or reuses) today's task for it and starts focus.
-Future<void> startFocusForSubject(
-  BuildContext context,
-  WidgetRef ref,
-  Subject subject, {
-  String? subtaskId,
-}) async {
-  if (!context.mounted) return;
-  await _withLoading(
-    context,
-    () => prepareFocusForSubject(ref, subject, subtaskId: subtaskId),
-  );
-  if (!context.mounted) return;
-  showTimer(ref, Navigator.of(context));
-}
-
-/// Entry point for a tapped reminder notification. With a linked fixed task
-/// it starts today's task for it; otherwise a general session. If a session
-/// is already running it only shows the timer, so nothing gets re-attributed.
+/// Entry point for a tapped reminder notification. With a linked task it
+/// starts focus on that task; otherwise a general session. If a session is
+/// already running it only shows the timer, so nothing gets re-attributed.
 Future<void> startFocusFromReminder(
   BuildContext context,
   WidgetRef ref, {
-  Subject? subject,
+  String? taskId,
 }) async {
   if (!context.mounted) return;
   await _withLoading(context, () async {
     final running = ref.read(pomodoroTimerProvider).isRunning;
     if (!running) {
-      if (subject != null) {
-        await prepareFocusForSubject(ref, subject);
+      if (taskId != null) {
+        await prepareFocusOnTask(ref, taskId);
       } else {
         await _beginFocus(ref);
       }

@@ -11,6 +11,7 @@ import 'features/background_overlay/presentation/widgets/background_session_coor
 import 'features/home/presentation/pages/home_shell_page.dart';
 import 'features/integrations/home_widget/presentation/widgets/home_widget_bridge.dart';
 import 'features/planner/presentation/widgets/reminder_bridge.dart';
+import 'features/settings/presentation/widgets/update_coordinator.dart';
 import 'l10n/app_localizations.dart';
 
 class MeroFocusApp extends ConsumerWidget {
@@ -31,10 +32,12 @@ class MeroFocusApp extends ConsumerWidget {
       darkTheme: AppTheme.darkFor(fontFamily: fontFamily),
       themeMode: ThemeMode.dark,
       routes: AppRouter.routes,
-      home: const BackupCoordinator(
-        child: ReminderBridge(
-          child: HomeWidgetBridge(
-            child: BackgroundSessionCoordinator(child: HomeShellPage()),
+      home: const UpdateCoordinator(
+        child: BackupCoordinator(
+          child: ReminderBridge(
+            child: HomeWidgetBridge(
+              child: BackgroundSessionCoordinator(child: HomeShellPage()),
+            ),
           ),
         ),
       ),

@@ -1,22 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_spacing.dart';
-import '../../../focus/domain/entities/subject.dart';
 import '../../../focus/domain/entities/task.dart';
 import '../controllers/focus_totals.dart';
 import 'task_list_entry.dart';
 
 /// Vertical list of task cards with the spacing used between them.
 class TaskEntryList extends StatelessWidget {
-  const TaskEntryList({
-    super.key,
-    required this.tasks,
-    required this.subjects,
-    required this.totals,
-  });
+  const TaskEntryList({super.key, required this.tasks, required this.totals});
 
   final List<Task> tasks;
-  final List<Subject> subjects;
   final Map<String, FocusTotal> totals;
 
   @override
@@ -27,8 +20,8 @@ class TaskEntryList extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
             child: TaskListEntry(
+              key: ValueKey<String>(task.id ?? task.title),
               task: task,
-              subjects: subjects,
               total:
                   (task.id == null ? null : totals[task.id!]) ??
                   const FocusTotal(),

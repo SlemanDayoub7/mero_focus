@@ -305,6 +305,21 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
       'REFERENCES tags (id)',
     ),
   );
+  static const VerificationMeta _isFixedMeta = const VerificationMeta(
+    'isFixed',
+  );
+  @override
+  late final GeneratedColumn<bool> isFixed = GeneratedColumn<bool>(
+    'is_fixed',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_fixed" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _priorityMeta = const VerificationMeta(
     'priority',
   );
@@ -369,6 +384,7 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
     title,
     createdAt,
     subjectId,
+    isFixed,
     priority,
     dueDate,
     estimatedPomodoros,
@@ -410,6 +426,12 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
       context.handle(
         _subjectIdMeta,
         subjectId.isAcceptableOrUnknown(data['subject_id']!, _subjectIdMeta),
+      );
+    }
+    if (data.containsKey('is_fixed')) {
+      context.handle(
+        _isFixedMeta,
+        isFixed.isAcceptableOrUnknown(data['is_fixed']!, _isFixedMeta),
       );
     }
     if (data.containsKey('priority')) {
@@ -473,6 +495,10 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
         DriftSqlType.string,
         data['${effectivePrefix}subject_id'],
       ),
+      isFixed: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_fixed'],
+      )!,
       priority: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}priority'],
@@ -506,7 +532,10 @@ class Task extends DataClass implements Insertable<Task> {
   final String id;
   final String title;
   final DateTime createdAt;
+
+  /// Legacy column kept only so old databases and backups stay readable.
   final String? subjectId;
+  final bool isFixed;
   final int priority;
   final DateTime? dueDate;
   final int estimatedPomodoros;
@@ -517,6 +546,7 @@ class Task extends DataClass implements Insertable<Task> {
     required this.title,
     required this.createdAt,
     this.subjectId,
+    required this.isFixed,
     required this.priority,
     this.dueDate,
     required this.estimatedPomodoros,
@@ -532,6 +562,7 @@ class Task extends DataClass implements Insertable<Task> {
     if (!nullToAbsent || subjectId != null) {
       map['subject_id'] = Variable<String>(subjectId);
     }
+    map['is_fixed'] = Variable<bool>(isFixed);
     map['priority'] = Variable<int>(priority);
     if (!nullToAbsent || dueDate != null) {
       map['due_date'] = Variable<DateTime>(dueDate);
@@ -552,6 +583,7 @@ class Task extends DataClass implements Insertable<Task> {
       subjectId: subjectId == null && nullToAbsent
           ? const Value.absent()
           : Value(subjectId),
+      isFixed: Value(isFixed),
       priority: Value(priority),
       dueDate: dueDate == null && nullToAbsent
           ? const Value.absent()
@@ -574,6 +606,7 @@ class Task extends DataClass implements Insertable<Task> {
       title: serializer.fromJson<String>(json['title']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       subjectId: serializer.fromJson<String?>(json['subjectId']),
+      isFixed: serializer.fromJson<bool>(json['isFixed']),
       priority: serializer.fromJson<int>(json['priority']),
       dueDate: serializer.fromJson<DateTime?>(json['dueDate']),
       estimatedPomodoros: serializer.fromJson<int>(json['estimatedPomodoros']),
@@ -589,6 +622,7 @@ class Task extends DataClass implements Insertable<Task> {
       'title': serializer.toJson<String>(title),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'subjectId': serializer.toJson<String?>(subjectId),
+      'isFixed': serializer.toJson<bool>(isFixed),
       'priority': serializer.toJson<int>(priority),
       'dueDate': serializer.toJson<DateTime?>(dueDate),
       'estimatedPomodoros': serializer.toJson<int>(estimatedPomodoros),
@@ -602,6 +636,7 @@ class Task extends DataClass implements Insertable<Task> {
     String? title,
     DateTime? createdAt,
     Value<String?> subjectId = const Value.absent(),
+    bool? isFixed,
     int? priority,
     Value<DateTime?> dueDate = const Value.absent(),
     int? estimatedPomodoros,
@@ -612,6 +647,7 @@ class Task extends DataClass implements Insertable<Task> {
     title: title ?? this.title,
     createdAt: createdAt ?? this.createdAt,
     subjectId: subjectId.present ? subjectId.value : this.subjectId,
+    isFixed: isFixed ?? this.isFixed,
     priority: priority ?? this.priority,
     dueDate: dueDate.present ? dueDate.value : this.dueDate,
     estimatedPomodoros: estimatedPomodoros ?? this.estimatedPomodoros,
@@ -624,6 +660,7 @@ class Task extends DataClass implements Insertable<Task> {
       title: data.title.present ? data.title.value : this.title,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       subjectId: data.subjectId.present ? data.subjectId.value : this.subjectId,
+      isFixed: data.isFixed.present ? data.isFixed.value : this.isFixed,
       priority: data.priority.present ? data.priority.value : this.priority,
       dueDate: data.dueDate.present ? data.dueDate.value : this.dueDate,
       estimatedPomodoros: data.estimatedPomodoros.present
@@ -643,6 +680,7 @@ class Task extends DataClass implements Insertable<Task> {
           ..write('title: $title, ')
           ..write('createdAt: $createdAt, ')
           ..write('subjectId: $subjectId, ')
+          ..write('isFixed: $isFixed, ')
           ..write('priority: $priority, ')
           ..write('dueDate: $dueDate, ')
           ..write('estimatedPomodoros: $estimatedPomodoros, ')
@@ -658,6 +696,7 @@ class Task extends DataClass implements Insertable<Task> {
     title,
     createdAt,
     subjectId,
+    isFixed,
     priority,
     dueDate,
     estimatedPomodoros,
@@ -672,6 +711,7 @@ class Task extends DataClass implements Insertable<Task> {
           other.title == this.title &&
           other.createdAt == this.createdAt &&
           other.subjectId == this.subjectId &&
+          other.isFixed == this.isFixed &&
           other.priority == this.priority &&
           other.dueDate == this.dueDate &&
           other.estimatedPomodoros == this.estimatedPomodoros &&
@@ -684,6 +724,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
   final Value<String> title;
   final Value<DateTime> createdAt;
   final Value<String?> subjectId;
+  final Value<bool> isFixed;
   final Value<int> priority;
   final Value<DateTime?> dueDate;
   final Value<int> estimatedPomodoros;
@@ -695,6 +736,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
     this.title = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.subjectId = const Value.absent(),
+    this.isFixed = const Value.absent(),
     this.priority = const Value.absent(),
     this.dueDate = const Value.absent(),
     this.estimatedPomodoros = const Value.absent(),
@@ -707,6 +749,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
     required String title,
     this.createdAt = const Value.absent(),
     this.subjectId = const Value.absent(),
+    this.isFixed = const Value.absent(),
     this.priority = const Value.absent(),
     this.dueDate = const Value.absent(),
     this.estimatedPomodoros = const Value.absent(),
@@ -720,6 +763,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
     Expression<String>? title,
     Expression<DateTime>? createdAt,
     Expression<String>? subjectId,
+    Expression<bool>? isFixed,
     Expression<int>? priority,
     Expression<DateTime>? dueDate,
     Expression<int>? estimatedPomodoros,
@@ -732,6 +776,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
       if (title != null) 'title': title,
       if (createdAt != null) 'created_at': createdAt,
       if (subjectId != null) 'subject_id': subjectId,
+      if (isFixed != null) 'is_fixed': isFixed,
       if (priority != null) 'priority': priority,
       if (dueDate != null) 'due_date': dueDate,
       if (estimatedPomodoros != null) 'estimated_pomodoros': estimatedPomodoros,
@@ -746,6 +791,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
     Value<String>? title,
     Value<DateTime>? createdAt,
     Value<String?>? subjectId,
+    Value<bool>? isFixed,
     Value<int>? priority,
     Value<DateTime?>? dueDate,
     Value<int>? estimatedPomodoros,
@@ -758,6 +804,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
       title: title ?? this.title,
       createdAt: createdAt ?? this.createdAt,
       subjectId: subjectId ?? this.subjectId,
+      isFixed: isFixed ?? this.isFixed,
       priority: priority ?? this.priority,
       dueDate: dueDate ?? this.dueDate,
       estimatedPomodoros: estimatedPomodoros ?? this.estimatedPomodoros,
@@ -781,6 +828,9 @@ class TasksCompanion extends UpdateCompanion<Task> {
     }
     if (subjectId.present) {
       map['subject_id'] = Variable<String>(subjectId.value);
+    }
+    if (isFixed.present) {
+      map['is_fixed'] = Variable<bool>(isFixed.value);
     }
     if (priority.present) {
       map['priority'] = Variable<int>(priority.value);
@@ -810,6 +860,7 @@ class TasksCompanion extends UpdateCompanion<Task> {
           ..write('title: $title, ')
           ..write('createdAt: $createdAt, ')
           ..write('subjectId: $subjectId, ')
+          ..write('isFixed: $isFixed, ')
           ..write('priority: $priority, ')
           ..write('dueDate: $dueDate, ')
           ..write('estimatedPomodoros: $estimatedPomodoros, ')
@@ -3903,6 +3954,7 @@ typedef $$TasksTableCreateCompanionBuilder =
       required String title,
       Value<DateTime> createdAt,
       Value<String?> subjectId,
+      Value<bool> isFixed,
       Value<int> priority,
       Value<DateTime?> dueDate,
       Value<int> estimatedPomodoros,
@@ -3916,6 +3968,7 @@ typedef $$TasksTableUpdateCompanionBuilder =
       Value<String> title,
       Value<DateTime> createdAt,
       Value<String?> subjectId,
+      Value<bool> isFixed,
       Value<int> priority,
       Value<DateTime?> dueDate,
       Value<int> estimatedPomodoros,
@@ -3984,6 +4037,11 @@ class $$TasksTableFilterComposer extends Composer<_$AppDatabase, $TasksTable> {
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isFixed => $composableBuilder(
+    column: $table.isFixed,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4085,6 +4143,11 @@ class $$TasksTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get isFixed => $composableBuilder(
+    column: $table.isFixed,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get priority => $composableBuilder(
     column: $table.priority,
     builder: (column) => ColumnOrderings(column),
@@ -4151,6 +4214,9 @@ class $$TasksTableAnnotationComposer
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get isFixed =>
+      $composableBuilder(column: $table.isFixed, builder: (column) => column);
 
   GeneratedColumn<int> get priority =>
       $composableBuilder(column: $table.priority, builder: (column) => column);
@@ -4252,6 +4318,7 @@ class $$TasksTableTableManager
                 Value<String> title = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<String?> subjectId = const Value.absent(),
+                Value<bool> isFixed = const Value.absent(),
                 Value<int> priority = const Value.absent(),
                 Value<DateTime?> dueDate = const Value.absent(),
                 Value<int> estimatedPomodoros = const Value.absent(),
@@ -4263,6 +4330,7 @@ class $$TasksTableTableManager
                 title: title,
                 createdAt: createdAt,
                 subjectId: subjectId,
+                isFixed: isFixed,
                 priority: priority,
                 dueDate: dueDate,
                 estimatedPomodoros: estimatedPomodoros,
@@ -4276,6 +4344,7 @@ class $$TasksTableTableManager
                 required String title,
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<String?> subjectId = const Value.absent(),
+                Value<bool> isFixed = const Value.absent(),
                 Value<int> priority = const Value.absent(),
                 Value<DateTime?> dueDate = const Value.absent(),
                 Value<int> estimatedPomodoros = const Value.absent(),
@@ -4287,6 +4356,7 @@ class $$TasksTableTableManager
                 title: title,
                 createdAt: createdAt,
                 subjectId: subjectId,
+                isFixed: isFixed,
                 priority: priority,
                 dueDate: dueDate,
                 estimatedPomodoros: estimatedPomodoros,

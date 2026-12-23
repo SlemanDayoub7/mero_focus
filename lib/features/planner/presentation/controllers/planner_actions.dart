@@ -1,93 +1,51 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../focus/domain/entities/subject.dart';
 import '../../../focus/domain/entities/task.dart';
-import '../../../focus/domain/repositories/subject_repository.dart';
 import '../../../focus/domain/repositories/task_repository.dart';
 import '../../../focus/presentation/providers/study_context_providers.dart';
+import '../../../focus/presentation/providers/subtasks_provider.dart';
 
 /// User intents for the planner screens. Keeps widgets free of repository
 /// details and gives tests a single provider to override if needed.
 final plannerActionsProvider = Provider<PlannerActions>((ref) {
-  return PlannerActions(
-    subjects: ref.watch(subjectRepositoryProvider),
-    tasks: ref.watch(taskRepositoryProvider),
-  );
+  return PlannerActions(tasks: ref.watch(taskRepositoryProvider), ref: ref);
 });
 
 class PlannerActions {
-  const PlannerActions({required this.subjects, required this.tasks});
+  const PlannerActions({required this.tasks, required this.ref});
 
-  final SubjectRepository subjects;
   final TaskRepository tasks;
-
-  Future<String> addSubject(String rawName, String colorHex) {
-    final name = rawName.trim();
-    if (name.isEmpty) {
-      return Future.error(
-        ArgumentError.value(rawName, 'name', 'must not be empty'),
-      );
-    }
-    return subjects.addSubject(Subject(name: name, colorHex: colorHex));
-  }
-
-  Future<void> updateSubject(Subject subject) {
-    final name = subject.name.trim();
-    if (name.isEmpty) {
-      return Future.error(
-        ArgumentError.value(subject.name, 'name', 'must not be empty'),
-      );
-    }
-    return subjects.updateSubject(subject.copyWith(name: name));
-  }
-
-  Future<void> removeSubject(String id) => subjects.removeSubject(id);
-
-  /// Tapping a subject adds ONE task for today, named after the subject.
-  /// Tapping again on the same day reuses that task (re-opening it if it was
-  /// completed). On another day the user must tap again to get a new task.
-  Future<String> taskForSubject(Subject subject) async {
-    final all = await tasks.watchTasks().first;
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    for (final task in all) {
-      final id = task.id;
-      if (id == null ||
-          task.subjectId != subject.id ||
-          task.title != subject.name) {
-        continue;
-      }
-      final due = task.effectiveDue;
-      if (due.year == today.year &&
-          due.month == today.month &&
-          due.day == today.day) {
-        if (task.done) await setTaskDone(task, done: false);
-        return id;
-      }
-    }
-    return tasks.addTask(
-      Task(
-        title: subject.name,
-        createdAt: now,
-        dueDate: today,
-        subjectId: subject.id,
-      ),
-    );
-  }
+  final Ref ref;
 
   Future<String> addTask(Task task) => tasks.addTask(task);
 
   Future<void> updateTask(Task task) => tasks.updateTask(task);
 
-  Future<void> removeTask(String id) => tasks.removeTask(id);
+  /// Deleting a task also drops its subtasks and clears it from the timer.
+  Future<void> removeTask(String id) async {
+    await tasks.removeTask(id);
+    await ref.read(subtasksProvider.notifier).removeForTask(id);
+    if (ref.read(activeTaskIdProvider) == id) {
+      ref.read(activeTaskIdProvider.notifier).select(null);
+    }
+  }
 
-  Future<void> setTaskDone(Task task, {required bool done}) {
-    return tasks.updateTask(
+  /// Marking the current focus task done detaches it from the running session
+  /// but leaves the timer itself running.
+  Future<void> setTaskDone(Task task, {required bool done}) async {
+    await tasks.updateTask(
       task.copyWith(
         done: done,
         completedAt: done ? DateTime.now() : null,
         clearCompletedAt: !done,
       ),
     );
+    if (done && ref.read(activeTaskIdProvider) == task.id) {
+      ref.read(activeTaskIdProvider.notifier).select(null);
+    }
+  }
+
+  Future<void> setTaskFixed(Task task, {required bool fixed}) {
+    return tasks.updateTask(task.copyWith(isFixed: fixed));
   }
 }

@@ -7,7 +7,6 @@ import '../../../../app/actions/focus_launcher.dart';
 import '../../../../core/di/core_providers.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/platform/local_timezone.dart';
-import '../../../focus/domain/entities/subject.dart';
 import '../../../focus/presentation/providers/study_context_providers.dart';
 import '../../data/services/reminder_notification_service.dart';
 import '../../domain/entities/reminder_payload.dart';
@@ -140,23 +139,24 @@ class _ReminderBridgeState extends ConsumerState<ReminderBridge>
   Future<void> _open(String raw) async {
     final payload = ReminderPayload.decode(raw);
     final reminderId = payload?.reminderId;
-    Subject? subject;
+    String? taskId;
     if (reminderId != null) {
-      final subjectId = ref
+      final linked = ref
           .read(remindersProvider)
           .where((reminder) => reminder.id == reminderId)
-          .map((reminder) => reminder.subjectId)
+          .map((reminder) => reminder.taskId)
           .firstOrNull;
-      if (subjectId != null) {
-        // Cold start: wait until the fixed tasks are loaded.
-        final subjects = await ref.read(subjectsProvider.future);
-        subject = subjects
-            .where((candidate) => candidate.id == subjectId)
+      if (linked != null) {
+        // Cold start: wait until the tasks are loaded.
+        final tasks = await ref.read(tasksProvider.future);
+        taskId = tasks
+            .where((candidate) => candidate.id == linked)
+            .map((candidate) => candidate.id)
             .firstOrNull;
       }
     }
     if (!mounted) return;
-    await startFocusFromReminder(context, ref, subject: subject);
+    await startFocusFromReminder(context, ref, taskId: taskId);
   }
 
   @override

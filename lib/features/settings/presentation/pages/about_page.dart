@@ -9,11 +9,12 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_scaffold.dart';
 import '../../../../core/widgets/app_text.dart';
 import '../widgets/app_mark.dart';
+import '../widgets/update_check_card.dart';
 import '../widgets/version_label.dart';
 
 const _githubIssuesUrl = 'https://github.com/SlemanDayoub7/mero_focus/issues';
 const _linkedinUrl = 'https://www.linkedin.com/in/sleman-dayoub-6b95a6284/';
-const _siteBaseUrl = 'https://slemandayoub7.github.io/mero_focus_site';
+const _siteBaseUrl = 'https://merofocussite.vercel.app';
 
 String _legalUrl(Locale locale, String page) {
   final languagePath = locale.languageCode == 'ar' ? '' : 'en/';
@@ -63,6 +64,8 @@ class AboutPage extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: AppSpacing.sm),
+          const UpdateCheckCard(),
           const SizedBox(height: AppSpacing.lg),
           AppText(l10n.settingsDeveloperLabel, variant: AppTextVariant.title),
           const SizedBox(height: AppSpacing.sm),

@@ -6,7 +6,6 @@ import '../../../../core/constants/ambient_sounds.dart';
 import '../../../focus/domain/entities/focus_session.dart';
 import '../../../focus/domain/entities/planner_preferences.dart';
 import '../../../focus/domain/entities/session_type.dart';
-import '../../../focus/domain/entities/subject.dart';
 import '../../../focus/presentation/providers/focus_providers.dart';
 import '../../../focus/presentation/providers/study_context_providers.dart';
 import '../../../focus/presentation/providers/subtasks_provider.dart';
@@ -20,8 +19,8 @@ import 'timer_extras_settings.dart';
 
 final pomodoroTimerProvider =
     NotifierProvider<PomodoroTimerController, TimerSnapshot>(
-  PomodoroTimerController.new,
-);
+      PomodoroTimerController.new,
+    );
 
 /// Thin orchestrator: applies pure engine transitions, supplies the user's
 /// preferences, attributes sessions to the active task and drives the
@@ -59,11 +58,7 @@ class PomodoroTimerController extends Notifier<TimerSnapshot> {
 
   void start() {
     _apply(
-      PomodoroTimerEngine.start(
-        state,
-        config: _config(),
-        now: DateTime.now(),
-      ),
+      PomodoroTimerEngine.start(state, config: _config(), now: DateTime.now()),
     );
     _syncAmbience();
   }
@@ -92,11 +87,7 @@ class PomodoroTimerController extends Notifier<TimerSnapshot> {
   /// Ends focus early; logs a partial session when allowed by the config.
   void stop() {
     _apply(
-      PomodoroTimerEngine.stop(
-        state,
-        config: _config(),
-        now: DateTime.now(),
-      ),
+      PomodoroTimerEngine.stop(state, config: _config(), now: DateTime.now()),
     );
     _syncAmbience();
   }
@@ -113,11 +104,7 @@ class PomodoroTimerController extends Notifier<TimerSnapshot> {
 
   void _onTick() {
     _apply(
-      PomodoroTimerEngine.tick(
-        state,
-        config: _config(),
-        now: DateTime.now(),
-      ),
+      PomodoroTimerEngine.tick(state, config: _config(), now: DateTime.now()),
       natural: true,
     );
   }
@@ -147,8 +134,8 @@ class PomodoroTimerController extends Notifier<TimerSnapshot> {
     }
   }
 
-  /// Saves a focus session and, when a subtask of the active task's subject
-  /// is selected, links the saved session to it.
+  /// Saves a focus session and, when a subtask of the active task is
+  /// selected, links the saved session to it.
   Future<void> _saveWork(FocusSession session) async {
     final subtaskId = _activeSubtaskId();
     final id = await ref.read(saveCompletedSessionProvider)(session);
@@ -161,7 +148,7 @@ class PomodoroTimerController extends Notifier<TimerSnapshot> {
     final subtask = ref.read(activeSubtaskProvider);
     final task = ref.read(activeTaskProvider);
     if (subtask == null || task == null) return null;
-    return subtask.subjectId == task.subjectId ? subtask.id : null;
+    return subtask.taskId == task.id ? subtask.id : null;
   }
 
   TimerConfig _config() {
@@ -172,26 +159,12 @@ class PomodoroTimerController extends Notifier<TimerSnapshot> {
     return const TimerConfig();
   }
 
-  /// Snapshots the active task (or its subject) into the session label so
-  /// reports survive later task deletions.
+  /// Snapshots the active task title into the session label so reports
+  /// survive later task deletions.
   FocusSession _attribute(FocusSession session) {
     final task = ref.read(activeTaskProvider);
     if (task == null) return session;
-
-    var label = task.title;
-    final subjectId = task.subjectId;
-    if (subjectId != null) {
-      final subjectsAsync = ref.read(subjectsProvider);
-      if (subjectsAsync is AsyncData<List<Subject>>) {
-        for (final subject in subjectsAsync.value) {
-          if (subject.id == subjectId) {
-            label = subject.name;
-            break;
-          }
-        }
-      }
-    }
-    return session.withAttribution(label: label, taskId: task.id);
+    return session.withAttribution(label: task.title, taskId: task.id);
   }
 
   void _syncAmbience() {

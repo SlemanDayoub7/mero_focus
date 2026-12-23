@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../focus/domain/entities/subject.dart';
+import '../../../focus/domain/entities/task.dart';
 
-/// Optional link from a reminder to one of the user's subjects.
-class ReminderSubjectDropdown extends StatelessWidget {
-  const ReminderSubjectDropdown({
+/// Optional link from a reminder to one of the user's fixed tasks.
+class ReminderTaskDropdown extends StatelessWidget {
+  const ReminderTaskDropdown({
     super.key,
-    required this.subjects,
+    required this.tasks,
     required this.selectedId,
     required this.onChanged,
   });
 
-  final List<Subject> subjects;
+  final List<Task> tasks;
   final String? selectedId;
   final ValueChanged<String?> onChanged;
 
@@ -30,11 +30,8 @@ class ReminderSubjectDropdown extends StatelessWidget {
           value: null,
           child: Text(l10n.reminderNoLink),
         ),
-        for (final subject in subjects)
-          DropdownMenuItem<String?>(
-            value: subject.id,
-            child: Text(subject.name),
-          ),
+        for (final task in tasks)
+          DropdownMenuItem<String?>(value: task.id, child: Text(task.title)),
       ],
       onChanged: onChanged,
     );

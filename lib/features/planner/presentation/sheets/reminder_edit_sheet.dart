@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../focus/domain/entities/subject.dart';
+import '../../../focus/domain/entities/task.dart';
 import '../../../focus/presentation/providers/study_context_providers.dart';
 import '../../data/services/reminder_notification_service.dart';
 import '../../domain/entities/reminder.dart';
@@ -15,7 +15,7 @@ import '../controllers/reminders_provider.dart';
 import '../widgets/reminder_date_tile.dart';
 import '../widgets/reminder_form_actions.dart';
 import '../widgets/reminder_repeat_picker.dart';
-import '../widgets/reminder_subject_dropdown.dart';
+import '../widgets/reminder_task_dropdown.dart';
 import '../widgets/reminder_time_tile.dart';
 import '../widgets/reminder_title_field.dart';
 
@@ -41,7 +41,7 @@ class _ReminderEditSheetState extends ConsumerState<ReminderEditSheet> {
   late ReminderRepeat _repeat = widget.initial.repeat;
   late final Set<int> _days = <int>{...widget.initial.weekdays};
   late DateTime? _date = widget.initial.date;
-  late String? _subjectId = widget.initial.subjectId;
+  late String? _taskId = widget.initial.taskId;
   bool _saving = false;
 
   @override
@@ -87,8 +87,8 @@ class _ReminderEditSheetState extends ConsumerState<ReminderEditSheet> {
         repeat: _repeat,
         weekdays: _days,
         date: date,
-        subjectId: _subjectId,
-        clearSubject: _subjectId == null,
+        taskId: _taskId,
+        clearTask: _taskId == null,
         enabled: true,
       );
       await ref.read(remindersProvider.notifier).save(reminder);
@@ -137,13 +137,11 @@ class _ReminderEditSheetState extends ConsumerState<ReminderEditSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final subjectsAsync = ref.watch(subjectsProvider);
-    final subjects = subjectsAsync is AsyncData<List<Subject>>
-        ? subjectsAsync.value
-        : const <Subject>[];
-    final linked = subjects.any((subject) => subject.id == _subjectId)
-        ? _subjectId
-        : null;
+    final tasksAsync = ref.watch(tasksProvider);
+    final tasks = tasksAsync is AsyncData<List<Task>>
+        ? tasksAsync.value.where((task) => task.isFixed).toList()
+        : const <Task>[];
+    final linked = tasks.any((task) => task.id == _taskId) ? _taskId : null;
     final isNew = widget.initial.id.isEmpty;
 
     return SingleChildScrollView(
@@ -183,10 +181,10 @@ class _ReminderEditSheetState extends ConsumerState<ReminderEditSheet> {
               onTap: () => unawaited(_pickDate()),
             ),
           const SizedBox(height: AppSpacing.sm),
-          ReminderSubjectDropdown(
-            subjects: subjects,
+          ReminderTaskDropdown(
+            tasks: tasks,
             selectedId: linked,
-            onChanged: (value) => setState(() => _subjectId = value),
+            onChanged: (value) => setState(() => _taskId = value),
           ),
           const SizedBox(height: AppSpacing.md),
           ReminderFormActions(
