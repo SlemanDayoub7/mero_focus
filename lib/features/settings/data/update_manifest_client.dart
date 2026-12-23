@@ -33,7 +33,7 @@ class UpdateManifestClient implements UpdateRepository {
   static final List<Uri> defaultManifestUris = _manifestUrlDefine.isNotEmpty
       ? <Uri>[Uri.parse(_manifestUrlDefine)]
       : <Uri>[
-          Uri.parse('https://merofocussite.vercel.app/downloads/latest.json'),
+          Uri.parse('https://merofocus.vercel.app/downloads/latest.json'),
           Uri.parse(
             'https://github.com/SlemanDayoub7/mero_focus/releases/latest/download/latest.json',
           ),

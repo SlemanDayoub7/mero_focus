@@ -14,7 +14,7 @@ import '../widgets/version_label.dart';
 
 const _githubIssuesUrl = 'https://github.com/SlemanDayoub7/mero_focus/issues';
 const _linkedinUrl = 'https://www.linkedin.com/in/sleman-dayoub-6b95a6284/';
-const _siteBaseUrl = 'https://merofocussite.vercel.app';
+const _siteBaseUrl = 'https://merofocus.vercel.app';
 
 String _legalUrl(Locale locale, String page) {
   final languagePath = locale.languageCode == 'ar' ? '' : 'en/';
