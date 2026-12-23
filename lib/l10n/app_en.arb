@@ -42,6 +42,44 @@
   "@settingsDeveloperName": {},
   "settingsAboutMore": "More about Mero Focus",
   "@settingsAboutMore": {},
+  "updateCheckTitle": "Check for updates",
+  "@updateCheckTitle": {},
+  "updateCheckHint": "See if a newer version is available",
+  "@updateCheckHint": {},
+  "updateChecking": "Checking for updates…",
+  "@updateChecking": {},
+  "updateUpToDate": "You're up to date",
+  "@updateUpToDate": {},
+  "updateAvailableHint": "Version {version} is available",
+  "@updateAvailableHint": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateCheckFailed": "Couldn't check for updates. Check your connection and try again.",
+  "@updateCheckFailed": {},
+  "updateTitle": "Update available",
+  "@updateTitle": {},
+  "updateTitleRequired": "Update required",
+  "@updateTitleRequired": {},
+  "updateDialogBody": "Version {version} is available. Updating keeps all your tasks, sessions and settings on this device.",
+  "@updateDialogBody": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateWhatsNew": "What's new",
+  "@updateWhatsNew": {},
+  "updateNow": "Update now",
+  "@updateNow": {},
+  "updateLater": "Later",
+  "@updateLater": {},
+  "updateOpenFailed": "Couldn't open the download. Check your connection and try again.",
+  "@updateOpenFailed": {},
   "aboutTitle": "About Mero Focus",
   "@aboutTitle": {},
   "aboutDeveloperBody": "Builds mobile apps people genuinely enjoy using every day, from idea to release. Focuses on clear UX, fast performance, and practical details that make apps feel smooth, not tiring. Cares about reliable, offline-first products that keep user data on-device, and Mero Focus is one of his projects in that spirit.",
@@ -243,8 +281,16 @@
   "@taskChoose": {},
   "taskChooseHint": "Link this session to a task",
   "@taskChooseHint": {},
-  "taskNoSubject": "No subject",
-  "@taskNoSubject": {},
+  "taskRunningNow": "Running now",
+  "@taskRunningNow": {},
+  "taskRunningSubtask": "Running: {name}",
+  "@taskRunningSubtask": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "reports": "Reports",
   "@reports": {},
   "reportsPomodoro": "Pomodoro report",
@@ -470,6 +516,19 @@
   "@actionMore": {},
   "subtasksManage": "Subtasks",
   "@subtasksManage": {},
+  "subtasksAdd": "Add subtasks",
+  "@subtasksAdd": {},
+  "subtasksProgress": "{done}/{total}",
+  "@subtasksProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "subtaskRename": "Rename",
   "@subtaskRename": {},
   "subtaskNameHint": "Subtask name",
@@ -1558,7 +1617,7 @@
       }
     }
   },
-  "backupPreviewSubjects": "Subjects & tags: {count}",
+  "backupPreviewSubjects": "Fixed tasks: {count}",
   "@backupPreviewSubjects": {
     "placeholders": {
       "count": {
@@ -1599,5 +1658,9 @@
   "backupErrorNewerVersion": "This backup was made by a newer app version. Update the app, then try again.",
   "backupErrorDamaged": "The backup file is damaged or incomplete.",
   "backupErrorRestoreFailed": "Couldn't restore this backup. Please try again.",
-  "backupErrorBackupFailed": "Couldn't save the backup. Check that the folder is available and has free space."
+  "backupErrorBackupFailed": "Couldn't save the backup. Check that the folder is available and has free space.",
+  "taskMakeFixed": "Make fixed",
+  "@taskMakeFixed": {},
+  "taskRemoveFixed": "Remove from fixed",
+  "@taskRemoveFixed": {}
 }

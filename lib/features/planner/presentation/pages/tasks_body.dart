@@ -10,7 +10,6 @@ import '../../../../core/widgets/section_header.dart';
 import '../../../focus/domain/analytics/pomodoro_stats.dart';
 import '../../../focus/domain/entities/focus_session.dart';
 import '../../../focus/domain/entities/planner_preferences.dart';
-import '../../../focus/domain/entities/subject.dart';
 import '../../../focus/domain/entities/task.dart';
 import '../../../focus/domain/entities/task_sort.dart';
 import '../../../focus/presentation/providers/focus_providers.dart';
@@ -20,15 +19,15 @@ import '../../domain/logic/task_queries.dart';
 import '../controllers/focus_totals.dart';
 import '../controllers/planner_actions.dart';
 import '../widgets/done_tasks_section.dart';
+import '../widgets/fixed_tasks_strip.dart';
 import '../widgets/quick_add_task_card.dart';
 import '../widgets/scope_selector.dart';
-import '../widgets/subjects_strip.dart';
 import '../widgets/task_entry_list.dart';
 import '../widgets/tasks_empty_state.dart';
 import '../widgets/tasks_overview_card.dart';
 
 /// The scrolling content of the planner screen: scope selector, day overview,
-/// quick add, subjects strip and the task lists.
+/// quick add, fixed-tasks strip and the task lists.
 class TasksBody extends ConsumerWidget {
   const TasksBody({
     super.key,
@@ -57,19 +56,16 @@ class TasksBody extends ConsumerWidget {
     final now = DateTime.now();
     final window = scopeWindow(scope, now);
     final tasksAsync = ref.watch(tasksProvider);
-    final subjectsAsync = ref.watch(subjectsProvider);
     final sessionsAsync = ref.watch(focusSessionsProvider);
     final preferencesAsync = ref.watch(plannerPreferencesProvider);
 
     if (tasksAsync is! AsyncData<List<Task>> ||
-        subjectsAsync is! AsyncData<List<Subject>> ||
         sessionsAsync is! AsyncData<List<FocusSession>> ||
         preferencesAsync is! AsyncData<PlannerPreferences>) {
       return const Center(child: CircularProgressIndicator());
     }
 
     final tasks = tasksAsync.value;
-    final subjects = subjectsAsync.value;
     final taskTotals = ref.watch(taskTotalsProvider);
     final preferences = preferencesAsync.value;
     final stats = PomodoroStats(
@@ -77,9 +73,9 @@ class TasksBody extends ConsumerWidget {
       dailyGoalMinutes: preferences.dailyGoalMinutes,
     );
 
-    final pending = pendingTasksInScope(tasks, scope, subjects, now);
+    final pending = pendingTasksInScope(tasks, scope, now);
     final done = completedTasksInScope(tasks, scope, now);
-    final pendingSorted = sortTasks(pending, subjects, sort);
+    final pendingSorted = sortTasks(pending, sort);
     final estimatedSeconds = pending.fold<int>(
       0,
       (sum, task) =>
@@ -126,25 +122,20 @@ class TasksBody extends ConsumerWidget {
         SectionHeader(
           title: l10n.subjects,
           actionLabel: l10n.subjectsManage,
-          onAction: () => unawaited(AppRouter.toSubjects(context)),
+          onAction: () => unawaited(AppRouter.toFixedTasks(context)),
         ),
         const SizedBox(height: AppSpacing.sm),
-        const SubjectsStrip(),
+        const FixedTasksStrip(),
         const SizedBox(height: AppSpacing.lg),
         SectionHeader(title: l10n.tasks, count: pending.length),
         const SizedBox(height: AppSpacing.sm),
         if (nothingToShow)
           TasksEmptyState(onAdd: onAddRequested)
         else ...[
-          TaskEntryList(
-            tasks: pendingSorted,
-            subjects: subjects,
-            totals: taskTotals,
-          ),
+          TaskEntryList(tasks: pendingSorted, totals: taskTotals),
           if (done.isNotEmpty)
             DoneTasksSection(
               tasks: done,
-              subjects: subjects,
               totals: taskTotals,
               expanded: showDone,
               onToggle: onToggleShowDone,

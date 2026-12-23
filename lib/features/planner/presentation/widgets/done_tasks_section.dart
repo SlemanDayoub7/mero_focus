@@ -4,7 +4,6 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/section_header.dart';
-import '../../../focus/domain/entities/subject.dart';
 import '../../../focus/domain/entities/task.dart';
 import '../controllers/focus_totals.dart';
 import 'task_entry_list.dart';
@@ -14,14 +13,12 @@ class DoneTasksSection extends StatelessWidget {
   const DoneTasksSection({
     super.key,
     required this.tasks,
-    required this.subjects,
     required this.totals,
     required this.expanded,
     required this.onToggle,
   });
 
   final List<Task> tasks;
-  final List<Subject> subjects;
   final Map<String, FocusTotal> totals;
   final bool expanded;
   final VoidCallback onToggle;
@@ -48,11 +45,7 @@ class DoneTasksSection extends StatelessWidget {
               ? Column(
                   children: [
                     const SizedBox(height: AppSpacing.sm),
-                    TaskEntryList(
-                      tasks: tasks,
-                      subjects: subjects,
-                      totals: totals,
-                    ),
+                    TaskEntryList(tasks: tasks, totals: totals),
                   ],
                 )
               : const SizedBox(width: double.infinity),

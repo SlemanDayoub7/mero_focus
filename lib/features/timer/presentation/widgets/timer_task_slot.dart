@@ -8,18 +8,16 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_text.dart';
 import '../../../../core/widgets/collage/collage_marks.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../focus/domain/entities/subject.dart';
 import '../../../focus/domain/entities/subtask.dart';
 import '../../../focus/domain/entities/task.dart';
 import '../../../focus/presentation/providers/study_context_providers.dart';
-import '../../../focus/presentation/providers/subtasks_provider.dart';
 
 /// The always-visible task slot above the timer.
 ///
 /// With no task it is one clear call to action; with a task it shows the title
-/// and the subject and subtask. Both states always use two lines and the same
-/// card padding, so the timer below keeps its position when a task is picked
-/// or cleared.
+/// and, when one is chosen, the subtask below it. Both states keep the same
+/// two-line height and card padding, so the timer below never moves when a
+/// task or subtask is picked or cleared.
 class TimerTaskSlot extends ConsumerWidget {
   const TimerTaskSlot({super.key, required this.onPick});
 
@@ -32,12 +30,8 @@ class TimerTaskSlot extends ConsumerWidget {
     final colors = context.colors;
     final task = ref.watch(activeTaskProvider);
     final subtask = ref.watch(activeSubtaskProvider);
-    final subject = _subjectOf(ref, task);
-
-    final title = task?.title ?? l10n.taskChoose;
-    final subtitle = task == null
-        ? l10n.taskChooseHint
-        : _detailOf(l10n, subject, subtask);
+    final subtitle = _subtitleOf(l10n, task, subtask);
+    final subtitleHeight = MediaQuery.textScalerOf(context).scale(20);
 
     return Stack(
       children: [
@@ -78,17 +72,25 @@ class TimerTaskSlot extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(
-                      title,
+                      task?.title ?? l10n.taskChoose,
                       variant: AppTextVariant.bodyStrong,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 2),
-                    AppText(
-                      subtitle,
-                      variant: AppTextVariant.caption,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    SizedBox(
+                      height: subtitleHeight,
+                      child: subtitle.isEmpty
+                          ? null
+                          : Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: AppText(
+                                subtitle,
+                                variant: AppTextVariant.caption,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
                     ),
                   ],
                 ),
@@ -134,22 +136,9 @@ class TimerTaskSlot extends ConsumerWidget {
     );
   }
 
-  Subject? _subjectOf(WidgetRef ref, Task? task) {
-    final id = task?.subjectId;
-    if (id == null) return null;
-    final subjects = ref.watch(subjectsProvider);
-    if (subjects is! AsyncData<List<Subject>>) return null;
-    for (final subject in subjects.value) {
-      if (subject.id == id) return subject;
-    }
-    return null;
-  }
-
-  String _detailOf(AppLocalizations l10n, Subject? subject, Subtask? subtask) {
-    final parts = <String>[
-      if (subject != null) subject.name,
-      if (subtask != null) subtask.name,
-    ];
-    return parts.isEmpty ? l10n.taskNoSubject : parts.join(' · ');
+  String _subtitleOf(AppLocalizations l10n, Task? task, Subtask? subtask) {
+    if (task == null) return l10n.taskChooseHint;
+    if (subtask == null) return '';
+    return subtask.name;
   }
 }

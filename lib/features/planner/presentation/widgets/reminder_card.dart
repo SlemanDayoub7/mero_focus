@@ -11,20 +11,20 @@ import '../formatting/reminder_text.dart';
 
 enum _ReminderMenu { edit, delete }
 
-/// One row in the reminder list: time, title, repeat summary, the subject it
+/// One row in the reminder list: time, title, repeat summary, the task it
 /// points at, the on/off switch and the overflow menu.
 class ReminderCard extends StatelessWidget {
   const ReminderCard({
     super.key,
     required this.reminder,
-    required this.subjectName,
+    required this.taskName,
     required this.onToggle,
     required this.onEdit,
     required this.onDelete,
   });
 
   final Reminder reminder;
-  final String? subjectName;
+  final String? taskName;
   final ValueChanged<bool> onToggle;
   final VoidCallback onEdit;
   final Future<void> Function() onDelete;
@@ -80,7 +80,7 @@ class ReminderCard extends StatelessWidget {
                                     color: colors.onSurfaceVariant,
                                   ),
                                 ),
-                                if (subjectName != null)
+                                if (taskName != null)
                                   Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
@@ -92,7 +92,7 @@ class ReminderCard extends StatelessWidget {
                                       const SizedBox(width: AppSpacing.xs),
                                       Flexible(
                                         child: Text(
-                                          subjectName!,
+                                          taskName!,
                                           overflow: TextOverflow.ellipsis,
                                           style: AppTypography.caption.copyWith(
                                             color: colors.onSurfaceVariant,

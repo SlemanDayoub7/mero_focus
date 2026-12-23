@@ -35,6 +35,7 @@ const List<BackupTableSchema> backupTables = <BackupTableSchema>[
       'title',
       'created_at',
       'subject_id',
+      'is_fixed',
       'priority',
       'due_date',
       'estimated_pomodoros',

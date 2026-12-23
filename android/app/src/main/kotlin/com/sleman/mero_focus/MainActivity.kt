@@ -47,15 +47,22 @@ class MainActivity : FlutterActivity() {
             when (call.method) {
                 "getAppInfo" -> {
                     val packageInfo = packageManager.getPackageInfo(packageName, 0)
-                    val build = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                        packageInfo.longVersionCode.toString()
+                    val versionCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        packageInfo.longVersionCode
                     } else {
-                        packageInfo.versionCode.toString()
+                        @Suppress("DEPRECATION")
+                        packageInfo.versionCode.toLong()
                     }
+                    // Flutter's --split-per-abi adds an ABI prefix in thousands
+                    // (armv7 1xxx, arm64 2xxx, x86_64 4xxx) to versionCode. The
+                    // update manifest publishes the base build number, so strip
+                    // that prefix before comparing.
+                    val build = (versionCode % 1000).toString()
                     result.success(
                         mapOf(
                             "version" to (packageInfo.versionName ?: ""),
-                            "build" to build
+                            "build" to build,
+                            "abis" to Build.SUPPORTED_ABIS.toList()
                         )
                     )
                 }

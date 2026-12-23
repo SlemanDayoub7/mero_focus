@@ -73,6 +73,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAboutMore => 'More about Mero Focus';
 
   @override
+  String get updateCheckTitle => 'Check for updates';
+
+  @override
+  String get updateCheckHint => 'See if a newer version is available';
+
+  @override
+  String get updateChecking => 'Checking for updates…';
+
+  @override
+  String get updateUpToDate => 'You\'re up to date';
+
+  @override
+  String updateAvailableHint(String version) {
+    return 'Version $version is available';
+  }
+
+  @override
+  String get updateCheckFailed =>
+      'Couldn\'t check for updates. Check your connection and try again.';
+
+  @override
+  String get updateTitle => 'Update available';
+
+  @override
+  String get updateTitleRequired => 'Update required';
+
+  @override
+  String updateDialogBody(String version) {
+    return 'Version $version is available. Updating keeps all your tasks, sessions and settings on this device.';
+  }
+
+  @override
+  String get updateWhatsNew => 'What\'s new';
+
+  @override
+  String get updateNow => 'Update now';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateOpenFailed =>
+      'Couldn\'t open the download. Check your connection and try again.';
+
+  @override
   String get aboutTitle => 'About Mero Focus';
 
   @override
@@ -357,7 +402,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskChooseHint => 'Link this session to a task';
 
   @override
-  String get taskNoSubject => 'No subject';
+  String get taskRunningNow => 'Running now';
+
+  @override
+  String taskRunningSubtask(String name) {
+    return 'Running: $name';
+  }
 
   @override
   String get reports => 'Reports';
@@ -591,6 +641,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subtasksManage => 'Subtasks';
+
+  @override
+  String get subtasksAdd => 'Add subtasks';
+
+  @override
+  String subtasksProgress(int done, int total) {
+    return '$done/$total';
+  }
 
   @override
   String get subtaskRename => 'Rename';
@@ -2026,7 +2084,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String backupPreviewSubjects(int count) {
-    return 'Subjects & tags: $count';
+    return 'Fixed tasks: $count';
   }
 
   @override
@@ -2080,4 +2138,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get backupErrorBackupFailed =>
       'Couldn\'t save the backup. Check that the folder is available and has free space.';
+
+  @override
+  String get taskMakeFixed => 'Make fixed';
+
+  @override
+  String get taskRemoveFixed => 'Remove from fixed';
 }

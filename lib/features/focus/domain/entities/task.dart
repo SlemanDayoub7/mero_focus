@@ -6,7 +6,7 @@ class Task {
     this.id,
     required this.title,
     required this.createdAt,
-    this.subjectId,
+    this.isFixed = false,
     this.priority = TaskPriority.medium,
     this.dueDate,
     this.estimatedPomodoros = 0,
@@ -17,7 +17,10 @@ class Task {
   final String? id;
   final String title;
   final DateTime createdAt;
-  final String? subjectId;
+
+  /// Fixed tasks stay in the quick-access strip on the tasks screen. They are
+  /// ordinary tasks, just kept within reach.
+  final bool isFixed;
   final TaskPriority priority;
   final DateTime? dueDate;
   final int estimatedPomodoros;
@@ -30,8 +33,7 @@ class Task {
 
   Task copyWith({
     String? title,
-    String? subjectId,
-    bool clearSubject = false,
+    bool? isFixed,
     TaskPriority? priority,
     DateTime? dueDate,
     bool clearDueDate = false,
@@ -44,7 +46,7 @@ class Task {
       id: id,
       title: title ?? this.title,
       createdAt: createdAt,
-      subjectId: clearSubject ? null : (subjectId ?? this.subjectId),
+      isFixed: isFixed ?? this.isFixed,
       priority: priority ?? this.priority,
       dueDate: clearDueDate ? null : (dueDate ?? this.dueDate),
       estimatedPomodoros: estimatedPomodoros ?? this.estimatedPomodoros,

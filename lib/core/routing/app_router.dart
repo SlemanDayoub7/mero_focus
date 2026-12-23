@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../features/background_overlay/presentation/pages/background_permissions_page.dart';
 import '../../features/capture/presentation/pages/placeholder_capture_page.dart';
+import '../../features/focus/domain/entities/task.dart';
 import '../../features/planner/presentation/pages/done_tasks_page.dart';
-import '../../features/planner/presentation/pages/subjects_page.dart';
+import '../../features/planner/presentation/pages/fixed_tasks_page.dart';
+import '../../features/planner/presentation/pages/task_edit_page.dart';
 import '../../features/planner/presentation/pages/tasks_page.dart';
 import '../../features/reports/presentation/pages/reports_page.dart';
 import '../../features/review/presentation/pages/placeholder_review_page.dart';
@@ -20,8 +22,9 @@ abstract final class AppRouter {
   static const String backgroundPermissions = '/background-permissions';
   static const String pomodoro = '/pomodoro';
   static const String tasks = '/tasks';
+  static const String taskEdit = '/tasks/edit';
   static const String doneTasks = '/tasks/done';
-  static const String subjects = '/subjects';
+  static const String fixedTasks = '/fixed-tasks';
   static const String reports = '/reports';
   static const String review = '/review';
   static const String capture = '/capture';
@@ -34,8 +37,10 @@ abstract final class AppRouter {
     backgroundPermissions: (_) => const BackgroundPermissionsPage(),
     pomodoro: (_) => const PomodoroTimerPage(),
     tasks: (_) => const TasksPage(),
+    taskEdit: (context) =>
+        TaskEditPage(task: ModalRoute.of(context)!.settings.arguments! as Task),
     doneTasks: (_) => const DoneTasksPage(),
-    subjects: (_) => const SubjectsPage(),
+    fixedTasks: (_) => const FixedTasksPage(),
     reports: (_) => const ReportsPage(),
     review: (_) => const PlaceholderReviewPage(),
     capture: (_) => const PlaceholderCapturePage(),
@@ -53,11 +58,16 @@ abstract final class AppRouter {
   static Future<T?> toTasks<T extends Object?>(BuildContext context) =>
       Navigator.of(context).pushNamed<T>(tasks);
 
+  static Future<T?> toTaskEdit<T extends Object?>(
+    BuildContext context,
+    Task task,
+  ) => Navigator.of(context).pushNamed<T>(taskEdit, arguments: task);
+
   static Future<T?> toDoneTasks<T extends Object?>(BuildContext context) =>
       Navigator.of(context).pushNamed<T>(doneTasks);
 
-  static Future<T?> toSubjects<T extends Object?>(BuildContext context) =>
-      Navigator.of(context).pushNamed<T>(subjects);
+  static Future<T?> toFixedTasks<T extends Object?>(BuildContext context) =>
+      Navigator.of(context).pushNamed<T>(fixedTasks);
 
   static Future<T?> toReports<T extends Object?>(BuildContext context) =>
       Navigator.of(context).pushNamed<T>(reports);

@@ -12,14 +12,14 @@ class ReminderListSection extends StatelessWidget {
   const ReminderListSection({
     super.key,
     required this.reminders,
-    required this.subjectNames,
+    required this.taskNames,
     required this.onToggle,
     required this.onEdit,
     required this.onDelete,
   });
 
   final List<Reminder> reminders;
-  final Map<String, String> subjectNames;
+  final Map<String, String> taskNames;
   final void Function(Reminder reminder, bool enabled) onToggle;
   final ValueChanged<Reminder> onEdit;
   final Future<void> Function(Reminder reminder) onDelete;
@@ -63,7 +63,7 @@ class ReminderListSection extends StatelessWidget {
         for (final reminder in reminders)
           ReminderCard(
             reminder: reminder,
-            subjectName: subjectNames[reminder.subjectId],
+            taskName: taskNames[reminder.taskId],
             onToggle: (value) => onToggle(reminder, value),
             onEdit: () => onEdit(reminder),
             onDelete: () => onDelete(reminder),

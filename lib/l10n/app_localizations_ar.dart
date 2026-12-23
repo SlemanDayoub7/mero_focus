@@ -73,6 +73,51 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsAboutMore => 'المزيد عن ميرو فوكس';
 
   @override
+  String get updateCheckTitle => 'التحقق من التحديثات';
+
+  @override
+  String get updateCheckHint => 'تحقق مما إذا كان هناك إصدار أحدث متاح';
+
+  @override
+  String get updateChecking => 'جارٍ التحقق من التحديثات…';
+
+  @override
+  String get updateUpToDate => 'التطبيق محدّث إلى آخر إصدار';
+
+  @override
+  String updateAvailableHint(String version) {
+    return 'الإصدار $version متاح';
+  }
+
+  @override
+  String get updateCheckFailed =>
+      'تعذّر التحقق من التحديثات. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get updateTitle => 'يتوفر تحديث';
+
+  @override
+  String get updateTitleRequired => 'التحديث مطلوب';
+
+  @override
+  String updateDialogBody(String version) {
+    return 'الإصدار $version متاح الآن. سيحتفظ التحديث بجميع مهامك وجلساتك وإعداداتك على هذا الجهاز.';
+  }
+
+  @override
+  String get updateWhatsNew => 'الجديد';
+
+  @override
+  String get updateNow => 'تحديث الآن';
+
+  @override
+  String get updateLater => 'لاحقًا';
+
+  @override
+  String get updateOpenFailed =>
+      'تعذّر فتح رابط التنزيل. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
   String get aboutTitle => 'عن ميرو فوكس';
 
   @override
@@ -357,7 +402,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get taskChooseHint => 'اربط الجلسة بمهمة';
 
   @override
-  String get taskNoSubject => 'بدون مادة';
+  String get taskRunningNow => 'قيد التشغيل الآن';
+
+  @override
+  String taskRunningSubtask(String name) {
+    return 'قيد التشغيل: $name';
+  }
 
   @override
   String get reports => 'التقارير';
@@ -589,6 +639,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subtasksManage => 'المهام الفرعية';
+
+  @override
+  String get subtasksAdd => 'إضافة مهام فرعية';
+
+  @override
+  String subtasksProgress(int done, int total) {
+    return '$done/$total';
+  }
 
   @override
   String get subtaskRename => 'إعادة تسمية';
@@ -2052,7 +2110,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String backupPreviewSubjects(int count) {
-    return 'المواد والوسوم: $count';
+    return 'المهام الثابتة: $count';
   }
 
   @override
@@ -2105,4 +2163,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get backupErrorBackupFailed =>
       'تعذّر حفظ النسخة الاحتياطية. تأكد من أن المجلد متاح وفيه مساحة كافية.';
+
+  @override
+  String get taskMakeFixed => 'تثبيت كمهمة ثابتة';
+
+  @override
+  String get taskRemoveFixed => 'إزالة من المهام الثابتة';
 }

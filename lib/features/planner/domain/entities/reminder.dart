@@ -26,7 +26,7 @@ class ReminderOccurrence {
 }
 
 /// A study reminder the user created: what to do, when, and optionally the
-/// fixed task (subject) to start when the notification is tapped.
+/// task to start when the notification is tapped.
 class Reminder {
   const Reminder({
     required this.id,
@@ -36,7 +36,7 @@ class Reminder {
     this.repeat = ReminderRepeat.daily,
     this.weekdays = const <int>{},
     this.date,
-    this.subjectId,
+    this.taskId,
     this.enabled = true,
   });
 
@@ -52,7 +52,7 @@ class Reminder {
 
   /// The single day of a `once` reminder.
   final DateTime? date;
-  final String? subjectId;
+  final String? taskId;
   final bool enabled;
 
   Reminder copyWith({
@@ -63,8 +63,8 @@ class Reminder {
     ReminderRepeat? repeat,
     Set<int>? weekdays,
     DateTime? date,
-    String? subjectId,
-    bool clearSubject = false,
+    String? taskId,
+    bool clearTask = false,
     bool? enabled,
   }) {
     return Reminder(
@@ -75,7 +75,7 @@ class Reminder {
       repeat: repeat ?? this.repeat,
       weekdays: weekdays ?? this.weekdays,
       date: date ?? this.date,
-      subjectId: clearSubject ? null : (subjectId ?? this.subjectId),
+      taskId: clearTask ? null : (taskId ?? this.taskId),
       enabled: enabled ?? this.enabled,
     );
   }
@@ -159,7 +159,7 @@ class Reminder {
     'repeat': repeat.name,
     'weekdays': weekdays.toList(),
     'date': date?.toIso8601String(),
-    'subjectId': subjectId,
+    'taskId': taskId,
     'enabled': enabled,
   };
 
@@ -175,7 +175,7 @@ class Reminder {
     final repeatName = source['repeat'];
     final days = source['weekdays'];
     final rawDate = source['date'];
-    final subject = source['subjectId'];
+    final linkedTask = source['taskId'];
     return Reminder(
       id: id,
       title: title,
@@ -192,7 +192,7 @@ class Reminder {
             }
           : const <int>{},
       date: rawDate is String ? DateTime.tryParse(rawDate) : null,
-      subjectId: subject is String ? subject : null,
+      taskId: linkedTask is String ? linkedTask : null,
       enabled: source['enabled'] != false,
     );
   }

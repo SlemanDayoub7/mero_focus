@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_spacing.dart';
-import '../../../focus/domain/entities/subject.dart';
+import '../../../focus/domain/entities/task.dart';
 import '../../../focus/presentation/providers/study_context_providers.dart';
 import '../../domain/entities/reminder.dart';
 import '../controllers/reminders_provider.dart';
@@ -39,13 +39,13 @@ class RemindersBody extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final subjectsAsync = ref.watch(subjectsProvider);
-    final subjects = subjectsAsync is AsyncData<List<Subject>>
-        ? subjectsAsync.value
-        : const <Subject>[];
-    final subjectNames = <String, String>{
-      for (final subject in subjects)
-        if (subject.id != null) subject.id!: subject.name,
+    final tasksAsync = ref.watch(tasksProvider);
+    final tasks = tasksAsync is AsyncData<List<Task>>
+        ? tasksAsync.value
+        : const <Task>[];
+    final taskNames = <String, String>{
+      for (final task in tasks)
+        if (task.id != null) task.id!: task.title,
     };
     final sorted = <Reminder>[...ref.watch(remindersProvider)]
       ..sort(
@@ -76,7 +76,7 @@ class RemindersBody extends ConsumerWidget {
         ReminderSuggestions(onSelected: onEdit),
         ReminderListSection(
           reminders: sorted,
-          subjectNames: subjectNames,
+          taskNames: taskNames,
           onToggle: onToggle,
           onEdit: onEdit,
           onDelete: onDelete,

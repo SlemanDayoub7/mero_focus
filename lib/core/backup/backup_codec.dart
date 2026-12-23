@@ -74,7 +74,7 @@ class BackupPreview {
     required this.appVersion,
     required this.sessions,
     required this.tasks,
-    required this.subjects,
+    required this.fixedTasks,
     required this.habits,
     required this.reminders,
     required this.goals,
@@ -82,6 +82,14 @@ class BackupPreview {
 
   factory BackupPreview.fromDocument(BackupDocument document) {
     int rows(String table) => document.database[table]?.length ?? 0;
+    int fixedTasks() {
+      final taskRows = document.database['tasks'] ?? const [];
+      return taskRows.where((row) {
+        final value = row['is_fixed'];
+        return value == true || value == 1;
+      }).length;
+    }
+
     int jsonList(String key) {
       final raw = document.preferences[key];
       if (raw is! String) return 0;
@@ -99,7 +107,7 @@ class BackupPreview {
       appVersion: document.appVersion,
       sessions: rows('focus_sessions'),
       tasks: rows('tasks'),
-      subjects: rows('tags'),
+      fixedTasks: fixedTasks(),
       habits: rows('habits'),
       reminders: jsonList('reminders_json'),
       goals: jsonList('study_goals_json'),
@@ -111,7 +119,7 @@ class BackupPreview {
   final String? appVersion;
   final int sessions;
   final int tasks;
-  final int subjects;
+  final int fixedTasks;
   final int habits;
   final int reminders;
   final int goals;

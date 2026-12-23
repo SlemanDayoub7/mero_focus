@@ -2,10 +2,18 @@ import 'package:flutter/services.dart';
 
 /// Version and build number of the installed app.
 class AppInfo {
-  const AppInfo({required this.version, required this.buildNumber});
+  const AppInfo({
+    required this.version,
+    required this.buildNumber,
+    this.supportedAbis = const <String>[],
+  });
 
   final String version;
   final String buildNumber;
+
+  /// Android ABI names in the platform's preference order, e.g.
+  /// `['arm64-v8a', 'armeabi-v7a']`. Empty when the host does not provide it.
+  final List<String> supportedAbis;
 }
 
 /// Reads the app metadata from the Android package manager.
@@ -30,7 +38,11 @@ class AppInfoChannel {
       final version = data?['version'];
       final build = data?['build'];
       if (version is! String || build is! String) return null;
-      return AppInfo(version: version, buildNumber: build);
+      final rawAbis = data?['abis'];
+      final abis = rawAbis is List
+          ? rawAbis.whereType<String>().toList(growable: false)
+          : const <String>[];
+      return AppInfo(version: version, buildNumber: build, supportedAbis: abis);
     } catch (_) {
       return null;
     }

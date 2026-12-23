@@ -22,6 +22,20 @@ BackupPayload _samplePayload() {
       'color_hex': '#FFFF9E8D',
     },
   ];
+  database['tasks'] = <Map<String, Object?>>[
+    <String, Object?>{
+      'id': 'task-1',
+      'title': 'Review',
+      'created_at': 1000,
+      'subject_id': null,
+      'is_fixed': 1,
+      'priority': 1,
+      'due_date': null,
+      'estimated_pomodoros': 1,
+      'done': 0,
+      'completed_at': null,
+    },
+  ];
   database['app_settings'] = <Map<String, Object?>>[
     <String, Object?>{'id': 0, 'work_duration_sec': 1500, 'strict_mode': 0},
   ];
@@ -82,7 +96,7 @@ void main() {
     final preview = BackupPreview.fromDocument(decoded);
     expect(preview.createdAt, source.createdAt);
     expect(preview.kind, BackupKind.manual);
-    expect(preview.subjects, 1);
+    expect(preview.fixedTasks, 1);
     expect(preview.sessions, 0);
     expect(preview.reminders, 0);
   });

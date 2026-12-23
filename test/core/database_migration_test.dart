@@ -164,6 +164,7 @@ void main() {
       );
       expect(calculus.id, legacyRecordId('tasks', 5));
       expect(calculus.subjectId, legacyRecordId('tags', 1));
+      expect(calculus.isFixed, isFalse);
       final motion = tasks.singleWhere((row) => row.title == 'Motion laws');
       expect(motion.id, legacyRecordId('tasks', 6));
       expect(motion.subjectId, legacyRecordId('tags', 2));
@@ -204,7 +205,7 @@ void main() {
       final version = await database
           .customSelect('PRAGMA user_version')
           .getSingle();
-      expect(version.read<int>('user_version'), 3);
+      expect(version.read<int>('user_version'), 4);
     } finally {
       await database.close();
     }

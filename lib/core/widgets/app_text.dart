@@ -23,6 +23,7 @@ class AppText extends StatelessWidget {
   final TextAlign? textAlign;
   final int? maxLines;
   final TextOverflow? overflow;
+  final TextDecoration? decoration;
 
   const AppText(
     this.text, {
@@ -32,6 +33,7 @@ class AppText extends StatelessWidget {
     this.textAlign,
     this.maxLines,
     this.overflow,
+    this.decoration,
   });
 
   TextStyle _styleFor(
@@ -68,7 +70,7 @@ class AppText extends StatelessWidget {
       textAlign: textAlign,
       maxLines: maxLines,
       overflow: overflow,
-      style: color == null ? style : style.copyWith(color: color),
+      style: style.copyWith(color: color, decoration: decoration),
     );
   }
 }

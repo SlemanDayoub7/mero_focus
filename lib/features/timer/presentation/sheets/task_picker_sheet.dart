@@ -8,8 +8,12 @@ import '../../../focus/domain/analytics/pomodoro_stats.dart';
 import '../../../focus/domain/entities/task.dart';
 import '../../../focus/presentation/controllers/focus_actions.dart';
 import '../../../focus/presentation/providers/study_context_providers.dart';
+import '../../../focus/presentation/providers/subtasks_provider.dart';
 
 /// Bottom sheet used by the timer to choose (or quickly add) today's task.
+///
+/// Tapping a task links the session to the task; tapping one of its subtasks
+/// links the session to that subtask as well.
 class TaskPickerSheet extends ConsumerWidget {
   const TaskPickerSheet({super.key});
 
@@ -18,10 +22,17 @@ class TaskPickerSheet extends ConsumerWidget {
     final l10n = context.l10n;
     final tomorrow = startOfDay(DateTime.now()).add(const Duration(days: 1));
     final tasksAsync = ref.watch(tasksProvider);
+    final subtasks = ref.watch(subtasksProvider);
 
-    void select(String id) {
+    void selectTask(String id) {
       ref.read(activeTaskIdProvider.notifier).select(id);
       Navigator.of(context).pop(id);
+    }
+
+    void selectSubtask(String taskId, String subtaskId) {
+      ref.read(activeTaskIdProvider.notifier).select(taskId);
+      ref.read(activeSubtaskIdProvider.notifier).select(subtaskId);
+      Navigator.of(context).pop(taskId);
     }
 
     return Padding(
@@ -38,7 +49,7 @@ class TaskPickerSheet extends ConsumerWidget {
           Text(l10n.taskPick, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: AppSpacing.md),
           AddTaskField(
-            onAdded: select,
+            onAdded: selectTask,
             onCreate: (title) => ref
                 .read(focusActionsProvider)
                 .addTask(
@@ -73,11 +84,38 @@ class TaskPickerSheet extends ConsumerWidget {
                   for (final task in tasksAsync.value.where(
                     (task) =>
                         !task.done && task.effectiveDue.isBefore(tomorrow),
-                  ))
+                  )) ...[
                     ListTile(
                       title: Text(task.title),
-                      onTap: () => select(task.id!),
+                      onTap: () => selectTask(task.id!),
                     ),
+                    if (task.id != null)
+                      for (final subtask in subtasks.where(
+                        (item) => item.taskId == task.id,
+                      ))
+                        ListTile(
+                          dense: true,
+                          contentPadding: const EdgeInsetsDirectional.only(
+                            start: AppSpacing.lg,
+                            end: AppSpacing.md,
+                          ),
+                          leading: Icon(
+                            subtask.done
+                                ? Icons.check_box_rounded
+                                : Icons.subdirectory_arrow_right,
+                            size: 18,
+                          ),
+                          title: Text(
+                            subtask.name,
+                            style: subtask.done
+                                ? const TextStyle(
+                                    decoration: TextDecoration.lineThrough,
+                                  )
+                                : null,
+                          ),
+                          onTap: () => selectSubtask(task.id!, subtask.id),
+                        ),
+                  ],
                 ],
               ),
             ),

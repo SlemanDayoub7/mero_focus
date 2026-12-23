@@ -42,6 +42,44 @@
   "@settingsDeveloperName": {},
   "settingsAboutMore": "المزيد عن ميرو فوكس",
   "@settingsAboutMore": {},
+  "updateCheckTitle": "التحقق من التحديثات",
+  "@updateCheckTitle": {},
+  "updateCheckHint": "تحقق مما إذا كان هناك إصدار أحدث متاح",
+  "@updateCheckHint": {},
+  "updateChecking": "جارٍ التحقق من التحديثات…",
+  "@updateChecking": {},
+  "updateUpToDate": "التطبيق محدّث إلى آخر إصدار",
+  "@updateUpToDate": {},
+  "updateAvailableHint": "الإصدار {version} متاح",
+  "@updateAvailableHint": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateCheckFailed": "تعذّر التحقق من التحديثات. تحقق من اتصالك وحاول مرة أخرى.",
+  "@updateCheckFailed": {},
+  "updateTitle": "يتوفر تحديث",
+  "@updateTitle": {},
+  "updateTitleRequired": "التحديث مطلوب",
+  "@updateTitleRequired": {},
+  "updateDialogBody": "الإصدار {version} متاح الآن. سيحتفظ التحديث بجميع مهامك وجلساتك وإعداداتك على هذا الجهاز.",
+  "@updateDialogBody": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateWhatsNew": "الجديد",
+  "@updateWhatsNew": {},
+  "updateNow": "تحديث الآن",
+  "@updateNow": {},
+  "updateLater": "لاحقًا",
+  "@updateLater": {},
+  "updateOpenFailed": "تعذّر فتح رابط التنزيل. تحقق من اتصالك وحاول مرة أخرى.",
+  "@updateOpenFailed": {},
   "aboutTitle": "عن ميرو فوكس",
   "@aboutTitle": {},
   "aboutDeveloperBody": "أعمل على تطوير تطبيقات موبايل يستمتع الناس باستخدامها يوميًا، من الفكرة حتى الإطلاق. أُركّز على وضوح التجربة وسرعتها، وعلى التفاصيل التي تجعل الاستخدام سلسًا ومريحًا. كما أبني تطبيقات موثوقة تعمل دون اتصال وتُبقي بيانات المستخدم على جهازه، وميرو فوكس أحد هذه المشاريع.",
@@ -243,8 +281,16 @@
   "@taskChoose": {},
   "taskChooseHint": "اربط الجلسة بمهمة",
   "@taskChooseHint": {},
-  "taskNoSubject": "بدون مادة",
-  "@taskNoSubject": {},
+  "taskRunningNow": "قيد التشغيل الآن",
+  "@taskRunningNow": {},
+  "taskRunningSubtask": "قيد التشغيل: {name}",
+  "@taskRunningSubtask": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "reports": "التقارير",
   "@reports": {},
   "reportsPomodoro": "تقرير البومودورو",
@@ -470,6 +516,19 @@
   "@actionMore": {},
   "subtasksManage": "المهام الفرعية",
   "@subtasksManage": {},
+  "subtasksAdd": "إضافة مهام فرعية",
+  "@subtasksAdd": {},
+  "subtasksProgress": "{done}/{total}",
+  "@subtasksProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "subtaskRename": "إعادة تسمية",
   "@subtaskRename": {},
   "subtaskNameHint": "اسم المهمة الفرعية",
@@ -1516,7 +1575,7 @@
   "backupKindSafety": "أمان",
   "backupPreviewSessions": "جلسات التركيز: {count}",
   "backupPreviewTasks": "المهام: {count}",
-  "backupPreviewSubjects": "المواد والوسوم: {count}",
+  "backupPreviewSubjects": "المهام الثابتة: {count}",
   "backupPreviewHabits": "العادات: {count}",
   "backupPreviewReminders": "التذكيرات: {count}",
   "backupPreviewGoals": "الأهداف: {count}",
@@ -1529,5 +1588,9 @@
   "backupErrorNewerVersion": "أُنشئت هذه النسخة بإصدار أحدث من التطبيق. حدّث التطبيق ثم حاول مرة أخرى.",
   "backupErrorDamaged": "ملف النسخة الاحتياطية تالف أو غير مكتمل.",
   "backupErrorRestoreFailed": "تعذّرت استعادة هذه النسخة. حاول مرة أخرى.",
-  "backupErrorBackupFailed": "تعذّر حفظ النسخة الاحتياطية. تأكد من أن المجلد متاح وفيه مساحة كافية."
+  "backupErrorBackupFailed": "تعذّر حفظ النسخة الاحتياطية. تأكد من أن المجلد متاح وفيه مساحة كافية.",
+  "taskMakeFixed": "تثبيت كمهمة ثابتة",
+  "@taskMakeFixed": {},
+  "taskRemoveFixed": "إزالة من المهام الثابتة",
+  "@taskRemoveFixed": {}
 }

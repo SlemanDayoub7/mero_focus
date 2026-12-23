@@ -24,7 +24,7 @@ final subtasksProvider = NotifierProvider<SubtasksNotifier, List<Subtask>>(
   SubtasksNotifier.new,
 );
 
-/// Subtasks of the fixed tasks, kept in local storage as a small JSON list.
+/// Subtasks of every task, kept in local storage as a small JSON list.
 class SubtasksNotifier extends Notifier<List<Subtask>> {
   static const String _key = 'subtasks_json';
   bool _disposed = false;
@@ -58,17 +58,17 @@ class SubtasksNotifier extends Notifier<List<Subtask>> {
     );
   }
 
-  List<Subtask> forSubject(String subjectId) => <Subtask>[
+  List<Subtask> forTask(String taskId) => <Subtask>[
     for (final item in state)
-      if (item.subjectId == subjectId) item,
+      if (item.taskId == taskId) item,
   ];
 
-  Future<void> add(String subjectId, String rawName) async {
+  Future<void> add(String taskId, String rawName) async {
     final name = rawName.trim();
     if (name.isEmpty) return;
     state = <Subtask>[
       ...state,
-      Subtask(id: newRecordId(), subjectId: subjectId, name: name),
+      Subtask(id: newRecordId(), taskId: taskId, name: name),
     ];
     await _persist();
   }
@@ -83,14 +83,32 @@ class SubtasksNotifier extends Notifier<List<Subtask>> {
     await _persist();
   }
 
-  /// Removing a subtask also removes its time from the totals (the log
-  /// entries stay but no longer match an existing subtask).
+  Future<void> setDone(String id, {required bool done}) async {
+    state = <Subtask>[
+      for (final item in state)
+        item.id == id ? item.copyWith(done: done) : item,
+    ];
+    await _persist();
+  }
+
+  /// Removing a subtask also removes its time from the subtask totals (the
+  /// log entries stay but no longer match an existing subtask).
   Future<void> remove(String id) async {
     state = <Subtask>[
       for (final item in state)
         if (item.id != id) item,
     ];
     await _persist();
+  }
+
+  /// Drops every subtask owned by a deleted task.
+  Future<void> removeForTask(String taskId) async {
+    final before = state.length;
+    state = <Subtask>[
+      for (final item in state)
+        if (item.taskId != taskId) item,
+    ];
+    if (state.length != before) await _persist();
   }
 }
 
@@ -138,13 +156,3 @@ class SubtaskLogNotifier extends Notifier<List<SubtaskLogEntry>> {
     );
   }
 }
-
-/// The subtask selected right now, or null.
-final activeSubtaskProvider = Provider<Subtask?>((ref) {
-  final id = ref.watch(activeSubtaskIdProvider);
-  if (id == null) return null;
-  for (final item in ref.watch(subtasksProvider)) {
-    if (item.id == id) return item;
-  }
-  return null;
-});

@@ -224,6 +224,84 @@ abstract class AppLocalizations {
   /// **'More about Mero Focus'**
   String get settingsAboutMore;
 
+  /// No description provided for @updateCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get updateCheckTitle;
+
+  /// No description provided for @updateCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'See if a newer version is available'**
+  String get updateCheckHint;
+
+  /// No description provided for @updateChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for updates…'**
+  String get updateChecking;
+
+  /// No description provided for @updateUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re up to date'**
+  String get updateUpToDate;
+
+  /// No description provided for @updateAvailableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} is available'**
+  String updateAvailableHint(String version);
+
+  /// No description provided for @updateCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check for updates. Check your connection and try again.'**
+  String get updateCheckFailed;
+
+  /// No description provided for @updateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available'**
+  String get updateTitle;
+
+  /// No description provided for @updateTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Update required'**
+  String get updateTitleRequired;
+
+  /// No description provided for @updateDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} is available. Updating keeps all your tasks, sessions and settings on this device.'**
+  String updateDialogBody(String version);
+
+  /// No description provided for @updateWhatsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new'**
+  String get updateWhatsNew;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get updateNow;
+
+  /// No description provided for @updateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
+  /// No description provided for @updateOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the download. Check your connection and try again.'**
+  String get updateOpenFailed;
+
   /// No description provided for @aboutTitle.
   ///
   /// In en, this message translates to:
@@ -764,11 +842,17 @@ abstract class AppLocalizations {
   /// **'Link this session to a task'**
   String get taskChooseHint;
 
-  /// No description provided for @taskNoSubject.
+  /// No description provided for @taskRunningNow.
   ///
   /// In en, this message translates to:
-  /// **'No subject'**
-  String get taskNoSubject;
+  /// **'Running now'**
+  String get taskRunningNow;
+
+  /// No description provided for @taskRunningSubtask.
+  ///
+  /// In en, this message translates to:
+  /// **'Running: {name}'**
+  String taskRunningSubtask(String name);
 
   /// No description provided for @reports.
   ///
@@ -1183,6 +1267,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subtasks'**
   String get subtasksManage;
+
+  /// No description provided for @subtasksAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add subtasks'**
+  String get subtasksAdd;
+
+  /// No description provided for @subtasksProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{total}'**
+  String subtasksProgress(int done, int total);
 
   /// No description provided for @subtaskRename.
   ///
@@ -3562,7 +3658,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupPreviewSubjects.
   ///
   /// In en, this message translates to:
-  /// **'Subjects & tags: {count}'**
+  /// **'Fixed tasks: {count}'**
   String backupPreviewSubjects(int count);
 
   /// No description provided for @backupPreviewHabits.
@@ -3642,6 +3738,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t save the backup. Check that the folder is available and has free space.'**
   String get backupErrorBackupFailed;
+
+  /// No description provided for @taskMakeFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Make fixed'**
+  String get taskMakeFixed;
+
+  /// No description provided for @taskRemoveFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from fixed'**
+  String get taskRemoveFixed;
 }
 
 class _AppLocalizationsDelegate
