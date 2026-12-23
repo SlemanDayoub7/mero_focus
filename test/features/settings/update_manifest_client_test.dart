@@ -5,7 +5,7 @@ import 'package:mero_focus/features/settings/data/update_manifest_client.dart';
 
 void main() {
   final baseUri = Uri.parse(
-    'https://slemandayoub7.github.io/mero_focus_site/downloads/latest.json',
+    'https://merofocus.vercel.app/downloads/latest.json',
   );
 
   Map<String, Object?> manifest({
@@ -44,7 +44,7 @@ void main() {
     expect(update.notesFor('ar'), 'مهام جديدة');
     expect(
       update.downloads['arm64-v8a'],
-      'https://slemandayoub7.github.io/mero_focus_site/downloads/mero-focus-1.1.0-arm64-v8a.apk',
+      'https://merofocus.vercel.app/downloads/mero-focus-1.1.0-arm64-v8a.apk',
     );
     expect(
       update.downloads['armeabi-v7a'],
